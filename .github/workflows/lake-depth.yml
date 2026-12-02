@@ -1,0 +1,35 @@
+name: Lake depth lines (TWDB surveys)
+on:
+  schedule:
+    - cron: "41 9 * * *"   # daily; does a few lakes per run until all are done, then only new surveys
+  workflow_dispatch:
+    inputs:
+      lakes:
+        description: "Only these TWDB lake folders, comma separated (e.g. Travis,AlanHenry)"
+        default: ""
+      max:
+        description: "Lakes per run"
+        default: "4"
+permissions:
+  contents: write
+concurrency: lake-depth
+jobs:
+  lakes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq gdal-bin unzip >/dev/null
+      - run: node scripts/lake-depth.js
+        env:
+          LAKES: ${{ inputs.lakes }}
+          MAX: ${{ inputs.max || '4' }}
+      - name: Commit if changed
+        run: |
+          git config user.name "texbite-bot"
+          git config user.email "texbite-bot@users.noreply.github.com"
+          git add -A data/lakedepth
+          git diff --cached --quiet || (git commit -m "Lake depth lines from TWDB surveys" && git pull --rebase && git push)
