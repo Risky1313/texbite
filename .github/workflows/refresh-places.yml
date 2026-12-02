@@ -1,0 +1,24 @@
+name: Refresh fishing places
+on:
+  schedule:
+    - cron: "41 9 * * 1"   # Mondays, 3:41 AM Central
+  workflow_dispatch:
+  push:
+    paths: ["scripts/refresh-places.js", ".github/workflows/refresh-places.yml"]
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/refresh-places.js
+      - name: Commit if changed
+        run: |
+          git config user.name "texbite-bot"
+          git config user.email "texbite-bot@users.noreply.github.com"
+          git add data/places.json
+          git diff --cached --quiet || (git commit -m "Refresh Texas fishing places" && git pull --rebase && git push)
