@@ -1,0 +1,62 @@
+// Runs in GitHub Actions (weekly, and when this file changes). Two jobs:
+// 1. data/noaa-stations.json: the NOAA tide, water level, wind, water temp and pressure stations on the
+//    Texas coast, so each spot can pick its nearest station without a big download on the phone.
+// 2. tests/fixtures/*.json: one real response from every live source the app calls, with its CORS header,
+//    so the app's parsing is tested against real data shapes.
+const fs=require("fs");
+const ORIGIN="https://risky1313.github.io";
+const UA="TexBite (github.com/Risky1313/texbite)";
+async function get(url){
+  try{const r=await fetch(url,{headers:{"Origin":ORIGIN,"User-Agent":UA,"Accept":"application/json, text/csv, */*"}});
+    const body=await r.text();
+    return {url,status:r.status,cors:r.headers.get("access-control-allow-origin"),type:r.headers.get("content-type"),body};}
+  catch(e){return {url,status:0,error:String(e)};}
+}
+const inTexasBox=s=>s.lat>=25.7&&s.lat<=30.3&&s.lng>=-97.9&&s.lng<=-93.4;
+(async()=>{
+  // 1. Station list
+  const MD="https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations.json?type=";
+  const types={tidepredictions:"tide",waterlevels:"level",wind:"wind",watertemp:"wtemp",airpressure:"pressure"};
+  const all={};
+  for(const [t,k] of Object.entries(types)){
+    const r=await get(MD+t);
+    if(r.status!==200){console.log("station list failed",t,r.status,r.error||"");continue;}
+    const list=(JSON.parse(r.body).stations||[]);
+    for(const s of list){const st={id:String(s.id),name:s.name,lat:+s.lat,lng:+s.lng,state:s.state||""};
+      if(!(st.state==="TX"||inTexasBox(st)))continue;
+      const e=all[st.id]||(all[st.id]={id:st.id,name:st.name,lat:+st.lat.toFixed(4),lng:+st.lng.toFixed(4),has:[]});
+      if(!e.has.includes(k))e.has.push(k);}
+  }
+  const stations=Object.values(all).sort((a,b)=>a.id.localeCompare(b.id));
+  if(stations.length>10){fs.writeFileSync("data/noaa-stations.json",JSON.stringify({updated:new Date().toISOString(),source:"NOAA CO-OPS metadata API",stations})+"\n");}
+  console.log("Texas NOAA stations:",stations.length);
+
+  // 2. Fixtures: one real response per source (Port Aransas for salt, Lake Travis for fresh)
+  const T="https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=TexBite&units=english&time_zone=lst_ldt&format=json";
+  const salt={lat:27.84,lng:-97.07}, fresh={lat:30.42,lng:-97.92};
+  const OM="hourly=temperature_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m,pressure_msl,precipitation_probability,weather_code,cloud_cover&current=temperature_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m,pressure_msl,weather_code&daily=sunrise,sunset&wind_speed_unit=mph&temperature_unit=fahrenheit&precipitation_unit=inch&timezone=America%2FChicago&forecast_days=3";
+  const calls={
+    "noaa-predictions-hilo":T+"&product=predictions&station=8775237&begin_date=today&range=72&datum=MLLW&interval=hilo",
+    "noaa-predictions-30":T+"&product=predictions&station=8775237&date=today&datum=MLLW&interval=30",
+    "noaa-water-level":T+"&product=water_level&station=8775237&range=6&datum=MLLW",
+    "noaa-wind":T+"&product=wind&station=8775237&date=latest",
+    "noaa-water-temp":T+"&product=water_temperature&station=8775237&date=latest",
+    "noaa-pressure":T+"&product=air_pressure&station=8775237&range=6",
+    "openmeteo-forecast":`https://api.open-meteo.com/v1/forecast?latitude=${salt.lat}&longitude=${salt.lng}&${OM}`,
+    "openmeteo-marine":`https://marine-api.open-meteo.com/v1/marine?latitude=${salt.lat}&longitude=${salt.lng+0.05}&hourly=wave_height,wave_direction,wave_period,sea_surface_temperature&current=wave_height,sea_surface_temperature&length_unit=imperial&timezone=America%2FChicago&forecast_days=3`,
+    "nws-alerts":`https://api.weather.gov/alerts/active?point=${salt.lat},${salt.lng}`,
+    "usgs-iv-bbox":`https://waterservices.usgs.gov/nwis/iv/?format=json&bBox=${(fresh.lng-0.3).toFixed(2)},${(fresh.lat-0.25).toFixed(2)},${(fresh.lng+0.3).toFixed(2)},${(fresh.lat+0.25).toFixed(2)}&parameterCd=00065,00060,00010,62614&siteStatus=active`,
+    "usgs-ogc-latest":`https://api.waterdata.usgs.gov/ogcapi/v0/collections/latest-continuous/items?f=json&bbox=${(fresh.lng-0.3).toFixed(2)},${(fresh.lat-0.25).toFixed(2)},${(fresh.lng+0.3).toFixed(2)},${(fresh.lat+0.25).toFixed(2)}&limit=50`,
+    "twdb-travis-csv":"https://waterdatafortexas.org/reservoirs/individual/travis.csv",
+    "twdb-travis-30day":"https://waterdatafortexas.org/reservoirs/individual/travis-30day.csv",
+    "twdb-statewide-recent":"https://waterdatafortexas.org/reservoirs/recent-conditions.json"
+  };
+  const summary={};
+  for(const [name,url] of Object.entries(calls)){
+    const r=await get(url);
+    summary[name]={status:r.status,cors:r.cors||null,type:r.type||null,bytes:r.body?r.body.length:0,error:r.error||null};
+    fs.writeFileSync(`tests/fixtures/${name}.json`,JSON.stringify({fetched:new Date().toISOString(),url,status:r.status,cors:r.cors||null,type:r.type||null,body:(r.body||"").slice(0,150000)},null,1)+"\n");
+  }
+  fs.writeFileSync("tests/fixtures/_summary.json",JSON.stringify(summary,null,1)+"\n");
+  console.log(JSON.stringify(summary,null,1));
+})();

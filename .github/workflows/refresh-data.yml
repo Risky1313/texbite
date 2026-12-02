@@ -1,0 +1,24 @@
+name: Refresh data
+on:
+  schedule:
+    - cron: "17 10 * * 1"   # Mondays, 4:17 AM Central: Texas station list and source checks
+  workflow_dispatch:
+  push:
+    paths: ["scripts/refresh-data.js", ".github/workflows/refresh-data.yml"]
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/refresh-data.js
+      - name: Commit if changed
+        run: |
+          git config user.name "texbite-bot"
+          git config user.email "texbite-bot@users.noreply.github.com"
+          git add data tests/fixtures
+          git diff --cached --quiet || (git commit -m "Refresh station list and source checks" && git pull --rebase && git push)
