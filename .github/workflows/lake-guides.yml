@@ -21,5 +21,5 @@ jobs:
         run: |
           git config user.name "texbite-bot"
           git config user.email "texbite-bot@users.noreply.github.com"
-          git add data/lakeguides.json
+          git add data/lakeguides.json tests/fixtures/tpwd || true
           git diff --cached --quiet || (git commit -m "Refresh TPWD lake guides" && git pull --rebase -X theirs && git push)
