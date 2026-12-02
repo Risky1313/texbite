@@ -5,22 +5,28 @@ const memo=(fn)=>{let p=null;return()=>p||(p=fn().catch(e=>{p=null;throw e;}));}
 // ---------- TPWD limits and fish pictures (refreshed weekly by a GitHub Action) ----------
 const Refs={regs:memo(()=>getJ("data/regs.json").catch(()=>null)),fish:memo(()=>getJ("data/fish.json").catch(()=>({species:{}})))};
 // Which TPWD entry covers each fish in the species list
-const REG_MAP=[[/^Red drum/,/^Red drum/i],[/^Black drum/,/^Black drum/i],[/^Spotted seatrout/,/spotted seatrout/i],[/^Sand seatrout/,/sand seatrout/i],[/flounder/i,/flounder/i],
-  [/^Sheepshead/,/sheepshead/i],[/^Gafftopsail/,/gafftopsail/i],[/^Spanish mackerel/,/spanish mackerel/i],[/^King mackerel/,/king mackerel/i],[/^Tarpon/,/tarpon/i],
-  [/^Snook/,/snook/i],[/^Mangrove snapper/,/gray|mangrove/i],[/^Red snapper/,/^red snapper/i],[/^Cobia/,/cobia/i],[/^Tripletail/,/tripletail/i],[/^Shark/,/shark/i],
-  [/^Largemouth/,/largemouth/i],[/^Smallmouth/,/smallmouth/i],[/^(Spotted|Guadalupe) bass/,/guadalupe/i],[/^White bass/,/^white bass/i],[/^(Striped|Hybrid striped) bass/,/striped/i],
-  [/^Yellow bass/,/yellow bass/i],[/^Crappie/,/crappie/i],[/^(Channel|Blue) catfish/,/channel, blue/i],[/^Flathead/,/flathead/i],[/sunfish|^Bluegill/i,/sunfish/i],
-  [/^Rainbow trout/,/trout/i],[/^Walleye/,/walleye/i],[/^Alligator gar/,/alligator/i],[/^Longnose gar/,/gar/i],[/^Florida pompano/,/pompano/i],[/^Jack crevalle/,/jack/i]];
+// (TPWD names saltwater entries "Group: species", e.g. "Drum: Red drum", "Mackerel: King"). No entry = no guess.
+const REG_MAP=[[/^Red drum/,/^Drum: Red drum/],[/^Black drum/,/^Drum: Black drum/],[/^Spotted seatrout/,/^Seatrout: Spotted/],[/flounder/i,/^Flounder/],
+  [/^Sheepshead/,/^Sheepshead/],[/^Gafftopsail/,/^Catfish: Gafftopsail/],[/^Spanish mackerel/,/^Mackerel: Spanish/],[/^King mackerel/,/^Mackerel: King/],[/^Tarpon/,/^Tarpon/],
+  [/^Snook/,/^Snook/],[/^Cobia/,/^Cobia/],[/^Tripletail/,/^Tripletail/],[/^Shark$/,/^Shark: Blacktip/],
+  [/^Largemouth/,/^Largemouth/],[/^Smallmouth/,/^Smallmouth/],[/^(Spotted|Guadalupe) bass/,/^Spotted, Guadalupe/],[/^White bass/,/^White bass/],[/^(Striped|Hybrid striped) bass/,/^Striped & Hybrid|^Bass: Striped/],
+  [/^Yellow bass/,/^Yellow bass/],[/^Crappie/,/^Crappie/],[/^(Channel|Blue) catfish/,/^Catfish: Channel/],[/^Flathead/,/^Catfish: Flathead/],[/sunfish|^Bluegill/i,/^Sunfish/],
+  [/^Rainbow trout/,/^Trout: Rainbow/],[/^Walleye/,/^Walleye/],[/^Alligator gar/,/^Gar: (Alligator|Gar, alligator)/]];
 function regFor(R,name){
   if(!R||!R.species)return null;const fresh=(GUIDE[name]&&GUIDE[name].w==="fresh")||SPECIES.fresh.includes(name);
   const m=REG_MAP.find(([a])=>a.test(name));if(!m)return null;
   return R.species.find(s=>m[1].test(s.name)&&s.water===(fresh?"fresh":"salt"))||R.species.find(s=>m[1].test(s.name))||null;
 }
 const inches=s=>{const m=String(s||"").match(/(\d+(?:\.\d+)?)\s*inch/);return m?+m[1]:null;};
-function limitLine(r){if(!r)return "";const mn=inches(r.min),mx=inches(r.max);
-  return `Keep ${esc(/^\d+$/.test(r.bag)?r.bag+" a day":r.bag||"–")}${mn||mx?" · "+(mn&&mx?`${mn} to ${mx} in`:mn?`${mn} in or longer`:`${mx} in or shorter`):r.min?" · "+esc(r.min):""}`;}
+function bagShort(b){b=String(b||"").trim();if(!b)return "";if(/^0\b/.test(b))return "Catch and release only";if(/^no limit/i.test(b))return "No daily limit";
+  const n=b.match(/^(\d+)/);return n?`Keep ${n[1]} a day${/combination/i.test(b)?" (combined)":""}`:b;}
+function closedNow(r){const M="JanFebMarAprMayJunJulAugSepOctNovDec";const t=(r.notes||[]).join(" ").match(/(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z.]*\s*(\d+)\s*[-–]\s*(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z.]*\s*(\d+)[^.]*closed/i);
+  if(!t)return null;const d=new Date(),md=x=>x[0]*100+x[1],a=[M.indexOf(t[1].slice(0,3))/3+1,+t[2]],b=[M.indexOf(t[3].slice(0,3))/3+1,+t[4]],now=(d.getMonth()+1)*100+d.getDate();
+  const inside=md(a)<=md(b)?now>=md(a)&&now<=md(b):now>=md(a)||now<=md(b);return {inside,txt:`${t[1]} ${t[2]} to ${t[3]} ${t[4]}`};}
+function limitLine(r){if(!r)return "";const c=closedNow(r);if(c&&c.inside)return `Closed now (${c.txt}): release all`;const mn=inches(r.min),mx=inches(r.max);
+  return `${bagShort(r.bag)||"–"}${r.group==="Shark"?" · minimum size depends on the shark":mn||mx?" · "+(mn&&mx?`${mn} to ${mx} in`:mn?`${mn} in or longer`:`${mx} in or shorter`):""}`;}
 // Is a fish of this length within the statewide length limits?
-function legalCheck(r,len){if(!r||!len)return null;const mn=inches(r.min),mx=inches(r.max);
+function legalCheck(r,len){if(!r)return null;const cl=closedNow(r);if(cl&&cl.inside)return {ok:false,msg:`Season closed ${cl.txt}. Release it.`};if(!len||r.group==="Shark")return null;const mn=inches(r.min),mx=inches(r.max);
   if(mn&&len<mn)return {ok:false,msg:`Under the ${mn} in minimum. Release it.`};
   if(mx&&len>mx)return {ok:false,msg:`Over the ${mx} in maximum. Release it unless you tag it (see TPWD).`};
   if(mn||mx)return {ok:true,msg:"Within the statewide length limits."};return null;}
@@ -37,6 +43,8 @@ async function speciesSheet(name){
     <div class="fishbig">${fishPic(F,R,name,"fishbigimg")}</div>
     ${f?`<div class="src">Picture: ${esc(f.credit)} (${esc(f.license)}), via Wikimedia Commons</div>`:r&&r.img?`<div class="src">Illustration: Texas Parks and Wildlife Department</div>`:""}
     <div class="kicker" style="margin-top:14px">TPWD limits (statewide)</div>
+    ${r&&closedNow(r)&&closedNow(r).inside?`<div class="banner bad" style="margin:6px 0 8px"><b>Season closed now</b> (${esc(closedNow(r).txt)}). Release every one you catch.</div>`:""}
+    ${r&&r.group==="Shark"?`<ul class="list small">${R.species.filter(x=>x.group==="Shark").map(x=>`<li><span class="grow">${esc(x.name.replace(/^Shark: /,""))}</span><b>${esc(/^0/.test(x.bag)?"Release":x.min||"–")}</b></li>`).join("")}</ul><p class="small" style="margin:4px 0 0">One shark a day in total, of any allowed kind. Know which shark you have before keeping it.</p>`:""}
     ${r?`<div class="limits"><div><span class="muted small">Daily bag</span><b>${esc(r.bag||"–")}</b></div><div><span class="muted small">Minimum</span><b>${esc(r.min||"None")}</b></div>${r.max?`<div><span class="muted small">Maximum</span><b>${esc(r.max)}</b></div>`:""}</div>
       ${Object.entries(r.other||{}).map(([k,v])=>`<p class="small" style="margin:6px 0 0"><b>${esc(k)}:</b> ${esc(v)}</p>`).join("")}
       ${(r.notes||[]).map(n=>`<p class="small" style="margin:6px 0 0">${esc(n)}</p>`).join("")}

@@ -15,21 +15,33 @@ const strip=s=>unent(s.replace(/<[^>]+>/g," ")).replace(/\s+/g," ").trim();
 
 // ---------- TPWD limits ----------
 const OA="https://tpwd.texas.gov/regulations/outdoor-annual/fishing/";
+// <dt>Daily Bag:</dt><dd>5</dd> pairs; also copes with "<dt>Daily Bag:1</dt>" and "Min length" spelled in lower case
+function dlFields(dl){const f={},t=[...dl.matchAll(/<(dt|dd)[^>]*>([\s\S]*?)<\/\1>/g)].map(m=>({k:m[1],v:strip(m[2])}));
+  const key=k=>k.replace(/:$/,"").trim().replace(/\b\w/g,c=>c.toUpperCase());
+  for(let i=0;i<t.length;i++){if(t[i].k!=="dt")continue;const m=t[i].v.match(/^([^:]+):\s*(\S[\s\S]*)$/);
+    if(m)f[key(m[1])]=m[2];else if(t[i+1]&&t[i+1].k==="dd"){f[key(t[i].v)]=t[i+1].v;i++;}}
+  return f;}
 function parseLimits(html,url,water){
   if(PROBE){fs.mkdirSync("tests/fixtures/tpwd",{recursive:true});fs.writeFileSync("tests/fixtures/tpwd/"+url.replace(/\/$/,"").split("/").pop()+".html",html);}
   const main=(html.match(/<main[\s\S]*?<\/main>/)||[html])[0];
   const valid=(strip(main).match(/Valid [A-Z][a-z]{2}\.? \d+, \d{4} through [A-Z][a-z]{2}\.? \d+, \d{4}/)||[""])[0];
   const out=[];
-  const parts=main.split(/<h2[^>]*>/).slice(1);
+  // Page heading names the group ("Drum Bag & Length Limits"); one-species pages (Sheepshead, Snook) have no <h2>
+  const group=strip((main.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)||["",""])[1]).replace(/\s*Bag (&|and) Length Limits\s*/i,"").trim();
+  let parts=main.split(/<h2[^>]*>/).slice(1);
+  // A list before the first species applies to all of them (sharks: one a day in any combination)
+  const pageDefaults=(()=>{const pre=main.split(/<h2[^>]*>/)[0],d=(pre.match(/<dl[\s\S]*?<\/dl>/)||[""])[0];return parts.length&&d?dlFields(d):{};})();
+  if(!parts.length&&group)parts=[group+"</h2>"+main.split(/<\/h1>/).slice(1).join("")];
   for(const part of parts){
     const name=strip(part.split("</h2>")[0]);const body=part.split("</h2>").slice(1).join("</h2>");
     if(!name||!/<dl/.test(body))continue;
     const img=(body.match(/<img[^>]+src="([^"]+)"/)||[])[1]||"";
-    const dl=(body.match(/<dl[\s\S]*?<\/dl>/)||[""])[0],f={};
-    const re=/<dt>([\s\S]*?)<\/dt>\s*<dd>([\s\S]*?)<\/dd>/g;let mm;while((mm=re.exec(dl)))f[strip(mm[1]).replace(/:$/,"")]=strip(mm[2]);
+    const f=Object.assign({},pageDefaults,dlFields((body.match(/<dl[\s\S]*?<\/dl>/)||[""])[0]));
     const after=body.split("</dl>").slice(1).join(" ").split(/<div class="print-container"|<h2|<h3|Limits and Restrictions|<\/div>/)[0];
-    const notes=[...after.matchAll(/<p>([\s\S]*?)<\/p>/g)].map(x=>strip(x[1])).filter(x=>x&&x.length>3&&!/^See .* comparison/.test(x));
-    out.push({name,water,bag:f["Daily Bag"]||"",min:f["Min Length"]||f["Minimum Length"]||"",max:f["Max Length"]||f["Maximum Length"]||"",
+    const notes=[...after.matchAll(/<p>([\s\S]*?)<\/p>/g)].map(x=>strip(x[1])).filter(x=>x&&x.length>3&&!/^See .* comparison|^Illustration/.test(x));
+    const generic=/^All species/i.test(name);
+    const full=water==="salt"&&group?(generic||name===group?group:group+": "+name):name;
+    out.push({name:full,group,water,bag:f["Daily Bag"]||"",min:f["Min Length"]||f["Minimum Length"]||"",max:f["Max Length"]||f["Maximum Length"]||"",
       other:Object.fromEntries(Object.entries(f).filter(([k])=>!/^(Daily Bag|Min(imum)? Length|Max(imum)? Length)$/.test(k))),
       notes:notes.slice(0,4),img,url:url+(/freshwater/.test(url)?"#"+name.toLowerCase().replace(/[^a-z]+/g,"-"):"")});
   }
@@ -60,6 +72,7 @@ const FISH={"Red drum (redfish)":"Sciaenops ocellatus","Spotted seatrout (speckl
   "Crappie":"Pomoxis annularis","Channel catfish":"Ictalurus punctatus","Blue catfish":"Ictalurus furcatus","Flathead catfish":"Pylodictis olivaris",
   "Bluegill":"Lepomis macrochirus","Redear sunfish":"Lepomis microlophus","Other sunfish":"Lepomis cyanellus","Rainbow trout":"Oncorhynchus mykiss",
   "Walleye":"Sander vitreus","Alligator gar":"Atractosteus spatula","Longnose gar":"Lepisosteus osseus","Freshwater drum":"Aplodinotus grunniens","Common carp":"Cyprinus carpio"};
+let PICKS={};try{PICKS=JSON.parse(fs.readFileSync("data/fish-picks.json","utf8"))}catch(e){}
 const slug=s=>s.toLowerCase().replace(/\(.*\)/,"").replace(/[^a-z]+/g,"-").replace(/^-|-$/g,"");
 function score(t,em){const a=(em.Artist&&em.Artist.value||"")+" "+t,lic=em.LicenseShortName&&em.LicenseShortName.value||"";
   if(!/public domain|cc0|no restrictions/i.test(lic))return -1;
@@ -69,7 +82,17 @@ async function fish(old){
   fs.mkdirSync("img/fish",{recursive:true});const out=Object.assign({},old&&old.species||{});
   const cands={};
   for(const [name,sci] of Object.entries(FISH)){await sleep(1500);
-    const file="img/fish/"+slug(name)+".jpg";if(out[name]&&fs.existsSync(file))continue;
+    const file="img/fish/"+slug(name)+".jpg",want=PICKS[name];
+    if(want&&!PROBE){if(out[name]&&out[name].file===want&&fs.existsSync(file))continue;
+      // A picture chosen by hand (data/fish-picks.json) after checking it shows the right fish
+      const j=await get(`https://commons.wikimedia.org/w/api.php?action=query&format=json&titles=${encodeURIComponent(want)}&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=640`,"json");
+      const pg=Object.values(j&&j.query&&j.query.pages||{})[0],ii=pg&&pg.imageinfo&&pg.imageinfo[0];
+      if(ii){const em=ii.extmetadata||{},lic=strip(em.LicenseShortName&&em.LicenseShortName.value||"");
+        if(/public domain|cc0|no restrictions/i.test(lic)){const buf=await get(ii.thumburl,"buf");
+          if(buf){fs.writeFileSync(file,buf);out[name]={sci,img:file,file:want,credit:strip(em.Artist&&em.Artist.value||"Unknown").slice(0,80),license:lic,page:ii.descriptionurl};console.log("picture (chosen)",name,"->",want);continue;}}
+        else console.log("chosen picture is not public domain, skipping",want,lic);}
+      continue;}
+    if(out[name]&&fs.existsSync(file))continue;
     const q=async t=>{const j=await get(`https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=20&gsrsearch=${encodeURIComponent(t)}&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=640`,"json");return Object.values(j&&j.query&&j.query.pages||{});};
     const seen=new Set(),all=[...await q('"'+sci.split(" ").slice(0,2).join(" ")+'"'),...(await sleep(1500),await q('"'+name.replace(/\(.*\)/,"").trim()+'" Raver'))].filter(p=>!seen.has(p.title)&&seen.add(p.title));
     const pages=all.map(p=>({p,ii:p.imageinfo&&p.imageinfo[0]})).filter(x=>x.ii&&/\.(jpe?g|png)$/i.test(x.p.title))
@@ -106,6 +129,7 @@ async function zones(){
   return true;
 }
 
+if(require.main!==module){module.exports={parseLimits};return;}
 (async()=>{
   fs.mkdirSync("data",{recursive:true});
   const r=await regs();if(r&&!PROBE){fs.writeFileSync("data/regs.json",JSON.stringify(r)+"\n");console.log("regs",r.species.length,r.validSalt,"|",r.validFresh);}
