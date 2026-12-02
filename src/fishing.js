@@ -11,22 +11,31 @@ const REG_MAP=[[/^Red drum/,/^Drum: Red drum/],[/^Black drum/,/^Drum: Black drum
   [/^Snook/,/^Snook/],[/^Cobia/,/^Cobia/],[/^Tripletail/,/^Tripletail/],[/^Shark$/,/^Shark: Blacktip/],
   [/^Largemouth/,/^Largemouth/],[/^Smallmouth/,/^Smallmouth/],[/^(Spotted|Guadalupe) bass/,/^Spotted, Guadalupe/],[/^White bass/,/^White bass/],[/^(Striped|Hybrid striped) bass/,/^Striped & Hybrid|^Bass: Striped/],
   [/^Yellow bass/,/^Yellow bass/],[/^Crappie/,/^Crappie/],[/^(Channel|Blue) catfish/,/^Catfish: Channel/],[/^Flathead/,/^Catfish: Flathead/],[/sunfish|^Bluegill/i,/^Sunfish/],
-  [/^Rainbow trout/,/^Trout: Rainbow/],[/^Walleye/,/^Walleye/],[/^Alligator gar/,/^Gar: (Alligator|Gar, alligator)/]];
+  [/^Rainbow trout/,/^Trout: Rainbow/],[/^Walleye/,/^Walleye/],[/^Alligator gar/,/^Gar: (Alligator|Gar, alligator)/],[/^Red snapper/,/^Red snapper/]];
 function regFor(R,name){
   if(!R||!R.species)return null;const fresh=(GUIDE[name]&&GUIDE[name].w==="fresh")||SPECIES.fresh.includes(name);
-  const m=REG_MAP.find(([a])=>a.test(name));if(!m)return null;
-  return R.species.find(s=>m[1].test(s.name)&&s.water===(fresh?"fresh":"salt"))||R.species.find(s=>m[1].test(s.name))||null;
+  const m=REG_MAP.find(([a])=>a.test(name));
+  const hit=m&&(R.species.find(s=>m[1].test(s.name)&&s.water===(fresh?"fresh":"salt"))||R.species.find(s=>m[1].test(s.name)));
+  if(hit)return hit;
+  // Fish TPWD doesn't list have no statewide limit; TPWD says so in its own words, which we quote.
+  // Only for fish on our list (a typed-in fish could be a listed one under another name), and never red snapper (own rules).
+  if(NO_LIMIT_OK.test(name)||!(SPECIES.salt.includes(name)||SPECIES.fresh.includes(name)))return null;
+  const quote=fresh?R.noLimitFresh:R.noLimitSalt;if(!quote)return null;
+  return {name:"Not listed by TPWD",water:fresh?"fresh":"salt",bag:"No limit",min:"None",max:"",other:{},noLimit:true,
+    notes:[quote].concat(fresh?[]:["These are Texas rules, which cover state waters out to 9 nautical miles. Federal waters farther out have their own rules."]),
+    url:fresh?R.freshIndex:R.saltIndex};
 }
+const NO_LIMIT_OK=/^Red snapper|^Shark/;
 const inches=s=>{const m=String(s||"").match(/(\d+(?:\.\d+)?)\s*inch/);return m?+m[1]:null;};
 function bagShort(b){b=String(b||"").trim();if(!b)return "";if(/^0\b/.test(b))return "Catch and release only";if(/^no limit/i.test(b))return "No daily limit";
   const n=b.match(/^(\d+)/);return n?`Keep ${n[1]} a day${/combination/i.test(b)?" (combined)":""}`:b;}
 function closedNow(r){const M="JanFebMarAprMayJunJulAugSepOctNovDec";const t=(r.notes||[]).join(" ").match(/(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z.]*\s*(\d+)\s*[-–]\s*(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z.]*\s*(\d+)[^.]*closed/i);
   if(!t)return null;const d=new Date(),md=x=>x[0]*100+x[1],a=[M.indexOf(t[1].slice(0,3))/3+1,+t[2]],b=[M.indexOf(t[3].slice(0,3))/3+1,+t[4]],now=(d.getMonth()+1)*100+d.getDate();
   const inside=md(a)<=md(b)?now>=md(a)&&now<=md(b):now>=md(a)||now<=md(b);return {inside,txt:`${t[1]} ${t[2]} to ${t[3]} ${t[4]}`};}
-function limitLine(r){if(!r)return "";const c=closedNow(r);if(c&&c.inside)return `Closed now (${c.txt}): release all`;const mn=inches(r.min),mx=inches(r.max);
+function limitLine(r){if(!r)return "";if(r.noLimit)return "No limit in Texas (TPWD)";const c=closedNow(r);if(c&&c.inside)return `Closed now (${c.txt}): release all`;const mn=inches(r.min),mx=inches(r.max);
   return `${bagShort(r.bag)||"–"}${r.group==="Shark"?" · minimum size depends on the shark":mn||mx?" · "+(mn&&mx?`${mn} to ${mx} in`:mn?`${mn} in or longer`:`${mx} in or shorter`):""}`;}
 // Is a fish of this length within the statewide length limits?
-function legalCheck(r,len){if(!r)return null;const cl=closedNow(r);if(cl&&cl.inside)return {ok:false,msg:`Season closed ${cl.txt}. Release it.`};if(!len||r.group==="Shark")return null;const mn=inches(r.min),mx=inches(r.max);
+function legalCheck(r,len){if(!r)return null;if(r.noLimit)return {ok:true,msg:"No size or bag limit for this fish in Texas."};const cl=closedNow(r);if(cl&&cl.inside)return {ok:false,msg:`Season closed ${cl.txt}. Release it.`};if(!len||r.group==="Shark")return null;const mn=inches(r.min),mx=inches(r.max);
   if(mn&&len<mn)return {ok:false,msg:`Under the ${mn} in minimum. Release it.`};
   if(mx&&len>mx)return {ok:false,msg:`Over the ${mx} in maximum. Release it unless you tag it (see TPWD).`};
   if(mn||mx)return {ok:true,msg:"Within the statewide length limits."};return null;}
@@ -48,7 +57,7 @@ async function speciesSheet(name){
     ${r?`<div class="limits"><div><span class="muted small">Daily bag</span><b>${esc(r.bag||"–")}</b></div><div><span class="muted small">Minimum</span><b>${esc(r.min||"None")}</b></div>${r.max?`<div><span class="muted small">Maximum</span><b>${esc(r.max)}</b></div>`:""}</div>
       ${Object.entries(r.other||{}).map(([k,v])=>`<p class="small" style="margin:6px 0 0"><b>${esc(k)}:</b> ${esc(v)}</p>`).join("")}
       ${(r.notes||[]).map(n=>`<p class="small" style="margin:6px 0 0">${esc(n)}</p>`).join("")}
-      <div class="src">TPWD entry "${esc(r.name)}" · ${esc(r.water==="fresh"?R.validFresh:R.validSalt)} · checked ${Data.age(Date.parse(R.updated))} · <a href="${esc(r.url)}" target="_blank" rel="noopener">see TPWD</a>${r.water==="fresh"?` · <a href="${esc(R.exceptions)}" target="_blank" rel="noopener">lake exceptions</a>`:""}</div>`
+      <div class="src">${r.noLimit?"TPWD Outdoor Annual, statewide limits":`TPWD entry "${esc(r.name)}"`} · ${esc(r.water==="fresh"?R.validFresh:R.validSalt)} · checked ${Data.age(Date.parse(R.updated))} · <a href="${esc(r.url)}" target="_blank" rel="noopener">see TPWD</a>${r.water==="fresh"?` · <a href="${esc(R.exceptions)}" target="_blank" rel="noopener">lake exceptions</a>`:""}</div>`
      :`<p class="small" style="margin:4px 0 0">${R?"TexBite doesn't have this fish's limits yet.":"Limits haven't loaded yet."} <a href="https://tpwd.texas.gov/regulations/outdoor-annual/fishing/" target="_blank" rel="noopener">Check the Outdoor Annual</a>.</p>`}
     ${g?`<div class="kicker" style="margin-top:14px">When and how</div><div class="months">${months}</div><div class="muted small">Dark: best months · light: fair</div>
       <p class="small"><b>Where:</b> ${esc(g.where)}</p><p class="small"><b>Baits:</b> ${g.baits.map(esc).join(", ")}</p><p class="small" style="margin-bottom:0">${esc(g.tips)}</p>`:""}

@@ -51,12 +51,20 @@ async function regs(){
   const idx=await get(OA+"saltwater-fishing/bag-length-limits/");if(!idx)return null;
   const links=[...new Set([...idx.matchAll(/href="(https:\/\/tpwd\.texas\.gov\/regulations\/outdoor-annual\/fishing\/saltwater-fishing\/bag-length-limits\/[a-z-]+)\/?"/g)].map(m=>m[1]))];
   const species=[];let valid="";
-  for(const u of links){const h=await get(u);if(!h)return null;const p=parseLimits(h,u,"salt");valid=valid||p.valid;species.push(...p.list);}
+  let noSalt="";const txt=h=>strip(h.replace(/<script[\s\S]*?<\/script>/g,""));
+  for(const u of links){const h=await get(u);if(!h)return null;const p=parseLimits(h,u,"salt");valid=valid||p.valid;species.push(...p.list);
+    noSalt=noSalt||(txt(h).match(/There are no bag, possession, or length limits[^.]*\./)||[""])[0];}
+  // Red snapper has its own page (state-water season and limits)
+  const ru=OA+"saltwater-fishing/red-snapper",rh=await get(ru);
+  if(rh){if(PROBE){fs.mkdirSync("tests/fixtures/tpwd",{recursive:true});fs.writeFileSync("tests/fixtures/tpwd/red-snapper.html",rh);}
+    const rp=parseLimits(rh,ru,"salt");rp.list.forEach(x=>{if(!/snapper/i.test(x.name))x.name="Red snapper: "+x.name;});species.push(...rp.list);console.log("red snapper",JSON.stringify(rp.list).slice(0,400));}
   const fu=OA+"freshwater-fishing/bag-length-limits";const fh=await get(fu);if(!fh)return null;
   const fp=parseLimits(fh,fu,"fresh");species.push(...fp.list);
+  const noFresh=(txt(fh).match(/For freshwater fishes not listed, there are no statewide daily bag or length limits\./)||txt(fh).match(/For fishes not listed above, there are no statewide bag or length limits\./)||[""])[0];
   if(species.length<30){console.log("too few species parsed, keeping old file",species.length);return null;}
   return {updated:new Date().toISOString(),source:"Texas Parks and Wildlife Department, Outdoor Annual (statewide limits)",
-    validSalt:valid,validFresh:fp.valid,exceptions:OA+"freshwater-fishing/exceptions-to-statewide-limits",species};
+    validSalt:valid,validFresh:fp.valid,noLimitSalt:noSalt,noLimitFresh:noFresh,
+    saltIndex:OA+"saltwater-fishing/bag-length-limits/",freshIndex:fu,exceptions:OA+"freshwater-fishing/exceptions-to-statewide-limits",species};
 }
 
 // ---------- fish pictures (public domain, saved here) ----------
