@@ -1,0 +1,43 @@
+{
+ "depth-bh.png": {
+  "status": 200,
+  "type": "image/png",
+  "bytes": 7864
+ },
+ "depth-pa.png": {
+  "status": 200,
+  "type": "image/png",
+  "bytes": 18451
+ },
+ "depth-bh-err.json": {
+  "status": 200,
+  "type": "application/json;charset=UTF-8",
+  "bytes": 354
+ },
+ "zones-forecast.json": {
+  "status": 200,
+  "type": "application/geo+json",
+  "bytes": 518828
+ },
+ "zones-county.json": {
+  "status": 200,
+  "type": "application/geo+json",
+  "bytes": 271042
+ },
+ "zones-marine.json": {
+  "status": 200,
+  "type": "application/geo+json",
+  "bytes": 106579
+ },
+ "commons-flounder.json": {
+  "status": 200,
+  "type": "application/json; charset=utf-8",
+  "bytes": 50827
+ },
+ "twdbZip": {
+  "status": 200,
+  "bytes": 1811676081
+ },
+ "twdbList": "Archive:  /tmp/t.zip\n  Length      Date    Time    Name\n---------  ---------- -----   ----\n        5  2021-03-05 10:27   TerrToPt0p5_stpl_merge_clean.CPG\n293172190  2021-03-07 00:13   TerrToPt0p5_stpl_merge_clean.dbf\n      583  2020-11-02 13:55   TerrToPt0p5_stpl_merge_clean.prj\n 14001500  2020-11-02 14:06   TerrToPt0p5_stpl_merge_clean.sbn\n   157268  2020-11-02 14:06   TerrToPt0p5_stpl_merge_clean.sbx\n 73711892  2020-11-02 14:03   TerrToPt0p5_stpl_merge_clean.shp\n    17166  2021-10-15 13:10   TerrToPt0p5_stpl_merge_clean.shp.xml\n 13402244  2020-11-02 14:03   TerrToPt0p5_stpl_merge_clean.shx\n      281  2021-03-07 00:12   tnrs1lidar740p0cont_edi_lake_interpolated.dbf\n      583  2021-03-06 13:03   tnrs1lidar740p0cont_edi_lake_interpolated.prj\n 44941176  2021-03-06 13:03   tnrs1lidar740p0cont_edi_lake_interpolated.shp\n      722  2021-10-15 13:10   tnrs1lidar740p0cont_edi_lake_interpolated.shp.xml\n      108  2021-03-06 13:03   tnrs1lidar740p0cont_edi_lake_interpolated.shx\n        5  2020-03-25 18:53   tnrs1lidar740p0cont_edi_land.CPG\n   274134  2020-03-25 18:53   tnrs1lidar740p0cont_edi_land.dbf\n      583  2020-03-25 18:01   tnrs1lidar740p0cont_edi_land.prj\n    37908  2020-03-25 18:53   tnrs1lidar740p0cont_edi_land.sbn\n     1652  2020-03-25 18:53   tnrs1lidar740p0cont_edi_land.sbx\n  2522576  2020-03-25 18:53   tnrs1lidar740p0cont_edi_land.shp\n     9819  2021-10-15 13:11   tnrs1lidar740p0cont_edi_land.shp.xml\n    32332  2020-03-25 18:53   tnrs1lidar740p0cont_edi_land.shx\n        5  2021-03-09 20:43   Tr19_AEIDWpts6.CPG\n391875154  2021-03-06 20:04   Tr19_AEIDWpts6.csv\n596877410  2021-03-09 20:51   Tr19_AEIDWpts6.dbf\n      583  2021-03-09 11:40   Tr19_AEIDWpts6.prj\n 50697380  2021-03-09 20:53   Tr19_AEIDWpts6.sbn\n   515524  2021-03-09 20:53   Tr19_AEIDWpts6.sbx\n273568824  2021-03-09 20:50   Tr19_AEIDWpts6.shp\n     1097  2021-10-15 13:10   Tr19_AEIDWpts6.shp.xml\n 49739868  2021-03-09 20:50   Tr19_AEIDWpts6.shx\n      653  2021-10-15 13:10   Tr19_AEIDWpts6.txt.xml\n        5  2021-08-04 13:46   Travis19_3ftcontbase0.CPG\n    63098  2021-08-04 13:46   Travis19_3ftcontbase0.dbf\n      583  2021-08-04 11:41   Travis19_3ftcontbase0.prj\n    22356  2021-08-04 13:46   Travis19_3ftcontbase0.sbn\n     1548  2021-08-04 13:46   Travis19_3ftcontbase0.sbx\n943279972  2021-08-04 13:46   Travis19_3ftcontbase0.shp\n     1012  2021-10-15 13:29   Travis19_3ftcontbase0.shp.xml\n    16900  2021-08-04 13:46   Travis19_3ftcontbase0.shx\n        5  2021-08-04 20:33   Travis19_3ftcontbase1.CPG\n    75008  2021-08-04 20:33   Travis19_3ftcontbase1.dbf\n      583  2021-08-04 18:27   Travis19_3ftcontbase1.prj\n    25588  2021-08-04 20:33   Travis19_3ftcontbase1.sbn\n     1604  2021-08-04 20:33   Travis19_3ftcontbase1.sbx\n951615964  2021-08-04 20:33   Travis19_3ftcontbase1.shp\n     1012  2021-10-15 13:29   Travis19_3ftcontbase1.shp.xml\n    20076  2021-08-04 20:33   Travis19_3ftcontbase1.shx\n        5  2021-08-05 13:16   Travis19_3ftcontbase2.CPG\n    61868  2021-08-05 13:16   Travis19_3ftcontbase2.dbf\n      583  2021-08-05 11:10   Travis19_3ftcontbase2.prj\n    21956  2021-08-05 13:16   Travis19_3ftcontbase2.sbn\n     1476  2021-08-05 13:16   Travis19_3ftcontbase2.sbx\n933506892  2021-08-05 13:16   Travis19_3ftcontbase2.shp\n     1012  2021-10-15 13:29   Travis19_3ftcontbase2.shp.xml\n    16572  2021-08-05 13:16   Travis19_3ftcontbase2.shx\n        5  2021-10-15 13:29   Travis19_681ftcont.cpg\n     1355  2021-10-15 13:29   Travis19_681ftcont.dbf\n      583  2021-10-15 13:29   Travis19_681ftcont.prj\n      372  2021-10-15 13:29   Travis19_681ftcont.sbn\n      124  2021-10-15 13:29   Travis19_681ftcont.sbx\n 18986380  2021-10-15 13:29   Travis19_681ftcont.shp\n     7122  2021-10-15 13:29   Travis19_681ftcont.shp.xml\n      300  2021-10-15 13:29   Travis19_681ftcont.shx\n        5  2021-10-15 13:32   Travis19_681ftcont_Lake.cpg\n      188  2021-10-15 13:32   Travis19_681ftcont_Lake.dbf\n      583  2021-10-15 13:30   Travis19_681ftcont_Lake.prj\n      132  2021-10-15 13:30   Travis19_681ftcont_Lake",
+ "prj": "PROJCS[\"NAD_1983_StatePlane_Texas_Central_FIPS_4203_Feet\",GEOGCS[\"GCS_North_American_1983\",DATUM[\"D_North_American_1983\",SPHEROID[\"GRS_1980\",6378137.0,298.257222101]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Lambert_Conformal_Conic\"],PARAMETER[\"False_Easting\",2296583.333333333],PARAMETER[\"False_Northing\",9842500.0],PARAMETER[\"Central_Meridian\",-100.3333333333333],PARAMETER[\"Standard_Parallel_1\",30.11666666666667],PARAMETER[\"Standard_Parallel_2\",31.88333333333333],PARAMETER[\"Latitude_Of_Origin\",29.66666666666667],UNIT[\"Foot_US\",0.3048006096012192]]PROJCS[\"NAD_1983_StatePlane_Texas_Central_FIPS_4203_Feet\",GEOGCS[\"GCS_North_American_1983\",DATUM[\"D_North_American_1983\",SPHEROID[\"GRS_1980\",6378137.0,298.257222101]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Lambert_Conformal_Conic\"],PARAMETER[\"False_Easting\",2296583.333333333],PARAMETER[\"False_Northing\",9842500.0],PARAMETER[\"Central_Meridian\",-100.3333333333333],PARAMETER[\"Standard_Parallel_1\",30.11666666666667],PARAMETER[\"Standard_Parallel_2\",31.88333333333333],PARAMETER[\"Latitude_Of_Origin\",29.66666666666667],UNIT[\"Foot_US\",0.3048006096012192]]PROJCS[\"NAD_1983_StatePlane_Texas_Central_FIPS_4203_Feet\",GEOGCS[\"GCS_North_American_1983\",DATUM[\"D_North_American_1983\",SPHEROID[\"GRS_1980\",6378137.0,298.257222101]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Lambert_Conformal_Conic\"],PARAMETER[\"False_Easting\",2296583.333333333],PARAMETER[\"False_Northing"
+}
