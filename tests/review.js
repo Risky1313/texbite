@@ -8,7 +8,7 @@ const srv=http.createServer((q,s)=>{let p=decodeURIComponent(q.url.split("?")[0]
   if(p==="/firebase-config.js"){s.setHeader("content-type","text/javascript");return s.end("window.FIREBASE_CONFIG=null;");}
   let f=path.join(ROOT,p);if(p==="/data/places.json"&&!fs.existsSync(f))f=path.join(FIX,"places-sample.json");
   if(!fs.existsSync(f)){s.statusCode=404;return s.end();}
-  s.setHeader("content-type",{".html":"text/html",".js":"text/javascript",".json":"application/json",".png":"image/png",".css":"text/css"}[path.extname(f)]||"text/plain");fs.createReadStream(f).pipe(s);}).listen(8768);
+  s.setHeader("content-type",{".html":"text/html",".js":"text/javascript",".json":"application/json",".png":"image/png",".css":"text/css",".svg":"image/svg+xml"}[path.extname(f)]||"text/plain");fs.createReadStream(f).pipe(s);}).listen(8768);
 let fails=0;const ok=(c,m)=>{console.log((c?"ok   ":"FAIL ")+m);if(!c)fails++;};
 (async()=>{
   const b=await chromium.launch({args:["--use-gl=swiftshader","--enable-unsafe-swiftshader"]});

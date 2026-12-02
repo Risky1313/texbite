@@ -38,7 +38,8 @@ const html=`<!doctype html>
 <meta name="theme-color" content="#061117">
 <meta http-equiv="Content-Security-Policy" content="${csp}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/svg+xml" href="img/logo/icon.svg"><link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Barlow+Condensed:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&display=swap">
 <script>window.APP_BUILD=${json(V)};</script>
@@ -58,7 +59,7 @@ ${js}</script>
 
 // Service worker: the app opens with no signal. Pages and version.json try the network first
 // (so updates land fast) and fall back to the cache; everything else is cache-first.
-const shell=["./","index.html","web.js","firebase-config.js","manifest.webmanifest","icon-180.png","icon-512.png",
+const shell=["./","index.html","web.js","firebase-config.js","manifest.webmanifest","icon-180.png","icon-192.png","icon-512.png","icon-maskable-512.png","favicon-64.png","img/logo/icon.svg","img/logo/mark.svg",
   "vendor/maplibre-gl.js","vendor/maplibre-gl.css","data/noaa-stations.json","data/lakes.json","data/places.json",
   FB+"firebase-app-compat.js",FB+"firebase-auth-compat.js",FB+"firebase-firestore-compat.js"];
 const sw=`// Written by build.js. Do not edit by hand.

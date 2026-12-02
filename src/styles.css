@@ -98,7 +98,7 @@ input[type=text],input[type=email],input[type=password],input[type=number],input
 .gcard .ggl{background:#fff;color:#13263A;border:1px solid #DDE2EA;display:flex;align-items:center;justify-content:center;gap:10px}
 .gcard .gsec{background:none;color:#1F4B6E;padding:6px;font-weight:600;min-height:40px}
 .gor{text-align:center;font-size:.85rem;margin:2px 0!important}.gerr{color:#B23A2E!important}
-.glogo{width:48px;height:48px;border-radius:12px;background:#13263A url("icon-180.png") center/cover}
+.glogo{width:64px;height:64px;border-radius:16px;background:#061117 url("icon-180.png") center/cover;box-shadow:0 10px 30px -10px rgba(240,164,67,.45)}
 
 /* ---------- Phase 1: spots, forecast, map ---------- */
 .spotcard{display:block;text-decoration:none;color:inherit}
@@ -359,3 +359,4 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 #p-map{bottom:calc(84px + env(safe-area-inset-bottom))}
 #map .maplibregl-ctrl-bottom-right,#map .maplibregl-ctrl-bottom-left{bottom:74px}
 .modehint{bottom:80px;border-radius:999px;max-width:min(320px,calc(100% - 24px))}
+.brand .star{width:26px;height:26px;filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))}

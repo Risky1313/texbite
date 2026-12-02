@@ -9,7 +9,7 @@ const srv=http.createServer((q,s)=>{let p=decodeURIComponent(q.url.split("?")[0]
   if(p==="/firebase-config.js"){s.setHeader("content-type","text/javascript");return s.end("window.FIREBASE_CONFIG=null;");}
   let f=path.join(ROOT,p);if(p==="/data/places.json")f=path.join(FIX,"places-sample.json");
   if(!fs.existsSync(f)){s.statusCode=404;return s.end();}
-  s.setHeader("content-type",{".html":"text/html",".js":"text/javascript",".json":"application/json",".png":"image/png",".css":"text/css"}[path.extname(f)]||"text/plain");fs.createReadStream(f).pipe(s);}).listen(8767);
+  s.setHeader("content-type",{".html":"text/html",".js":"text/javascript",".json":"application/json",".png":"image/png",".css":"text/css",".svg":"image/svg+xml"}[path.extname(f)]||"text/plain");fs.createReadStream(f).pipe(s);}).listen(8767);
 // A small craft advisory over the Port Aransas coastal waters zone (NWS sends no shape; the app joins zone ids to data/zones.json)
 const zones=JSON.parse(fs.readFileSync(path.join(ROOT,"data/zones.json"),"utf8")).features;
 const inRing=(r,x,y)=>{let i=false;for(let a=0,b=r.length-1;a<r.length;b=a++){const [xa,ya]=r[a],[xb,yb]=r[b];if((ya>y)!==(yb>y)&&x<(xb-xa)*(y-ya)/(yb-ya)+xa)i=!i;}return i;};
