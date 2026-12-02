@@ -1,0 +1,25 @@
+name: Fish photos and info
+on:
+  schedule:
+    - cron: "41 11 * * 1"   # Mondays
+  workflow_dispatch:
+  push:
+    paths: ["scripts/fish-info.js", ".github/workflows/fish-info.yml"]
+permissions:
+  contents: write
+jobs:
+  fish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/fish-info.js
+      - name: Commit if changed
+        run: |
+          git config user.name "texbite-bot"
+          git config user.email "texbite-bot@users.noreply.github.com"
+          git add data/fish-info.json
+          git diff --cached --quiet || (git commit -m "Refresh fish photos and info" && git pull --rebase -X theirs && git push)
