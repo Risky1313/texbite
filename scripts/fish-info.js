@@ -21,6 +21,10 @@ const strip=s=>String(s||"").replace(/<[^>]+>/g,"").replace(/&amp;/g,"&").replac
       const t=(await j(API+"taxa/"+hit.id))?.results?.[0];await sleep(1100);
       const photos=(t&&t.taxon_photos||[]).map(x=>x.photo).filter(p=>p&&p.license_code&&p.medium_url)
         .slice(0,10).map(p=>({m:p.medium_url,l:(p.large_url||p.medium_url),s:p.square_url,by:strip(p.attribution).slice(0,120),lic:p.license_code}));
+      // few taxon photos: add good research-grade photos people took in Texas
+      if(photos.length<5){const o=await j(API+"observations?taxon_id="+hit.id+"&place_id="+TX+"&quality_grade=research&photos=true&photo_license=cc0,cc-by,cc-by-nc,cc-by-sa,cc-by-nc-sa&order_by=votes&per_page=10");await sleep(1100);
+        for(const ob of (o&&o.results||[])){const p=(ob.photos||[])[0];if(!p||!p.license_code||photos.length>=8)continue;const m=p.url.replace("/square.","/medium.");
+          photos.push({m,l:p.url.replace("/square.","/large."),s:p.url,by:strip(p.attribution).slice(0,120),lic:p.license_code});}}
       const h=await j(API+"observations/histogram?taxon_id="+hit.id+"&place_id="+TX+"&interval=month_of_year&quality_grade=research&verifiable=true");await sleep(1100);
       const months=h&&h.results&&h.results.month_of_year?Object.keys(h.results.month_of_year).sort((a,b)=>a-b).map(k=>h.results.month_of_year[k]):null;
       const c=await j(API+"observations?taxon_id="+hit.id+"&place_id="+TX+"&quality_grade=research&per_page=0");await sleep(1100);
