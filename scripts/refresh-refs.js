@@ -75,7 +75,7 @@ async function fish(old){
     const pages=all.map(p=>({p,ii:p.imageinfo&&p.imageinfo[0]})).filter(x=>x.ii&&/\.(jpe?g|png)$/i.test(x.p.title))
       .map(x=>Object.assign(x,{s:score(x.p.title,x.ii.extmetadata||{})})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s);
     if(PROBE){fs.mkdirSync("tests/fixtures/fishcand",{recursive:true});cands[name]=[];
-      for(const [i,x] of pages.slice(0,6).entries()){await sleep(800);const b=await get(x.ii.thumburl.replace(/\/\d+px-/,"/200px-"),"buf");if(!b)continue;
+      for(const [i,x] of pages.slice(0,5).entries()){await sleep(800);const b=await get(x.ii.thumburl.replace(/\/\d+px-/,"/200px-"),"buf");if(!b)continue;
         const fn="tests/fixtures/fishcand/"+slug(name)+"-"+i+".jpg";fs.writeFileSync(fn,b);cands[name].push({fn,t:x.p.title,s:x.s,a:strip((x.ii.extmetadata.Artist||{}).value||"")});}
       continue;}
     const best=pages[0];if(!best){console.log("no public-domain picture for",name);continue;}
