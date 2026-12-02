@@ -1,0 +1,6 @@
+{"name":"texbite-tests","private":true,
+ "scripts":{
+  "rules":"cd .. && tests/node_modules/.bin/firebase emulators:exec --only firestore --project demo-texbite \"node --test tests/rules.test.js\"",
+  "e2e":"cd .. && tests/node_modules/.bin/firebase emulators:exec --only auth,firestore --project demo-texbite \"node tests/app.e2e.js\"",
+  "test":"npm run rules && npm run e2e"},
+ "devDependencies":{"firebase-tools":"^15.0.0","@firebase/rules-unit-testing":"^4.0.0","firebase":"^11.0.0","playwright":"^1.40.0"}}

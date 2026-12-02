@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TexBite</title>
+<meta name="description" content="Texas tides, forecasts and fishing spots for our crew.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TexBite">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#13263A">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com https://www.google.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://www.gstatic.com wss://*.firebaseio.com https://api.tidesandcurrents.noaa.gov https://tidesandcurrents.noaa.gov https://api.open-meteo.com https://marine-api.open-meteo.com https://api.weather.gov https://api.waterdata.usgs.gov https://waterservices.usgs.gov https://waterdatafortexas.org; frame-src https://accounts.google.com https://apis.google.com https://www.google.com; img-src 'self' data: blob: https://*.googleusercontent.com https://www.gstatic.com https://*.tile.openstreetmap.org https://server.arcgisonline.com https://gis.charttools.noaa.gov; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Saira+Semi+Condensed:wght@600;700&display=swap">
+<script>window.APP_BUILD="0.1.0";</script>
+<script src="firebase-config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="web.js"></script>
+<style>
+:root{
+  --bg:#F4EFE6; --card:#FFFFFF; --ink:#13263A; --muted:#5E6B78; --line:#E2DACB;
+  --accent:#C8553D; --accent-ink:#FFFFFF; --navy:#13263A; --good:#2F7D4F; --warn:#B7791F; --bad:#B23A2E;
+  --tab:#FFFFFF; --shadow:0 1px 2px rgba(19,38,58,.06),0 4px 14px rgba(19,38,58,.06);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0D1722; --card:#152333; --ink:#EAF0F5; --muted:#9AA9B7; --line:#24364A;
+  --accent:#E06A50; --navy:#0D1722; --tab:#111E2C; --shadow:none; color-scheme:dark;}}
+:root[data-theme="dark"]{--bg:#0D1722; --card:#152333; --ink:#EAF0F5; --muted:#9AA9B7; --line:#24364A;
+  --accent:#E06A50; --navy:#0D1722; --tab:#111E2C; --shadow:none; color-scheme:dark;}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font-family:"Figtree",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:16px;line-height:1.45;
+  -webkit-text-size-adjust:100%;min-height:100vh;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:"Saira Semi Condensed","Figtree",system-ui,sans-serif;line-height:1.15;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--accent)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+[hidden]{display:none!important}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;
+  background:var(--navy);color:#fff}
+.brand{display:flex;align-items:center;gap:8px;font-family:"Saira Semi Condensed",system-ui,sans-serif;font-weight:700;font-size:1.35rem;letter-spacing:.3px}
+.brand .star{width:22px;height:22px;color:var(--accent)}
+.crewchip{margin-left:auto;display:flex;align-items:center;gap:6px;max-width:55%;background:rgba(255,255,255,.12);border:0;border-radius:999px;
+  padding:6px 12px;color:#fff;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dot{width:8px;height:8px;border-radius:50%;background:#9AA9B7;flex:none}
+.dot.live{background:#4CC38A}.dot.offline{background:#E3B341}.dot.error{background:#F0705F}
+
+main{max-width:720px;margin:0 auto;padding:16px}
+.page{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.card h3{font-size:1.15rem;margin-bottom:6px}
+.muted{color:var(--muted)}
+.small{font-size:.86rem}
+.kicker{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+.hello h2{font-size:1.7rem}
+.soon{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.soon .card{padding:14px}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.04em;padding:3px 8px;border-radius:999px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}
+.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:12px;border:0;
+  background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:1rem}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.danger{background:transparent;color:var(--bad);border:1px solid var(--line)}
+.btn.block{width:100%}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>.btn{flex:1 1 140px}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.list li:first-child{border-top:0}
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--c,#888);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.grow{flex:1;min-width:0}
+.x{border:0;background:none;color:var(--muted);font-size:.9rem;padding:8px;min-height:44px}
+input[type=text],input[type=email],input[type=password],select{font:inherit;font-size:16px;width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink)}
+.regions{display:flex;flex-direction:column;gap:8px}
+.region{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);min-height:56px}
+.region[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.region .rb{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);flex:none;margin-top:2px}
+.region[aria-pressed="true"] .rb{border-color:var(--accent);background:radial-gradient(var(--accent) 45%,transparent 50%)}
+.toggle{display:flex;align-items:center;gap:12px;min-height:48px}
+.toggle input{width:24px;height:24px;accent-color:var(--accent)}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}
+.sw{width:40px;height:40px;border-radius:50%;border:3px solid transparent;background:var(--c)}
+.sw[aria-pressed="true"]{border-color:var(--ink)}
+.banner{border-radius:12px;padding:10px 14px;font-size:.92rem;background:color-mix(in srgb,var(--warn) 16%,transparent);border:1px solid color-mix(in srgb,var(--warn) 40%,transparent)}
+.banner.bad{background:color-mix(in srgb,var(--bad) 14%,transparent);border-color:color-mix(in srgb,var(--bad) 40%,transparent)}
+.toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);
+  padding:10px 16px;border-radius:12px;font-size:.92rem;z-index:50;max-width:calc(100% - 32px)}
+
+/* bottom tabs */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;background:var(--tab);border-top:1px solid var(--line);
+  padding-bottom:env(safe-area-inset-bottom)}
+.tabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 10px;text-decoration:none;color:var(--muted);font-size:.74rem;font-weight:600;min-height:60px}
+.tabs a svg{width:24px;height:24px}
+.tabs a[aria-current="page"]{color:var(--accent)}
+
+/* sheet (crew switcher) */
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+.sheet .card{width:100%;max-width:520px;border-radius:18px 18px 0 0;padding-bottom:calc(16px + env(safe-area-inset-bottom));max-height:85vh;overflow:auto}
+
+/* sign-in gate (web.js) */
+#gate{position:fixed;inset:0;z-index:1000;background:linear-gradient(160deg,#13263A,#1F4B6E);display:flex;align-items:center;justify-content:center;padding:16px}
+.gcard{background:#fff;color:#13263A;border-radius:20px;padding:24px;width:100%;max-width:380px;display:flex;flex-direction:column;gap:10px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.gcard h2{font-size:1.7rem}.gcard p{margin:0 0 4px;color:#5E6B78}
+.gcard input{background:#fff;color:#13263A;border-color:#DDE2EA}
+.gcard button{font-weight:700;padding:13px;border-radius:12px;border:0;background:#C8553D;color:#fff;font-size:1rem;min-height:48px}
+.gcard .ggl{background:#fff;color:#13263A;border:1px solid #DDE2EA;display:flex;align-items:center;justify-content:center;gap:10px}
+.gcard .gsec{background:none;color:#1F4B6E;padding:6px;font-weight:600;min-height:40px}
+.gor{text-align:center;font-size:.85rem;margin:2px 0!important}.gerr{color:#B23A2E!important}
+.glogo{width:48px;height:48px;border-radius:12px;background:#13263A url("icon-180.png") center/cover}
+</style>
+</head><body>
+<header class="top">
+  <div class="brand"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7.3L12 17.6 5.7 21.5l1.7-7.3L2 9.5l7.1-.6z"/></svg>TexBite</div>
+  <button class="crewchip" id="crewChip" type="button"><span class="dot" id="syncDot"></span><span id="crewName">This device</span></button>
+</header>
+<main>
+  <div id="banner"></div>
+  <section class="page" id="p-today"></section>
+  <section class="page" id="p-map" hidden></section>
+  <section class="page" id="p-catches" hidden></section>
+  <section class="page" id="p-crew" hidden></section>
+  <section class="page" id="p-me" hidden></section>
+</main>
+<nav class="tabs" aria-label="Sections">
+  <a href="#today" data-p="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 15c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 20c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><circle cx="12" cy="7" r="3"/></svg>Today</a>
+  <a href="#map" data-p="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>Map</a>
+  <a href="#catches" data-p="catches"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c3-5 9-6 13-2l5-3v10l-5-3c-4 4-10 3-13-2z"/><circle cx="8" cy="11" r="1" fill="currentColor"/></svg>Catches</a>
+  <a href="#crew" data-p="crew"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14c2.8 0 5 2.2 5 5"/></svg>Crew</a>
+  <a href="#me" data-p="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>Me</a>
+</nav>
+
+<script>
+// Texas home waters. Each region sets the default map view and, in Phase 1, which tide
+// stations, lake gauges and TPWD regulation pages the app checks first.
+// lat/lng are rough region centers for the map, not fishing spots.
+const REGIONS=[
+  {id:"upper-coast",   name:"Upper Coast",        hint:"Sabine Lake, Galveston Bay, Freeport",           water:"salt",  lat:29.30, lng:-94.80, zoom:9},
+  {id:"middle-coast",  name:"Middle Coast",       hint:"Matagorda, Port O'Connor, San Antonio Bay",      water:"salt",  lat:28.45, lng:-96.40, zoom:9},
+  {id:"coastal-bend",  name:"Coastal Bend",       hint:"Rockport, Port Aransas, Corpus Christi",         water:"salt",  lat:27.80, lng:-97.15, zoom:9},
+  {id:"lower-coast",   name:"Lower Coast",        hint:"Baffin Bay, Laguna Madre, South Padre",          water:"salt",  lat:26.60, lng:-97.35, zoom:8},
+  {id:"east-texas",    name:"East Texas",         hint:"Toledo Bend, Sam Rayburn, Caddo, Lake Fork",     water:"fresh", lat:31.60, lng:-94.60, zoom:8},
+  {id:"north-texas",   name:"North Texas",        hint:"Texoma, Lewisville, Ray Roberts, Tawakoni",      water:"fresh", lat:33.20, lng:-96.80, zoom:8},
+  {id:"central-texas", name:"Central and Hill Country", hint:"Highland Lakes, Belton, Canyon Lake, Guadalupe", water:"fresh", lat:30.40, lng:-98.00, zoom:8},
+  {id:"south-texas",   name:"South Texas",        hint:"Choke Canyon, Falcon, Calaveras",                water:"fresh", lat:28.30, lng:-98.80, zoom:8},
+  {id:"west-texas",    name:"West Texas and Panhandle", hint:"Amistad, O.H. Ivie, Possum Kingdom, Meredith", water:"fresh", lat:31.50, lng:-100.50, zoom:7}
+];
+
+// ---------- Version (bump with every change so home-screen phones reload) ----------
+const APP_V="0.1.0";
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const COLORS=["#C8553D","#2E86AB","#3B8B5A","#D9A21B","#8E5BA8","#4F6D7A"];
+const regionById=id=>REGIONS.find(r=>r.id===id)||null;
+function toast(msg){const t=document.createElement("div");t.className="toast";t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2600);}
+
+// ---------- Device-only backend (no Firebase config yet, or signed-out preview) ----------
+function localBackend(){
+  const K="tb-local";let saved={};try{saved=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+  let st={mode:"local",email:"",me:Object.assign({uid:"me",name:"You",color:COLORS[0],home:null,boat:false},saved.me||{}),
+    crewIds:[],crewNames:{},crew:null,status:"local",error:""};
+  const subs=[],emit=()=>{try{localStorage.setItem(K,JSON.stringify({me:st.me}))}catch(e){}subs.forEach(f=>f(st));};
+  return{subscribe(f){subs.push(f);f(st);},
+    updateProfile(p){st=Object.assign({},st,{me:Object.assign({},st.me,p)});emit();},
+    inviteLink:()=>"",signOut(){}};
+}
+
+// ---------- State and routing ----------
+let BE=null, S=null;
+const PAGES=["today","map","catches","crew","me"];
+function route(){let p=(location.hash||"#today").slice(1);if(p.startsWith("join-"))return;if(!PAGES.includes(p))p="today";
+  PAGES.forEach(x=>{$("#p-"+x).hidden=x!==p;});
+  document.querySelectorAll(".tabs a").forEach(a=>a.setAttribute("aria-current",a.dataset.p===p?"page":"false"));
+  render();scrollTo(0,0);}
+addEventListener("hashchange",route);
+
+function onState(s){S=s;render();}
+function render(){
+  if(!S)return;
+  const live=S.mode==="live";
+  $("#crewName").textContent=live?(S.crew?S.crew.name:"Loading crew…"):"This device only";
+  $("#syncDot").className="dot "+(live?S.status:"");
+  $("#banner").innerHTML=S.error?`<div class="banner bad">${esc(S.error)}</div>`:(S.status==="offline"?`<div class="banner">No signal. Showing what's saved on this phone; changes sync when you're back online.</div>`:"");
+  const p=(location.hash||"#today").slice(1);
+  ({today:renderToday,map:renderMap,catches:renderCatches,crew:renderCrew,me:renderMe}[p]||renderToday)();
+}
+
+// ---------- Today ----------
+function renderToday(){
+  const r=regionById(S.me.home);
+  const h=new Date().getHours(),hi=h<12?"Morning":h<17?"Afternoon":"Evening";
+  $("#p-today").innerHTML=`
+    <div class="hello"><div class="kicker">${new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"})}</div>
+      <h2>${hi}, ${esc(S.me.name)}</h2></div>
+    ${r?`<div class="card"><div class="kicker">Home waters</div><h3>${esc(r.name)}</h3><p class="muted small" style="margin:0">${esc(r.hint)} · ${r.water==="salt"?"Saltwater":"Freshwater"}</p></div>`
+       :`<div class="card"><h3>Pick your home waters</h3><p class="muted">TexBite uses it to choose your tide stations, lake gauges and TPWD rules.</p><a class="btn" href="#me">Choose a region</a></div>`}
+    <div class="kicker">Coming in Phase 1</div>
+    <div class="soon">
+      ${[["Tides","Predicted and measured water level from NOAA and Texas coastal gauges"],["Wind","Measured station wind first, then the hourly forecast"],["Solunar","Major and minor feeding times, sun and moon"],["Should I go?","One card per saved spot, with every number's source and age"]]
+        .map(([t,d])=>`<div class="card"><span class="tag">Phase 1</span><h3 style="margin-top:8px">${t}</h3><p class="muted small" style="margin:0">${d}</p></div>`).join("")}
+    </div>`;
+}
+function renderMap(){
+  const r=regionById(S.me.home);
+  $("#p-map").innerHTML=`<div class="card"><span class="tag">Phase 1</span><h3 style="margin-top:8px">Spot map</h3>
+    <p class="muted">Satellite and street maps, your saved spots and the crew's shared spots. It will open on ${r?esc(r.name):"your home waters"}.</p>
+    <p class="muted small" style="margin:0">Charts and depths are for planning only, not for navigation.</p></div>`;
+}
+function renderCatches(){
+  $("#p-catches").innerHTML=`<div class="card"><span class="tag">Phase 2</span><h3 style="margin-top:8px">Catch log</h3>
+    <p class="muted" style="margin:0">Species, length, bait and spot, with the tide, wind and moon at that moment filled in for you, shared with your crew.</p></div>`;
+}
+
+// ---------- Crew ----------
+function renderCrew(){
+  const el=$("#p-crew");
+  if(S.mode!=="live"){el.innerHTML=`<div class="card"><h3>Crew sharing is off</h3><p class="muted" style="margin:0">Crews turn on once the Firebase setup in the README is done. Until then TexBite saves on this device only.</p></div>`;return;}
+  const c=S.crew;if(!c){el.innerHTML=`<div class="card"><p class="muted" style="margin:0">Loading your crew…</p></div>`;return;}
+  const owner=c.owner===S.me.uid;
+  const mem=Object.entries(c.members||{}).sort((a,b)=>(a[1].joinedAt||0)-(b[1].joinedAt||0));
+  el.innerHTML=`
+    <div class="card"><div class="kicker">Your crew</div>
+      <div class="row" style="align-items:center"><h3 class="grow" style="margin:0">${esc(c.name)}</h3>${owner?`<button class="x" id="cRename">Rename</button>`:""}</div>
+      <p class="muted small" style="margin:6px 0 0">${mem.length} of 12 people. Spots and catches you mark "crew" are shared with everyone here.</p></div>
+    <div class="card"><h3>Members</h3><ul class="list">
+      ${mem.map(([id,m])=>`<li><span class="avatar" style="--c:${esc(m.color)}">${esc((m.name||"?")[0].toUpperCase())}</span>
+        <span class="grow">${esc(m.name)}${id===S.me.uid?" (you)":""}<br><span class="muted small">${id===c.owner?"Crew owner":"Joined "+new Date(m.joinedAt||0).toLocaleDateString()}</span></span>
+        ${owner&&id!==S.me.uid?`<button class="x" data-rm="${esc(id)}">Remove</button>`:""}</li>`).join("")}
+    </ul></div>
+    <div class="card"><h3>Invite someone</h3><p class="muted">Send this link to family or friends. They sign in and land in this crew.</p>
+      <div class="row"><button class="btn" id="cShare">Share invite link</button><button class="btn ghost" id="cCopy">Copy link</button></div>
+      ${owner?`<button class="x" id="cReset" style="margin-top:6px">Reset link (old links stop working)</button>`:""}</div>
+    <div class="card"><h3>Your crews</h3><ul class="list">
+      ${S.crewIds.map(id=>`<li><span class="grow">${esc(S.crewNames[id]||"Crew")}</span>${id===c.id?`<span class="tag">Open</span>`:`<button class="x" data-sw="${esc(id)}">Switch</button>`}</li>`).join("")}
+    </ul>
+      <div class="row" style="margin-top:8px">${S.crewIds.length<5?`<button class="btn ghost" id="cNew">Start a new crew</button>`:""}${owner?"":`<button class="btn danger" id="cLeave">Leave this crew</button>`}</div></div>`;
+  const link=BE.inviteLink();
+  $("#cCopy").onclick=()=>navigator.clipboard.writeText(link).then(()=>toast("Invite link copied")).catch(()=>prompt("Copy this link",link));
+  $("#cShare").onclick=()=>navigator.share?navigator.share({title:"Join my TexBite crew",text:"Join "+c.name+" on TexBite",url:link}).catch(()=>{}):$("#cCopy").click();
+  if(owner){
+    $("#cRename").onclick=()=>{const n=prompt("Crew name",c.name);if(n&&n.trim())BE.renameCrew(n.trim());};
+    $("#cReset").onclick=()=>{if(confirm("Make a new invite link? Anyone holding the old link won't be able to join."))BE.resetInvite().then(()=>toast("New invite link ready"));};
+    el.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{const m=c.members[b.dataset.rm];if(confirm("Remove "+m.name+" from "+c.name+"?"))BE.removeMember(b.dataset.rm);});
+  }
+  el.querySelectorAll("[data-sw]").forEach(b=>b.onclick=()=>BE.switchCrew(b.dataset.sw));
+  const nb=$("#cNew");if(nb)nb.onclick=()=>{const n=prompt("Name the new crew","");if(n&&n.trim())BE.createCrew(n.trim());};
+  const lb=$("#cLeave");if(lb)lb.onclick=()=>{if(confirm("Leave "+c.name+"? You'll need a new invite to come back."))BE.leaveCrew();};
+}
+
+// ---------- Me ----------
+function renderMe(){
+  const me=S.me,live=S.mode==="live";
+  const group=(title,water)=>`<div class="kicker" style="margin-top:6px">${title}</div>`+REGIONS.filter(r=>r.water===water).map(r=>
+    `<button class="region" type="button" data-r="${r.id}" aria-pressed="${me.home===r.id}"><span class="rb"></span><span><b>${esc(r.name)}</b><br><span class="muted small">${esc(r.hint)}</span></span></button>`).join("");
+  $("#p-me").innerHTML=`
+    <div class="card"><h3>You</h3>
+      <label class="sr" for="mName">Name</label><input id="mName" type="text" maxlength="30" value="${esc(me.name)}">
+      <div class="swatches" style="margin-top:10px">${COLORS.map(c=>`<button type="button" class="sw" style="--c:${c}" data-c="${c}" aria-pressed="${c===me.color}" aria-label="Color ${c}"></button>`).join("")}</div></div>
+    <div class="card"><h3>Home waters</h3><p class="muted small">Sets your default map view, tide stations, lake gauges and TPWD rules. Change it any time.</p>
+      <div class="regions">${group("Coast · saltwater","salt")}${group("Inland · freshwater","fresh")}</div></div>
+    <div class="card"><h3>Boat or kayak</h3>
+      <label class="toggle"><input type="checkbox" id="mBoat" ${me.boat?"checked":""}><span>I fish from a boat or kayak<br><span class="muted small">Shows chart layers, small-craft wind and wave limits and launch ramps.</span></span></label></div>
+    <div class="card"><h3>About</h3>
+      <p class="muted small">Data comes from NOAA, Texas A&amp;M Conrad Blucher Institute (TCOON), Open-Meteo (CC BY 4.0), NWS, USGS, the Texas Water Development Board and Texas Parks and Wildlife. Map data © OpenStreetMap contributors. Charts and depths are for planning only, not for navigation. Always check tpwd.texas.gov for current regulations.</p>
+      <p class="muted small" style="margin:0">Version ${APP_V} · ${live?"Signed in as "+esc(S.email)+" · live sync":"Saved on this device only"}</p>
+      ${live?`<button class="btn ghost block" id="mOut" style="margin-top:12px">Sign out</button>`:""}</div>`;
+  const n=$("#mName");n.onchange=()=>{const v=n.value.trim();if(v)BE.updateProfile({name:v});};
+  document.querySelectorAll("#p-me .sw").forEach(b=>b.onclick=()=>BE.updateProfile({color:b.dataset.c}));
+  document.querySelectorAll("#p-me .region").forEach(b=>b.onclick=()=>{BE.updateProfile({home:b.dataset.r});toast("Home waters: "+regionById(b.dataset.r).name);});
+  $("#mBoat").onchange=e=>BE.updateProfile({boat:e.target.checked});
+  const o=$("#mOut");if(o)o.onclick=()=>BE.signOut();
+}
+
+// ---------- Crew switcher sheet ----------
+$("#crewChip").onclick=()=>{
+  if(!S||S.mode!=="live"||S.crewIds.length<2){location.hash="#crew";return;}
+  const sh=document.createElement("div");sh.className="sheet";
+  sh.innerHTML=`<div class="card"><h3>Switch crew</h3><ul class="list">${S.crewIds.map(id=>`<li><button class="x grow" style="text-align:left;color:var(--ink)" data-sw="${esc(id)}">${esc(S.crewNames[id]||"Crew")}</button>${S.crew&&id===S.crew.id?`<span class="tag">Open</span>`:""}</li>`).join("")}</ul></div>`;
+  sh.onclick=e=>{const b=e.target.closest("[data-sw]");if(b)BE.switchCrew(b.dataset.sw);if(b||e.target===sh)sh.remove();};
+  document.body.appendChild(sh);
+};
+
+route();
+(async()=>{let be=null;try{be=window.TEXBITE_WEB?await window.TEXBITE_WEB.ready:null}catch(e){be=null}BE=be||localBackend();BE.subscribe(onState)})();
+</script>
+</body></html>

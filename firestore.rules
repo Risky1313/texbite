@@ -1,0 +1,66 @@
+rules_version = '2';
+// TexBite: paste this whole file into Firebase console › Firestore Database › Rules, then tap Publish.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function me() { return request.auth.uid; }
+    function okMember(m) {
+      return m is map && m.keys().hasOnly(['name', 'color', 'joinedAt', 'via'])
+        && m.name is string && m.name.size() > 0 && m.name.size() <= 30
+        && (!('color' in m) || (m.color is string && m.color.size() <= 9))
+        && (!('via' in m) || m.via is string);
+    }
+    function membersDiff() { return request.resource.data.members.diff(resource.data.members); }
+    function onlyMembersChanged() { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members']); }
+
+    // Your own profile: name, color, home waters, boat setting, which crews you're in.
+    match /users/{uid} {
+      allow read: if signedIn() && me() == uid;
+      allow write: if signedIn() && me() == uid
+        && request.resource.data.keys().hasOnly(['name', 'color', 'home', 'boat', 'crews', 'activeCrew'])
+        && (!('name' in request.resource.data) || (request.resource.data.name is string && request.resource.data.name.size() <= 30))
+        && (!('crews' in request.resource.data) || (request.resource.data.crews is list && request.resource.data.crews.size() <= 5));
+    }
+
+    // A crew. Only members can read it. The invite code lives in the crew itself, so a person
+    // can join only by quoting the current code (from the invite link). The owner can rename
+    // the crew, reset the code (old links stop working) and remove members.
+    match /crews/{cid} {
+      allow read: if signedIn() && me() in resource.data.members;
+
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['name', 'owner', 'invite', 'createdAt', 'members'])
+        && request.resource.data.owner == me()
+        && request.resource.data.name is string && request.resource.data.name.size() <= 40
+        && request.resource.data.invite is string && request.resource.data.invite.size() >= 16
+        && request.resource.data.members.keys().hasOnly([me()])
+        && okMember(request.resource.data.members[me()]);
+
+      allow update: if signedIn() && request.resource.data.owner == resource.data.owner && (
+        // Join: add only yourself, quoting the current invite code, while there is room.
+        (!(me() in resource.data.members) && onlyMembersChanged()
+          && membersDiff().affectedKeys().hasOnly([me()])
+          && okMember(request.resource.data.members[me()])
+          && request.resource.data.members[me()].via == resource.data.invite
+          && request.resource.data.members.size() <= 12)
+        ||
+        // Members: change your own name and color, or leave (the owner can't leave their own crew).
+        (me() in resource.data.members && onlyMembersChanged()
+          && membersDiff().affectedKeys().hasOnly([me()])
+          && ((me() in request.resource.data.members && okMember(request.resource.data.members[me()])
+               && request.resource.data.members[me()].via == resource.data.members[me()].via)
+              || (!(me() in request.resource.data.members) && resource.data.owner != me())))
+        ||
+        // Owner: rename, reset the invite code, remove members (never add other people).
+        (resource.data.owner == me()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'invite', 'members'])
+          && membersDiff().addedKeys().size() == 0
+          && me() in request.resource.data.members
+          && request.resource.data.name is string && request.resource.data.name.size() <= 40
+          && request.resource.data.invite is string && request.resource.data.invite.size() >= 16)
+      );
+
+      allow delete: if signedIn() && resource.data.owner == me() && resource.data.members.size() == 1;
+    }
+  }
+}
