@@ -14,7 +14,8 @@ const FB="https://www.gstatic.com/firebasejs/10.14.1/";
 const DATA=["https://api.tidesandcurrents.noaa.gov","https://tidesandcurrents.noaa.gov","https://api.open-meteo.com","https://marine-api.open-meteo.com",
   "https://api.weather.gov","https://api.waterdata.usgs.gov","https://waterservices.usgs.gov","https://waterdatafortexas.org"];
 // Map tiles: MapLibre fetches them from its worker, so they need connect-src as well as img-src.
-const TILES=["https://server.arcgisonline.com","https://tile.openstreetmap.org","https://gis.charttools.noaa.gov"];
+const TILES=["https://server.arcgisonline.com","https://tile.openstreetmap.org","https://gis.charttools.noaa.gov","https://tiles.openfreemap.org",
+  "https://basemap.nationalmap.gov","https://mesonet.agron.iastate.edu","https://tpwd.texas.gov"];
 const csp=["default-src 'self'",
   "script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com https://www.google.com",
   "connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://www.gstatic.com wss://*.firebaseio.com "+DATA.concat(TILES).join(" "),
@@ -57,7 +58,7 @@ ${js}</script>
 // Service worker: the app opens with no signal. Pages and version.json try the network first
 // (so updates land fast) and fall back to the cache; everything else is cache-first.
 const shell=["./","index.html","web.js","firebase-config.js","manifest.webmanifest","icon-180.png","icon-512.png",
-  "vendor/maplibre-gl.js","vendor/maplibre-gl.css","data/noaa-stations.json","data/lakes.json",
+  "vendor/maplibre-gl.js","vendor/maplibre-gl.css","data/noaa-stations.json","data/lakes.json","data/places.json",
   FB+"firebase-app-compat.js",FB+"firebase-auth-compat.js",FB+"firebase-firestore-compat.js"];
 const sw=`// Written by build.js. Do not edit by hand.
 const CACHE="texbite-${V}";

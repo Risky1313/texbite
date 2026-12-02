@@ -61,7 +61,7 @@ input[type=text],input[type=email],input[type=password],select{font:inherit;font
 .region .rb{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);flex:none;margin-top:2px}
 .region[aria-pressed="true"] .rb{border-color:var(--accent);background:radial-gradient(var(--accent) 45%,transparent 50%)}
 .toggle{display:flex;align-items:center;gap:12px;min-height:48px}
-.toggle input{width:24px;height:24px;accent-color:var(--accent)}
+.toggle input{flex:none;width:24px;height:24px;accent-color:var(--accent)}
 .swatches{display:flex;gap:10px;flex-wrap:wrap}
 .sw{width:40px;height:40px;border-radius:50%;border:3px solid transparent;background:var(--c)}
 .sw[aria-pressed="true"]{border-color:var(--ink)}
@@ -144,3 +144,10 @@ body[data-page="map"] main{max-width:none;padding:0}
 .pin::after{content:"";width:0;height:0;border:6px solid transparent;border-top-color:var(--c)}
 .pin[data-share="me"] span{outline:2px dashed rgba(255,255,255,.8);outline-offset:-3px}
 .medot{width:16px;height:16px;border-radius:50%;background:#2E86AB;border:3px solid #fff;box-shadow:0 0 0 6px rgba(46,134,171,.3)}
+/* Map layers sheet and legend */
+.basegrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.basebtn{display:flex;flex-direction:column;gap:2px;text-align:left;padding:10px 12px;border-radius:12px;border:2px solid var(--line,#ddd);background:var(--card);color:var(--ink);min-height:64px}
+.basebtn[aria-pressed="true"]{border-color:var(--accent)}
+.legend{position:absolute;left:10px;top:12px;z-index:2;display:flex;flex-direction:column;gap:3px;background:rgba(255,255,255,.88);color:#222;border-radius:10px;padding:6px 9px;font-size:.72rem;font-weight:600;box-shadow:0 1px 6px rgba(0,0,0,.25)}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:50%;background:var(--c);border:1.5px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.2)}

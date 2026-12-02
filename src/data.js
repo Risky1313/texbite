@@ -78,10 +78,12 @@ const Data=(function(){
   async function conditions(spot){
     const now=Date.now(),{lat,lng}=spot,R=await refData(),out={spot:spot.id,fetchedAt:now,errors:{}};
     const near=kind=>{const n=nearest(R.stations,lat,lng,s=>s.has.includes(kind));return n&&n.miles<=TOO_FAR?{id:n.s.id,name:n.s.name,miles:n.miles,far:n.miles>FAR}:null;};
-    const salt=spot.water!=="fresh";
+    // No salt/fresh setting: what applies is worked out from where the spot is.
+    // Coastal = a NOAA tide station within 12 miles. Lakes and rivers are checked inland.
+    const t0=near("tide"), salt=!!(t0&&t0.miles<=12);out.coastal=salt;
     const jobs=[];
     const job=(name,fn)=>jobs.push(fn().catch(e=>{out.errors[name]=String(e&&e.message||e);}));
-    const tideSt=salt?near("tide"):null, lvlSt=salt?near("level"):null, metSt=near("met"), wtSt=salt?near("wtemp"):null;
+    const tideSt=salt?t0:null, lvlSt=salt?near("level"):null, metSt=near("met"), wtSt=salt?near("wtemp"):null;
 
     if(tideSt)job("tide",async()=>{out.tide=Object.assign({station:tideSt,src:"NOAA tide predictions",at:now},await tides(tideSt,now));});
     if(lvlSt)job("level",async()=>{const d=await noaaLatest(lvlSt,"water_level","&range=3&datum=MLLW");
@@ -105,7 +107,7 @@ const Data=(function(){
         hourly:(h.time||[]).map((t,i)=>({t:localTime(t).getTime(),wave:h.wave_height[i]}))};});
     job("alerts",async()=>{out.alerts=await alerts(lat,lng);out.alertsAt=now;});
     if(!salt)job("river",async()=>{const r=await river(lat,lng);if(r)out.river=Object.assign({src:"USGS stream gauge (measured)"},r);});
-    if(!salt){const n=nearest(R.lakes,lat,lng);if(n&&n.miles<=10)out.lake=Object.assign({src:"Texas Water Development Board",miles:n.miles,at:Date.parse(n.s.date+"T12:00:00")},n.s);}
+    {const n=nearest(R.lakes,lat,lng);if(n&&n.miles<=10)out.lake=Object.assign({src:"Texas Water Development Board",miles:n.miles,at:Date.parse(n.s.date+"T12:00:00")},n.s);}
     await Promise.all(jobs);
     return out;
   }

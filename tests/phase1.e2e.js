@@ -6,7 +6,8 @@ const fx=n=>{const f=JSON.parse(fs.readFileSync(path.join(FIX,n+".json"),"utf8")
 const PNG=Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==","base64");
 const srv=http.createServer((q,s)=>{let p=decodeURIComponent(q.url.split("?")[0]);if(p==="/")p="/index.html";
   if(p==="/firebase-config.js"){s.setHeader("content-type","text/javascript");return s.end("window.FIREBASE_CONFIG=null;");}
-  const f=path.join(ROOT,p);if(!fs.existsSync(f)){s.statusCode=404;return s.end();}
+  let f=path.join(ROOT,p);if(p==="/data/places.json"&&!fs.existsSync(f))f=path.join(FIX,"places-sample.json");
+  if(!fs.existsSync(f)){s.statusCode=404;return s.end();}
   s.setHeader("content-type",{".html":"text/html",".js":"text/javascript",".json":"application/json",".png":"image/png",".css":"text/css"}[path.extname(f)]||"text/plain");fs.createReadStream(f).pipe(s);}).listen(8767);
 let fails=0;const ok=(c,m)=>{console.log((c?"ok   ":"FAIL ")+m);if(!c)fails++;};
 (async()=>{
@@ -15,7 +16,9 @@ let fails=0;const ok=(c,m)=>{console.log((c?"ok   ":"FAIL ")+m);if(!c)fails++;};
   const p=await c.newPage();const errs=[];p.on("pageerror",e=>errs.push(e.message));p.on("console",m=>{if(m.type()==="error"&&!/ERR_|net::|Failed to load resource/.test(m.text()))errs.push(m.text());});
   const calls={};
   await p.route(/gstatic|fonts\.googleapis/,r=>r.abort());
-  await p.route(/server\.arcgisonline\.com|tile\.openstreetmap\.org/,r=>r.fulfill({body:PNG,contentType:"image/png"}));
+  await p.route(/server\.arcgisonline\.com|tile\.openstreetmap\.org|basemap\.nationalmap|mesonet\.agron|tpwd\.texas\.gov/,r=>r.fulfill({body:PNG,contentType:"image/png"}));
+  await p.route(/gis\.charttools\.noaa\.gov/,r=>{calls.depth=(calls.depth||0)+1;r.fulfill({body:PNG,contentType:"image/png"});});
+  await p.route(/tiles\.openfreemap\.org/,r=>r.fulfill({status:404,body:""}));
   await p.route(/api\.tidesandcurrents\.noaa\.gov/,r=>{const u=r.request().url();const k=/interval=hilo/.test(u)?"noaa-predictions-hilo":/product=predictions/.test(u)?"noaa-predictions-30":/water_level/.test(u)?"noaa-water-level":/product=wind/.test(u)?"noaa-wind":/water_temperature/.test(u)?"noaa-water-temp":"noaa-pressure";calls[k]=(calls[k]||0)+1;r.fulfill(fx(k));});
   await p.route(/marine-api\.open-meteo\.com/,r=>{calls.marine=1;r.fulfill(fx("openmeteo-marine"));});
   await p.route(/\/\/api\.open-meteo\.com/,r=>{calls.forecast=1;r.fulfill(fx("openmeteo-forecast"));});
@@ -23,16 +26,16 @@ let fails=0;const ok=(c,m)=>{console.log((c?"ok   ":"FAIL ")+m);if(!c)fails++;};
   await p.route(/api\.waterdata\.usgs\.gov.*latest-continuous/,r=>{calls.usgs=1;r.fulfill(fx("usgs-ogc-latest"));});
   await p.route(/api\.waterdata\.usgs\.gov.*monitoring-locations/,r=>r.fulfill({status:200,contentType:"application/json",body:JSON.stringify({properties:{monitoring_location_name:"Colorado Rv at Lago Vista"}})}));
   await p.goto("http://127.0.0.1:8767/#today");await p.waitForTimeout(500);
-  await p.evaluate(()=>{BE.updateProfile({home:"coastal-bend"});
-    BE.addSpot({name:"Port Aransas jetty",lat:27.836,lng:-97.05,type:"jetty",water:"salt",notes:"North jetty, incoming tide"});
-    BE.addSpot({name:"Lake Travis point",lat:30.42,lng:-97.92,type:"lake",water:"fresh",notes:""});});
+  await p.evaluate(()=>{
+    BE.addSpot({name:"Port Aransas jetty",lat:27.836,lng:-97.05,type:"jetty",notes:"North jetty, incoming tide"});
+    BE.addSpot({name:"Lake Travis point",lat:30.42,lng:-97.92,type:"lake",notes:""});});
   await p.waitForTimeout(2500);
   await p.screenshot({path:OUT+"/today.png",fullPage:true});
   const t=await p.textContent("#p-today");
   ok(/Port Aransas jetty/.test(t)&&/Lake Travis point/.test(t),"both spots listed on Today");
   ok(/mph/.test(t),"Today shows wind");
   ok(/Sunrise/.test(t)&&/(Major|Minor)/.test(t),"sun, moon and solunar periods shown");
-  const salt=await p.evaluate(()=>S.spots.find(x=>x.water==="salt").id),fresh=await p.evaluate(()=>S.spots.find(x=>x.water==="fresh").id);
+  const salt=await p.evaluate(()=>S.spots.find(x=>/Aransas/.test(x.name)).id),fresh=await p.evaluate(()=>S.spots.find(x=>/Travis/.test(x.name)).id);
   await p.goto("http://127.0.0.1:8767/#spot-"+salt);await p.waitForTimeout(2000);
   await p.screenshot({path:OUT+"/spot-salt.png",fullPage:true});
   const s1=await p.textContent("#p-spot");
@@ -50,9 +53,40 @@ let fails=0;const ok=(c,m)=>{console.log((c?"ok   ":"FAIL ")+m);if(!c)fails++;};
   await p.goto("http://127.0.0.1:8767/#map");await p.waitForTimeout(3000);
   await p.screenshot({path:OUT+"/map.png"});
   ok(await p.locator(".pin").count()>=1,"map shows spot pins");
+  await p.waitForFunction(()=>window.MAP&&MAP.loaded()&&MAP.querySourceFeatures("places").length>0,null,{timeout:15000}).catch(()=>{});
+  ok(await p.evaluate(()=>["pier","jetty","ramp","park","fishing"].every(k=>MAP.hasImage("pk-"+k))),"a symbol for each kind of place");
+  ok(await p.evaluate(()=>MAP.querySourceFeatures("places").length)>=1,"fishing places loaded on the map");
+  ok(/Pier/.test(await p.textContent("#mLegend")),"legend names the symbols");
+  await p.evaluate(()=>MAP.jumpTo({center:[-97.035,27.833],zoom:13}));await p.waitForTimeout(1500);
+  await p.screenshot({path:OUT+"/map-places.png"});
+  const pt=await p.evaluate(()=>{const f=MAP.queryRenderedFeatures({layers:["places-icon"]}).find(x=>x.properties.n==="South Jetty");if(!f)return null;const q=MAP.project(f.geometry.coordinates);return {x:q.x,y:q.y};});
+  ok(!!pt,"South Jetty icon drawn when zoomed in");
+  console.log("tap at",JSON.stringify(pt));
+  if(pt){await p.mouse.click(pt.x,pt.y+ (await p.evaluate(()=>document.getElementById("map").getBoundingClientRect().top)));await p.waitForTimeout(1500);}
+  ok(/#place-w1003|#place-r?\w+/.test(p.url()),"tapping a place opens it");
+  await p.goto("http://127.0.0.1:8767/#place-w1003");await p.waitForTimeout(2000);
+  await p.screenshot({path:OUT+"/place.png",fullPage:true});
+  const pl=await p.textContent("#p-spot");
+  ok(/South Jetty/.test(pl)&&/Save to my spots/.test(pl),"place page: name and Save button");
+  ok(/Tide/.test(pl),"place page: tide worked out from where it is");
+  await p.goto("http://127.0.0.1:8767/#at-30.42,-97.92");await p.waitForTimeout(2000);
+  const at=await p.textContent("#p-spot");
+  ok(/Lake level/.test(at)&&!/Tide/.test(at),"dropped pin inland: lake level, no tide");
+  await p.goto("http://127.0.0.1:8767/#map");await p.waitForTimeout(1500);
+  await p.click("#mLayers");await p.waitForSelector(".basegrid");await p.screenshot({path:OUT+"/layers.png"});
+  await p.check("[data-ov=depth]");await p.click("[data-base=topo]");await p.click("[data-close]");await p.waitForTimeout(2000);
+  ok(await p.evaluate(()=>MAP.getLayoutProperty("depth","visibility")==="visible"&&MAP.getLayoutProperty("topo","visibility")==="visible"&&MAP.getLayoutProperty("sat","visibility")==="none"),"layers menu: depth on, topo map");
+  ok((calls.depth||0)>0,"depth layer asks NOAA charts for tiles");
+  await p.screenshot({path:OUT+"/map-depth.png"});
+  ok(await p.evaluate(()=>JSON.parse(localStorage.getItem("tb-layers")).depth===true),"layer choice remembered");
+  await p.click("#mLayers");await p.uncheck("[data-ov=depth]");await p.click("[data-base=sat]");await p.click("[data-close]");
+  await p.goto("http://127.0.0.1:8767/#me");await p.waitForTimeout(400);
+  ok(!/Home waters/.test(await p.textContent("#p-me")),"no home waters picker");
+  await p.goto("http://127.0.0.1:8767/#map");await p.waitForTimeout(800);
   await p.click("#mAdd");await p.waitForSelector("#sForm");await p.screenshot({path:OUT+"/add.png"});
   await p.fill("#sName","Test pier");await p.click("#sForm button[type=submit]");await p.waitForTimeout(500);
   ok((await p.evaluate(()=>S.spots.length))===3,"crosshair + adds a spot");
+  ok(await p.evaluate(()=>S.spots.find(x=>x.name==="Test pier").water==="salt"),"salt or fresh worked out from the spot");
   ok(/#spot-/.test(p.url()),"saving opens the new spot");
   // offline: cached copy still shows
   await c.setOffline(true);await p.goto("http://127.0.0.1:8767/#spot-"+salt).catch(()=>{});await p.waitForTimeout(800);
