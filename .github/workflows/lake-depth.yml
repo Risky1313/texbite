@@ -32,4 +32,4 @@ jobs:
           git config user.name "texbite-bot"
           git config user.email "texbite-bot@users.noreply.github.com"
           git add -A data/lakedepth
-          git diff --cached --quiet || (git commit -m "Lake depth lines from TWDB surveys" && git pull --rebase && git push)
+          git diff --cached --quiet || (git commit -m "Lake depth lines from TWDB surveys" && git pull --rebase -X theirs && git push)

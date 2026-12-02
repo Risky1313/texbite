@@ -108,7 +108,7 @@ async function zones(){
 
 (async()=>{
   fs.mkdirSync("data",{recursive:true});
-  const r=await regs();if(r){fs.writeFileSync("data/regs.json",JSON.stringify(r)+"\n");console.log("regs",r.species.length,r.validSalt,"|",r.validFresh);}
+  const r=await regs();if(r&&!PROBE){fs.writeFileSync("data/regs.json",JSON.stringify(r)+"\n");console.log("regs",r.species.length,r.validSalt,"|",r.validFresh);}
   let old=null;try{old=JSON.parse(fs.readFileSync("data/fish.json","utf8"))}catch(e){}
   const f=await fish(PROBE?null:old);if(PROBE)return;fs.writeFileSync("data/fish.json",JSON.stringify(f,null,0)+"\n");console.log("fish pictures",Object.keys(f.species).length);
   let zAge=Infinity;try{zAge=Date.now()-fs.statSync("data/zones.json").mtimeMs}catch(e){}
