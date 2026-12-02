@@ -69,3 +69,25 @@ test("owner deletes a crew only when alone",async()=>{
   await updateDoc(crew("own"),{"members.mem":deleteField()});
   await assertSucceeds(deleteDoc(crew("own")));
 });
+
+// ---------- spots ----------
+const spot=(by,extra)=>Object.assign({name:"Bob Hall Pier",lat:27.58,lng:-97.22,type:"pier",water:"salt",notes:"",by,at:1},extra||{});
+test("private spots are yours only",async()=>{
+  await assertSucceeds(setDoc(doc(db("a"),"users/a/spots/s1"),spot("a")));
+  await assertFails(getDoc(doc(db("b"),"users/a/spots/s1")));
+  await assertFails(setDoc(doc(db("b"),"users/a/spots/s2"),spot("b")));
+  await assertFails(setDoc(doc(db("a"),"users/a/spots/s3"),spot("a",{secret:1})));
+});
+test("crew spots: members read and add, outsiders can't",async()=>{
+  await assertSucceeds(setDoc(doc(db("mem"),`crews/${CREW}/spots/p1`),spot("mem")));
+  await assertSucceeds(getDoc(doc(db("own"),`crews/${CREW}/spots/p1`)));
+  await assertFails(getDoc(doc(db("out"),`crews/${CREW}/spots/p1`)));
+  await assertFails(setDoc(doc(db("out"),`crews/${CREW}/spots/p2`),spot("out")));
+  await assertFails(setDoc(doc(db("mem"),`crews/${CREW}/spots/p3`),spot("own"))); // can't post as someone else
+});
+test("crew spots: only the adder edits; the adder or owner deletes",async()=>{
+  await env.withSecurityRulesDisabled(c=>setDoc(doc(c.firestore(),`crews/${CREW}/spots/p1`),spot("mem")));
+  await assertFails(setDoc(doc(db("own"),`crews/${CREW}/spots/p1`),spot("own",{name:"Mine now"})));
+  await assertSucceeds(setDoc(doc(db("mem"),`crews/${CREW}/spots/p1`),spot("mem",{name:"Renamed"})));
+  await assertSucceeds(deleteDoc(doc(db("own"),`crews/${CREW}/spots/p1`)));
+});

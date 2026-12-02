@@ -1,5 +1,5 @@
 // ---------- Version (bump with every change so home-screen phones reload) ----------
-const APP_V="0.1.1";
+const APP_V="0.2.0";
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -11,20 +11,26 @@ function toast(msg){const t=document.createElement("div");t.className="toast";t.
 function localBackend(){
   const K="tb-local";let saved={};try{saved=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
   let st={mode:"local",email:"",me:Object.assign({uid:"me",name:"You",color:COLORS[0],home:null,boat:false},saved.me||{}),
-    crewIds:[],crewNames:{},crew:null,status:"local",error:""};
-  const subs=[],emit=()=>{try{localStorage.setItem(K,JSON.stringify({me:st.me}))}catch(e){}subs.forEach(f=>f(st));};
+    crewIds:[],crewNames:{},crew:null,spots:(saved.spots||[]).map(x=>Object.assign(x,{share:"me"})),status:"local",error:""};
+  const subs=[],emit=()=>{try{localStorage.setItem(K,JSON.stringify({me:st.me,spots:st.spots}))}catch(e){}subs.forEach(f=>f(st));};
+  const clean=p=>Object.assign({id:p.id},window.TEXBITE_CLEAN_SPOT?TEXBITE_CLEAN_SPOT(p,"me"):p,{share:"me"});
   return{subscribe(f){subs.push(f);f(st);},
     updateProfile(p){st=Object.assign({},st,{me:Object.assign({},st.me,p)});emit();},
+    addSpot(p){const id="L"+Date.now().toString(36);st=Object.assign({},st,{spots:st.spots.concat(clean(Object.assign({},p,{id})))});emit();return id;},
+    updateSpot(sp,p){st=Object.assign({},st,{spots:st.spots.map(x=>x.id===sp.id?clean(Object.assign({},x,p,{id:x.id})):x)});emit();return sp.id;},
+    deleteSpot(sp){st=Object.assign({},st,{spots:st.spots.filter(x=>x.id!==sp.id)});emit();},
     inviteLink:()=>"",signOut(){}};
 }
 
 // ---------- State and routing ----------
 let BE=null, S=null;
-const PAGES=["today","map","catches","crew","me"];
-function route(){let p=(location.hash||"#today").slice(1);if(p.startsWith("join-"))return;if(!PAGES.includes(p))p="today";
+const PAGES=["today","map","catches","crew","me","spot"];
+const page=()=>{const h=(location.hash||"#today").slice(1);if(h.startsWith("spot-"))return "spot";return PAGES.includes(h)?h:"today";};
+function route(){if((location.hash||"").startsWith("#join-"))return;const p=page();
   PAGES.forEach(x=>{$("#p-"+x).hidden=x!==p;});
-  document.querySelectorAll(".tabs a").forEach(a=>a.setAttribute("aria-current",a.dataset.p===p?"page":"false"));
-  render();scrollTo(0,0);}
+  document.body.dataset.page=p;
+  document.querySelectorAll(".tabs a").forEach(a=>a.setAttribute("aria-current",a.dataset.p===(p==="spot"?"today":p)?"page":"false"));
+  render();if(p!=="map")scrollTo(0,0);}
 addEventListener("hashchange",route);
 
 function onState(s){S=s;render();}
@@ -34,31 +40,9 @@ function render(){
   $("#crewName").textContent=live?(S.crew?S.crew.name:"Loading crew…"):"This device only";
   $("#syncDot").className="dot "+(live?S.status:"");
   $("#banner").innerHTML=S.error?`<div class="banner bad">${esc(S.error)}</div>`:(S.status==="offline"?`<div class="banner">No signal. Showing what's saved on this phone; changes sync when you're back online.</div>`:"");
-  const p=(location.hash||"#today").slice(1);
-  ({today:renderToday,map:renderMap,catches:renderCatches,crew:renderCrew,me:renderMe}[p]||renderToday)();
+  ({today:renderToday,map:renderMap,catches:renderCatches,crew:renderCrew,me:renderMe,spot:renderSpot}[page()]||renderToday)();
 }
 
-// ---------- Today ----------
-function renderToday(){
-  const r=regionById(S.me.home);
-  const h=new Date().getHours(),hi=h<12?"Morning":h<17?"Afternoon":"Evening";
-  $("#p-today").innerHTML=`
-    <div class="hello"><div class="kicker">${new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"})}</div>
-      <h2>${hi}, ${esc(S.me.name)}</h2></div>
-    ${r?`<div class="card"><div class="kicker">Home waters</div><h3>${esc(r.name)}</h3><p class="muted small" style="margin:0">${esc(r.hint)} · ${r.water==="salt"?"Saltwater":"Freshwater"}</p></div>`
-       :`<div class="card"><h3>Pick your home waters</h3><p class="muted">TexBite uses it to choose your tide stations, lake gauges and TPWD rules.</p><a class="btn" href="#me">Choose a region</a></div>`}
-    <div class="kicker">Coming in Phase 1</div>
-    <div class="soon">
-      ${[["Tides","Predicted and measured water level from NOAA and Texas coastal gauges"],["Wind","Measured station wind first, then the hourly forecast"],["Solunar","Major and minor feeding times, sun and moon"],["Should I go?","One card per saved spot, with every number's source and age"]]
-        .map(([t,d])=>`<div class="card"><span class="tag">Phase 1</span><h3 style="margin-top:8px">${t}</h3><p class="muted small" style="margin:0">${d}</p></div>`).join("")}
-    </div>`;
-}
-function renderMap(){
-  const r=regionById(S.me.home);
-  $("#p-map").innerHTML=`<div class="card"><span class="tag">Phase 1</span><h3 style="margin-top:8px">Spot map</h3>
-    <p class="muted">Satellite and street maps, your saved spots and the crew's shared spots. It will open on ${r?esc(r.name):"your home waters"}.</p>
-    <p class="muted small" style="margin:0">Charts and depths are for planning only, not for navigation.</p></div>`;
-}
 function renderCatches(){
   $("#p-catches").innerHTML=`<div class="card"><span class="tag">Phase 2</span><h3 style="margin-top:8px">Catch log</h3>
     <p class="muted" style="margin:0">Species, length, bait and spot, with the tide, wind and moon at that moment filled in for you, shared with your crew.</p></div>`;
@@ -133,5 +117,3 @@ $("#crewChip").onclick=()=>{
   document.body.appendChild(sh);
 };
 
-route();
-(async()=>{let be=null;try{be=window.TEXBITE_WEB?await window.TEXBITE_WEB.ready:null}catch(e){be=null}BE=be||localBackend();BE.subscribe(onState)})();

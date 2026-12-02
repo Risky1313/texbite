@@ -31,6 +31,11 @@
   const clearJoin=()=>{JOIN=null;try{sessionStorage.removeItem("tb-join")}catch(e){} if(/^#join-/.test(location.hash))history.replaceState(null,"",location.pathname+location.search+"#today");};
   const randomCode=()=>{const a=new Uint8Array(16);crypto.getRandomValues(a);return Array.from(a,b=>"abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789"[b%56]).join("")+"Tx";};
 
+  // Only the fields the rules allow, trimmed to size
+  function cleanSpot(p,by){return {name:String(p.name||"Spot").slice(0,60),lat:+(+p.lat).toFixed(6),lng:+(+p.lng).toFixed(6),
+    type:String(p.type||"other").slice(0,20),water:p.water==="fresh"?"fresh":"salt",notes:String(p.notes||"").slice(0,500),by,at:p.at||Date.now()};}
+  window.TEXBITE_CLEAN_SPOT=cleanSpot;
+
   document.addEventListener("DOMContentLoaded",start);
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   function gate(html){let g=document.getElementById("gate");if(!g){g=document.createElement("div");g.id="gate";document.body.appendChild(g);}g.innerHTML=html;g.hidden=false;return g;}
@@ -127,13 +132,19 @@
       const uid=u.uid,uref=fs.doc("users/"+uid),subs=[];
       let st={mode:"live",email:u.email||"",
         me:{uid,name:prof.name,color:prof.color||COLORS[0],home:prof.home||null,boat:!!prof.boat},
-        crewIds:crews0,crewNames:{},crew:null,status:"connecting",error:""};
+        crewIds:crews0,crewNames:{},crew:null,spots:[],status:"connecting",error:""};
       const emit=()=>subs.forEach(f=>f(st));
       const set=p=>{st=Object.assign({},st,p);emit();};
       const err=e=>set({status:"error",error:e&&e.code==="permission-denied"?"Sync is blocked. Paste firestore.rules into Firestore › Rules and tap Publish.":"Sync stopped. Check your connection; it reconnects by itself."});
-      let crewUnsub=null, nameUnsubs=[];
+      let crewUnsub=null, nameUnsubs=[], crewSpotsUnsub=null, mine=[], shared=[];
+      const mergeSpots=()=>set({spots:mine.concat(shared)});
+      const asSpots=(q,share)=>{const a=[];q.forEach(d=>a.push(Object.assign({id:d.id,share},d.data())));return a;};
+      unsubs.push(fs.collection("users/"+uid+"/spots").onSnapshot(q=>{mine=asSpots(q,"me");mergeSpots();},err));
+      function watchCrewSpots(cid){if(crewSpotsUnsub)crewSpotsUnsub();shared=[];mergeSpots();
+        crewSpotsUnsub=fs.collection("crews/"+cid+"/spots").onSnapshot(q=>{shared=asSpots(q,"crew");mergeSpots();},e=>{if(e&&e.code!=="permission-denied")err(e);});}
       function watchCrew(cid){
         if(crewUnsub)crewUnsub();
+        watchCrewSpots(cid);
         crewUnsub=fs.doc("crews/"+cid).onSnapshot({includeMetadataChanges:true},d=>{
           if(!d.exists){set({crew:null});return;}
           const c=Object.assign({id:d.id},d.data());
@@ -151,8 +162,9 @@
         if(p.activeCrew&&(!st.crew||st.crew.id!==p.activeCrew))watchCrew(p.activeCrew);
         watchNames(st.crewIds);},err));
       watchCrew(active0);watchNames(crews0);
-      unsubs.push(()=>{if(crewUnsub)crewUnsub();nameUnsubs.forEach(f=>f());});
+      unsubs.push(()=>{if(crewUnsub)crewUnsub();if(crewSpotsUnsub)crewSpotsUnsub();nameUnsubs.forEach(f=>f());});
       const C=()=>fs.doc("crews/"+st.crew.id);
+      const spotRef=sp=>fs.doc((sp.share==="crew"?"crews/"+st.crew.id:"users/"+uid)+"/spots/"+sp.id);
       const isOwner=()=>st.crew&&st.crew.owner===uid;
       return{
         subscribe(f){subs.push(f);f(st);},
@@ -176,6 +188,13 @@
         async createCrew(name){if(st.crewIds.length>=MAX_CREWS)return false;
           const id=await newCrew(uid,st.me,name);await uref.set({crews:st.crewIds.concat(id),activeCrew:id},{merge:true});return true;},
         switchCrew:id=>uref.set({activeCrew:id},{merge:true}).catch(err),
+        // Spots: "me" lives under users/<uid>/spots, "crew" under crews/<id>/spots.
+        addSpot(p){const col=p.share==="crew"&&st.crew?"crews/"+st.crew.id+"/spots":"users/"+uid+"/spots";
+          const ref=fs.collection(col).doc();ref.set(cleanSpot(p,uid)).catch(err);return ref.id;},
+        updateSpot(sp,p){
+          if(p.share&&p.share!==sp.share){const id=this.addSpot(Object.assign({},sp,p));this.deleteSpot(sp);return id;}
+          spotRef(sp).set(cleanSpot(Object.assign({},sp,p),sp.by||uid),{merge:false}).catch(err);return sp.id;},
+        deleteSpot:sp=>spotRef(sp).delete().catch(err),
         signOut:()=>auth.signOut().then(()=>location.replace(location.pathname))};
     }
   }

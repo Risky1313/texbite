@@ -11,6 +11,19 @@ service cloud.firestore {
         && (!('via' in m) || m.via is string);
     }
     function membersDiff() { return request.resource.data.members.diff(resource.data.members); }
+    function okSpot(d, uid) {
+      return d.keys().hasOnly(['name', 'lat', 'lng', 'type', 'water', 'notes', 'by', 'at'])
+        && d.name is string && d.name.size() > 0 && d.name.size() <= 60
+        && d.lat is number && d.lat >= -90 && d.lat <= 90
+        && d.lng is number && d.lng >= -180 && d.lng <= 180
+        && d.type is string && d.type.size() <= 20
+        && d.water in ['salt', 'fresh']
+        && d.notes is string && d.notes.size() <= 500
+        && d.by == uid && d.at is number;
+    }
+    function isMember(cid) {
+      return signedIn() && me() in get(/databases/$(database)/documents/crews/$(cid)).data.members;
+    }
     function onlyMembersChanged() { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members']); }
 
     // Your own profile: name, color, home waters, boat setting, which crews you're in.
@@ -20,6 +33,12 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['name', 'color', 'home', 'boat', 'crews', 'activeCrew'])
         && (!('name' in request.resource.data) || (request.resource.data.name is string && request.resource.data.name.size() <= 30))
         && (!('crews' in request.resource.data) || (request.resource.data.crews is list && request.resource.data.crews.size() <= 5));
+    }
+
+    // Your private spots: only you.
+    match /users/{uid}/spots/{sid} {
+      allow read, delete: if signedIn() && me() == uid;
+      allow create, update: if signedIn() && me() == uid && okSpot(request.resource.data, me());
     }
 
     // A crew. Only members can read it. The invite code lives in the crew itself, so a person
@@ -61,6 +80,15 @@ service cloud.firestore {
       );
 
       allow delete: if signedIn() && resource.data.owner == me() && resource.data.members.size() == 1;
+
+      // Crew spots: every member sees them. Whoever added a spot can change it; they or the crew owner can delete it.
+      match /spots/{sid} {
+        allow read: if isMember(cid);
+        allow create: if isMember(cid) && okSpot(request.resource.data, me());
+        allow update: if isMember(cid) && resource.data.by == me() && okSpot(request.resource.data, me());
+        allow delete: if isMember(cid) && (resource.data.by == me()
+          || get(/databases/$(database)/documents/crews/$(cid)).data.owner == me());
+      }
     }
   }
 }

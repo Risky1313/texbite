@@ -3,7 +3,7 @@
 const fs=require("fs");
 const read=f=>fs.readFileSync(f,"utf8");
 const css=read("src/styles.css"), body=read("src/body.html");
-const js=["src/regions.js","src/app.js"].map(read).join("\n");
+const js=["src/regions.js","src/vendor-suncalc.js","src/solunar.js","src/data.js","src/app.js","src/spots.js","src/boot.js"].map(read).join("\n");
 const V=(js.match(/const APP_V="([^"]+)"/)||[])[1]||"0";
 
 // Firebase sign-in loads a helper frame from the project's auth domain.
@@ -13,11 +13,13 @@ const FB="https://www.gstatic.com/firebasejs/10.14.1/";
 // Live data hosts (Phase 1) are allowed up front so the forecast code needs no CSP change.
 const DATA=["https://api.tidesandcurrents.noaa.gov","https://tidesandcurrents.noaa.gov","https://api.open-meteo.com","https://marine-api.open-meteo.com",
   "https://api.weather.gov","https://api.waterdata.usgs.gov","https://waterservices.usgs.gov","https://waterdatafortexas.org"];
+// Map tiles: MapLibre fetches them from its worker, so they need connect-src as well as img-src.
+const TILES=["https://server.arcgisonline.com","https://tile.openstreetmap.org","https://gis.charttools.noaa.gov"];
 const csp=["default-src 'self'",
   "script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com https://www.google.com",
-  "connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://www.gstatic.com wss://*.firebaseio.com "+DATA.join(" "),
+  "connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://www.gstatic.com wss://*.firebaseio.com "+DATA.concat(TILES).join(" "),
   "frame-src "+(authDomain?"https://"+authDomain+" ":"")+"https://accounts.google.com https://apis.google.com https://www.google.com",
-  "img-src 'self' data: blob: https://*.googleusercontent.com https://www.gstatic.com https://*.tile.openstreetmap.org https://server.arcgisonline.com https://gis.charttools.noaa.gov",
+  "img-src 'self' data: blob: https://*.googleusercontent.com https://www.gstatic.com "+TILES.join(" "),
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com","font-src https://fonts.gstatic.com",
   "worker-src 'self' blob:","object-src 'none'","base-uri 'self'","form-action 'self'"].join("; ");
 const json=s=>JSON.stringify(s).replace(/</g,"\\u003c");
@@ -55,6 +57,7 @@ ${js}</script>
 // Service worker: the app opens with no signal. Pages and version.json try the network first
 // (so updates land fast) and fall back to the cache; everything else is cache-first.
 const shell=["./","index.html","web.js","firebase-config.js","manifest.webmanifest","icon-180.png","icon-512.png",
+  "vendor/maplibre-gl.js","vendor/maplibre-gl.css","data/noaa-stations.json","data/lakes.json",
   FB+"firebase-app-compat.js",FB+"firebase-auth-compat.js",FB+"firebase-firestore-compat.js"];
 const sw=`// Written by build.js. Do not edit by hand.
 const CACHE="texbite-${V}";
@@ -66,7 +69,7 @@ self.addEventListener("fetch",e=>{
   const u=new URL(r.url);
   const own=u.origin===location.origin, fb=u.href.startsWith(${JSON.stringify(FB)}), font=/fonts\\.(googleapis|gstatic)\\.com$/.test(u.hostname);
   if(!own&&!fb&&!font)return; // live data and Firebase traffic always go to the network
-  const fresh=own&&(r.mode==="navigate"||u.pathname.endsWith("/")||u.pathname.endsWith(".html")||u.pathname.endsWith("version.json")||u.pathname.endsWith("firebase-config.js")||u.pathname.endsWith("web.js"));
+  const fresh=own&&(r.mode==="navigate"||u.pathname.endsWith("/")||u.pathname.endsWith(".html")||u.pathname.endsWith("version.json")||u.pathname.endsWith("firebase-config.js")||u.pathname.endsWith("web.js")||u.pathname.includes("/data/"));
   if(fresh){e.respondWith(fetch(r).then(res=>{if(res.ok&&!u.pathname.endsWith("version.json")){const c=res.clone();caches.open(CACHE).then(x=>x.put(r,c));}return res;})
     .catch(()=>caches.match(r,{ignoreSearch:true}).then(m=>m||caches.match("index.html"))));return;}
   e.respondWith(caches.match(r).then(m=>m||fetch(r).then(res=>{if(res.ok||res.type==="opaque"){const c=res.clone();caches.open(CACHE).then(x=>x.put(r,c));}return res;})));

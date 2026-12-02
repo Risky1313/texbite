@@ -1,0 +1,255 @@
+// ---------- Spots: Today list, map, spot forecast page, add/edit sheet ----------
+const SPOT_TYPES=[["pier","Pier"],["jetty","Jetty"],["surf","Surf / beach"],["wade","Wade flat"],["bank","Bank / shoreline"],["bridge","Bridge"],["dock","Dock"],["ramp","Boat ramp"],["lake","Lake point"],["river","River / creek"],["other","Other"]];
+const typeName=t=>(SPOT_TYPES.find(x=>x[0]===t)||[0,"Spot"])[1];
+const TX_CENTER={lat:31.0,lng:-99.0,zoom:5};
+const fmt={
+  time:t=>t?new Date(t).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}):"–",
+  hour:t=>new Date(t).toLocaleTimeString([],{hour:"numeric"}),
+  day:t=>new Date(t).toLocaleDateString([],{weekday:"short"}),
+  n:(v,d)=>v==null||!isFinite(v)?"–":(+v).toFixed(d==null?0:d),
+};
+const WX={0:"Clear",1:"Mostly clear",2:"Partly cloudy",3:"Cloudy",45:"Fog",48:"Fog",51:"Drizzle",53:"Drizzle",55:"Drizzle",61:"Light rain",63:"Rain",65:"Heavy rain",80:"Showers",81:"Showers",82:"Heavy showers",95:"Thunderstorms",96:"Thunderstorms, hail",99:"Thunderstorms, hail"};
+const spotById=id=>(S&&S.spots||[]).find(x=>x.id===id)||null;
+const COND={}; // latest conditions per spot id
+
+// "Source · station · distance · age", amber when it's older than its freshness limit
+function srcTag(o,kind){
+  if(!o)return "";
+  const st=o.station?` · ${esc(o.station.name)} (${fmt.n(o.station.miles,1)} mi)`:"";
+  const far=o.station&&o.station.far?` <b class="warnword">station is ${fmt.n(o.station.miles)} mi away</b>`:"";
+  const old=Data.stale(o.at,kind||"measured");
+  return `<div class="src${old?" stale":""}">${esc(o.src)}${st} · ${old?"stale, ":""}${Data.age(o.at)}${far}</div>`;
+}
+function arrow(dir){return dir==null?"":`<span class="arrow" style="--d:${(dir+180)%360}deg" aria-label="from ${Data.compass(dir)}">↑</span>`;}
+
+// ---------- Today ----------
+function homeCenter(){const r=regionById(S.me.home);if(r)return r;const sp=(S.spots||[])[0];return sp?{lat:sp.lat,lng:sp.lng,name:sp.name}:null;}
+function solunarCard(lat,lng,title){
+  const d=Solunar.forDay(new Date(),lat,lng),now=Date.now();
+  const next=d.periods.find(p=>p.end>now);
+  return `<div class="card"><div class="kicker">Sun and moon · ${esc(title)}</div>
+    <div class="grid3">
+      <div><div class="big">${fmt.time(d.sunrise)}</div><div class="muted small">Sunrise</div></div>
+      <div><div class="big">${fmt.time(d.sunset)}</div><div class="muted small">Sunset</div></div>
+      <div><div class="big">${Math.round(d.illumination*100)}%</div><div class="muted small">${d.phaseName}</div></div>
+    </div>
+    <div class="periods">${d.periods.map(p=>`<div class="period ${p.kind}${p.start<=now&&p.end>now?" now":""}${p.end<now?" past":""}">
+      <b>${p.kind==="major"?"Major":"Minor"}</b> ${fmt.time(p.start)} to ${fmt.time(p.end)} <span class="muted small">${p.label}${p.prime?" · near sunrise/sunset":""}</span></div>`).join("")||`<p class="muted small">No solunar periods today.</p>`}</div>
+    ${next?`<p class="small muted" style="margin:8px 0 0">${next.start<=now?"In a "+next.kind+" period now, until "+fmt.time(next.end):"Next: "+next.kind+" period at "+fmt.time(next.start)}. Computed on your phone.</p>`:""}</div>`;
+}
+function spotSummary(sp){
+  const c=COND[sp.id];
+  if(!c)return `<span class="muted small">Loading conditions…</span>`;
+  const w=Data.windNow(c),bits=[];
+  if(w)bits.push(`${arrow(w.dir)} ${fmt.n(w.speed)} mph ${Data.compass(w.dir)}${w.gust?` (gusts ${fmt.n(w.gust)})`:""}`);
+  const nt=Data.nextTides(c,1)[0];if(nt)bits.push(`${nt.type==="H"?"High":"Low"} tide ${fmt.time(nt.t)}`);
+  if(c.waterTemp)bits.push(`Water ${fmt.n(c.waterTemp.v)}°F`);
+  if(c.lake&&c.lake.pct!=null)bits.push(`${esc(c.lake.name)} ${fmt.n(c.lake.pct,1)}% full`);
+  if(c.river&&c.river.flow)bits.push(`River ${fmt.n(c.river.flow.v)} cfs`);
+  if(c.alerts&&c.alerts.length)bits.unshift(`<b class="warnword">${esc(c.alerts[0].event)}</b>`);
+  return `<span class="small">${bits.join(" · ")||"No data yet"}</span>${w?`<div class="src${Data.stale(w.at,w.measured?"measured":"forecast")?" stale":""}">Wind: ${w.measured?"measured":"forecast"}, ${Data.age(w.at)}</div>`:""}`;
+}
+function renderToday(){
+  const r=regionById(S.me.home),h=new Date().getHours(),hi=h<12?"Morning":h<17?"Afternoon":"Evening";
+  const spots=(S.spots||[]).slice().sort((a,b)=>a.name.localeCompare(b.name));
+  const hc=homeCenter();
+  $("#p-today").innerHTML=`
+    <div class="hello"><div class="kicker">${new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"})}</div><h2>${hi}, ${esc(S.me.name)}</h2></div>
+    ${r?"":`<div class="card"><h3>Pick your home waters</h3><p class="muted">TexBite uses it for your map view, tide stations and lake gauges.</p><a class="btn" href="#me">Choose a region</a></div>`}
+    <div class="row" style="align-items:baseline"><h3 class="grow">Your spots</h3><a href="#map" class="x">+ Add on map</a></div>
+    ${spots.length?spots.map(sp=>`<a class="card spotcard" href="#spot-${esc(sp.id)}">
+        <div class="row" style="align-items:center;gap:8px"><b class="grow">${esc(sp.name)}</b>${shareChip(sp)}</div>
+        <div class="muted small">${typeName(sp.type)} · ${sp.water==="fresh"?"Freshwater":"Saltwater"}</div>
+        <div style="margin-top:6px">${spotSummary(sp)}</div></a>`).join("")
+      :`<div class="card"><h3>No spots yet</h3><p class="muted">Open the map and long-press (or tap +) where you fish. Each spot gets its own live forecast.</p><a class="btn" href="#map">Open the map</a></div>`}
+    ${hc?solunarCard(hc.lat,hc.lng,r?r.name:hc.name):""}`;
+  spots.forEach(sp=>Data.load(sp,c=>{if(c){COND[sp.id]=c;if(page()==="today"){const el=document.querySelector(`a[href="#spot-${CSS.escape(sp.id)}"] > div:last-child`);if(el)el.innerHTML=spotSummary(sp);}}}));
+}
+function shareChip(sp){
+  if(sp.share!=="crew")return `<span class="chip">Only me</span>`;
+  const m=S.crew&&S.crew.members&&S.crew.members[sp.by];
+  return `<span class="chip crew" style="--c:${esc(m?m.color:"#888")}">Crew${m&&sp.by!==S.me.uid?" · "+esc(m.name):""}</span>`;
+}
+
+// ---------- Spot page ----------
+let spotTimer=null;
+function renderSpot(){
+  const id=decodeURIComponent((location.hash||"").slice(6)),sp=spotById(id),el=$("#p-spot");
+  if(!sp){el.innerHTML=`<div class="card"><p class="muted" style="margin:0">${S.spots?"That spot isn't here anymore.":"Loading…"}</p><a href="#today">Back</a></div>`;return;}
+  const c=COND[sp.id]||Data.cached(sp.id);
+  el.innerHTML=`<div class="row" style="align-items:center"><a href="#today" class="x" style="padding-left:0">‹ Today</a><span class="grow"></span>
+      <button class="x" id="spRefresh">Refresh</button><button class="x" id="spEdit">Edit</button></div>
+    <div><h2>${esc(sp.name)}</h2><div class="muted small">${typeName(sp.type)} · ${sp.water==="fresh"?"Freshwater":"Saltwater"} · ${shareChip(sp)}</div>
+      ${sp.notes?`<p class="small" style="margin:6px 0 0">${esc(sp.notes)}</p>`:""}</div>
+    <div id="spBody">${c?spotBody(sp,c):`<div class="card"><p class="muted" style="margin:0">Getting live conditions…</p></div>`}</div>`;
+  $("#spEdit").onclick=()=>spotSheet(sp);
+  $("#spRefresh").onclick=()=>{toast("Refreshing…");load(true);};
+  const load=force=>Data.load(sp,(n,fromCache,err)=>{if(n){COND[sp.id]=n;}const b=$("#spBody");if(b&&page()==="spot"&&decodeURIComponent(location.hash.slice(6))===sp.id)b.innerHTML=n?spotBody(sp,n):`<div class="card"><p class="muted" style="margin:0">${err==="offline"?"No signal and nothing saved for this spot yet.":"Couldn't reach the data sources. Pull to refresh or try again."}</p></div>`;},force);
+  load(false);
+  clearInterval(spotTimer);spotTimer=setInterval(()=>{if(page()==="spot"&&document.visibilityState==="visible")load(false);else clearInterval(spotTimer);},30*60e3);
+}
+function spotBody(sp,c){
+  const out=[],now=Date.now();
+  if(c.alerts&&c.alerts.length)out.push(`<div class="banner bad"><b>${c.alerts.map(a=>esc(a.event)).join(", ")}</b><br><span class="small">${esc(c.alerts[0].headline||"")}</span><div class="src">National Weather Service · ${Data.age(c.alertsAt)}</div></div>`);
+  // Wind
+  const w=Data.windNow(c);
+  if(w||c.forecast){
+    const hrs=c.forecast?c.forecast.hourly.filter(x=>x.t>=now-30*60e3).slice(0,12):[];
+    out.push(`<div class="card"><div class="kicker">Wind</div>
+      ${w?`<div class="row" style="align-items:center;gap:14px"><div class="huge">${arrow(w.dir)}${fmt.n(w.speed)}<span class="unit">mph</span></div>
+        <div><b>From the ${Data.compass(w.dir)}</b><br><span class="muted small">${w.gust!=null?"Gusts "+fmt.n(w.gust)+" mph":""}</span></div></div>
+        ${srcTag(w,w.measured?"measured":"forecast")}`:""}
+      ${!w||!w.measured?`<p class="muted small" style="margin:6px 0 0">${c.errors.stationWind?"The nearby wind station didn't answer, so this is the forecast.":"No NOAA wind station within 15 miles, so this is the forecast."}</p>`:""}
+      ${hrs.length?`<div class="hours">${hrs.map(x=>`<div><div class="muted small">${fmt.hour(x.t)}</div><div>${arrow(x.dir)}</div><b>${fmt.n(x.wind)}</b><div class="muted small">g${fmt.n(x.gust)}</div></div>`).join("")}</div>${srcTag({src:"Hourly: "+c.forecast.src,at:c.forecast.at},"forecast")}`:""}
+    </div>`);
+  }
+  // Tides
+  if(c.tide){
+    const off=Data.tideOffset(c),nt=Data.nextTides(c,4);
+    out.push(`<div class="card"><div class="kicker">Tide</div>
+      ${tideChart(c)}
+      <div class="tides">${nt.map(x=>`<div><b>${x.type==="H"?"High":"Low"}</b> ${fmt.time(x.t)} <span class="muted small">${fmt.day(x.t)} · ${fmt.n(x.v,1)} ft</span></div>`).join("")}</div>
+      ${srcTag(c.tide,"forecast")}
+      ${off?`<p class="small" style="margin:8px 0 0"><b>Measured water is ${fmt.n(Math.abs(off.diff),1)} ft ${off.diff>=0?"above":"below"} the prediction</b>${Math.abs(off.diff)>=0.3?", likely wind pushing water "+(off.diff>=0?"in":"out"):""}.</p>${srcTag(Object.assign({},c.level,{at:off.at}),"measured")}`
+        :c.level?`<p class="muted small" style="margin:8px 0 0">Measured water level isn't current right now.</p>`:`<p class="muted small" style="margin:8px 0 0">No measured water level station within 15 miles.</p>`}
+    </div>`);
+  }else if(sp.water!=="fresh"){out.push(`<div class="card"><div class="kicker">Tide</div><p class="muted small" style="margin:0">${c.errors.tide?"NOAA tides didn't answer: "+esc(c.errors.tide):"No NOAA tide station within 30 miles."}</p></div>`);}
+  // Water and air
+  const p=Data.pressure(c),rows=[];
+  if(c.waterTemp)rows.push(`<div><div class="big">${fmt.n(c.waterTemp.v)}°F</div><div class="muted small">Water</div>${srcTag(c.waterTemp,"measured")}</div>`);
+  else if(c.marine&&c.marine.sst!=null)rows.push(`<div><div class="big">${fmt.n(c.marine.sst)}°F</div><div class="muted small">Water (model)</div>${srcTag(c.marine,"forecast")}</div>`);
+  else if(c.river&&c.river.wtemp)rows.push(`<div><div class="big">${fmt.n(c.river.wtemp.v*9/5+32)}°F</div><div class="muted small">Water</div>${srcTag({src:c.river.src,at:c.river.wtemp.at,station:{name:c.river.name,miles:c.river.miles}},"river")}</div>`);
+  if(c.forecast)rows.push(`<div><div class="big">${fmt.n(c.forecast.now.temp)}°F</div><div class="muted small">Air · ${WX[c.forecast.now.code]||""}</div>${srcTag(c.forecast,"forecast")}</div>`);
+  if(p)rows.push(`<div><div class="big">${fmt.n(p.v*Data.HPA2IN,2)}<span class="unit">inHg</span></div><div class="muted small">Pressure ${Data.trend(p.change)}${p.change!=null?` (${p.change>0?"+":""}${fmt.n(p.change*Data.HPA2IN,2)} in 3 hr)`:""}</div>${srcTag(p,p.station?"measured":"forecast")}</div>`);
+  if(rows.length)out.push(`<div class="card"><div class="kicker">Water and air</div><div class="grid2">${rows.join("")}</div></div>`);
+  // Waves
+  if(c.marine&&c.marine.wave!=null)out.push(`<div class="card"><div class="kicker">Waves (offshore model)</div>
+    <div class="big">${fmt.n(c.marine.wave,1)} ft <span class="muted small">${c.marine.period!=null?"every "+fmt.n(c.marine.period)+" s ":""}${c.marine.dir!=null?"from the "+Data.compass(c.marine.dir):""}</span></div>
+    ${srcTag(c.marine,"forecast")}<p class="muted small" style="margin:6px 0 0">Model grid point ${fmt.n(c.marine.gridMiles,1)} mi away. Bays and surf can differ; not for navigation.</p></div>`);
+  // Freshwater
+  if(c.lake)out.push(`<div class="card"><div class="kicker">Lake level</div><div class="big">${esc(c.lake.name)}: ${fmt.n(c.lake.pct,1)}% full</div>
+    <div class="muted small">${fmt.n(c.lake.elev,2)} ft, ${c.lake.pool!=null?fmt.n(c.lake.elev-c.lake.pool,2)+" ft vs. normal pool":""}</div>${srcTag(Object.assign({},c.lake,{station:{name:"daily reading",miles:c.lake.miles}}),"lake")}</div>`);
+  if(c.river)out.push(`<div class="card"><div class="kicker">River gauge</div><div><b>${esc(c.river.name)}</b></div>
+    <div class="grid2">${c.river.flow?`<div><div class="big">${fmt.n(c.river.flow.v)}<span class="unit">cfs</span></div><div class="muted small">Flow</div></div>`:""}${c.river.height?`<div><div class="big">${fmt.n(c.river.height.v,2)}<span class="unit">ft</span></div><div class="muted small">Gauge height</div></div>`:""}</div>
+    ${srcTag({src:c.river.src,at:(c.river.flow||c.river.height||{}).at,station:{name:c.river.id.replace("USGS-","USGS "),miles:c.river.miles}},"river")}</div>`);
+  // Sun and moon
+  out.push(solunarCard(sp.lat,sp.lng,sp.name));
+  const errs=Object.keys(c.errors||{}).filter(k=>!["stationWind"].includes(k)||!w);
+  if(errs.length)out.push(`<p class="muted small">Didn't answer this time: ${errs.map(k=>({tide:"NOAA tides",level:"NOAA water level",stationWind:"NOAA wind",stationPressure:"NOAA pressure",waterTemp:"NOAA water temp",forecast:"Open-Meteo forecast",marine:"Open-Meteo marine",alerts:"NWS alerts",river:"USGS"}[k]||k)).join(", ")}. Older readings stay marked with their age.</p>`);
+  out.push(`<p class="muted small">Checked ${Data.age(c.fetchedAt)}. Updates every 30 minutes while open. Planning only, not for navigation.</p>`);
+  return out.join("");
+}
+// Today's predicted tide (line) with measured water level (dots) and a "now" marker.
+function tideChart(c){
+  const d0=new Date();d0.setHours(0,0,0,0);const t0=d0.getTime(),t1=t0+24*3600e3;
+  const pts=c.tide.curve.filter(p=>p.t>=t0&&p.t<=t1&&p.v!=null);if(pts.length<4)return "";
+  const obs=(c.level&&c.level.points||[]).filter(p=>p.t>=t0&&p.t<=t1);
+  const vs=pts.map(p=>p.v).concat(obs.map(p=>p.v)),lo=Math.min(...vs)-0.2,hi=Math.max(...vs)+0.2;
+  const W=340,H=120,X=t=>8+(t-t0)/(t1-t0)*(W-16),Y=v=>H-18-(v-lo)/(hi-lo)*(H-34);
+  const line=pts.map((p,i)=>(i?"L":"M")+X(p.t).toFixed(1)+" "+Y(p.v).toFixed(1)).join("");
+  const nx=X(Date.now()),hl=c.tide.hilo.filter(p=>p.t>=t0&&p.t<=t1);
+  return `<svg class="tidechart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Today's tide curve">
+    <path d="${line}L${X(pts.at(-1).t)} ${H-18}L${X(pts[0].t)} ${H-18}Z" class="fill"/><path d="${line}" class="line"/>
+    ${obs.filter((p,i)=>i%5===0).map(p=>`<circle cx="${X(p.t).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="2" class="obs"/>`).join("")}
+    ${Date.now()<t1?`<line x1="${nx}" x2="${nx}" y1="4" y2="${H-18}" class="now"/>`:""}
+    ${hl.map(p=>`<text x="${X(p.t).toFixed(1)}" y="${p.type==="H"?Y(p.v)-6:Y(p.v)+14}" text-anchor="middle" class="lbl">${fmt.time(p.t).replace(":00","")}</text>`).join("")}
+    ${[6,12,18].map(h=>`<text x="${X(t0+h*3600e3)}" y="${H-4}" text-anchor="middle" class="ax">${h===12?"noon":h<12?h+"a":(h-12)+"p"}</text>`).join("")}
+  </svg><div class="muted small">Line: predicted. ${obs.length?"Dots: measured.":""} Feet above mean lower low water.</div>`;
+}
+
+// ---------- Add / edit sheet ----------
+async function guessWater(lat,lng){try{const R=await Data.refData();const n=Data.nearest(R.stations,lat,lng,s=>s.has.includes("tide"));return n&&n.miles<=8?"salt":"fresh";}catch(e){return "salt";}}
+async function spotSheet(sp,at){
+  const isNew=!sp;const live=S.mode==="live"&&S.crew;
+  const d=sp||{name:"",type:"pier",water:await guessWater(at.lat,at.lng),notes:"",share:live?"crew":"me",lat:at.lat,lng:at.lng};
+  const canEdit=isNew||sp.share==="me"||sp.by===S.me.uid;
+  const sh=document.createElement("div");sh.className="sheet";
+  sh.innerHTML=`<form class="card" id="sForm"><h3>${isNew?"Save this spot":"Edit spot"}</h3>
+    <p class="muted small" style="margin:0 0 10px">${fmt.n(d.lat,5)}, ${fmt.n(d.lng,5)}</p>
+    ${canEdit?`
+    <label class="lbl2" for="sName">Name</label><input id="sName" type="text" maxlength="60" required value="${esc(d.name)}" placeholder="e.g. Bob Hall Pier, north side">
+    <label class="lbl2" for="sType">Type</label><select id="sType">${SPOT_TYPES.map(([k,v])=>`<option value="${k}"${k===d.type?" selected":""}>${v}</option>`).join("")}</select>
+    <div class="lbl2">Water</div><div class="seg" id="sWater">${[["salt","Saltwater"],["fresh","Freshwater"]].map(([k,v])=>`<button type="button" data-v="${k}" aria-pressed="${d.water===k}">${v}</button>`).join("")}</div>
+    <div class="lbl2">Who can see it</div><div class="seg" id="sShare">${[["me","Only me"],["crew","My crew"]].map(([k,v])=>`<button type="button" data-v="${k}" aria-pressed="${d.share===k}"${k==="crew"&&!live?" disabled":""}>${v}</button>`).join("")}</div>
+    <label class="lbl2" for="sNotes">Notes</label><input id="sNotes" type="text" maxlength="500" value="${esc(d.notes)}" placeholder="Best tide, bait, parking…">
+    <div class="row" style="margin-top:14px"><button class="btn" type="submit">${isNew?"Save spot":"Save changes"}</button><button class="btn ghost" type="button" id="sCancel">Cancel</button></div>
+    ${!isNew?`<button class="x" type="button" id="sDel" style="color:var(--bad);margin-top:6px">Delete spot</button>`:""}`
+    :`<p class="muted">${esc(((S.crew&&S.crew.members[sp.by])||{name:"Another member"}).name)} added this spot, so only they can change it.</p>
+      ${S.crew&&S.crew.owner===S.me.uid?`<button class="x" type="button" id="sDel" style="color:var(--bad)">Delete spot (crew owner)</button>`:""}
+      <button class="btn ghost block" type="button" id="sCancel">Close</button>`}
+  </form>`;
+  document.body.appendChild(sh);
+  const close=()=>sh.remove();
+  sh.addEventListener("click",e=>{if(e.target===sh)close();});
+  sh.querySelector("#sCancel").onclick=close;
+  sh.querySelectorAll(".seg").forEach(g=>g.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;g.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));}));
+  const del=sh.querySelector("#sDel");if(del)del.onclick=()=>{if(confirm("Delete "+sp.name+"?")){BE.deleteSpot(sp);close();location.hash="#today";}};
+  const f=sh.querySelector("#sForm");
+  f.onsubmit=e=>{e.preventDefault();if(!canEdit)return close();
+    const val=g=>sh.querySelector(g+" [aria-pressed=true]").dataset.v;
+    const p={name:sh.querySelector("#sName").value.trim(),type:sh.querySelector("#sType").value,water:val("#sWater"),share:val("#sShare"),notes:sh.querySelector("#sNotes").value.trim(),lat:d.lat,lng:d.lng};
+    if(!p.name)return;
+    let id;if(isNew)id=BE.addSpot(p);else{id=BE.updateSpot(sp,p);delete COND[sp.id];try{localStorage.removeItem("tb-cond:"+sp.id)}catch(e){}}
+    close();toast(isNew?"Spot saved":"Spot updated");if(id)location.hash="#spot-"+id;};
+  if(canEdit&&isNew)setTimeout(()=>sh.querySelector("#sName").focus(),50);
+}
+
+// ---------- Map ----------
+let MAP=null,markers={},meMarker=null,mapStyle="sat";
+function loadMapLib(){
+  if(window.maplibregl)return Promise.resolve();
+  return new Promise((res,rej)=>{const l=document.createElement("link");l.rel="stylesheet";l.href="vendor/maplibre-gl.css";document.head.appendChild(l);
+    const s=document.createElement("script");s.src="vendor/maplibre-gl.js";s.onload=res;s.onerror=()=>rej(new Error("map library didn't load"));document.head.appendChild(s);});
+}
+function mapStyleSpec(){return {version:8,
+  sources:{
+    sat:{type:"raster",tiles:["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"],tileSize:256,maxzoom:19,attribution:"Imagery © Esri, Maxar, Earthstar Geographics"},
+    labels:{type:"raster",tiles:["https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}"],tileSize:256,maxzoom:19},
+    osm:{type:"raster",tiles:["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],tileSize:256,maxzoom:19,attribution:"© OpenStreetMap contributors"}},
+  layers:[{id:"sat",type:"raster",source:"sat"},{id:"labels",type:"raster",source:"labels"},{id:"osm",type:"raster",source:"osm",layout:{visibility:"none"}}]};}
+function renderMap(){
+  const el=$("#p-map");
+  if(!el.querySelector("#map")){
+    el.innerHTML=`<div id="map"></div>
+      <div class="mapbtns"><button type="button" id="mLayer" class="mbtn">Street</button><button type="button" id="mLocate" class="mbtn" aria-label="Show my location">◎</button></div>
+      <button type="button" id="mAdd" class="fab" aria-label="Save a spot at the crosshair">+</button><div class="cross" aria-hidden="true"></div>
+      <div class="maphint">Long-press the map, or line up the crosshair and tap +</div>`;
+    loadMapLib().then(initMap).catch(e=>{el.querySelector("#map").innerHTML=`<div class="card" style="margin:16px"><p class="muted" style="margin:0">The map needs a connection the first time it opens. ${esc(e.message)}</p></div>`;});
+  }else if(MAP){MAP.resize();drawMarkers();}
+}
+function initMap(){
+  const r=regionById(S.me.home)||TX_CENTER;
+  let saved=null;try{saved=JSON.parse(localStorage.getItem("tb-mapview"))}catch(e){}
+  MAP=new maplibregl.Map({container:"map",style:mapStyleSpec(),center:saved?[saved.lng,saved.lat]:[r.lng,r.lat],zoom:saved?saved.zoom:r.zoom,maxZoom:19,attributionControl:{compact:true},dragRotate:false,pitchWithRotate:false});
+  MAP.touchZoomRotate.disableRotation();
+  MAP.on("moveend",()=>{const c=MAP.getCenter();try{localStorage.setItem("tb-mapview",JSON.stringify({lat:c.lat,lng:c.lng,zoom:MAP.getZoom()}))}catch(e){}});
+  // long-press on phones, right-click on computers
+  let timer=null,start=null;
+  MAP.on("touchstart",e=>{if(e.originalEvent.touches.length!==1)return;start=e.point;timer=setTimeout(()=>{timer=null;spotSheet(null,{lat:e.lngLat.lat,lng:e.lngLat.lng});},550);});
+  MAP.on("touchmove",e=>{if(timer&&start&&Math.hypot(e.point.x-start.x,e.point.y-start.y)>8){clearTimeout(timer);timer=null;}});
+  MAP.on("touchend",()=>{if(timer){clearTimeout(timer);timer=null;}});
+  MAP.on("contextmenu",e=>spotSheet(null,{lat:e.lngLat.lat,lng:e.lngLat.lng}));
+  $("#mAdd").onclick=()=>{const c=MAP.getCenter();spotSheet(null,{lat:c.lat,lng:c.lng});};
+  $("#mLayer").onclick=()=>{mapStyle=mapStyle==="sat"?"osm":"sat";
+    MAP.setLayoutProperty("osm","visibility",mapStyle==="osm"?"visible":"none");
+    ["sat","labels"].forEach(l=>MAP.setLayoutProperty(l,"visibility",mapStyle==="sat"?"visible":"none"));
+    $("#mLayer").textContent=mapStyle==="sat"?"Street":"Satellite";};
+  $("#mLocate").onclick=()=>{if(!navigator.geolocation)return toast("Location isn't available");
+    navigator.geolocation.getCurrentPosition(p=>{const ll=[p.coords.longitude,p.coords.latitude];
+      if(!meMarker){const d=document.createElement("div");d.className="medot";meMarker=new maplibregl.Marker({element:d}).setLngLat(ll).addTo(MAP);}else meMarker.setLngLat(ll);
+      MAP.flyTo({center:ll,zoom:Math.max(MAP.getZoom(),14)});},()=>toast("Location permission is off"),{enableHighAccuracy:true,timeout:10000});};
+  drawMarkers();
+}
+function drawMarkers(){
+  if(!MAP)return;
+  const spots=S.spots||[],seen={};
+  spots.forEach(sp=>{seen[sp.id]=1;
+    const color=sp.share==="crew"?((S.crew&&S.crew.members[sp.by]||{}).color||"#888"):S.me.color;
+    let m=markers[sp.id];
+    if(!m){const d=document.createElement("button");d.type="button";d.className="pin";
+      d.addEventListener("click",e=>{e.stopPropagation();location.hash="#spot-"+sp.id;});
+      m=markers[sp.id]=new maplibregl.Marker({element:d,anchor:"bottom"}).setLngLat([sp.lng,sp.lat]).addTo(MAP);}
+    const el=m.getElement();el.style.setProperty("--c",color);el.dataset.share=sp.share;el.setAttribute("aria-label",sp.name);
+    el.innerHTML=`<span>${esc(sp.name)}</span>`;m.setLngLat([sp.lng,sp.lat]);});
+  Object.keys(markers).forEach(id=>{if(!seen[id]){markers[id].remove();delete markers[id];}});
+}
