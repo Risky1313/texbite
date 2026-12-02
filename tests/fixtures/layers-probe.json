@@ -1,0 +1,117 @@
+{
+ "at": "2026-12-02T05:42:28.534Z",
+ "r": {
+  "esriOcean": {
+   "u": "https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/12/1695/963",
+   "status": 200,
+   "type": "image/jpeg",
+   "acao": "*",
+   "bytes": 8968
+  },
+  "esriOceanRef": {
+   "u": "https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Reference/MapServer/tile/12/1695/963",
+   "status": 200,
+   "type": "image/png",
+   "acao": "*",
+   "bytes": 1434
+  },
+  "noaaRncTiles": {
+   "u": "https://tileservice.charts.noaa.gov/tiles/50000_1/12/963/1695.png",
+   "err": "TypeError: fetch failed"
+  },
+  "noaaEncExport": {
+   "u": "https://gis.charttools.noaa.gov/arcgis/rest/services/MCS/NOAAChartDisplay/MapServer/exts/MaritimeChartService/MapServer/export?bbox=-10565000,3415000,-10555000,3425000&bboxSR=3857&imageSR=3857&size=256,256&format=png&transparent=true&f=image",
+   "status": 200,
+   "type": "image/png",
+   "acao": "https://risky1313.github.io",
+   "bytes": 21098
+  },
+  "noaaEncWms": {
+   "u": "https://gis.charttools.noaa.gov/arcgis/rest/services/MCS/NOAAChartDisplay/MapServer/exts/MaritimeChartService/WMSServer?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&FORMAT=image/png&TRANSPARENT=true&LAYERS=0,1,2,3,4,5,6,7&CRS=EPSG:3857&STYLES=&WIDTH=256&HEIGHT=256&BBOX=-10565000,3415000,-10555000,3425000",
+   "status": 200,
+   "type": "image/png",
+   "acao": "https://risky1313.github.io",
+   "bytes": 21098
+  },
+  "nceiHillshade": {
+   "u": "https://gis.ngdc.noaa.gov/arcgis/rest/services/DEM_mosaics/DEM_global_mosaic_hillshade/ImageServer/exportImage?bbox=-10565000,3415000,-10555000,3425000&bboxSR=3857&imageSR=3857&size=256,256&format=png&f=image",
+   "status": 200,
+   "type": "image/png",
+   "acao": "*",
+   "bytes": 66453
+  },
+  "nceiDem": {
+   "u": "https://gis.ngdc.noaa.gov/arcgis/rest/services/DEM_mosaics/DEM_all/ImageServer/exportImage?bbox=-10565000,3415000,-10555000,3425000&bboxSR=3857&imageSR=3857&size=256,256&format=png&f=image",
+   "status": 200,
+   "type": "image/png",
+   "acao": "*",
+   "bytes": 778
+  },
+  "usgsTopo": {
+   "u": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/12/1695/963",
+   "status": 200,
+   "type": "image/jpeg",
+   "acao": "*",
+   "bytes": 31547
+  },
+  "usgsHydro": {
+   "u": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSHydroCached/MapServer/tile/12/1695/963",
+   "status": 200,
+   "type": "image/png",
+   "acao": "*",
+   "bytes": 5319
+  },
+  "iemRadar": {
+   "u": "https://mesonet.agron.iastate.edu/cache/tile.py/1.0.0/nexrad-n0q-900913/12/963/1695.png",
+   "status": 200,
+   "type": "image/png",
+   "acao": "*",
+   "bytes": 334
+  },
+  "rainviewerIdx": {
+   "u": "https://api.rainviewer.com/public/weather-maps.json",
+   "status": 200,
+   "type": "application/json",
+   "acao": "*",
+   "bytes": 818,
+   "head": "{\"version\":\"2.0\",\"generated\":1796190021,\"host\":\"https://tilecache.rainviewer.com\",\"radar\":{\"past\":[{\"time\":1796182800,\"path\":\"/v2/radar/e8ccd00326e7\"},{\"time\":1796183400,\"path\":\"/v2/radar/c2dcb32490e5\"},{\"time\":1796184000,\"path\":\"/v2/radar/98a9defd6e85\"},{\"time\":1796184600,\"path\":\"/v2/radar/db777174ee3d\"},{\"time\":1796185200,\"path\":\"/v2/radar/aa6e16e808ca\"},{\"time\":1796185800,\"path\":\"/v2/radar/e04cdfce2f33\"},{\"time\":1796186400,\"path\":\"/v2/radar/6d4d92b04b0a\"},{\"time\":1796187000,\"path\":\"/v2/radar/8ce3660b3525\"},{\"time\":1796187600,\"path\":\"/v2/radar/9d43641d697c\"},{\"time\":1796188200,\"path\":\"/v2/ra"
+  },
+  "esriHillshade": {
+   "u": "https://server.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer/tile/12/1695/963",
+   "status": 200,
+   "type": "image/jpeg",
+   "acao": "*",
+   "bytes": 4808
+  },
+  "openfreemapFonts": {
+   "u": "https://tiles.openfreemap.org/fonts/Noto%20Sans%20Regular/0-255.pbf",
+   "status": 200,
+   "type": "application/x-protobuf",
+   "acao": "*",
+   "bytes": 76580
+  },
+  "openseamap": {
+   "u": "https://tiles.openseamap.org/seamark/12/963/1695.png",
+   "status": 200,
+   "type": "image/png",
+   "acao": "*",
+   "bytes": 334
+  },
+  "twdbArcgis": {
+   "u": "https://services.twdb.texas.gov/arcgis/rest/services?f=json",
+   "status": 200,
+   "type": "application/json;charset=UTF-8",
+   "acao": "https://risky1313.github.io",
+   "bytes": 162,
+   "head": "{\"currentVersion\":10.91,\"folders\":[\"Base\",\"GAMs\",\"Operational\",\"Public\",\"PWS\",\"Surface\",\"Utilities\"],\"services\":[{\"name\":\"SampleWorldCities\",\"type\":\"MapServer\"}]}"
+  },
+  "tpwdArcgis": {
+   "u": "https://tpwd.texas.gov/arcgis/rest/services?f=json",
+   "status": 200,
+   "type": "application/json; charset=UTF-8",
+   "acao": "https://risky1313.github.io",
+   "bytes": 261,
+   "head": "{\"currentVersion\":11.5,\"folders\":[\"Coastal\",\"Cultural\",\"FAMS\",\"Geoprocessing\",\"GIS\",\"HOPP\",\"Hosted\",\"Information_Technology\",\"Infrastructure\",\"Inland\",\"Land\",\"LawEnforcement\",\"Parks\",\"test\",\"UserStats\",\"Utilities\",\"Vegetation_Mapping\",\"Wildlife\"],\"services\":[]}"
+  }
+ }
+}
