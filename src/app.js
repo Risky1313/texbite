@@ -1,5 +1,5 @@
 // ---------- Version (bump with every change so home-screen phones reload) ----------
-const APP_V="0.5.2";
+const APP_V="0.5.3";
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));

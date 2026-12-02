@@ -57,7 +57,14 @@ async function regs(){
   // Red snapper has its own page (state-water season and limits)
   const ru=OA+"saltwater-fishing/red-snapper",rh=await get(ru);
   if(rh){fs.mkdirSync("tests/fixtures/tpwd",{recursive:true});fs.writeFileSync("tests/fixtures/tpwd/red-snapper.html",rh);
-    const rp=parseLimits(rh,ru,"salt");rp.list.forEach(x=>{if(!/snapper/i.test(x.name))x.name="Red snapper: "+x.name;});species.push(...rp.list);console.log("red snapper",JSON.stringify(rp.list).slice(0,400));}
+    // "Red Snapper Season in State Waters  Open: Year-round  Bag limit: 4 fish per person daily  Size limit: 15-in minimum"
+    const sec=(h2=>{const parts=rh.split(/<h2[^>]*>/).slice(1);const p=parts.find(x=>new RegExp(h2,"i").test(x.split("</h2>")[0]));return p?strip(p.split("</h2>").slice(1).join(" ")):"";});
+    const intro=((strip((rh.match(/<main[\s\S]*?<h2/)||[""])[0].replace(/<h2$/,"")).match(/The \d{4} [^.]*?Season[^.]*?(?:Close|Open)\w*(?: (?:[A-Z][a-z]{2}\.?|[A-Z][a-z]+) \d{1,2})?/))||[""])[0].trim().replace(/(.)$/,"$1.");
+    const st=sec("State Waters"),fe=sec("Season in Federal Waters");
+    const pick=(t,k)=>((t.match(new RegExp(k+":\\s*(.+?)(?=\\s+(?:Open|Opens|Closes|Bag limit|Size limit|Applies to):|$)","i"))||[])[1]||"").trim();
+    if(pick(st,"Bag limit")){const e={name:"Red snapper",group:"Snapper",water:"salt",bag:pick(st,"Bag limit"),min:pick(st,"Size limit"),max:"",other:{Season:pick(st,"Open")},
+        notes:["State waters (out to 9 nautical miles). "+(pick(st,"Applies to")||"")].concat(intro?[intro]:[]).concat(pick(fe,"Bag limit")?[`Federal waters: ${pick(fe,"Bag limit")}, ${pick(fe,"Size limit")}. Opens ${pick(fe,"Opens")}. Closes: ${pick(fe,"Closes")}`]:[]),img:"",url:ru};
+      species.push(e);console.log("red snapper",JSON.stringify(e));}}
   const fu=OA+"freshwater-fishing/bag-length-limits";const fh=await get(fu);if(!fh)return null;
   const fp=parseLimits(fh,fu,"fresh");species.push(...fp.list);
   const noFresh=(txt(fh).match(/For freshwater fishes not listed, there are no statewide daily bag or length limits\./)||txt(fh).match(/For fishes not listed above, there are no statewide bag or length limits\./)||[""])[0];

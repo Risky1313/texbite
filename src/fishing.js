@@ -26,7 +26,7 @@ function regFor(R,name){
     url:fresh?R.freshIndex:R.saltIndex};
 }
 const NO_LIMIT_OK=/^Red snapper|^Shark/;
-const inches=s=>{const m=String(s||"").match(/(\d+(?:\.\d+)?)\s*inch/);return m?+m[1]:null;};
+const inches=s=>{const m=String(s||"").match(/(\d+(?:\.\d+)?)\s*(?:inch|-?\s*in\b)/);return m?+m[1]:null;};
 function bagShort(b){b=String(b||"").trim();if(!b)return "";if(/^0\b/.test(b))return "Catch and release only";if(/^no limit/i.test(b))return "No daily limit";
   const n=b.match(/^(\d+)/);return n?`Keep ${n[1]} a day${/combination/i.test(b)?" (combined)":""}`:b;}
 function closedNow(r){const M="JanFebMarAprMayJunJulAugSepOctNovDec";const t=(r.notes||[]).join(" ").match(/(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z.]*\s*(\d+)\s*[-–]\s*(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z.]*\s*(\d+)[^.]*closed/i);

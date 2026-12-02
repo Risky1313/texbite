@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Saira+Semi+Condensed:wght@600;700&display=swap">
-<script>window.APP_BUILD="0.5.2";</script>
+<script>window.APP_BUILD="0.5.3";</script>
 <script src="firebase-config.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -881,7 +881,7 @@ const Data=(function(){
 if(typeof module!=="undefined")module.exports=Data;
 
 // ---------- Version (bump with every change so home-screen phones reload) ----------
-const APP_V="0.5.2";
+const APP_V="0.5.3";
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -1918,7 +1918,7 @@ function regFor(R,name){
     url:fresh?R.freshIndex:R.saltIndex};
 }
 const NO_LIMIT_OK=/^Red snapper|^Shark/;
-const inches=s=>{const m=String(s||"").match(/(\d+(?:\.\d+)?)\s*inch/);return m?+m[1]:null;};
+const inches=s=>{const m=String(s||"").match(/(\d+(?:\.\d+)?)\s*(?:inch|-?\s*in\b)/);return m?+m[1]:null;};
 function bagShort(b){b=String(b||"").trim();if(!b)return "";if(/^0\b/.test(b))return "Catch and release only";if(/^no limit/i.test(b))return "No daily limit";
   const n=b.match(/^(\d+)/);return n?`Keep ${n[1]} a day${/combination/i.test(b)?" (combined)":""}`:b;}
 function closedNow(r){const M="JanFebMarAprMayJunJulAugSepOctNovDec";const t=(r.notes||[]).join(" ").match(/(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z.]*\s*(\d+)\s*[-–]\s*(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z.]*\s*(\d+)[^.]*closed/i);
