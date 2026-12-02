@@ -91,3 +91,41 @@ test("crew spots: only the adder edits; the adder or owner deletes",async()=>{
   await assertSucceeds(setDoc(doc(db("mem"),`crews/${CREW}/spots/p1`),spot("mem",{name:"Renamed"})));
   await assertSucceeds(deleteDoc(doc(db("own"),`crews/${CREW}/spots/p1`)));
 });
+
+// ---------- catches ----------
+const fish=(by,extra)=>Object.assign({species:"Red drum (redfish)",len:24.5,wt:null,n:1,kept:false,at:1,lat:27.58,lng:-97.22,place:"Bob Hall Pier",spot:"",bait:"Live shrimp",notes:"",thumb:"data:image/jpeg;base64,AAAA",photo:true,cond:{stage:"rising",wind:8},by,created:1},extra||{});
+const pic=(by,size)=>({d:"x".repeat(size||100),by});
+test("private catches and photos are yours only",async()=>{
+  await assertSucceeds(setDoc(doc(db("a"),"users/a/catches/k1"),fish("a")));
+  await assertSucceeds(setDoc(doc(db("a"),"users/a/catches/k1/photo/full"),pic("a")));
+  await assertFails(getDoc(doc(db("b"),"users/a/catches/k1")));
+  await assertFails(getDoc(doc(db("b"),"users/a/catches/k1/photo/full")));
+  await assertFails(setDoc(doc(db("b"),"users/a/catches/k2"),fish("b")));
+});
+test("catch fields are checked",async()=>{
+  const c=(x)=>setDoc(doc(db("a"),"users/a/catches/k"+Math.random()),fish("a",x));
+  await assertSucceeds(c({len:null,wt:3.2,n:4,kept:true}));
+  await assertFails(c({len:-1}));
+  await assertFails(c({len:500}));
+  await assertFails(c({n:0}));
+  await assertFails(c({n:1.5}));
+  await assertFails(c({species:""}));
+  await assertFails(c({thumb:"x".repeat(60001)}));
+  await assertFails(c({extra:1}));
+  await assertFails(c({kept:"yes"}));
+  await assertFails(setDoc(doc(db("a"),"users/a/catches/k9/photo/full"),pic("a",750001)));
+});
+test("crew catches: members see them; only the person who logged one edits it; owner can delete",async()=>{
+  await assertSucceeds(setDoc(doc(db("mem"),`crews/${CREW}/catches/c1`),fish("mem")));
+  await assertSucceeds(setDoc(doc(db("mem"),`crews/${CREW}/catches/c1/photo/full`),pic("mem")));
+  await assertSucceeds(getDoc(doc(db("own"),`crews/${CREW}/catches/c1`)));
+  await assertSucceeds(getDoc(doc(db("own"),`crews/${CREW}/catches/c1/photo/full`)));
+  await assertFails(getDoc(doc(db("out"),`crews/${CREW}/catches/c1`)));
+  await assertFails(getDoc(doc(db("out"),`crews/${CREW}/catches/c1/photo/full`)));
+  await assertFails(setDoc(doc(db("mem"),`crews/${CREW}/catches/c2`),fish("own")));
+  await assertFails(setDoc(doc(db("own"),`crews/${CREW}/catches/c1`),fish("own",{len:40})));
+  await assertFails(setDoc(doc(db("own"),`crews/${CREW}/catches/c1/photo/full`),pic("own")));
+  await assertSucceeds(setDoc(doc(db("mem"),`crews/${CREW}/catches/c1`),fish("mem",{len:25})));
+  await assertSucceeds(deleteDoc(doc(db("own"),`crews/${CREW}/catches/c1/photo/full`)));
+  await assertSucceeds(deleteDoc(doc(db("own"),`crews/${CREW}/catches/c1`)));
+});

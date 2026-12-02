@@ -157,7 +157,38 @@ const Data=(function(){
     const a=cv[j-1],b=cv[j],pred=a.v+(b.v-a.v)*(p.t-a.t)/(b.t-a.t);
     return {diff:p.v-pred,at:p.t,station:c.level.station};
   }
-  return {conditions,load,cached,refData,miles,nearest,age,stale,compass,pressure,trend,windNow,nextTides,tideOffset,LIMITS,HPA2IN,FAR,
+  // Conditions at a moment (a catch), from a loaded conditions object. Only fills what the data
+  // actually covers for that time: measured readings within 1 hour, forecast hours within 90 minutes,
+  // tide predictions inside their 48-hour window. Moon and solunar work for any date (computed here).
+  function snapshot(c,t,lat,lng){
+    const o={},near=(list,k,win)=>{let b=null;for(const x of list||[]){const d=Math.abs(x.t-t);if(d<=win&&(!b||d<b.d))b={x,d};}return b&&b.x;};
+    if(c&&c.tide&&c.tide.curve&&c.tide.curve.length){const cv=c.tide.curve,j=cv.findIndex(x=>x.t>=t);
+      if(j>=1){const a=cv[j-1],b=cv[j],v=a.v+(b.v-a.v)*(t-a.t)/(b.t-a.t);o.tide=Math.round(v*100)/100;
+        const hl=(c.tide.hilo||[]).find(x=>Math.abs(x.t-t)<=40*MIN);
+        o.stage=hl?(hl.type==="H"?"high":"low"):b.v>a.v?"rising":"falling";o.tideSt=c.tide.station.name.slice(0,40);}}
+    const sw=c&&c.stationWind,fh=c&&c.forecast&&near(c.forecast.hourly,"t",90*MIN);
+    if(sw&&Math.abs(sw.at-t)<=HOUR){o.wind=Math.round(sw.speed);o.gust=sw.gust!=null?Math.round(sw.gust):null;o.wdir=sw.dir;o.windM=true;}
+    else if(fh&&fh.wind!=null){o.wind=Math.round(fh.wind);o.gust=fh.gust!=null?Math.round(fh.gust):null;o.wdir=fh.dir;o.windM=false;}
+    if(fh&&fh.temp!=null)o.air=Math.round(fh.temp);
+    if(fh&&fh.code!=null)o.sky=fh.code;
+    if(c&&c.forecast&&fh&&fh.pressure!=null){const h=c.forecast.hourly,i=h.indexOf(fh);o.press=Math.round(fh.pressure*HPA2IN*100)/100;
+      if(i>=3)o.ptrend=trend(fh.pressure-h[i-3].pressure);}
+    if(c&&c.waterTemp&&Math.abs(c.waterTemp.at-t)<=2*HOUR){o.water=Math.round(c.waterTemp.v*10)/10;o.waterM=true;}
+    else if(c&&c.marine&&c.marine.sst!=null&&Math.abs(c.marine.at-t)<=3*HOUR){o.water=Math.round(c.marine.sst*10)/10;o.waterM=false;}
+    if(c&&c.lake&&Math.abs(c.lake.at-t)<=3*24*HOUR){o.lake=c.lake.name.slice(0,40);o.lakePct=c.lake.pct;}
+    if(c&&c.river&&c.river.flow&&Math.abs((c.river.flow.at||c.river.at||0)-t)<=3*HOUR)o.flow=c.river.flow.v;
+    return Object.assign(o,moment(t,lat,lng));
+  }
+  // Moon, solunar and time of day for any moment: no network needed.
+  function moment(t,lat,lng){
+    const o={};if(typeof Solunar==="undefined")return o;
+    const d=Solunar.forDay(new Date(t),lat,lng);o.moon=d.phaseName;o.ill=Math.round(d.illumination*100);
+    const p=d.periods.find(x=>x.start<=t&&x.end>=t);o.sol=p?p.kind:"";
+    const sr=+d.sunrise,ss=+d.sunset;
+    o.part=!sr||!ss?"":Math.abs(t-sr)<=HOUR?"dawn":Math.abs(t-ss)<=HOUR?"dusk":t<sr||t>ss?"night":t<sr+(ss-sr)/3?"morning":t<sr+2*(ss-sr)/3?"midday":"afternoon";
+    return o;
+  }
+  return {conditions,snapshot,moment,load,cached,refData,miles,nearest,age,stale,compass,pressure,trend,windNow,nextTides,tideOffset,LIMITS,HPA2IN,FAR,
     _test:{ymd,localTime}};
 })();
 if(typeof module!=="undefined")module.exports=Data;

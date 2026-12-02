@@ -1,5 +1,5 @@
 // ---------- Version (bump with every change so home-screen phones reload) ----------
-const APP_V="0.3.1";
+const APP_V="0.4.0";
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -11,25 +11,35 @@ function toast(msg){const t=document.createElement("div");t.className="toast";t.
 function localBackend(){
   const K="tb-local";let saved={};try{saved=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
   let st={mode:"local",email:"",me:Object.assign({uid:"me",name:"You",color:COLORS[0],home:null,boat:false},saved.me||{}),
-    crewIds:[],crewNames:{},crew:null,spots:(saved.spots||[]).map(x=>Object.assign(x,{share:"me"})),status:"local",error:""};
-  const subs=[],emit=()=>{try{localStorage.setItem(K,JSON.stringify({me:st.me,spots:st.spots}))}catch(e){}subs.forEach(f=>f(st));};
+    crewIds:[],crewNames:{},crew:null,spots:(saved.spots||[]).map(x=>Object.assign(x,{share:"me"})),
+    catches:(saved.catches||[]).map(x=>Object.assign(x,{share:"me"})),status:"local",error:""};
+  const subs=[],emit=()=>{try{localStorage.setItem(K,JSON.stringify({me:st.me,spots:st.spots,catches:st.catches}))}catch(e){toast("This phone is out of storage space");}subs.forEach(f=>f(st));};
+  const cleanK=p=>Object.assign({id:p.id},window.TEXBITE_CLEAN_CATCH?TEXBITE_CLEAN_CATCH(p,"me"):p,{share:"me"});
+  const PH=id=>"tb-photo:"+id,putPhoto=(id,ph)=>{try{if(ph)localStorage.setItem(PH(id),ph);else localStorage.removeItem(PH(id));return true}catch(e){toast("Photo too big to keep on this phone without signing in");return false}};
+  const sortK=a=>a.sort((x,y)=>y.at-x.at);
   const clean=p=>Object.assign({id:p.id},window.TEXBITE_CLEAN_SPOT?TEXBITE_CLEAN_SPOT(p,"me"):p,{share:"me"});
   return{subscribe(f){subs.push(f);f(st);},
     updateProfile(p){st=Object.assign({},st,{me:Object.assign({},st.me,p)});emit();},
     addSpot(p){const id="L"+Date.now().toString(36);st=Object.assign({},st,{spots:st.spots.concat(clean(Object.assign({},p,{id})))});emit();return id;},
     updateSpot(sp,p){st=Object.assign({},st,{spots:st.spots.map(x=>x.id===sp.id?clean(Object.assign({},x,p,{id:x.id})):x)});emit();return sp.id;},
     deleteSpot(sp){st=Object.assign({},st,{spots:st.spots.filter(x=>x.id!==sp.id)});emit();},
+    addCatch(p,photo){const id="K"+Date.now().toString(36);const ok=photo?putPhoto(id,photo):false;
+      st=Object.assign({},st,{catches:sortK(st.catches.concat(cleanK(Object.assign({},p,{id,photo:ok}))))});emit();return id;},
+    updateCatch(k,p,photo){let has=!!k.photo;if(photo)has=putPhoto(k.id,photo);else if(photo===null){putPhoto(k.id,null);has=false;}
+      st=Object.assign({},st,{catches:sortK(st.catches.map(x=>x.id===k.id?cleanK(Object.assign({},x,p,{id:x.id,photo:has,created:x.created})):x))});emit();return Promise.resolve(k.id);},
+    deleteCatch(k){putPhoto(k.id,null);st=Object.assign({},st,{catches:st.catches.filter(x=>x.id!==k.id)});emit();},
+    getPhoto:k=>{try{return Promise.resolve(localStorage.getItem(PH(k.id)))}catch(e){return Promise.resolve(null)}},
     inviteLink:()=>"",signOut(){}};
 }
 
 // ---------- State and routing ----------
 let BE=null, S=null;
-const PAGES=["today","map","catches","crew","me","spot"];
-const page=()=>{const h=(location.hash||"#today").slice(1);if(/^(spot|place|at)-/.test(h))return "spot";return PAGES.includes(h)?h:"today";};
+const PAGES=["today","map","catches","crew","me","spot","catch"];
+const page=()=>{const h=(location.hash||"#today").slice(1);if(/^(spot|place|at)-/.test(h))return "spot";if(h.startsWith("catch-"))return "catch";return PAGES.includes(h)?h:"today";};
 function route(){if((location.hash||"").startsWith("#join-"))return;const p=page();
   PAGES.forEach(x=>{$("#p-"+x).hidden=x!==p;});
   document.body.dataset.page=p;
-  document.querySelectorAll(".tabs a").forEach(a=>a.setAttribute("aria-current",a.dataset.p===(p==="spot"?(/^#spot-/.test(location.hash)?"today":"map"):p)?"page":"false"));
+  document.querySelectorAll(".tabs a").forEach(a=>a.setAttribute("aria-current",a.dataset.p===(p==="spot"?(/^#spot-/.test(location.hash)?"today":"map"):p==="catch"?"catches":p)?"page":"false"));
   render();if(p!=="map")scrollTo(0,0);}
 addEventListener("hashchange",route);
 
@@ -40,12 +50,7 @@ function render(){
   $("#crewName").textContent=live?(S.crew?S.crew.name:"Loading crew…"):"This device only";
   $("#syncDot").className="dot "+(live?S.status:"");
   $("#banner").innerHTML=S.error?`<div class="banner bad">${esc(S.error)}</div>`:(S.status==="offline"?`<div class="banner">No signal. Showing what's saved on this phone; changes sync when you're back online.</div>`:"");
-  ({today:renderToday,map:renderMap,catches:renderCatches,crew:renderCrew,me:renderMe,spot:renderSpot}[page()]||renderToday)();
-}
-
-function renderCatches(){
-  $("#p-catches").innerHTML=`<div class="card"><span class="tag">Phase 2</span><h3 style="margin-top:8px">Catch log</h3>
-    <p class="muted" style="margin:0">Species, length, bait and spot, with the tide, wind and moon at that moment filled in for you, shared with your crew.</p></div>`;
+  ({today:renderToday,map:renderMap,catches:renderCatches,crew:renderCrew,me:renderMe,spot:renderSpot,catch:renderCatch}[page()]||renderToday)();
 }
 
 // ---------- Crew ----------

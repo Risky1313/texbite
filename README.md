@@ -9,7 +9,9 @@ Built the same way as Shift Schedule and Luxe Café (GitHub Pages + Firebase), p
 
 - Phase 0 (setup): sign-in, crews with invite links, home waters, boat setting, offline shell.
 - Phase 1 (map and forecast): satellite/street map, long-press or crosshair to save spots (only me or crew), and a live card per spot: measured and forecast wind, tide curve with highs and lows, measured vs. predicted water level, water and air temperature, pressure trend, waves, NWS alerts, Texas lake levels, USGS river gauges, and sun, moon and solunar periods. Every number shows its source, station distance and age, and turns amber when stale.
-- Next: Phase 2 (catch log, bite score).
+- Map (v0.3): about 680 public piers, jetties, ramps, parks and fishing spots from OpenStreetMap (weekly refresh), search, layers (water depth from NOAA charts, topo, ocean floor, rain radar, gauges, TPWD river access). No area picking: everything follows the map location.
+- Catch log (v0.4): species, length, weight, count, kept/released, bait, place, time, photo (full photo in its own doc, small thumbnail in the catch), notes, only me or crew. Tide, wind, water and air temperature, pressure, moon and solunar period are saved with each catch. Bests and patterns, CSV download, catches on the map and on spot pages. **After pulling this, paste firestore.rules into the console and Publish** (catch rules are new).
+- Next: bite score, TPWD size and bag limits, alerts on the map, offline maps.
 
 ## How it's put together
 

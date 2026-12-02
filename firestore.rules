@@ -21,6 +21,25 @@ service cloud.firestore {
         && d.notes is string && d.notes.size() <= 500
         && d.by == uid && d.at is number;
     }
+    function optNum(d, k, max) { return !(k in d) || d[k] == null || (d[k] is number && d[k] > 0 && d[k] <= max); }
+    function okCatch(d, uid) {
+      return d.keys().hasOnly(['species', 'len', 'wt', 'n', 'kept', 'at', 'lat', 'lng', 'place', 'spot', 'bait', 'notes', 'thumb', 'photo', 'cond', 'by', 'created'])
+        && d.species is string && d.species.size() > 0 && d.species.size() <= 40
+        && optNum(d, 'len', 200) && optNum(d, 'wt', 500)
+        && d.n is int && d.n >= 1 && d.n <= 999
+        && d.kept is bool && d.photo is bool
+        && d.at is number && d.created is number
+        && d.lat is number && d.lat >= -90 && d.lat <= 90
+        && d.lng is number && d.lng >= -180 && d.lng <= 180
+        && d.place is string && d.place.size() <= 80
+        && d.spot is string && d.spot.size() <= 80
+        && d.bait is string && d.bait.size() <= 60
+        && d.notes is string && d.notes.size() <= 500
+        && d.thumb is string && d.thumb.size() <= 60000
+        && d.cond is map && d.cond.size() <= 24
+        && d.by == uid;
+    }
+    function okPhoto(d, uid) { return d.keys().hasOnly(['d', 'by']) && d.d is string && d.d.size() <= 750000 && d.by == uid; }
     function isMember(cid) {
       return signedIn() && me() in get(/databases/$(database)/documents/crews/$(cid)).data.members;
     }
@@ -39,6 +58,16 @@ service cloud.firestore {
     match /users/{uid}/spots/{sid} {
       allow read, delete: if signedIn() && me() == uid;
       allow create, update: if signedIn() && me() == uid && okSpot(request.resource.data, me());
+    }
+
+    // Your private catches and their full-size photos: only you.
+    match /users/{uid}/catches/{kid} {
+      allow read, delete: if signedIn() && me() == uid;
+      allow create, update: if signedIn() && me() == uid && okCatch(request.resource.data, me());
+      match /photo/{pid} {
+        allow read, delete: if signedIn() && me() == uid;
+        allow create, update: if signedIn() && me() == uid && okPhoto(request.resource.data, me());
+      }
     }
 
     // A crew. Only members can read it. The invite code lives in the crew itself, so a person
@@ -88,6 +117,22 @@ service cloud.firestore {
         allow update: if isMember(cid) && resource.data.by == me() && okSpot(request.resource.data, me());
         allow delete: if isMember(cid) && (resource.data.by == me()
           || get(/databases/$(database)/documents/crews/$(cid)).data.owner == me());
+      }
+
+      // Crew catches: same as crew spots. The photo doc follows whoever logged the catch.
+      match /catches/{kid} {
+        allow read: if isMember(cid);
+        allow create: if isMember(cid) && okCatch(request.resource.data, me());
+        allow update: if isMember(cid) && resource.data.by == me() && okCatch(request.resource.data, me());
+        allow delete: if isMember(cid) && (resource.data.by == me()
+          || get(/databases/$(database)/documents/crews/$(cid)).data.owner == me());
+        match /photo/{pid} {
+          allow read: if isMember(cid);
+          allow create: if isMember(cid) && okPhoto(request.resource.data, me());
+          allow update: if isMember(cid) && resource.data.by == me() && okPhoto(request.resource.data, me());
+          allow delete: if isMember(cid) && (resource.data.by == me()
+            || get(/databases/$(database)/documents/crews/$(cid)).data.owner == me());
+        }
       }
     }
   }

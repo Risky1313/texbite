@@ -35,6 +35,15 @@
   function cleanSpot(p,by){return {name:String(p.name||"Spot").slice(0,60),lat:+(+p.lat).toFixed(6),lng:+(+p.lng).toFixed(6),
     type:String(p.type||"other").slice(0,20),water:p.water==="fresh"?"fresh":"salt",notes:String(p.notes||"").slice(0,500),by,at:p.at||Date.now()};}
   window.TEXBITE_CLEAN_SPOT=cleanSpot;
+  // Catch fields the rules allow. The full-size photo lives in its own doc (catches/<id>/photo/full)
+  // so lists only download the small thumbnail; that doc is what moves to Firebase Storage later.
+  const numOrNull=(v,max)=>{v=v===""||v==null?null:+v;return v!=null&&isFinite(v)&&v>0&&v<=max?Math.round(v*100)/100:null;};
+  function cleanCatch(p,by){const cond={};if(p.cond&&typeof p.cond==="object")Object.keys(p.cond).slice(0,24).forEach(k=>{const v=p.cond[k];if(v!=null&&(typeof v!=="string"||v.length<=40))cond[k]=v;});
+    return {species:String(p.species||"Fish").slice(0,40),len:numOrNull(p.len,200),wt:numOrNull(p.wt,500),n:Math.min(999,Math.max(1,parseInt(p.n,10)||1)),kept:!!p.kept,
+      at:+p.at||Date.now(),lat:+(+p.lat).toFixed(6),lng:+(+p.lng).toFixed(6),place:String(p.place||"").slice(0,80),spot:String(p.spot||"").slice(0,80),
+      bait:String(p.bait||"").slice(0,60),notes:String(p.notes||"").slice(0,500),thumb:typeof p.thumb==="string"&&p.thumb.length<=60000?p.thumb:"",
+      photo:!!p.photo,cond,by,created:p.created||Date.now()};}
+  window.TEXBITE_CLEAN_CATCH=cleanCatch;
 
   document.addEventListener("DOMContentLoaded",start);
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -132,19 +141,23 @@
       const uid=u.uid,uref=fs.doc("users/"+uid),subs=[];
       let st={mode:"live",email:u.email||"",
         me:{uid,name:prof.name,color:prof.color||COLORS[0],home:prof.home||null,boat:!!prof.boat},
-        crewIds:crews0,crewNames:{},crew:null,spots:[],status:"connecting",error:""};
+        crewIds:crews0,crewNames:{},crew:null,spots:[],catches:[],status:"connecting",error:""};
       const emit=()=>subs.forEach(f=>f(st));
       const set=p=>{st=Object.assign({},st,p);emit();};
       const err=e=>set({status:"error",error:e&&e.code==="permission-denied"?"Sync is blocked. Paste firestore.rules into Firestore › Rules and tap Publish.":"Sync stopped. Check your connection; it reconnects by itself."});
-      let crewUnsub=null, nameUnsubs=[], crewSpotsUnsub=null, mine=[], shared=[];
+      let crewUnsub=null, nameUnsubs=[], crewSpotsUnsub=null, crewCatchUnsub=null, mine=[], shared=[], myCatches=[], crewCatches=[];
+      const mergeCatches=()=>set({catches:myCatches.concat(crewCatches).sort((a,b)=>b.at-a.at)});
       const mergeSpots=()=>set({spots:mine.concat(shared)});
       const asSpots=(q,share)=>{const a=[];q.forEach(d=>a.push(Object.assign({id:d.id,share},d.data())));return a;};
       unsubs.push(fs.collection("users/"+uid+"/spots").onSnapshot(q=>{mine=asSpots(q,"me");mergeSpots();},err));
+      unsubs.push(fs.collection("users/"+uid+"/catches").onSnapshot(q=>{myCatches=asSpots(q,"me");mergeCatches();},err));
+      function watchCrewCatches(cid){if(crewCatchUnsub)crewCatchUnsub();crewCatches=[];mergeCatches();
+        crewCatchUnsub=fs.collection("crews/"+cid+"/catches").onSnapshot(q=>{crewCatches=asSpots(q,"crew");mergeCatches();},e=>{if(e&&e.code!=="permission-denied")err(e);});}
       function watchCrewSpots(cid){if(crewSpotsUnsub)crewSpotsUnsub();shared=[];mergeSpots();
         crewSpotsUnsub=fs.collection("crews/"+cid+"/spots").onSnapshot(q=>{shared=asSpots(q,"crew");mergeSpots();},e=>{if(e&&e.code!=="permission-denied")err(e);});}
       function watchCrew(cid){
         if(crewUnsub)crewUnsub();
-        watchCrewSpots(cid);
+        watchCrewSpots(cid);watchCrewCatches(cid);
         crewUnsub=fs.doc("crews/"+cid).onSnapshot({includeMetadataChanges:true},d=>{
           if(!d.exists){set({crew:null});return;}
           const c=Object.assign({id:d.id},d.data());
@@ -162,9 +175,10 @@
         if(p.activeCrew&&(!st.crew||st.crew.id!==p.activeCrew))watchCrew(p.activeCrew);
         watchNames(st.crewIds);},err));
       watchCrew(active0);watchNames(crews0);
-      unsubs.push(()=>{if(crewUnsub)crewUnsub();if(crewSpotsUnsub)crewSpotsUnsub();nameUnsubs.forEach(f=>f());});
+      unsubs.push(()=>{if(crewUnsub)crewUnsub();if(crewSpotsUnsub)crewSpotsUnsub();if(crewCatchUnsub)crewCatchUnsub();nameUnsubs.forEach(f=>f());});
       const C=()=>fs.doc("crews/"+st.crew.id);
       const spotRef=sp=>fs.doc((sp.share==="crew"?"crews/"+st.crew.id:"users/"+uid)+"/spots/"+sp.id);
+      const catchRef=k=>fs.doc((k.share==="crew"?"crews/"+st.crew.id:"users/"+uid)+"/catches/"+k.id);
       const isOwner=()=>st.crew&&st.crew.owner===uid;
       return{
         subscribe(f){subs.push(f);f(st);},
@@ -195,6 +209,20 @@
           if(p.share&&p.share!==sp.share){const id=this.addSpot(Object.assign({},sp,p));this.deleteSpot(sp);return id;}
           spotRef(sp).set(cleanSpot(Object.assign({},sp,p),sp.by||uid),{merge:false}).catch(err);return sp.id;},
         deleteSpot:sp=>spotRef(sp).delete().catch(err),
+        // Catches: same "me"/"crew" split as spots. photo: a data URL to add or replace, null to remove, undefined to keep.
+        addCatch(p,photo){const col=p.share==="crew"&&st.crew?"crews/"+st.crew.id+"/catches":"users/"+uid+"/catches";
+          const ref=fs.collection(col).doc();ref.set(cleanCatch(Object.assign({},p,{photo:!!photo}),uid)).catch(err);
+          if(photo)ref.collection("photo").doc("full").set({d:photo,by:uid}).catch(err);return ref.id;},
+        updateCatch(k,p,photo){
+          if(p.share&&p.share!==k.share){const self=this;
+            return (photo===undefined&&k.photo?self.getPhoto(k):Promise.resolve(photo)).then(ph=>{const id=self.addCatch(Object.assign({},k,p,{created:k.created}),ph||null);self.deleteCatch(k);return id;});}
+          const ref=catchRef(k),hasPhoto=photo===undefined?!!k.photo:!!photo;
+          ref.set(cleanCatch(Object.assign({},k,p,{photo:hasPhoto}),k.by||uid)).catch(err);
+          if(photo)ref.collection("photo").doc("full").set({d:photo,by:k.by||uid}).catch(err);
+          else if(photo===null&&k.photo)ref.collection("photo").doc("full").delete().catch(()=>{});
+          return Promise.resolve(k.id);},
+        deleteCatch(k){const ref=catchRef(k);if(k.photo)ref.collection("photo").doc("full").delete().catch(()=>{});ref.delete().catch(err);},
+        getPhoto:k=>k.photo?catchRef(k).collection("photo").doc("full").get().then(d=>d.exists?d.data().d:null).catch(()=>null):Promise.resolve(null),
         signOut:()=>auth.signOut().then(()=>location.replace(location.pathname))};
     }
   }
