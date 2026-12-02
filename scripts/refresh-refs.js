@@ -56,7 +56,7 @@ async function regs(){
     noSalt=noSalt||(txt(h).match(/There are no bag, possession, or length limits[^.]*\./)||[""])[0];}
   // Red snapper has its own page (state-water season and limits)
   const ru=OA+"saltwater-fishing/red-snapper",rh=await get(ru);
-  if(rh){if(PROBE){fs.mkdirSync("tests/fixtures/tpwd",{recursive:true});fs.writeFileSync("tests/fixtures/tpwd/red-snapper.html",rh);}
+  if(rh){fs.mkdirSync("tests/fixtures/tpwd",{recursive:true});fs.writeFileSync("tests/fixtures/tpwd/red-snapper.html",rh);
     const rp=parseLimits(rh,ru,"salt");rp.list.forEach(x=>{if(!/snapper/i.test(x.name))x.name="Red snapper: "+x.name;});species.push(...rp.list);console.log("red snapper",JSON.stringify(rp.list).slice(0,400));}
   const fu=OA+"freshwater-fishing/bag-length-limits";const fh=await get(fu);if(!fh)return null;
   const fp=parseLimits(fh,fu,"fresh");species.push(...fp.list);
