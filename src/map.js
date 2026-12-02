@@ -11,7 +11,7 @@ function loadMapLib(){
     const s=document.createElement("script");s.src="vendor/maplibre-gl.js";s.onload=res;s.onerror=()=>rej(new Error("map library didn't load"));document.head.appendChild(s);});
 }
 const FT=0.3048;
-const DEPTH_BANDS=[[0,3,"#ADE8F4"],[3,6,"#80D0E8"],[6,10,"#54B4DC"],[10,15,"#3296CD"],[15,20,"#1E76BA"],[20,30,"#165AA0"],[30,50,"#114282"],[50,100,"#0C2C60"],[100,10000,"#081C42"]];
+const DEPTH_BANDS=[[0,2,"#D4F1F9"],[2,4,"#B5E5F3"],[4,6,"#96D7EC"],[6,8,"#78C6E3"],[8,10,"#5DB4D9"],[10,15,"#4398C9"],[15,20,"#2F7DB6"],[20,30,"#2063A0"],[30,50,"#164A84"],[50,100,"#0F3466"],[100,10000,"#0A2247"]];
 const NCEI="https://gis.ngdc.noaa.gov/arcgis/rest/services/DEM_mosaics/DEM_all/ImageServer";
 const DEPTH_RULE=encodeURIComponent(JSON.stringify({rasterFunction:"Colormap",rasterFunctionArguments:{
   Colormap:DEPTH_BANDS.map((b,i)=>[i+1,...[1,3,5].map(j=>parseInt(b[2].slice(j,j+2),16))]),
@@ -20,9 +20,10 @@ const DEPTH_TILES=`${NCEI}/exportImage?bbox={bbox-epsg-3857}&bboxSR=3857&imageSR
 const USGS_IMG="https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}";
 const ENC_PARAMS=encodeURIComponent(JSON.stringify({ECDISParameters:{version:"10.9",DynamicParameters:{Parameter:[
   {name:"DisplayDepthUnits",value:2},{name:"TwoDepthShades",value:2},{name:"SafetyContour",value:2},{name:"ShallowContour",value:1},{name:"DeepContour",value:3},{name:"AreaSymbolizationType",value:2},{name:"DisplayCategory",value:"1,2,4"}]}}}));
-const MODES=[["fish","Fishing","🎣"],["depth","Depth","🌊"],["weather","Weather","⛈"],["street","Street","🛣"]];
+const MODES=[["fish","Fishing","🎣"],["depth","Depth","🌊"],["street","Street","🛣"]];
 function mapPrefs(){let p=null;try{p=JSON.parse(localStorage.getItem("tb-map"))}catch(e){}
-  return Object.assign({mode:"fish",places:true,catches:true,warnings:true,gauges:false,river:false,topo:false},p||{});}
+  p=Object.assign({mode:"fish",places:true,catches:true,warnings:true,radar:false,chart:false,gauges:false,river:false,topo:false},p||{});
+  if(!MODES.some(m=>m[0]===p.mode))p.mode="fish";return p;}
 function saveMapPrefs(p){try{localStorage.setItem("tb-map",JSON.stringify(p))}catch(e){}}
 function radarStamp(){return Math.floor(Date.now()/300000);}
 const RADAR=()=>"https://mesonet.agron.iastate.edu/cache/tile.py/1.0.0/nexrad-n0q-900913/{z}/{x}/{y}.png?t="+radarStamp();
@@ -40,13 +41,15 @@ function mapStyleSpec(){
     chart:{type:"raster",tiles:[`https://gis.charttools.noaa.gov/arcgis/rest/services/MCS/NOAAChartDisplay/MapServer/exts/MaritimeChartService/MapServer/export?bbox={bbox-epsg-3857}&bboxSR=3857&imageSR=3857&size=512,512&format=png&transparent=true&f=image&display_params=${ENC_PARAMS}`],tileSize:512,minzoom:12,maxzoom:18,attribution:"Soundings: NOAA charts (not for navigation)"},
     radar:{type:"raster",tiles:[RADAR()],tileSize:256,maxzoom:10,attribution:"Radar: NWS via Iowa Environmental Mesonet"},
     river:{type:"raster",tiles:["https://tpwd.texas.gov/arcgis/rest/services/Inland/River_Access_and_Conservation_Areas/MapServer/export?bbox={bbox-epsg-3857}&bboxSR=3857&imageSR=3857&size=512,512&format=png32&transparent=true&f=image"],tileSize:512,minzoom:7,attribution:"River access: TPWD"},
-    warnings:{type:"geojson",data:EMPTY},places:{type:"geojson",data:EMPTY},stations:{type:"geojson",data:EMPTY},catches:{type:"geojson",data:EMPTY},tap:{type:"geojson",data:EMPTY},lakedepth:{type:"geojson",data:EMPTY}},
+    warnings:{type:"geojson",data:EMPTY},places:{type:"geojson",data:EMPTY},stations:{type:"geojson",data:EMPTY},catches:{type:"geojson",data:EMPTY},tap:{type:"geojson",data:EMPTY},lakedepth:{type:"geojson",data:EMPTY},lakelabels:{type:"geojson",data:EMPTY},depthlines:{type:"geojson",data:EMPTY,tolerance:0.2},depthlabels:{type:"geojson",data:EMPTY,tolerance:0.2}},
   layers:[
     {id:"sat",type:"raster",source:"sat"},{id:"satoff",type:"raster",source:"satoff",layout:{visibility:"none"}},{id:"osm",type:"raster",source:"osm"},{id:"topo",type:"raster",source:"topo"},
     {id:"depth",type:"raster",source:"depth",paint:{"raster-opacity":0.8}},
     {id:"lakedepth-line",type:"line",source:"lakedepth",minzoom:10,paint:{"line-color":["interpolate",["linear"],["get","d"],0,"#ADE8F4",10,"#3296CD",30,"#114282",80,"#081C42"],"line-width":1.2}},
-    {id:"lakedepth-label",type:"symbol",source:"lakedepth",minzoom:13,layout:{"symbol-placement":"line","text-field":["concat",["to-string",["get","d"]]," ft"],"text-font":["Noto Sans Regular"],"text-size":11},paint:{"text-color":"#fff","text-halo-color":"#0C2C60","text-halo-width":1.5}},
+    {id:"lakedepth-label",type:"symbol",source:"lakelabels",minzoom:13,layout:{"symbol-placement":"line","text-field":["concat",["to-string",["get","d"]]," ft"],"text-font":["Noto Sans Regular"],"text-size":11},paint:{"text-color":"#fff","text-halo-color":"#0C2C60","text-halo-width":1.5}},
     {id:"labels",type:"raster",source:"labels"},
+    {id:"depthlines-line",type:"line",source:"depthlines",paint:{"line-color":["case",["==",["get","major"],1],"rgba(10,30,60,.85)","rgba(10,30,60,.55)"],"line-width":["case",["==",["get","major"],1],1.4,0.8]}},
+    {id:"depthlines-label",type:"symbol",source:"depthlabels",layout:{"symbol-placement":"line","symbol-spacing":220,"text-field":["to-string",["get","d"]],"text-font":["Noto Sans Regular"],"text-size":["case",["==",["get","major"],1],13,11],"text-keep-upright":true,"text-max-angle":35},paint:{"text-color":"#0A1E3C","text-halo-color":"rgba(255,255,255,.95)","text-halo-width":2}},
     {id:"chart",type:"raster",source:"chart",paint:{"raster-opacity":0.9}},
     {id:"river",type:"raster",source:"river"},
     {id:"radar",type:"raster",source:"radar",paint:{"raster-opacity":0.7}},
@@ -59,7 +62,7 @@ function mapStyleSpec(){
     {id:"places-dot",type:"circle",source:"places",maxzoom:9,paint:{"circle-radius":["interpolate",["linear"],["zoom"],5,2.5,9,4.5],"circle-color":["match",["get","k"],...Object.entries(PLACE_KINDS).flatMap(([k,v])=>[k,v.color]),"#555"],"circle-stroke-color":"#fff","circle-stroke-width":1}},
     {id:"places-icon",type:"symbol",source:"places",minzoom:9,layout:{"icon-image":["concat","pk-",["get","k"]],"icon-size":["interpolate",["linear"],["zoom"],9,0.6,13,0.9],"icon-allow-overlap":true,"symbol-sort-key":["match",["get","k"],"pier",0,"jetty",1,"fishing",2,"park",3,4]}},
     {id:"places-label",type:"symbol",source:"places",minzoom:11,layout:{"text-field":["get","n"],"text-font":["Noto Sans Regular"],"text-size":12,"text-offset":[0,1.4],"text-anchor":"top","text-max-width":9,"text-optional":true},paint:{"text-color":"#fff","text-halo-color":"rgba(0,0,0,.85)","text-halo-width":1.6}},
-    {id:"tap-ring",type:"circle",source:"tap",paint:{"circle-radius":11,"circle-color":"rgba(200,85,61,.25)","circle-stroke-color":"#C8553D","circle-stroke-width":3}}]};
+    {id:"tap-ring",type:"circle",source:"tap",paint:{"circle-radius":11,"circle-color":"rgba(240,164,67,.25)","circle-stroke-color":"#F0A443","circle-stroke-width":3}}]};
 }
 // Icons drawn on a canvas so they work offline and need no image files: a colored badge with a white symbol.
 function placeIcon(kind){
@@ -81,21 +84,21 @@ function applyLayers(){
   if(!MAP||!MAP.getLayer("sat"))return;const p=mapPrefs(),m=p.mode,vis=(id,on)=>{if(MAP.getLayer(id))MAP.setLayoutProperty(id,"visibility",on?"visible":"none");};
   const photo=m==="fish"||m==="depth";
   vis("sat",photo&&!p.topo&&!offlineNow());vis("satoff",photo&&!p.topo&&offlineNow());vis("labels",photo&&!p.topo&&!offlineNow());
-  vis("osm",(m==="street"||m==="weather")&&!p.topo);vis("topo",p.topo);
-  vis("depth",m==="depth");vis("chart",m==="depth");vis("lakedepth-line",m==="depth");vis("lakedepth-label",m==="depth");
-  vis("radar",m==="weather");
-  vis("warn-fill",p.warnings||m==="weather");vis("warn-line",p.warnings||m==="weather");
-  ["places-dot","places-icon","places-label"].forEach(l=>vis(l,p.places&&m!=="weather"));
+  vis("osm",m==="street"&&!p.topo);vis("topo",p.topo);
+  vis("depth",m==="depth");vis("chart",m==="depth"&&p.chart);vis("depthlines-line",m==="depth");vis("depthlines-label",m==="depth");vis("lakedepth-line",m==="depth");vis("lakedepth-label",m==="depth");
+  vis("radar",p.radar);
+  vis("warn-fill",p.warnings);vis("warn-line",p.warnings);
+  ["places-dot","places-icon","places-label"].forEach(l=>vis(l,p.places));
   vis("catches-dot",p.catches);vis("catches-label",p.catches);
   vis("stations",p.gauges);vis("stations-label",p.gauges);vis("river",p.river);
   if(MAP.getLayer("depth"))MAP.setPaintProperty("depth","raster-opacity",0.8);
   document.querySelectorAll("#mModes [data-m]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m));
-  const lg=$("#mLegend");if(lg){lg.hidden=!(m==="depth"||(m==="fish"&&p.places));lg.classList.toggle("min",m!=="depth"&&lsGet("tb-legend")!=="open");
+  const lg=$("#mLegend");if(lg){lg.hidden=!(m==="depth"||(m==="fish"&&p.places));lg.classList.toggle("min",(m!=="depth"||MAP.getZoom()>=12.5)&&lsGet("tb-legend")!=="open");
     lg.innerHTML=m==="depth"?`<b>Depth (ft)</b>`+DEPTH_BANDS.map(b=>`<span><i class="sq" style="--c:${b[2]}"></i>${b[1]>100?b[0]+"+":b[0]+"–"+b[1]}</span>`).join("")
       :`<b class="lk">Key</b>`+Object.entries(PLACE_KINDS).map(([k,v])=>`<span><i style="--c:${v.color}"></i>${v.name}</span>`).join("");}
-  const h=$("#mModeHint");if(h)h.textContent=m==="depth"?(MAP.getZoom()<9?"Zoom in on the coast to see depth colors":"Tap the water to see the depth in feet"):m==="weather"?"Rain radar and NWS warnings":"";
+  const h=$("#mModeHint");if(h)h.textContent=m==="depth"?(MAP.getZoom()<9?"Zoom in on the coast to see depth colors":MAP.getZoom()<12.5?"Zoom in closer to see depth lines in feet":"Numbers on the lines are depth in feet"):"";
 }
-function setMode(m){const p=mapPrefs();p.mode=m;saveMapPrefs(p);applyLayers();}
+function setMode(m){const p=mapPrefs();p.mode=m;saveMapPrefs(p);applyLayers();updateDepthLines();}
 
 // ---------- the map page ----------
 function renderMap(){
@@ -110,6 +113,7 @@ function renderMap(){
       <div class="modehint" id="mModeHint"></div>
       ${lsGet("tb-hint2")?"":`<div class="maphint" id="mHint">Tap anywhere on the map, or on a pier or jetty, to see depth, fish and conditions there</div>`}
       <div class="mcard" id="mCard" hidden></div>`;
+    swipeDown($("#mCard"),closeCard,()=>$("#mCard").classList.add("tall"));
     loadMapLib().then(initMap).catch(e=>{el.querySelector("#map").innerHTML=`<div class="card" style="margin:16px"><p class="muted" style="margin:0">The map needs a connection the first time it opens. ${esc(e.message)}</p></div>`;});
   }else if(MAP){MAP.resize();drawMarkers();}
 }
@@ -126,7 +130,7 @@ function initMap(){
   MAP=new maplibregl.Map({container:"map",style:mapStyleSpec(),center:[start.lng,start.lat],zoom:start.zoom,maxZoom:19,attributionControl:{compact:true},dragRotate:false,pitchWithRotate:false});
   MAP.touchZoomRotate.disableRotation();
   if(!saved)showMe("first");
-  MAP.on("moveend",()=>{const c=MAP.getCenter();try{localStorage.setItem("tb-mapview",JSON.stringify({lat:c.lat,lng:c.lng,zoom:MAP.getZoom()}))}catch(e){}applyLayers();loadLakeDepth();warnChip();});
+  MAP.on("moveend",()=>{const c=MAP.getCenter();try{localStorage.setItem("tb-mapview",JSON.stringify({lat:c.lat,lng:c.lng,zoom:MAP.getZoom()}))}catch(e){}applyLayers();loadLakeDepth();warnChip();updateDepthLines();});
   MAP.on("load",()=>{
     Object.keys(PLACE_KINDS).forEach(k=>{if(!MAP.hasImage("pk-"+k))MAP.addImage("pk-"+k,placeIcon(k),{pixelRatio:2});});
     applyLayers();drawMarkers();
@@ -136,7 +140,7 @@ function initMap(){
       R.lakes.map(l=>({type:"Feature",geometry:{type:"Point",coordinates:[l.lng,l.lat]},properties:{n:l.name+(l.pct!=null?" · "+(+l.pct).toFixed(1)+"% full":""),t:"lake"}})))}));
     Warn.load().then(drawWarnings);loadLakeDepth();
   });
-  setInterval(()=>{if(page()!=="map")return;const p=mapPrefs();if(p.mode==="weather"&&MAP.getSource("radar"))MAP.getSource("radar").setTiles([RADAR()]);Warn.load().then(drawWarnings);},300000);
+  setInterval(()=>{if(page()!=="map")return;const p=mapPrefs();if(p.radar&&MAP.getSource("radar"))MAP.getSource("radar").setTiles([RADAR()]);Warn.load().then(drawWarnings);},300000);
   addEventListener("online",applyLayers);addEventListener("offline",applyLayers);
   // Tap: a catch opens it; anything else (a place or open water) opens the spot card
   MAP.on("click",e=>{
@@ -148,7 +152,7 @@ function initMap(){
   ["places-icon","places-dot","catches-dot"].forEach(l=>{MAP.on("mouseenter",l,()=>MAP.getCanvas().style.cursor="pointer");MAP.on("mouseleave",l,()=>MAP.getCanvas().style.cursor="");});
   $("#mModes").onclick=e=>{const b=e.target.closest("[data-m]");if(b){setMode(b.dataset.m);hideHint();}};
   $("#mMore").onclick=moreSheet;$("#mSearch").onclick=searchSheet;$("#mLocate").onclick=()=>showMe(true);
-  $("#mLegend").onclick=()=>{const l=$("#mLegend");if(mapPrefs().mode==="depth")return;l.classList.toggle("min");try{localStorage.setItem("tb-legend",l.classList.contains("min")?"min":"open")}catch(e){}};
+  $("#mLegend").onclick=()=>{const l=$("#mLegend");l.classList.toggle("min");try{localStorage.setItem("tb-legend",l.classList.contains("min")?"min":"open")}catch(e){}};
   if(lsGet("tb-legend")!=="open")$("#mLegend").classList.add("min");
   $("#mWarn").onclick=()=>warningsSheet(Warn.inView());
   const hideHint=()=>{const h=$("#mHint");if(h){h.remove();try{localStorage.setItem("tb-hint2","1")}catch(e){}}};
@@ -191,7 +195,7 @@ function moreSheet(){
   sh.innerHTML=`<div class="card" role="dialog" aria-label="More map options"><div class="row" style="align-items:center"><h3 class="grow" style="margin:0">Map options</h3><button class="x" data-close>Done</button></div>
     <p class="muted small" style="margin:4px 0 8px">Pick Fishing, Depth, Weather or Street at the bottom of the map. These add extra things on top.</p>
     ${tg("places","Fishing places","Piers, jetties, ramps, parks")}${tg("catches","Catches","Where you and your crew caught fish")}
-    ${tg("warnings","Weather warnings","NWS warnings and advisories, in every mode")}${tg("gauges","Tide and lake gauges","Where the measured readings come from")}
+    ${tg("warnings","Weather warnings","NWS warnings and small craft advisories")}${tg("radar","Rain radar","Live NWS radar")}${tg("chart","NOAA chart","Buoys, channels and chart soundings in Depth mode")}${tg("gauges","Tide and lake gauges","Where the measured readings come from")}
     ${tg("river","River access (TPWD)","Paddling and bank access on rivers")}${tg("topo","Topographic map","USGS map with creeks and contour lines instead of the photo")}
     <div class="kicker" style="margin-top:16px">Offline maps</div>
     <p class="muted small" style="margin:4px 0 8px">Save the area on screen to use with no signal: satellite photo and depth colors. Forecasts for your saved spots are kept too.</p>

@@ -9,6 +9,7 @@ const tile=(lat,lng,z)=>tb(tx(lng,z),ty(lat,z),z);
 const base=(bb,extra)=>`${NCEI}/exportImage?bbox=${bb}&bboxSR=3857&imageSR=3857&size=256,256&pixelType=F32&interpolation=RSP_BilinearInterpolation&${extra}`;
 const pa=tile(27.828,-97.062,15),bh=tile(27.59,-97.215,15),jt=tile(27.835,-97.045,16);
 const U={
+  "glyphs-0-255.pbf":"https://tiles.openfreemap.org/fonts/Noto%20Sans%20Regular/0-255.pbf",
   "pa15-none.tif":base(pa,"format=tiff&compression=None&f=image"),
   "pa15-lz77.tif":base(pa,"format=tiff&compression=LZ77&f=image"),
   "pa15-lerc.lerc":base(pa,"format=lerc&f=image"),

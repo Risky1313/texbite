@@ -3,7 +3,7 @@
 const fs=require("fs");
 const read=f=>fs.readFileSync(f,"utf8");
 const css=read("src/styles.css"), body=read("src/body.html");
-const js=["src/regions.js","src/vendor-suncalc.js","src/solunar.js","src/data.js","src/app.js","src/spots.js","src/catches.js","src/guide.js","src/map.js","src/fishing.js","src/boot.js"].map(read).join("\n");
+const js=["src/regions.js","src/vendor-suncalc.js","src/solunar.js","src/data.js","src/app.js","src/spots.js","src/catches.js","src/guide.js","src/map.js","src/depthlines.js","src/fishing.js","src/boot.js"].map(read).join("\n");
 const V=(js.match(/const APP_V="([^"]+)"/)||[])[1]||"0";
 
 // Firebase sign-in loads a helper frame from the project's auth domain.
@@ -28,19 +28,19 @@ const json=s=>JSON.stringify(s).replace(/</g,"\\u003c");
 
 const html=`<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>TexBite</title>
 <meta name="description" content="Texas tides, forecasts and fishing spots for our crew.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TexBite">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#13263A">
+<meta name="theme-color" content="#061117">
 <meta http-equiv="Content-Security-Policy" content="${csp}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Saira+Semi+Condensed:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Barlow+Condensed:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&display=swap">
 <script>window.APP_BUILD=${json(V)};</script>
 <script src="firebase-config.js"></script>
 <script src="${FB}firebase-app-compat.js"></script>

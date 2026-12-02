@@ -1,5 +1,5 @@
 // Written by build.js. Do not edit by hand.
-const CACHE="texbite-0.5.3";
+const CACHE="texbite-0.6.0";
 const SHELL=["./","index.html","web.js","firebase-config.js","manifest.webmanifest","icon-180.png","icon-512.png","vendor/maplibre-gl.js","vendor/maplibre-gl.css","data/noaa-stations.json","data/lakes.json","data/places.json","https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js","https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js","https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.all(SHELL.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()));});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("texbite-")&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});

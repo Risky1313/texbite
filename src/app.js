@@ -1,5 +1,5 @@
 // ---------- Version (bump with every change so home-screen phones reload) ----------
-const APP_V="0.5.3";
+const APP_V="0.6.0";
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -117,3 +117,24 @@ $("#crewChip").onclick=()=>{
   document.body.appendChild(sh);
 };
 
+
+// ---------- Bottom sheets feel like iPhone sheets ----------
+// Drag a sheet (or the map's spot card) down to close it. Pinch and double-tap zoom are off,
+// so the app doesn't zoom by accident; the map still pinch-zooms on its own.
+function swipeDown(panel,onClose,onUp){
+  let y0=null,dy=0,t0=0,drag=false;
+  panel.addEventListener("touchstart",e=>{if(e.touches.length!==1||panel.scrollTop>0||e.target.closest("input,textarea,select"))return;
+    y0=e.touches[0].clientY;dy=0;t0=Date.now();drag=false;},{passive:true});
+  panel.addEventListener("touchmove",e=>{if(y0==null)return;dy=e.touches[0].clientY-y0;
+    if(!drag&&dy>8&&panel.scrollTop<=0){drag=true;panel.style.transition="none";}
+    if(drag){if(e.cancelable)e.preventDefault();panel.style.transform=`translateY(${Math.max(0,dy)}px)`;}},{passive:false});
+  const end=()=>{if(y0==null)return;const v=dy/Math.max(1,Date.now()-t0);y0=null;
+    panel.style.transition="transform .18s ease-out";
+    if(drag&&(dy>110||(dy>35&&v>0.6))){panel.style.transform="translateY(110%)";setTimeout(()=>{panel.style.transform="";panel.style.transition="";onClose();},170);}
+    else{panel.style.transform="";if(!drag&&dy<-40&&onUp)onUp();}drag=false;};
+  panel.addEventListener("touchend",end);panel.addEventListener("touchcancel",end);
+}
+new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1&&n.classList.contains("sheet")){const c=n.querySelector(".card,form");
+  // closing the same way as tapping outside the sheet, so each sheet's own close logic runs
+  if(c)swipeDown(c,()=>n.dispatchEvent(new MouseEvent("click",{bubbles:true})));}}))).observe(document.body,{childList:true});
+document.addEventListener("gesturestart",e=>{if(!e.target.closest||!e.target.closest("#map"))e.preventDefault();});

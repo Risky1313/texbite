@@ -92,7 +92,7 @@ function loadLakeDepth(){
   const go=gj=>{const lk=(LAKE_STATE.lakes||[]).find(x=>x.name===hit.lake);const level=lk&&lk.elev!=null?lk.elev:hit.pool;
     gj.features.forEach(f=>{f.properties.d=Math.max(0,Math.round(level-f.properties.e));});
     gj.features=gj.features.filter(f=>f.properties.d>0);
-    LAKE_STATE.shown=hit.id;LAKE_STATE.cur={hit,gj,level,lk};MAP.getSource("lakedepth").setData(gj);};
+    LAKE_STATE.shown=hit.id;LAKE_STATE.cur={hit,gj,level,lk};MAP.getSource("lakedepth").setData(gj);const ll=MAP.getSource("lakelabels");if(ll)ll.setData(gj);};
   if(LAKE_STATE.loaded[hit.id])return go(LAKE_STATE.loaded[hit.id]);
   getJ("data/lakedepth/"+hit.file,30000).then(gj=>{LAKE_STATE.loaded[hit.id]=gj;go(gj);}).catch(()=>{});
 }
@@ -211,7 +211,8 @@ const Offline={KEY:"tb-offline",
     const tx=(lng,z)=>Math.floor((lng+180)/360*2**z),ty=(lat,z)=>{const r=lat*Math.PI/180;return Math.floor((1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*2**z);};
     for(let z=Math.max(8,z0-1);z<=z1;z++){const x0=tx(b[0],z),x1=tx(b[2],z),y0=ty(b[3],z),y1=ty(b[1],z);
       for(let x=x0;x<=x1;x++)for(let y=y0;y<=y1;y++){out.push(USGS_IMG.replace("{z}",z).replace("{y}",y).replace("{x}",x));
-        if(z>=8&&z<=15)out.push(DEPTH_TILES.replace("{bbox-epsg-3857}",tileBBox(x,y,z)));}}
+        if(z>=8&&z<=15)out.push(DEPTH_TILES.replace("{bbox-epsg-3857}",tileBBox(x,y,z)));
+        if(z>=13&&z<=16)out.push(NCEI_RAW(tileBBox(x,y,z)));}}
     return out;},
   async save(name,b,z,prog){
     if(!("caches" in window))return {ok:false,msg:"This browser can't save maps for offline."};
