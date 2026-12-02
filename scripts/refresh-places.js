@@ -43,6 +43,7 @@ function kind(t){
     const lat=e.lat!=null?e.lat:e.center&&e.center.lat,lng=e.lon!=null?e.lon:e.center&&e.center.lon;if(lat==null)continue;
     // unnamed breakwaters and slipways are often private docks or riprap; keep unnamed ones only if tagged for fishing or public access
     if(!t.name&&(k==="jetty"||k==="ramp")&&!/^(yes|designated)$/.test(t.fishing||"")&&!/^(yes|public|permissive)$/.test(t.access||""))continue;
+    if(/USCG|Coast Guard|\bPrivate\b|Lantern|Light\b/i.test(t.name||""))continue; // not public fishing access
     const name=t.name||{pier:"Pier",jetty:"Jetty",ramp:"Boat ramp",park:"Park",fishing:"Fishing spot"}[k];
     const key=name.toLowerCase()+"|"+lat.toFixed(3)+"|"+lng.toFixed(3);if(seen.has(key))continue;seen.add(key);
     const p={id:e.type[0]+e.id,k,n:name,lat:+lat.toFixed(5),lng:+lng.toFixed(5)};
