@@ -1,0 +1,1156 @@
+{
+ "Red drum (redfish)": [
+  {
+   "fn": "tests/fixtures/fishcand/red-drum-0.jpg",
+   "t": "File:Red drum sciaenops ocellata.jpg",
+   "s": 17,
+   "a": "Raver Duane, U.S. Fish and Wildlife Service"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/red-drum-1.jpg",
+   "t": "File:Red drum - DPLA - 15f517f04674e03943d9664afb53239c.jpg",
+   "s": 7,
+   "a": "Department of the Interior. U.S. Fish and Wildlife Service. National Conservation Training Center. 10/1997-8888"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/red-drum-2.jpg",
+   "t": "File:Channelbass.jpg",
+   "s": 1,
+   "a": "Hines, Robert W."
+  },
+  {
+   "fn": "tests/fixtures/fishcand/red-drum-3.jpg",
+   "t": "File:Sciaenops ocellatus.jpg",
+   "s": 1,
+   "a": "United States Fish Commission"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/red-drum-4.jpg",
+   "t": "File:Histoire naturelle des poissons (Pl. 108) (7950000660).jpg",
+   "s": 1,
+   "a": "Buffon, Georges Louis Leclerc; Cuvier, Georges; Valenciennes"
+  }
+ ],
+ "Spotted seatrout (speckled trout)": [
+  {
+   "fn": "tests/fixtures/fishcand/spotted-seatrout-0.jpg",
+   "t": "File:Spotted seatrout fish cynoscion nebulosus.jpg",
+   "s": 17,
+   "a": "Raver Duane, U.S. Fish and Wildlife Service"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/spotted-seatrout-1.jpg",
+   "t": "File:Spotted seatrout - DPLA - d878549a09152861b6f91de53452b5a8.jpg",
+   "s": 7,
+   "a": "Department of the Interior. U.S. Fish and Wildlife Service. National Conservation Training Center. 10/1997-8888"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/spotted-seatrout-2.jpg",
+   "t": "File:Cynoscion nebulosus.jpg",
+   "s": 1,
+   "a": "United States Fish Commission"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/spotted-seatrout-3.jpg",
+   "t": "File:Favorite Fish and Fishing 21.jpg",
+   "s": 1,
+   "a": "see captions"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/spotted-seatrout-4.jpg",
+   "t": "File:American game fishes - their habits, habitat, and peculiarities, how, when, and where to angle for them ((c1892)) (17959667208).jpg",
+   "s": 1,
+   "a": "Internet Archive Book Images"
+  }
+ ],
+ "Southern flounder": [
+  {
+   "fn": "tests/fixtures/fishcand/southern-flounder-0.jpg",
+   "t": "File:Paralichthys lethostigma.jpg",
+   "s": 4,
+   "a": "SEFSC Pascagoula Laboratory; Collection of Brandi Noble, NOAA/NMFS/SEFSC"
+  }
+ ],
+ "Black drum": [
+  {
+   "fn": "tests/fixtures/fishcand/black-drum-0.jpg",
+   "t": "File:Histoire naturelle des poissons (Pl. 118) (7950011906).jpg",
+   "s": 1,
+   "a": "Buffon, Georges Louis Leclerc; Cuvier, Georges; Valenciennes"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/black-drum-1.jpg",
+   "t": "File:The fishes of the east Atlantic coast (Plate 27) (6801179697).jpg",
+   "s": 1,
+   "a": "Clarke, Samuel C.; Kenworthy, Charles J.; Van Doren, Louis Otis"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/black-drum-2.jpg",
+   "t": "File:Annual report of the Commissioners of Fisheries, Game and Forests of the State of New York (1896-1900)) (19337468956).jpg",
+   "s": 1,
+   "a": "Internet Archive Book Images"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/black-drum-3.jpg",
+   "t": "File:Cold-Blooded Vertebrates Part I Fig. 28.jpg",
+   "s": 1,
+   "a": "Samuel F. Hildebrand"
+  }
+ ],
+ "Sheepshead": [
+  {
+   "fn": "tests/fixtures/fishcand/sheepshead-0.jpg",
+   "t": "File:Sheepshead.jpg",
+   "s": 1,
+   "a": ""
+  },
+  {
+   "fn": "tests/fixtures/fishcand/sheepshead-1.jpg",
+   "t": "File:American food and game fishes (Plate (64)) BHL8309103.jpg",
+   "s": 1,
+   "a": "Dugmore, A. Radclyffe; Evermann, Barton Warren; Jordan, David Starr"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/sheepshead-2.jpg",
+   "t": "File:Sheepshead (PSF).png",
+   "s": 1,
+   "a": "Pearson Scott Foresman"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/sheepshead-3.jpg",
+   "t": "File:Britannica Sheepshead.jpg",
+   "s": 1,
+   "a": "Unknown author Unknown author"
+  }
+ ],
+ "Gafftopsail catfish": [
+  {
+   "fn": "tests/fixtures/fishcand/gafftopsail-catfish-0.jpg",
+   "t": "File:Bagre marinus (line art).jpg",
+   "s": 1,
+   "a": "Gdr"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/gafftopsail-catfish-1.jpg",
+   "t": "File:Bagre marinus 123411108.jpg",
+   "s": 1,
+   "a": "Nick Loveland"
+  }
+ ],
+ "Hardhead catfish": [
+  {
+   "fn": "tests/fixtures/fishcand/hardhead-catfish-0.jpg",
+   "t": "File:Arius felis.jpg",
+   "s": 1,
+   "a": "Edgar R. Waite"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/hardhead-catfish-1.jpg",
+   "t": "File:Arius felis2.jpg",
+   "s": 1,
+   "a": ""
+  },
+  {
+   "fn": "tests/fixtures/fishcand/hardhead-catfish-2.jpg",
+   "t": "File:Gfp-hardhead-catfish.jpg",
+   "s": 1,
+   "a": "Yinan Chen"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/hardhead-catfish-3.jpg",
+   "t": "File:Gafftopsail catfish ( Bagre marinus).jpg",
+   "s": 1,
+   "a": "Sannidhishetty"
+  }
+ ],
+ "Atlantic croaker": [
+  {
+   "fn": "tests/fixtures/fishcand/atlantic-croaker-0.jpg",
+   "t": "File:Fish4327 - Flickr - NOAA Photo Library.jpg",
+   "s": 4,
+   "a": "SEFSC Pascagoula Laboratory; Collection of Brandi Noble, NOAA/NMFS/SEFSC."
+  },
+  {
+   "fn": "tests/fixtures/fishcand/atlantic-croaker-1.jpg",
+   "t": "File:Micropogonias undulatus (line art).jpg",
+   "s": 1,
+   "a": ""
+  },
+  {
+   "fn": "tests/fixtures/fishcand/atlantic-croaker-2.jpg",
+   "t": "File:Micropogonias undulatus.jpg",
+   "s": 1,
+   "a": "United States Fish Commission"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/atlantic-croaker-3.jpg",
+   "t": "File:Histoire naturelle des poissons (Pl. 119) (7950012980).jpg",
+   "s": 1,
+   "a": "Buffon, Georges Louis Leclerc; Cuvier, Georges; Valenciennes"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/atlantic-croaker-4.jpg",
+   "t": "File:American food and game fishes (Plate (67)) BHL8309127.jpg",
+   "s": 1,
+   "a": "Dugmore, A. Radclyffe; Evermann, Barton Warren; Jordan, David Starr"
+  }
+ ],
+ "Sand seatrout (white trout)": [
+  {
+   "fn": "tests/fixtures/fishcand/sand-seatrout-0.jpg",
+   "t": "File:Cynoscion arenarius.jpg",
+   "s": 4,
+   "a": "SEFSC Pascagoula Laboratory; Collection of Brandi Noble, NOAA/NMFS/SEFSC"
+  }
+ ],
+ "Whiting (Gulf kingfish)": [
+  {
+   "fn": "tests/fixtures/fishcand/whiting-0.jpg",
+   "t": "File:Fish4325 - Flickr - NOAA Photo Library.jpg",
+   "s": 4,
+   "a": "SEFSC Pascagoula Laboratory; Collection of Brandi Noble, NOAA/NMFS/SEFSC."
+  },
+  {
+   "fn": "tests/fixtures/fishcand/whiting-1.jpg",
+   "t": "File:Menticirrhus littoralis 2026 amateur photo.jpg",
+   "s": 1,
+   "a": "Nixfish"
+  }
+ ],
+ "Florida pompano": [
+  {
+   "fn": "tests/fixtures/fishcand/florida-pompano-0.jpg",
+   "t": "File:Pompano WL.png",
+   "s": 1,
+   "a": "Jlikes2Fish"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/florida-pompano-1.jpg",
+   "t": "File:Pompano common.jpg",
+   "s": 1,
+   "a": "H. L. Todd"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/florida-pompano-2.jpg",
+   "t": "File:Histoire naturelle des poissons (10438709214).jpg",
+   "s": 1,
+   "a": "Buffon, Georges Louis Leclerc; Cuvier, Georges; Valenciennes"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/florida-pompano-3.jpg",
+   "t": "File:American food and game fishes (Plate (27)) BHL8308901.jpg",
+   "s": 1,
+   "a": "Dugmore, A. Radclyffe; Evermann, Barton Warren; Jordan, David Starr"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/florida-pompano-4.jpg",
+   "t": "File:American food and game fishes (Plate (28)) BHL8308905.jpg",
+   "s": 1,
+   "a": "Dugmore, A. Radclyffe; Evermann, Barton Warren; Jordan, David Starr"
+  }
+ ],
+ "Spanish mackerel": [
+  {
+   "fn": "tests/fixtures/fishcand/spanish-mackerel-0.jpg",
+   "t": "File:Spanish mack photo3 exp.jpg",
+   "s": 4,
+   "a": "NOAA"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/spanish-mackerel-1.jpg",
+   "t": "File:Spanish mack photo4 exp.jpg",
+   "s": 4,
+   "a": "NOAA"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/spanish-mackerel-2.jpg",
+   "t": "File:Fish3123.jpg",
+   "s": 4,
+   "a": "NOAA"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/spanish-mackerel-3.jpg",
+   "t": "File:Fish4436 - Flickr - NOAA Photo Library.jpg",
+   "s": 4,
+   "a": "SEFSC Pascagoula Laboratory; Collection of Brandi Noble, NOAA/NMFS/SEFSC."
+  },
+  {
+   "fn": "tests/fixtures/fishcand/spanish-mackerel-4.jpg",
+   "t": "File:Scomberomorus maculatus, Atlantic Spanish Mackerel.jpg",
+   "s": 1,
+   "a": "J. Deeds"
+  }
+ ],
+ "King mackerel": [
+  {
+   "fn": "tests/fixtures/fishcand/king-mackerel-0.jpg",
+   "t": "File:King mack photo2 exp.jpg",
+   "s": 4,
+   "a": "NOAA"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/king-mackerel-1.jpg",
+   "t": "File:King mack photo3 exp.jpg",
+   "s": 4,
+   "a": "NOAA"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/king-mackerel-2.jpg",
+   "t": "File:King mack photo4 exp.jpg",
+   "s": 4,
+   "a": "NOAA"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/king-mackerel-3.jpg",
+   "t": "File:Spanish mack photo4 exp.jpg",
+   "s": 4,
+   "a": "NOAA"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/king-mackerel-4.jpg",
+   "t": "File:King mackerel ( Scomberomorus cavalla ).jpg",
+   "s": 4,
+   "a": "NOAA's Fisheries Collection , SEFSC Pascagoula Laboratory; Collection of Brandi Noble, NOAA/NMFS/SEFSC"
+  }
+ ],
+ "Jack crevalle": [
+  {
+   "fn": "tests/fixtures/fishcand/jack-crevalle-0.jpg",
+   "t": "File:Caranx hippos.jpg",
+   "s": 4,
+   "a": "Dr. Anthony R. Picciolo, NOAA NODC"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/jack-crevalle-1.jpg",
+   "t": "File:Gfp-crevalle-jack.jpg",
+   "s": 1,
+   "a": "Yinan Chen"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/jack-crevalle-2.jpg",
+   "t": "File:Caranx carangius Ford 50.jpg",
+   "s": 1,
+   "a": "George Henry Ford"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/jack-crevalle-3.jpg",
+   "t": "File:D. Marcus Elieser Bloch's, ausübenden Arztes zu Berlin ... Oeconomische Naturgeschichte der Fische Deutschlands (20919532452).jpg",
+   "s": 1,
+   "a": "Berger, Daniel; Berger, F. G.; Bloch, Marcus Elieser; Bodenehr, G.; Bodenehr, George; Buchhandlung der Realschule; Darchow, C.; Gursch, C. F.; Hesse; Krüger; Rosenberg, F. C. W.; Schmidt, A. F.; Schmidt, F. G.; Schmidt, Friedrich Wilhelm; Schmidt, Johann Gottlieb; Schmidt, Ludwig"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/jack-crevalle-4.jpg",
+   "t": "File:Atlas des poissons vénéneux (T. III) (6311558721).jpg",
+   "s": 1,
+   "a": "Savchenko, Petr Nikolaevich"
+  }
+ ],
+ "Tarpon": [
+  {
+   "fn": "tests/fixtures/fishcand/tarpon-0.jpg",
+   "t": "File:Favorite Fish and Fishing 18.jpg",
+   "s": 1,
+   "a": "see captions"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/tarpon-1.jpg",
+   "t": "File:The Leap of the Silver King, by Hermann Simon.jpg",
+   "s": 1,
+   "a": "Hermann Simon"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/tarpon-2.jpg",
+   "t": "File:Tarpon (PSF).png",
+   "s": 1,
+   "a": "Pearson Scott Foresman"
+  }
+ ],
+ "Snook": [
+  {
+   "fn": "tests/fixtures/fishcand/snook-0.jpg",
+   "t": "File:Centropomus undecimalis.jpg",
+   "s": 4,
+   "a": "Bob Care - Florida Keys NMS"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/snook-1.jpg",
+   "t": "File:Centropomus undecimalis1.jpg",
+   "s": 1,
+   "a": ""
+  },
+  {
+   "fn": "tests/fixtures/fishcand/snook-2.jpg",
+   "t": "File:Jeff Snook.jpg",
+   "s": 1,
+   "a": "Jeffweather"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/snook-3.jpg",
+   "t": "File:Favorite Fish and Fishing 28.jpg",
+   "s": 1,
+   "a": "see captions"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/snook-4.jpg",
+   "t": "File:D. Marcus Elieser Bloch's, ausübenden Arztes zu Berlin ... Oeconomische Naturgeschichte der Fische Deutschlands (20867653542).jpg",
+   "s": 1,
+   "a": "Berger, Daniel; Berger, F. G.; Bloch, Marcus Elieser; Bodenehr, G.; Bodenehr, George; Buchhandlung der Realschule; Darchow, C.; Gursch, C. F.; Hesse; Krüger; Rosenberg, F. C. W.; Schmidt, A. F.; Schmidt, F. G.; Schmidt, Friedrich Wilhelm; Schmidt, Johann Gottlieb; Schmidt, Ludwig"
+  }
+ ],
+ "Mangrove snapper": [
+  {
+   "fn": "tests/fixtures/fishcand/mangrove-snapper-0.jpg",
+   "t": "File:American food and game fishes (Plate (48)) BHL8309033.jpg",
+   "s": 1,
+   "a": "Dugmore, A. Radclyffe; Evermann, Barton Warren; Jordan, David Starr"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/mangrove-snapper-1.jpg",
+   "t": "File:American food and game fishes (Plate (58)) BHL8309079.jpg",
+   "s": 1,
+   "a": "Dugmore, A. Radclyffe; Evermann, Barton Warren; Jordan, David Starr"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/mangrove-snapper-3.jpg",
+   "t": "File:Mangrove snapper, Lutjanus griseus.jpg",
+   "s": 1,
+   "a": "Everglades National Park"
+  }
+ ],
+ "Red snapper": [
+  {
+   "fn": "tests/fixtures/fishcand/red-snapper-0.jpg",
+   "t": "File:Lutjanus campechanus.jpg",
+   "s": 4,
+   "a": "SEFSC Pascagoula Laboratory; Collection of Brandi Noble, NOAA/NMFS/SEFSC"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/red-snapper-1.jpg",
+   "t": "File:Northern red snapper Puerto Rico April 2015.png",
+   "s": 4,
+   "a": "NOAA Office of Ocean Exploration and Research, Exploring Puerto Rico’s Seamounts, Trenches, and Troughs"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/red-snapper-2.jpg",
+   "t": "File:RedSnapper.jpg",
+   "s": 1,
+   "a": "The original uploader was DrunkCat at English Wikipedia ."
+  },
+  {
+   "fn": "tests/fixtures/fishcand/red-snapper-3.jpg",
+   "t": "File:Lutjanus campechanus.png",
+   "s": 1,
+   "a": "Unknown author Unknown author"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/red-snapper-4.jpg",
+   "t": "File:Red snapper 2.jpg",
+   "s": 1,
+   "a": "Unknown author Unknown author"
+  }
+ ],
+ "Cobia": [
+  {
+   "fn": "tests/fixtures/fishcand/cobia-0.jpg",
+   "t": "File:Rachycentron canadum.jpg",
+   "s": 1,
+   "a": "Jorge Alarcon or Dr. Daniel Benetti"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/cobia-1.jpg",
+   "t": "File:Rachycentron canadum.png",
+   "s": 1,
+   "a": "Unknown author Unknown author"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/cobia-2.jpg",
+   "t": "File:Neue Wirbelthiere zu der Fauna von Abyssinien gehörig (Taf. 12 Fig.1-3) (6815456638).jpg",
+   "s": 1,
+   "a": "Rüppell, Eduard"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/cobia-3.jpg",
+   "t": "File:Neue Wirbelthiere zu der Fauna von Abyssinien gehörig (Taf. 12 Fig.1-3) BHL37140495.jpg",
+   "s": 1,
+   "a": "Rüppell, Eduard"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/cobia-4.jpg",
+   "t": "File:Rachycentron canadum 38345697.jpg",
+   "s": 1,
+   "a": "Dominic Alianelli"
+  }
+ ],
+ "Tripletail": [
+  {
+   "fn": "tests/fixtures/fishcand/tripletail-1.jpg",
+   "t": "File:Fishes of India. Atlas. Plate XXI.jpg",
+   "s": 1,
+   "a": "George Henry Ford"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/tripletail-2.jpg",
+   "t": "File:Lobotes surinamensis Ford 21.jpg",
+   "s": 1,
+   "a": "George Henry Ford"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/tripletail-3.jpg",
+   "t": "File:D. Marcus Elieser Bloch's, ausübenden Arztes zu Berlin ... Oeconomische Naturgeschichte der Fische Deutschlands (20850746596).jpg",
+   "s": 1,
+   "a": "Berger, Daniel; Berger, F. G.; Bloch, Marcus Elieser; Bodenehr, G.; Bodenehr, George; Buchhandlung der Realschule; Darchow, C.; Gursch, C. F.; Hesse; Krüger; Rosenberg, F. C. W.; Schmidt, A. F.; Schmidt, F. G.; Schmidt, Friedrich Wilhelm; Schmidt, Johann Gottlieb; Schmidt, Ludwig"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/tripletail-4.jpg",
+   "t": "File:Histoire naturelle des poissons (Pl. 126) (7950021056).jpg",
+   "s": 1,
+   "a": "Buffon, Georges Louis Leclerc; Cuvier, Georges; Valenciennes"
+  }
+ ],
+ "Ladyfish": [
+  {
+   "fn": "tests/fixtures/fishcand/ladyfish-0.jpg",
+   "t": "File:Elops saurus.jpg",
+   "s": 4,
+   "a": "SEFSC Pascagoula Laboratory; Collection of Brandi Noble, NOAA/NMFS/SEFSC"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/ladyfish-2.jpg",
+   "t": "File:Favorite Fish and Fishing 27.jpg",
+   "s": 1,
+   "a": "see captions"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/ladyfish-3.jpg",
+   "t": "File:D. Marcus Elieser Bloch's, ausübenden Arztes zu Berlin ... Oeconomische Naturgeschichte der Fische Deutschlands (20741436970).jpg",
+   "s": 1,
+   "a": "Berger, Daniel; Berger, F. G.; Bloch, Marcus Elieser; Bodenehr, G.; Bodenehr, George; Buchhandlung der Realschule; Darchow, C.; Gursch, C. F.; Hesse; Krüger; Rosenberg, F. C. W.; Schmidt, A. F.; Schmidt, F. G.; Schmidt, Friedrich Wilhelm; Schmidt, Johann Gottlieb; Schmidt, Ludwig"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/ladyfish-4.jpg",
+   "t": "File:American food and game fishes (Plate (9)) BHL8308635.jpg",
+   "s": 1,
+   "a": "Dugmore, A. Radclyffe; Evermann, Barton Warren; Jordan, David Starr"
+  }
+ ],
+ "Bluefish": [
+  {
+   "fn": "tests/fixtures/fishcand/bluefish-0.jpg",
+   "t": "File:Bluefish free image.jpg",
+   "s": 17,
+   "a": "Duane Raver, U.S. Fish and Wildlife Service"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/bluefish-1.jpg",
+   "t": "File:Bluefish - DPLA - bb4093d6e5699ed8321cd9846a399716.jpg",
+   "s": 7,
+   "a": "Department of the Interior. U.S. Fish and Wildlife Service. National Conservation Training Center. 10/1997-8888"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/bluefish-4.jpg",
+   "t": "File:Fish4397 - Flickr - NOAA Photo Library.jpg",
+   "s": 4,
+   "a": "SEFSC Pascagoula Laboratory; Collection of Brandi Noble, NOAA/NMFS/SEFSC."
+  }
+ ],
+ "Pinfish": [
+  {
+   "fn": "tests/fixtures/fishcand/pinfish-0.jpg",
+   "t": "File:Lagodon rhomboides NOAA.jpg",
+   "s": 4,
+   "a": "SEFSC Pascagoula Laboratory; Collection of Brandi Noble, NOAA/NMFS/SEFSC, at Flickr: NOAA Photo Library"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/pinfish-1.jpg",
+   "t": "File:Lagodon rhomboides.jpg",
+   "s": 1,
+   "a": "United States Fish Commission"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/pinfish-2.jpg",
+   "t": "File:American food and game fishes (Plate (63)) BHL8309099.jpg",
+   "s": 1,
+   "a": "Dugmore, A. Radclyffe; Evermann, Barton Warren; Jordan, David Starr"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/pinfish-3.jpg",
+   "t": "File:American food and game fishes (Plate (65)) BHL8309107.jpg",
+   "s": 1,
+   "a": "Dugmore, A. Radclyffe; Evermann, Barton Warren; Jordan, David Starr"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/pinfish-4.jpg",
+   "t": "File:Lagodon rhomboides 342995251.jpg",
+   "s": 1,
+   "a": "lightbed"
+  }
+ ],
+ "Shark": [
+  {
+   "fn": "tests/fixtures/fishcand/shark-4.jpg",
+   "t": "File:White shark (Duane Raver).png",
+   "s": 17,
+   "a": "Raver Duane, U.S. Fish and Wildlife Service"
+  }
+ ],
+ "Stingray": [
+  {
+   "fn": "tests/fixtures/fishcand/stingray-0.jpg",
+   "t": "File:Dasyatis sabina.jpg",
+   "s": 4,
+   "a": "NOAA"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/stingray-1.jpg",
+   "t": "File:Dasyatis sabina noaa.jpg",
+   "s": 4,
+   "a": "SEFSC Pascagoula Laboratory; Collection of Brandi Noble, NOAA/NMFS/SEFSC"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/stingray-2.jpg",
+   "t": "File:American game fishes (Page 299, Figure- Sting-Ray) BHL8309567.jpg",
+   "s": 1,
+   "a": "Clarke, Samuel C.; Creighton, J. G. Aylwis.; Endicott, Francis.; Gonde, George Brown; Haldeman, Walter Newman; Hallock, Charles; Harris, William Charles; Henshall, James A.; Jordan, David Starr; Keene, John Harrington.; Mathev, Fred.; Milam, R. C.; Mosher, A. A.; Murray, W. H. H.; Pardee, Luther.; Perry, W. A.; Shields, G. O.; Thurston, F. H.; Tomlin, W. David."
+  }
+ ],
+ "Largemouth bass": [
+  {
+   "fn": "tests/fixtures/fishcand/largemouth-bass-0.jpg",
+   "t": "File:Smallmouth bass.jpg",
+   "s": 17,
+   "a": "Duane Raver, U.S. Fish and Wildlife Service"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/largemouth-bass-1.jpg",
+   "t": "File:Largemouth bass fish art work micropterus salmoides.jpg",
+   "s": 17,
+   "a": "Raver Duane, U.S. Fish and Wildlife Service"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/largemouth-bass-2.jpg",
+   "t": "File:Micropterus salmoides.jpg",
+   "s": 11,
+   "a": "Drawing by Duane Raver. The original uploader was Tkinias at English Wikipedia ."
+  },
+  {
+   "fn": "tests/fixtures/fishcand/largemouth-bass-3.jpg",
+   "t": "File:Micropterus salmoides-transformed.jpeg",
+   "s": 11,
+   "a": "Drawing by Duane Raver. The original uploader was Tkinias at English Wikipedia ."
+  },
+  {
+   "fn": "tests/fixtures/fishcand/largemouth-bass-4.jpg",
+   "t": "File:Largemouth Bass (Micropterus salmoides) June 2023.jpg",
+   "s": 7,
+   "a": "USFWS Mountain Prairie"
+  }
+ ],
+ "Guadalupe bass": [
+  {
+   "fn": "tests/fixtures/fishcand/guadalupe-bass-0.jpg",
+   "t": "File:Micropterus treculii 153726353.jpg",
+   "s": 1,
+   "a": "Nick Loveland"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/guadalupe-bass-1.jpg",
+   "t": "File:Micropterus treculii 291418331.jpg",
+   "s": 1,
+   "a": "Nick Loveland"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/guadalupe-bass-2.jpg",
+   "t": "File:Micropterus treculii 191182149.jpg",
+   "s": 1,
+   "a": "Nick Loveland"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/guadalupe-bass-3.jpg",
+   "t": "File:Micropterus treculii 154039582.jpg",
+   "s": 1,
+   "a": "Nick Loveland"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/guadalupe-bass-4.jpg",
+   "t": "File:Micropterus treculii 423454660.jpg",
+   "s": 1,
+   "a": "Nick Loveland"
+  }
+ ],
+ "Spotted bass": [
+  {
+   "fn": "tests/fixtures/fishcand/spotted-bass-0.jpg",
+   "t": "File:Micropterus punctulatus 1.jpg",
+   "s": 7,
+   "a": "Dick Biggins, USFWS"
+  }
+ ],
+ "Smallmouth bass": [
+  {
+   "fn": "tests/fixtures/fishcand/smallmouth-bass-1.jpg",
+   "t": "File:Smallmouth bass.jpg",
+   "s": 17,
+   "a": "Duane Raver, U.S. Fish and Wildlife Service"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/smallmouth-bass-2.jpg",
+   "t": "File:Micropterus dolomieu smallmouth bass fish.jpg",
+   "s": 17,
+   "a": "Raver Duane, U.S. Fish and Wildlife Service"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/smallmouth-bass-3.jpg",
+   "t": "File:Micropterus dolomieu.jpg",
+   "s": 7,
+   "a": "Eric Engbretson, U.S. Fish and Wildlife Service"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/smallmouth-bass-4.jpg",
+   "t": "File:Micropterus dolomieu2.jpg",
+   "s": 7,
+   "a": "Timothy Knepp, U.S. Fish and Wildlife Service"
+  }
+ ],
+ "White bass": [
+  {
+   "fn": "tests/fixtures/fishcand/white-bass-0.jpg",
+   "t": "File:Morone chrysops white bass fish.jpg",
+   "s": 17,
+   "a": "Raver Duane, U.S. Fish and Wildlife Service"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/white-bass-1.jpg",
+   "t": "File:Morone chrysops white bass fish (white background).jpg",
+   "s": 17,
+   "a": "Raver Duane, U.S. Fish and Wildlife Service"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/white-bass-2.jpg",
+   "t": "File:Saugers and white bass fishes stizostedion canadense and morone chrysops.jpg",
+   "s": 7,
+   "a": "Hines Robert W, U.S. Fish and Wildlife Service"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/white-bass-3.jpg",
+   "t": "File:White bass.jpg",
+   "s": 7,
+   "a": "USFWS"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/white-bass-4.jpg",
+   "t": "File:White Bass (Morone chrysops).jpg",
+   "s": 7,
+   "a": "USFWS Mountain Prairie"
+  }
+ ],
+ "Striped bass": [
+  {
+   "fn": "tests/fixtures/fishcand/striped-bass-0.jpg",
+   "t": "File:Striped bass morone saxatilis fish.jpg",
+   "s": 17,
+   "a": "Raver Duane, U.S. Fish and Wildlife Service"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/striped-bass-1.jpg",
+   "t": "File:Striped bass morone saxatilis fish (white background).jpg",
+   "s": 17,
+   "a": "Raver Duane, U.S. Fish and Wildlife Service"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/striped-bass-2.jpg",
+   "t": "File:Striped bass (Morone saxatilis).png",
+   "s": 7,
+   "a": "Ryan Hagerty/USFWS"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/striped-bass-3.jpg",
+   "t": "File:Striped bass - DPLA - afc2b8cec0ea7f0418a83f60837051b0.jpg",
+   "s": 7,
+   "a": "Department of the Interior. U.S. Fish and Wildlife Service. National Conservation Training Center. 10/1997-8888"
+  }
+ ],
+ "Hybrid striped bass": [
+  {
+   "fn": "tests/fixtures/fishcand/hybrid-striped-bass-0.jpg",
+   "t": "File:Striped bass (Morone saxatilis).png",
+   "s": 7,
+   "a": "Ryan Hagerty/USFWS"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/hybrid-striped-bass-2.jpg",
+   "t": "File:D. Marcus Elieser Bloch's, ausübenden Arztes zu Berlin ... Oeconomische Naturgeschichte der Fische Deutschlands (20867682072).jpg",
+   "s": 1,
+   "a": "Berger, Daniel; Berger, F. G.; Bloch, Marcus Elieser; Bodenehr, G.; Bodenehr, George; Buchhandlung der Realschule; Darchow, C.; Gursch, C. F.; Hesse; Krüger; Rosenberg, F. C. W.; Schmidt, A. F.; Schmidt, F. G.; Schmidt, Friedrich Wilhelm; Schmidt, Johann Gottlieb; Schmidt, Ludwig"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/hybrid-striped-bass-3.jpg",
+   "t": "File:American food and game fishes (Plate (38)) BHL8308983.jpg",
+   "s": 1,
+   "a": "Dugmore, A. Radclyffe; Evermann, Barton Warren; Jordan, David Starr"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/hybrid-striped-bass-4.jpg",
+   "t": "File:Morone saxatilis SI2.jpg",
+   "s": 1,
+   "a": "D Ross Robertson"
+  }
+ ],
+ "Yellow bass": [
+  {
+   "fn": "tests/fixtures/fishcand/yellow-bass-0.jpg",
+   "t": "File:Yellow bass.jpg",
+   "s": 7,
+   "a": "USFWS"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/yellow-bass-1.jpg",
+   "t": "File:American game fishes - their habits, habitat, and peculiarities, how, when, and where to angle for them ((c1892)) (17525002964).jpg",
+   "s": 1,
+   "a": "Internet Archive Book Images"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/yellow-bass-2.jpg",
+   "t": "File:American food and game fishes (Plate (38)) BHL8308983.jpg",
+   "s": 1,
+   "a": "Dugmore, A. Radclyffe; Evermann, Barton Warren; Jordan, David Starr"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/yellow-bass-3.jpg",
+   "t": "File:NIE 1905 American fresh-water bass.png",
+   "s": 1,
+   "a": "Dodd, Mead & Company"
+  }
+ ],
+ "Crappie": [
+  {
+   "fn": "tests/fixtures/fishcand/crappie-0.jpg",
+   "t": "File:White crappie pomoxis annularis.jpg",
+   "s": 17,
+   "a": "Raver Duane, U.S. Fish and Wildlife Service"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/crappie-1.jpg",
+   "t": "File:White crappie pomoxis annularis (white background).jpg",
+   "s": 17,
+   "a": "Raver Duane, U.S. Fish and Wildlife Service"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/crappie-2.jpg",
+   "t": "File:Black crappie and white crappie fish.jpg",
+   "s": 7,
+   "a": "Robert W. Hines, U.S. Fish and Wildlife Service"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/crappie-3.jpg",
+   "t": "File:Crappie Fry (9518215560).jpg",
+   "s": 7,
+   "a": "USFWS Mountain-Prairie"
+  }
+ ],
+ "Channel catfish": [
+  {
+   "fn": "tests/fixtures/fishcand/channel-catfish-0.jpg",
+   "t": "File:Ictalurus punctatus.jpg",
+   "s": 11,
+   "a": "Duane Raver"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/channel-catfish-2.jpg",
+   "t": "File:Two Channel Catfish (Ictalurus punctatus) (6011564096).jpg",
+   "s": 7,
+   "a": "U.S. Fish and Wildlife Service Southeast Region"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/channel-catfish-3.jpg",
+   "t": "File:Channelcat.jpg",
+   "s": 1,
+   "a": ""
+  },
+  {
+   "fn": "tests/fixtures/fishcand/channel-catfish-4.jpg",
+   "t": "File:Catfishjf.JPG",
+   "s": 1,
+   "a": "Ramon FVelasquez"
+  }
+ ],
+ "Blue catfish": [
+  {
+   "fn": "tests/fixtures/fishcand/blue-catfish-1.jpg",
+   "t": "File:Blue catfish ictalurus furcatus fish photo.jpg",
+   "s": 17,
+   "a": "Duane Raver, U.S. Fish and Wildlife Service"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/blue-catfish-3.jpg",
+   "t": "File:A Blue Catfish (5794304908).jpg",
+   "s": 7,
+   "a": "U.S. Fish and Wildlife Service Headquarters"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/blue-catfish-4.jpg",
+   "t": "File:Blue catfish (6441953827).jpg",
+   "s": 7,
+   "a": "USFWSmidwest"
+  }
+ ],
+ "Flathead catfish": [
+  {
+   "fn": "tests/fixtures/fishcand/flathead-catfish-0.jpg",
+   "t": "File:Flathead catfish.jpg",
+   "s": 11,
+   "a": "Duane Raver"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/flathead-catfish-1.jpg",
+   "t": "File:Flathead catfish (white background).jpg",
+   "s": 11,
+   "a": "Duane Raver"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/flathead-catfish-2.jpg",
+   "t": "File:Pylodictis olivaris.jpg",
+   "s": 7,
+   "a": "Engbretson, Eric / U.S. Fish and Wildlife Service"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/flathead-catfish-3.jpg",
+   "t": "File:Flathead Catfish.jpg",
+   "s": 7,
+   "a": "Engbretson, Eric / U.S. Fish and Wildlife Service"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/flathead-catfish-4.jpg",
+   "t": "File:Flathead catfish (6441955015).jpg",
+   "s": 7,
+   "a": "USFWSmidwest"
+  }
+ ],
+ "Bluegill": [
+  {
+   "fn": "tests/fixtures/fishcand/bluegill-0.jpg",
+   "t": "File:Bluegill (Lepomis macrochirus) black background.jpg",
+   "s": 7,
+   "a": "USFWS Mountain Prairie"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/bluegill-1.jpg",
+   "t": "File:Bluegill sunfish 7 February 2022.png",
+   "s": 7,
+   "a": "Ryan Hagerty/USFWS"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/bluegill-2.jpg",
+   "t": "File:Blue gill.jpg",
+   "s": 4,
+   "a": "NOAA"
+  }
+ ],
+ "Redear sunfish": [
+  {
+   "fn": "tests/fixtures/fishcand/redear-sunfish-0.jpg",
+   "t": "File:Lepomis microlophus reader sunfish fish.jpg",
+   "s": 17,
+   "a": "Raver Duane, U.S. Fish and Wildlife Service"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/redear-sunfish-1.jpg",
+   "t": "File:Redearsunfishnctc.jpg",
+   "s": 11,
+   "a": "Raver, Duane"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/redear-sunfish-2.jpg",
+   "t": "File:Redearsunfishnctc (white background).jpg",
+   "s": 11,
+   "a": "Raver, Duane"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/redear-sunfish-3.jpg",
+   "t": "File:Redear sunfish FWS 1.jpg",
+   "s": 7,
+   "a": "Timothy Knepp - U.S. Fish and Wildlife Service"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/redear-sunfish-4.jpg",
+   "t": "File:Redear Sunfish (38578309800).jpg",
+   "s": 7,
+   "a": "Pacific Southwest Region USFWS from Sacramento, US"
+  }
+ ],
+ "Other sunfish": [
+  {
+   "fn": "tests/fixtures/fishcand/other-sunfish-0.jpg",
+   "t": "File:Lepomis cyanellus Raver.jpg",
+   "s": 11,
+   "a": "Duane Raver"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/other-sunfish-1.jpg",
+   "t": "File:Green Sunfish (Lepomis cyanellus).jpg",
+   "s": 7,
+   "a": "USFWS Mountain Prairie"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/other-sunfish-2.jpg",
+   "t": "File:Lepomis cyanellus December 2021.jpg",
+   "s": 7,
+   "a": "USFWS Mountain-Prairie"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/other-sunfish-3.jpg",
+   "t": "File:Lepomis cyanellus April 2022.jpg",
+   "s": 7,
+   "a": "USFWS Mountain-Prairie"
+  }
+ ],
+ "Rainbow trout": [
+  {
+   "fn": "tests/fixtures/fishcand/rainbow-trout-0.jpg",
+   "t": "File:Truite arc-en-ciel.jpg",
+   "s": 11,
+   "a": "Duane Raver"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/rainbow-trout-1.jpg",
+   "t": "File:Rainbow Trout (Oncorhynchus mykiss) Gavins Point.jpg",
+   "s": 7,
+   "a": "USFWS Mountain Prairie"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/rainbow-trout-2.jpg",
+   "t": "File:Rainbow trout white background.jpg",
+   "s": 7,
+   "a": "USFWS Mountain Prairie"
+  }
+ ],
+ "Walleye": [
+  {
+   "fn": "tests/fixtures/fishcand/walleye-0.jpg",
+   "t": "File:Walleye fish stizostedion canadense.jpg",
+   "s": 17,
+   "a": "Raver Duane, U.S. Fish and Wildlife Service"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/walleye-1.jpg",
+   "t": "File:Sander vitreus.jpg",
+   "s": 7,
+   "a": "Engbretson, Eric / U.S. Fish and Wildlife Service"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/walleye-3.jpg",
+   "t": "File:Walleye (Sander vitreus) (1).jpg",
+   "s": 7,
+   "a": "USFWS Mountain Prairie"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/walleye-4.jpg",
+   "t": "File:Walleye (Sander vitreus) (2).jpg",
+   "s": 7,
+   "a": "USFWS Mountain Prairie"
+  }
+ ],
+ "Alligator gar": [
+  {
+   "fn": "tests/fixtures/fishcand/alligator-gar-0.jpg",
+   "t": "File:Alligator gar fish.jpg",
+   "s": 17,
+   "a": "Duane Raver, U.S. Fish and Wildlife Service"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/alligator-gar-1.jpg",
+   "t": "File:Alligator gar fish (white background).jpg",
+   "s": 17,
+   "a": "Duane Raver, U.S. Fish and Wildlife Service"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/alligator-gar-2.jpg",
+   "t": "File:Alligator gar head and jaw underwater.png",
+   "s": 7,
+   "a": "Ryan Hagerty/USFWS"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/alligator-gar-3.jpg",
+   "t": "File:Alligator gar held boatside 1 October 2021.png",
+   "s": 7,
+   "a": "Ryan Hagerty/USFWS"
+  }
+ ],
+ "Longnose gar": [
+  {
+   "fn": "tests/fixtures/fishcand/longnose-gar-0.jpg",
+   "t": "File:Longnose gar at the Maryland Fishery Resources Office. (6965095003).jpg",
+   "s": 7,
+   "a": "U. S. Fish and Wildlife Service - Northeast Region"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/longnose-gar-1.jpg",
+   "t": "File:Longnose Gar (Lepisosteus osseus) (53084345984).jpg",
+   "s": 7,
+   "a": "USFWS Mountain-Prairie"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/longnose-gar-2.jpg",
+   "t": "File:Longnose Gar (Lepisosteus osseus).jpg",
+   "s": 7,
+   "a": "USFWS Mountain Prairie"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/longnose-gar-3.jpg",
+   "t": "File:D. Marcus Elieser Bloch's, ausübenden Arztes zu Berlin ... Oeconomische Naturgeschichte der Fische Deutschlands (20919732252).jpg",
+   "s": 1,
+   "a": "Berger, Daniel; Berger, F. G.; Bloch, Marcus Elieser; Bodenehr, G.; Bodenehr, George; Buchhandlung der Realschule; Darchow, C.; Gursch, C. F.; Hesse; Krüger; Rosenberg, F. C. W.; Schmidt, A. F.; Schmidt, F. G.; Schmidt, Friedrich Wilhelm; Schmidt, Johann Gottlieb; Schmidt, Ludwig"
+  }
+ ],
+ "Freshwater drum": [
+  {
+   "fn": "tests/fixtures/fishcand/freshwater-drum-0.jpg",
+   "t": "File:Freshwaterdrum.png",
+   "s": 11,
+   "a": "Drawing by Dunana Raver"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/freshwater-drum-1.jpg",
+   "t": "File:Aplodinotus grunniens FWS 21819.JPG",
+   "s": 7,
+   "a": "Matthew Peterson/FWS"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/freshwater-drum-2.jpg",
+   "t": "File:Aplodinotus grunniens FWS 21936.jpg",
+   "s": 7,
+   "a": "Matthew Patterson / FWS"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/freshwater-drum-4.jpg",
+   "t": "File:Aplodinotus grunniens.jpg",
+   "s": 1,
+   "a": "United States Fish Commission"
+  }
+ ],
+ "Common carp": [
+  {
+   "fn": "tests/fixtures/fishcand/common-carp-0.jpg",
+   "t": "File:Two Varieties of Common Carp (Cyprinus carpio).jpg",
+   "s": 7,
+   "a": "USFWS Mountain Prairie"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/common-carp-1.jpg",
+   "t": "File:Common carp.jpg",
+   "s": 7,
+   "a": "USFWS"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/common-carp-3.jpg",
+   "t": "File:Common carp - DPLA - 577fc32cfd60786ee6030d65da287579.jpg",
+   "s": 7,
+   "a": "Department of the Interior. U.S. Fish and Wildlife Service. National Conservation Training Center. 10/1997-8888"
+  },
+  {
+   "fn": "tests/fixtures/fishcand/common-carp-4.jpg",
+   "t": "File:Sakata Kaidomaru struggling with a huge carp under a waterfall.jpg",
+   "s": 1,
+   "a": ""
+  }
+ ]
+}
