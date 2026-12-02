@@ -44,6 +44,8 @@ function kind(t){
     // unnamed breakwaters and slipways are often private docks or riprap; keep unnamed ones only if tagged for fishing or public access
     if(!t.name&&(k==="jetty"||k==="ramp")&&!/^(yes|designated)$/.test(t.fishing||"")&&!/^(yes|public|permissive)$/.test(t.access||""))continue;
     if(/USCG|Coast Guard|\bPrivate\b|Lantern|Light\b/i.test(t.name||""))continue; // not public fishing access
+    // port and industrial piers aren't fishing access ("Pier 11", cargo docks, berths, terminals)
+    if((k==="pier"||k==="jetty")&&/^(Pier|Dock|Berth|Wharf|Slip)\s*\d+[A-Z]?$|Berth|Wharf|Terminal|Oil Dock|Cargo|Container|Barge|Ferry Landing|Refinery|Shipyard|Port of/i.test(t.name||"")&&!/^(yes|designated)$/.test(t.fishing||""))continue;
     const name=t.name||{pier:"Pier",jetty:"Jetty",ramp:"Boat ramp",park:"Park",fishing:"Fishing spot"}[k];
     const key=name.toLowerCase()+"|"+lat.toFixed(3)+"|"+lng.toFixed(3);if(seen.has(key))continue;seen.add(key);
     const p={id:e.type[0]+e.id,k,n:name,lat:+lat.toFixed(5),lng:+lng.toFixed(5)};
@@ -51,6 +53,11 @@ function kind(t){
     if(t.access&&!/^(yes|public|permissive|designated)$/.test(t.access))p.access=t.access;
     out.push(p);
   }
+  // the same pier is often mapped twice ("Bob Hall" and "Bob Hall Pier"): keep the fuller name
+  const close=(a,b)=>Math.abs(a.lat-b.lat)<0.004&&Math.abs(a.lng-b.lng)<0.004;
+  out.sort((a,b)=>b.n.length-a.n.length);
+  for(let i=out.length-1;i>=0;i--){const a=out[i];
+    if(out.some((b,j)=>j<i&&b.k===a.k&&close(a,b)&&(b.n.toLowerCase().includes(a.n.toLowerCase())||a.n===({pier:"Pier",jetty:"Jetty",ramp:"Boat ramp",park:"Park",fishing:"Fishing spot"})[a.k])))out.splice(i,1);}
   out.sort((a,b)=>a.id.localeCompare(b.id));
   const counts={};out.forEach(p=>counts[p.k]=(counts[p.k]||0)+1);
   fs.mkdirSync("data",{recursive:true});

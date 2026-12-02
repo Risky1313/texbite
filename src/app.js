@@ -1,5 +1,5 @@
 // ---------- Version (bump with every change so home-screen phones reload) ----------
-const APP_V="0.3.0";
+const APP_V="0.3.1";
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -29,7 +29,7 @@ const page=()=>{const h=(location.hash||"#today").slice(1);if(/^(spot|place|at)-
 function route(){if((location.hash||"").startsWith("#join-"))return;const p=page();
   PAGES.forEach(x=>{$("#p-"+x).hidden=x!==p;});
   document.body.dataset.page=p;
-  document.querySelectorAll(".tabs a").forEach(a=>a.setAttribute("aria-current",a.dataset.p===(p==="spot"?"today":p)?"page":"false"));
+  document.querySelectorAll(".tabs a").forEach(a=>a.setAttribute("aria-current",a.dataset.p===(p==="spot"?(/^#spot-/.test(location.hash)?"today":"map"):p)?"page":"false"));
   render();if(p!=="map")scrollTo(0,0);}
 addEventListener("hashchange",route);
 
@@ -92,7 +92,7 @@ function renderMe(){
       <label class="sr" for="mName">Name</label><input id="mName" type="text" maxlength="30" value="${esc(me.name)}">
       <div class="swatches" style="margin-top:10px">${COLORS.map(c=>`<button type="button" class="sw" style="--c:${c}" data-c="${c}" aria-pressed="${c===me.color}" aria-label="Color ${c}"></button>`).join("")}</div></div>
     <div class="card"><h3>Boat or kayak</h3>
-      <label class="toggle"><input type="checkbox" id="mBoat" ${me.boat?"checked":""}><span>I fish from a boat or kayak<br><span class="muted small">Shows chart layers, small-craft wind and wave limits and launch ramps.</span></span></label></div>
+      <label class="toggle"><input type="checkbox" id="mBoat" ${me.boat?"checked":""}><span>I fish from a boat or kayak<br><span class="muted small">Coming soon: small-craft wind and wave warnings on each spot. Water depth and boat ramps are already on the map under Layers.</span></span></label></div>
     <div class="card"><h3>About</h3>
       <p class="muted small">Data comes from NOAA, Texas A&amp;M Conrad Blucher Institute (TCOON), Open-Meteo (CC BY 4.0), NWS, USGS, the Texas Water Development Board and Texas Parks and Wildlife. Map data and fishing places © OpenStreetMap contributors (ODbL). Depths from NOAA nautical charts. Charts and depths are for planning only, not for navigation. Always check tpwd.texas.gov for current regulations.</p>
       <p class="muted small" style="margin:0">Version ${APP_V} · ${live?"Signed in as "+esc(S.email)+" · live sync":"Saved on this device only"}</p>

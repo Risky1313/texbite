@@ -6,7 +6,7 @@ const fx=n=>{const f=JSON.parse(fs.readFileSync(path.join(FIX,n+".json"),"utf8")
 const PNG=Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==","base64");
 const srv=http.createServer((q,s)=>{let p=decodeURIComponent(q.url.split("?")[0]);if(p==="/")p="/index.html";
   if(p==="/firebase-config.js"){s.setHeader("content-type","text/javascript");return s.end("window.FIREBASE_CONFIG=null;");}
-  let f=path.join(ROOT,p);if(p==="/data/places.json"&&!fs.existsSync(f))f=path.join(FIX,"places-sample.json");
+  let f=path.join(ROOT,p);if(p==="/data/places.json")f=path.join(FIX,"places-sample.json");
   if(!fs.existsSync(f)){s.statusCode=404;return s.end();}
   s.setHeader("content-type",{".html":"text/html",".js":"text/javascript",".json":"application/json",".png":"image/png",".css":"text/css"}[path.extname(f)]||"text/plain");fs.createReadStream(f).pipe(s);}).listen(8767);
 let fails=0;const ok=(c,m)=>{console.log((c?"ok   ":"FAIL ")+m);if(!c)fails++;};

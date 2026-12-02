@@ -151,3 +151,11 @@ body[data-page="map"] main{max-width:none;padding:0}
 .legend{position:absolute;left:10px;top:12px;z-index:2;display:flex;flex-direction:column;gap:3px;background:rgba(255,255,255,.88);color:#222;border-radius:10px;padding:6px 9px;font-size:.72rem;font-weight:600;box-shadow:0 1px 6px rgba(0,0,0,.25)}
 .legend span{display:flex;align-items:center;gap:6px}
 .legend i{width:10px;height:10px;border-radius:50%;background:var(--c);border:1.5px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.2)}
+.msearch{position:absolute;top:12px;left:10px;right:88px;z-index:3;min-height:44px;border:0;border-radius:12px;background:var(--card);color:var(--muted,#667);text-align:left;padding:0 14px;font-size:.95rem;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.legend{top:66px;cursor:pointer}
+.legend .lk{display:none}
+.legend.min span{display:none}.legend.min .lk{display:block}
+.maphint{bottom:44px}
+.placerow{display:flex;align-items:center;gap:10px;width:100%;padding:8px 0;border:0;background:none;color:var(--ink);text-align:left;text-decoration:none;font:inherit}
+.placerow i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(0,0,0,.15)}
+#qIn{min-height:44px}
