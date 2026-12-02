@@ -3,7 +3,10 @@ const getJ=(u,ms)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms|
 const memo=(fn)=>{let p=null;return()=>p||(p=fn().catch(e=>{p=null;throw e;}));};
 
 // ---------- TPWD limits and fish pictures (refreshed weekly by a GitHub Action) ----------
-const Refs={regs:memo(()=>getJ("data/regs.json").catch(()=>null)),fish:memo(()=>getJ("data/fish.json").catch(()=>({species:{}})))};
+const Refs={regs:memo(()=>getJ("data/regs.json").catch(()=>null)),fish:memo(()=>Promise.all([getJ("data/fish.json").catch(()=>({species:{}})),getJ("data/fish-info.json").catch(()=>null)]).then(([f,i])=>{f.info=(i&&i.species)||{};return f;}))};
+Refs.lakes=memo(()=>getJ("data/lakeguides.json").catch(()=>({lakes:{}})));
+// A real photo that fails to load (no signal) falls back to the saved drawing
+document.addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="IMG"&&t.dataset&&t.dataset.fb){const fb=t.dataset.fb;delete t.dataset.fb;t.src=fb;}},true);
 // Which TPWD entry covers each fish in the species list
 // (TPWD names saltwater entries "Group: species", e.g. "Drum: Red drum", "Mackerel: King"). No entry = no guess.
 const REG_MAP=[[/^Red drum/,/^Drum: Red drum/],[/^Black drum/,/^Drum: Black drum/],[/^Spotted seatrout/,/^Seatrout: Spotted/],[/flounder/i,/^Flounder/],
@@ -39,32 +42,82 @@ function legalCheck(r,len){if(!r)return null;if(r.noLimit)return {ok:true,msg:"N
   if(mn&&len<mn)return {ok:false,msg:`Under the ${mn} in minimum. Release it.`};
   if(mx&&len>mx)return {ok:false,msg:`Over the ${mx} in maximum. Release it unless you tag it (see TPWD).`};
   if(mn||mx)return {ok:true,msg:"Within the statewide length limits."};return null;}
-function fishPic(F,R,name,cls){const f=F&&F.species&&F.species[name],r=regFor(R,name);
-  if(f&&f.img)return `<img class="${cls||"fishpic"}" src="${esc(f.img)}" alt="${esc(name)}" loading="lazy">`;
-  if(r&&r.img)return `<img class="${cls||"fishpic"}" src="${esc(r.img)}" alt="${esc(name)}" loading="lazy">`;
+function fishPic(F,R,name,cls){const f=F&&F.species&&F.species[name],r=regFor(R,name),inf=F&&F.info&&F.info[name],ph=inf&&inf.photos&&inf.photos[0];
+  const draw=f&&f.img?f.img:r&&r.img?r.img:"";
+  if(ph)return `<img class="${cls||"fishpic"} real" src="${esc(cls==="fishthumb"?ph.s:ph.m)}" ${draw?`data-fb="${esc(draw)}"`:""} alt="${esc(name)}" loading="lazy">`;
+  if(draw)return `<img class="${cls||"fishpic"}" src="${esc(draw)}" alt="${esc(name)}" loading="lazy">`;
   return `<span class="${cls||"fishpic"} none" aria-hidden="true">🐟</span>`;}
-async function speciesSheet(name){
-  const [R,F]=await Promise.all([Refs.regs(),Refs.fish()]);const r=regFor(R,name),g=GUIDE[name],f=F.species&&F.species[name];
+const MON="JFMAMJJASOND",MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+// iNaturalist details for fish TexBite doesn't list (looked up live, kept a week)
+async function inatTaxon(id){const k="tb-taxon:"+id;try{const c=JSON.parse(localStorage.getItem(k));if(c&&Date.now()-c.at<7*86400e3)return c.v;}catch(e){}
+  const [t,h]=await Promise.all([getJ("https://api.inaturalist.org/v1/taxa/"+id,10000),getJ(`https://api.inaturalist.org/v1/observations/histogram?taxon_id=${id}&place_id=18&interval=month_of_year&quality_grade=research&verifiable=true`,10000).catch(()=>null)]);
+  const x=t.results[0],strip=s=>String(s||"").replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim();
+  const v={id,sci:x.name,common:x.preferred_common_name||x.name,about:strip(x.wikipedia_summary).slice(0,900),
+    photos:(x.taxon_photos||[]).map(p=>p.photo).filter(p=>p&&p.license_code&&p.medium_url).slice(0,10).map(p=>({m:p.medium_url,s:p.square_url,by:String(p.attribution||"").slice(0,120),lic:p.license_code})),
+    txMonths:h&&h.results&&h.results.month_of_year?Object.keys(h.results.month_of_year).sort((a,b)=>a-b).map(k=>h.results.month_of_year[k]):null};
+  try{localStorage.setItem(k,JSON.stringify({at:Date.now(),v}))}catch(e){}return v;}
+// Recent research-grade reports of this fish near a point (iNaturalist)
+async function inatRecent(id,lat,lng){const j=await getJ(`https://api.inaturalist.org/v1/observations?taxon_id=${id}&lat=${lat.toFixed(3)}&lng=${lng.toFixed(3)}&radius=40&quality_grade=research&order_by=observed_on&order=desc&per_page=5`,10000);
+  return {n:j.total_results,list:(j.results||[]).map(o=>({d:o.observed_on,where:o.place_guess||"",img:o.photos&&o.photos[0]&&o.photos[0].url}))};}
+function gallery(photos,draw,name){
+  const slides=photos.map(p=>`<figure><img src="${esc(p.m)}" alt="${esc(name)}" loading="lazy"><figcaption>${esc(String(p.by||"").replace(/,?\s*uploaded by.*$/i,"").replace(/,?\s*some rights reserved/i,""))} · iNaturalist</figcaption></figure>`);
+  if(draw)slides.push(`<figure class="drawing"><img src="${esc(draw.img)}" alt="${esc(name)} drawing"><figcaption>Drawing: ${esc(draw.credit)}</figcaption></figure>`);
+  if(!slides.length)return `<div class="fishbig"><span class="fishbigimg none">🐟</span></div>`;
+  return `<div class="gal" id="fGal">${slides.join("")}</div>${slides.length>1?`<div class="galdots" id="fDots">${slides.map((_,i)=>`<i${i?"":` class="on"`}></i>`).join("")}</div><div class="muted small" style="text-align:center">Swipe for more pictures</div>`:""}`;}
+function monthsChart(g){const now=new Date().getMonth()+1,lvl=i=>g.best.includes(i)?"peak":g.ok.includes(i)?"good":"slow",cur=lvl(now);
+  return `<div class="bitecal">${MONTHS.map((m,i)=>`<div class="bc ${lvl(i+1)}${i+1===now?" now":""}"><span>${m.slice(0,3)}</span><i></i></div>`).join("")}</div>
+    <div class="bclegend"><span><i class="peak"></i>Peak</span><span><i class="good"></i>Good</span><span><i class="slow"></i>Slow</span></div>
+    <p class="small" style="margin:8px 0 0"><b>${MONTHS[now-1]} is ${cur==="peak"?"a peak month":cur==="good"?"a good month":"a slow month"}</b> for this fish in Texas.</p>`;}
+function reportBars(m,total){if(!m||!m.some(v=>v>0))return "";const mx=Math.max(...m);
+  return `<div class="kicker" style="margin-top:14px">When people find it in Texas</div><div class="rbars">${m.map((v,i)=>`<div><i style="height:${Math.max(3,Math.round(v/mx*100))}%"></i><span>${MON[i]}</span></div>`).join("")}</div>
+    <div class="src">${total!=null?fmt.n(total)+" ":""}research-grade iNaturalist reports in Texas, by month</div>`;}
+async function speciesSheet(name,opt){
+  opt=opt||{};const [R,F]=await Promise.all([Refs.regs(),Refs.fish()]);
+  // a fish from iNaturalist that TexBite knows by its scientific name gets the full page
+  if(opt.sci&&!F.species[name]){const k=Object.keys(F.species).find(n=>F.species[n].sci===opt.sci);if(k)name=k;}
+  const known=!!F.species[name]||!!GUIDE[name];
+  const r=regFor(R,name)||(known?null:looseReg(R,name)),g=GUIDE[name],f=F.species[name];
+  let inf=F.info[name]||null;
   const mine=(S.catches||[]).filter(k=>k.species===name),best=mine.reduce((a,k)=>k.len&&(!a||k.len>a.len)?k:a,null);
-  const months=g?[...Array(12)].map((_,i)=>`<span class="mo ${g.best.includes(i+1)?"best":g.ok.includes(i+1)?"ok":""}">${"JFMAMJJASOND"[i]}</span>`).join(""):"";
+  const here=CARD||(MAP?{lat:MAP.getCenter().lat,lng:MAP.getCenter().lng}:null)||(()=>{try{return JSON.parse(localStorage.getItem("tb-here"))}catch(e){return null}})();
   const sh=document.createElement("div");sh.className="sheet";
-  sh.innerHTML=`<div class="card" role="dialog" aria-label="${esc(name)}"><div class="row" style="align-items:center"><h3 class="grow" style="margin:0">${esc(shortSpecies(name))}</h3><button class="x" data-close>Close</button></div>
-    <div class="fishbig">${fishPic(F,R,name,"fishbigimg")}</div>
-    ${f?`<div class="src">Picture: ${esc(f.credit)} (${esc(f.license)}), via Wikimedia Commons</div>`:r&&r.img?`<div class="src">Illustration: Texas Parks and Wildlife Department</div>`:""}
-    <div class="kicker" style="margin-top:14px">TPWD limits (statewide)</div>
-    ${r&&closedNow(r)&&closedNow(r).inside?`<div class="banner bad" style="margin:6px 0 8px"><b>Season closed now</b> (${esc(closedNow(r).txt)}). Release every one you catch.</div>`:""}
+  const draw=f&&f.img?{img:f.img,credit:f.credit}:r&&r.img?{img:r.img,credit:"Texas Parks and Wildlife Department"}:null;
+  const render=()=>{const cl=r&&closedNow(r);
+  sh.innerHTML=`<div class="card fishpage" role="dialog" aria-label="${esc(name)}"><div class="row" style="align-items:center;flex-wrap:nowrap"><div class="grow"><h3 style="margin:0">${esc(shortSpecies(name))}</h3>${(inf&&inf.sci)||opt.sci||(f&&f.sci)?`<div class="muted small"><i>${esc((inf&&inf.sci)||opt.sci||f.sci)}</i></div>`:""}</div><button class="x" data-close>Close</button></div>
+    ${gallery(inf&&inf.photos||[],draw,name)}
+    <section class="fsec"><div class="kicker">Texas limits</div>
+    ${cl&&cl.inside?`<div class="banner bad" style="margin:6px 0 8px"><b>Season closed now</b> (${esc(cl.txt)}). Release every one you catch.</div>`:""}
     ${r&&r.group==="Shark"?`<ul class="list small">${R.species.filter(x=>x.group==="Shark").map(x=>`<li><span class="grow">${esc(x.name.replace(/^Shark: /,""))}</span><b>${esc(/^0/.test(x.bag)?"Release":x.min||"–")}</b></li>`).join("")}</ul><p class="small" style="margin:4px 0 0">One shark a day in total, of any allowed kind. Know which shark you have before keeping it.</p>`:""}
+    ${r&&r.loose?`<p class="small" style="margin:4px 0 6px">TPWD doesn't list this exact fish, but it may fall under: <b>${esc(r.name)}</b>. If it's that fish, these limits apply:</p>`:""}
     ${r?`<div class="limits"><div><span class="muted small">Daily bag</span><b>${esc(r.bag||"–")}</b></div><div><span class="muted small">Minimum</span><b>${esc(r.min||"None")}</b></div>${r.max?`<div><span class="muted small">Maximum</span><b>${esc(r.max)}</b></div>`:""}</div>
       ${Object.entries(r.other||{}).map(([k,v])=>`<p class="small" style="margin:6px 0 0"><b>${esc(k)}:</b> ${esc(v)}</p>`).join("")}
       ${(r.notes||[]).map(n=>`<p class="small" style="margin:6px 0 0">${esc(n)}</p>`).join("")}
-      <div class="src">${r.noLimit?"TPWD Outdoor Annual, statewide limits":`TPWD entry "${esc(r.name)}"`} · ${esc(r.water==="fresh"?R.validFresh:R.validSalt)} · checked ${Data.age(Date.parse(R.updated))} · <a href="${esc(r.url)}" target="_blank" rel="noopener">see TPWD</a>${r.water==="fresh"?` · <a href="${esc(R.exceptions)}" target="_blank" rel="noopener">lake exceptions</a>`:""}</div>`
-     :`<p class="small" style="margin:4px 0 0">${R?"TexBite doesn't have this fish's limits yet.":"Limits haven't loaded yet."} <a href="https://tpwd.texas.gov/regulations/outdoor-annual/fishing/" target="_blank" rel="noopener">Check the Outdoor Annual</a>.</p>`}
-    ${g?`<div class="kicker" style="margin-top:14px">When and how</div><div class="months">${months}</div><div class="muted small">Dark: best months · light: fair</div>
-      <p class="small"><b>Where:</b> ${esc(g.where)}</p><p class="small"><b>Baits:</b> ${g.baits.map(esc).join(", ")}</p><p class="small" style="margin-bottom:0">${esc(g.tips)}</p>`:""}
-    ${mine.length?`<div class="kicker" style="margin-top:14px">Your crew's log</div><p class="small" style="margin:4px 0 0">${mine.reduce((a,k)=>a+k.n,0)} caught${best?`, longest ${lenTxt(best)}`:""}.</p>`:""}</div>`;
-  document.body.appendChild(sh);sh.addEventListener("click",e=>{if(e.target===sh||e.target.closest("[data-close]"))sh.remove();});
+      ${r.water==="fresh"&&!r.noLimit?`<p class="small" style="margin:6px 0 0">A few lakes set their own limits for this fish; TexBite shows the statewide rule.</p>`:""}
+      <div class="src">Texas Parks and Wildlife Outdoor Annual${r.noLimit||r.loose?"":` ("${esc(r.name)}")`} · ${esc(r.water==="fresh"?R.validFresh:R.validSalt)} · checked ${Data.age(Date.parse(R.updated))}</div>`
+     :R?`<p class="small" style="margin:4px 0 0"><b>No limit in Texas.</b> TPWD doesn't list this fish, and its rule is: "${esc(R.noLimitSalt||"")}"</p><div class="src">Texas Parks and Wildlife Outdoor Annual · checked ${Data.age(Date.parse(R.updated))}</div>`
+     :`<p class="small muted" style="margin:4px 0 0">Limits haven't loaded yet. Open this again with a signal.</p>`}</section>
+    ${g?`<section class="fsec"><div class="kicker">Best months to catch</div>${monthsChart(g)}${reportBars(inf&&inf.txMonths,inf&&inf.txReports)}</section>`
+      :inf&&inf.txMonths?`<section class="fsec">${reportBars(inf.txMonths,inf.txReports).replace('style="margin-top:14px"','')}</section>`:""}
+    ${g?`<section class="fsec"><div class="kicker">How to catch it</div>
+      <p class="small"><b>Where:</b> ${esc(g.where)}</p><div class="chips">${g.baits.map(b=>`<span class="pick">${esc(b)}</span>`).join("")}</div><p class="small" style="margin-bottom:0">${esc(g.tips)}</p></section>`:""}
+    <section class="fsec" id="fNear"${here?"":" hidden"}><div class="kicker">Reported near ${CARD?"this spot":"here"}</div><p class="muted small" style="margin:4px 0 0">Looking…</p></section>
+    ${inf&&inf.about?`<section class="fsec"><div class="kicker">About this fish</div><p class="small" style="margin:4px 0 0">${esc(inf.about)}</p><div class="src">Wikipedia, via iNaturalist</div></section>`:""}
+    ${mine.length?`<section class="fsec"><div class="kicker">Your crew's log</div><p class="small" style="margin:4px 0 0">${mine.reduce((a,k)=>a+k.n,0)} caught${best?`, longest ${lenTxt(best)}`:""}.</p></section>`:""}</div>`;
+    const gal=sh.querySelector("#fGal"),dots=sh.querySelectorAll("#fDots i");
+    if(gal&&dots.length)gal.addEventListener("scroll",()=>{const i=Math.round(gal.scrollLeft/gal.clientWidth);dots.forEach((d,j)=>d.classList.toggle("on",i===j));},{passive:true});
+    const id=(inf&&inf.id)||opt.id;
+    if(here&&id&&!offlineNow())inatRecent(id,here.lat,here.lng).then(o=>{const el=sh.querySelector("#fNear");if(!el)return;
+      el.innerHTML=`<div class="kicker">Reported near ${CARD?"this spot":"here"}</div>`+(o.n?`<p class="small" style="margin:4px 0 6px"><b>${fmt.n(o.n)}</b> report${o.n>1?"s":""} within 25 miles.</p><ul class="list">${o.list.map(x=>`<li>${x.img?`<img class="fishthumb real" src="${esc(x.img)}" alt="">`:""}<span class="grow small"><b>${x.d?new Date(x.d+"T12:00").toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"}):""}</b><br><span class="muted">${esc(x.where)}</span></span></li>`).join("")}</ul><div class="src">iNaturalist, research grade</div>`
+        :`<p class="muted small" style="margin:4px 0 0">No reports within 25 miles yet.</p>`);}).catch(()=>{const el=sh.querySelector("#fNear");if(el)el.hidden=true;});
+    else{const el=sh.querySelector("#fNear");if(el)el.hidden=true;}};
+  render();document.body.appendChild(sh);sh.addEventListener("click",e=>{if(e.target===sh||e.target.closest("[data-close]"))sh.remove();});
+  // fish TexBite doesn't list: fetch its photos and background live
+  if(!inf&&opt.id&&!offlineNow())inatTaxon(opt.id).then(v=>{inf=v;if(sh.isConnected)render();}).catch(()=>{});
 }
-document.addEventListener("click",e=>{const b=e.target.closest("[data-sp]");if(b){e.preventDefault();speciesSheet(b.dataset.sp);}});
+// For a fish TPWD doesn't name exactly, a TPWD group it may belong to (e.g. any "Snapper", "Grouper", "Shark")
+function looseReg(R,name){if(!R)return null;const w=String(name).toLowerCase().split(/[^a-z]+/).filter(x=>x.length>3).pop();if(!w)return null;
+  const hit=R.species.find(x=>x.name.toLowerCase().split(/[^a-z]+/).includes(w)||String(x.group||"").toLowerCase()===w);return hit?Object.assign({},hit,{loose:true}):null;}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-sp]");if(b){e.preventDefault();speciesSheet(b.dataset.sp,b.dataset.inat?{id:+b.dataset.inat,sci:b.dataset.sci}:{});}});
 
 // ---------- depth at a point ----------
 const Depth={cache:{},
@@ -176,11 +229,21 @@ async function inatNear(lat,lng){
   try{localStorage.setItem(k,JSON.stringify({at:Date.now(),r}))}catch(e){}
   return r;
 }
+// TPWD biologists' write-up for the nearest lake: how good each fish is there, plus tips
+const RATE_FISH=[[/largemouth/i,"Largemouth bass"],[/guadalupe/i,"Guadalupe bass"],[/white bass/i,"White bass"],[/hybrid/i,"Hybrid striped bass"],[/striped/i,"Striped bass"],[/crappie/i,"Crappie"],[/catfish/i,"Channel catfish"],[/sunfish|bluegill/i,"Bluegill"],[/trout/i,"Rainbow trout"],[/gar/i,"Alligator gar"]];
+async function lakeGuideHtml(lat,lng){const [G,RD]=await Promise.all([Refs.lakes(),LAKE_STATE.lakes?null:Data.refData().catch(()=>null)]);const lk=(LAKE_STATE.lakes||(RD&&RD.lakes)||[]).map(l=>({l,d:Data.miles(lat,lng,l.lat,l.lng)})).filter(x=>x.d<8&&G.lakes[x.l.name]).sort((a,b)=>a.d-b.d)[0];
+  if(!lk)return "";const g=G.lakes[lk.l.name],lv={Poor:1,Fair:2,Good:3,Excellent:4},f=g.facts||{};
+  return `<div class="kicker" style="margin-top:12px">${esc(lk.l.name)}: TPWD fishing guide</div>
+    ${g.ratings.length?`<ul class="list rates">${g.ratings.map(x=>{const sp=(RATE_FISH.find(([re])=>re.test(x.f))||[])[1];return `<li>${sp?`<button type="button" class="placerow" data-sp="${esc(sp)}">`:`<div class="placerow">`}<span class="grow"><b>${esc(x.f)}</b></span><span class="rate r${lv[x.r]}"><i></i><i></i><i></i><i></i></span><span class="small rtxt">${esc(x.r)}</span>${sp?"</button>":"</div>"}</li>`;}).join("")}</ul>`:""}
+    ${g.angling?`<p class="small" style="margin:8px 0 0">${esc(g.angling)}</p>`:""}
+    ${g.cover||g.tips?`<details class="more"><summary>Where they hold and how to fish it</summary>${g.cover?`<p class="small"><b>Cover and structure:</b> ${esc(g.cover)}</p>`:""}${g.tips?`<p class="small"><b>Tips:</b> ${esc(g.tips)}</p>`:""}</details>`:""}
+    ${f["Maximum depth"]||f.Clarity?`<p class="small muted" style="margin:6px 0 0">${[f["Surface area"],f["Maximum depth"]&&"max depth "+f["Maximum depth"],f.Clarity&&"water "+f.Clarity.toLowerCase()].filter(Boolean).map(esc).join(" · ")}</p>`:""}
+    <div class="src">Texas Parks and Wildlife fisheries biologists · checked ${Data.age(Date.parse(G.updated))}</div>`;}
 async function whatsCaught(lat,lng,salt){
   const [R,F,inat]=await Promise.all([Refs.regs(),Refs.fish(),offlineNow()?[]:inatNear(lat,lng).catch(()=>[])]);
   const sci2name={};Object.entries(F.species||{}).forEach(([n,f])=>sci2name[f.sci]=n);
   const row=(name,sub,right)=>`<li><button type="button" class="placerow" data-sp="${esc(name)}">${fishPic(F,R,name,"fishthumb")}<span class="grow"><b>${esc(shortSpecies(name))}</b><br><span class="muted small">${sub}</span></span>${right||""}</button></li>`;
-  const lim=name=>{const r=regFor(R,name);return r?esc(limitLine(r)):"Check TPWD for limits";};
+  const lim=name=>{const r=regFor(R,name);return r?esc(limitLine(r)):"Tap for limits";};
   // 1) your crew's catches within 3 miles
   const ks=(S.catches||[]).filter(k=>Data.miles(lat,lng,k.lat,k.lng)<=3),by={};
   ks.forEach(k=>{const b=by[k.species]||(by[k.species]={n:0,baits:{},stages:{}});b.n+=k.n;if(k.bait)b.baits[k.bait]=(b.baits[k.bait]||0)+k.n;if(k.cond&&k.cond.stage)b.stages[k.cond.stage]=(b.stages[k.cond.stage]||0)+k.n;});
@@ -193,11 +256,12 @@ async function whatsCaught(lat,lng,salt){
   // 3) what's usually biting this month for this kind of water
   const m=new Date().getMonth()+1,season=guideFor(salt,m).filter(x=>!listed.has(x.n)).slice(0,4);
   const mName=new Date().toLocaleDateString(undefined,{month:"long"});
-  return `<div class="kicker" style="margin-top:12px">What's caught here</div>
+  const lg=salt?"":await lakeGuideHtml(lat,lng).catch(()=>"");
+  return `${lg}<div class="kicker" style="margin-top:12px">What's caught here</div>
     ${crew.length?`<div class="subhead">Your crew, within 3 miles</div><ul class="list">${crew.map(([n,b])=>{const bt=top(b.baits),st=top(b.stages);return row(n,`${b.n} caught${bt?" · best bait: "+esc(bt[0]):""}${st?" · "+esc(st[0])+" tide":""}`,"");}).join("")}</ul>`:""}
     ${rep.length?`<div class="subhead">Reported within 7 miles${inat===rep?"":""} around this time of year</div><ul class="list">${rep.map(x=>x.name?row(x.name,`${x.n} report${x.n>1?"s":""} · ${lim(x.name)}`,"")
-      :`<li><a class="placerow" href="https://www.inaturalist.org/taxa/${x.id}" target="_blank" rel="noopener">${x.img?`<img class="fishthumb" src="${esc(x.img)}" alt="" loading="lazy">`:`<span class="fishthumb none">🐟</span>`}<span class="grow"><b>${esc(x.common)}</b><br><span class="muted small">${x.n} report${x.n>1?"s":""}</span></span></a></li>`).join("")}</ul><div class="src">Sightings and catches people logged on iNaturalist (research grade). Tap a fish for TPWD limits and tips.</div>`:""}
-    ${season.length?`<div class="subhead">Usually biting in ${esc(mName)} (${salt?"saltwater":"freshwater"})</div><ul class="list">${season.map(x=>row(x.n,`${x.score===2?"Peak season":"In season"} · ${esc(x.g.baits.slice(0,2).join(", "))}`,`<span class="muted small">${lim(x.n)}</span>`)).join("")}</ul>`:""}
+      :`<li><button type="button" class="placerow" data-sp="${esc(x.common)}" data-inat="${x.id}" data-sci="${esc(x.sci)}">${x.img?`<img class="fishthumb real" src="${esc(x.img)}" alt="" loading="lazy">`:`<span class="fishthumb none">🐟</span>`}<span class="grow"><b>${esc(x.common)}</b><br><span class="muted small">${x.n} report${x.n>1?"s":""}</span></span></button></li>`).join("")}</ul><div class="src">Sightings and catches people logged on iNaturalist (research grade). Tap any fish for photos, limits, best months and tips.</div>`:""}
+    ${season.length?`<div class="subhead">Usually biting in ${esc(mName)} (${salt?"saltwater":"freshwater"})</div><ul class="list">${season.map(x=>row(x.n,`${x.score===2?"Peak season":"In season"} · ${esc(x.g.baits.slice(0,2).join(", "))}<br>${lim(x.n)}`,"")).join("")}</ul>`:""}
     ${!crew.length&&!rep.length&&!season.length?`<p class="muted small">Nothing reported here yet.</p>`:""}`;
 }
 

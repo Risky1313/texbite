@@ -41,7 +41,7 @@ function mapStyleSpec(){
     chart:{type:"raster",tiles:[`https://gis.charttools.noaa.gov/arcgis/rest/services/MCS/NOAAChartDisplay/MapServer/exts/MaritimeChartService/MapServer/export?bbox={bbox-epsg-3857}&bboxSR=3857&imageSR=3857&size=512,512&format=png&transparent=true&f=image&display_params=${ENC_PARAMS}`],tileSize:512,minzoom:12,maxzoom:18,attribution:"Soundings: NOAA charts (not for navigation)"},
     radar:{type:"raster",tiles:[RADAR()],tileSize:256,maxzoom:10,attribution:"Radar: NWS via Iowa Environmental Mesonet"},
     river:{type:"raster",tiles:["https://tpwd.texas.gov/arcgis/rest/services/Inland/River_Access_and_Conservation_Areas/MapServer/export?bbox={bbox-epsg-3857}&bboxSR=3857&imageSR=3857&size=512,512&format=png32&transparent=true&f=image"],tileSize:512,minzoom:7,attribution:"River access: TPWD"},
-    warnings:{type:"geojson",data:EMPTY},places:{type:"geojson",data:EMPTY},stations:{type:"geojson",data:EMPTY},catches:{type:"geojson",data:EMPTY},tap:{type:"geojson",data:EMPTY},lakedepth:{type:"geojson",data:EMPTY},lakelabels:{type:"geojson",data:EMPTY},depthlines:{type:"geojson",data:EMPTY,tolerance:0.2},depthlabels:{type:"geojson",data:EMPTY,tolerance:0.2}},
+    warnings:{type:"geojson",data:EMPTY},places:{type:"geojson",data:EMPTY},stations:{type:"geojson",data:EMPTY},catches:{type:"geojson",data:EMPTY},tap:{type:"geojson",data:EMPTY},range:{type:"geojson",data:EMPTY},rangelabels:{type:"geojson",data:EMPTY},lakedepth:{type:"geojson",data:EMPTY},lakelabels:{type:"geojson",data:EMPTY},depthlines:{type:"geojson",data:EMPTY,tolerance:0.2},depthlabels:{type:"geojson",data:EMPTY,tolerance:0.2}},
   layers:[
     {id:"sat",type:"raster",source:"sat"},{id:"satoff",type:"raster",source:"satoff",layout:{visibility:"none"}},{id:"osm",type:"raster",source:"osm"},{id:"topo",type:"raster",source:"topo"},
     {id:"depth",type:"raster",source:"depth",paint:{"raster-opacity":0.8}},
@@ -62,6 +62,9 @@ function mapStyleSpec(){
     {id:"places-dot",type:"circle",source:"places",maxzoom:9,paint:{"circle-radius":["interpolate",["linear"],["zoom"],5,2.5,9,4.5],"circle-color":["match",["get","k"],...Object.entries(PLACE_KINDS).flatMap(([k,v])=>[k,v.color]),"#555"],"circle-stroke-color":"#fff","circle-stroke-width":1}},
     {id:"places-icon",type:"symbol",source:"places",minzoom:9,layout:{"icon-image":["concat","pk-",["get","k"]],"icon-size":["interpolate",["linear"],["zoom"],9,0.6,13,0.9],"icon-allow-overlap":true,"symbol-sort-key":["match",["get","k"],"pier",0,"jetty",1,"fishing",2,"park",3,4]}},
     {id:"places-label",type:"symbol",source:"places",minzoom:11,layout:{"text-field":["get","n"],"text-font":["Noto Sans Regular"],"text-size":12,"text-offset":[0,1.4],"text-anchor":"top","text-max-width":9,"text-optional":true},paint:{"text-color":"#fff","text-halo-color":"rgba(0,0,0,.85)","text-halo-width":1.6}},
+    {id:"range-ring",type:"line",source:"range",filter:["==",["get","t"],"ring"],paint:{"line-color":"rgba(255,255,255,.85)","line-width":1.3,"line-dasharray":[3,3]}},
+    {id:"range-cast",type:"line",source:"range",filter:["==",["get","t"],"cast"],layout:{"line-cap":"round"},paint:{"line-color":"#F0A443","line-width":3}},
+    {id:"range-label",type:"symbol",source:"rangelabels",layout:{"text-field":["get","l"],"text-font":["Noto Sans Regular"],"text-size":["case",["==",["get","t"],"cast"],15,11],"text-allow-overlap":true,"text-ignore-placement":true},paint:{"text-color":["case",["==",["get","t"],"cast"],"#1B1205","#fff"],"text-halo-color":["case",["==",["get","t"],"cast"],"#F0A443","rgba(4,13,18,.85)"],"text-halo-width":["case",["==",["get","t"],"cast"],4,2]}},
     {id:"tap-ring",type:"circle",source:"tap",paint:{"circle-radius":11,"circle-color":"rgba(240,164,67,.25)","circle-stroke-color":"#F0A443","circle-stroke-width":3}}]};
 }
 // Icons drawn on a canvas so they work offline and need no image files: a colored badge with a white symbol.
@@ -98,7 +101,7 @@ function applyLayers(){
       :`<b class="lk">Key</b>`+Object.entries(PLACE_KINDS).map(([k,v])=>`<span><i style="--c:${v.color}"></i>${v.name}</span>`).join("");}
   const h=$("#mModeHint");if(h)h.textContent=m==="depth"?(MAP.getZoom()<9?"Zoom in on the coast to see depth colors":MAP.getZoom()<12.5?"Zoom in closer to see depth lines in feet":"Numbers on the lines are depth in feet"):"";
 }
-function setMode(m){const p=mapPrefs();p.mode=m;saveMapPrefs(p);applyLayers();updateDepthLines();}
+function setMode(m){const p=mapPrefs();p.mode=m;saveMapPrefs(p);applyLayers();updateDepthLines();Range.draw();}
 
 // ---------- the map page ----------
 function renderMap(){
@@ -121,7 +124,7 @@ function showMe(fly){
   if(!navigator.geolocation){if(fly)toast("Location isn't available");return;}
   navigator.geolocation.getCurrentPosition(p=>{const ll=[p.coords.longitude,p.coords.latitude];
     try{localStorage.setItem("tb-here",JSON.stringify({lat:ll[1],lng:ll[0],at:Date.now()}))}catch(e){}
-    if(!meMarker){const d=document.createElement("div");d.className="medot";meMarker=new maplibregl.Marker({element:d}).setLngLat(ll).addTo(MAP);}else meMarker.setLngLat(ll);
+    Range.here(p);Range.watch();
     if(fly)MAP.flyTo({center:ll,zoom:Math.max(MAP.getZoom(),fly===true?14:11)});},()=>{if(fly===true)toast("Location permission is off");},{enableHighAccuracy:true,timeout:10000});
 }
 function initMap(){
@@ -130,7 +133,7 @@ function initMap(){
   MAP=new maplibregl.Map({container:"map",style:mapStyleSpec(),center:[start.lng,start.lat],zoom:start.zoom,maxZoom:19,attributionControl:{compact:true},dragRotate:false,pitchWithRotate:false});
   MAP.touchZoomRotate.disableRotation();
   if(!saved)showMe("first");
-  MAP.on("moveend",()=>{const c=MAP.getCenter();try{localStorage.setItem("tb-mapview",JSON.stringify({lat:c.lat,lng:c.lng,zoom:MAP.getZoom()}))}catch(e){}applyLayers();loadLakeDepth();warnChip();updateDepthLines();});
+  MAP.on("moveend",()=>{const c=MAP.getCenter();try{localStorage.setItem("tb-mapview",JSON.stringify({lat:c.lat,lng:c.lng,zoom:MAP.getZoom()}))}catch(e){}applyLayers();loadLakeDepth();warnChip();updateDepthLines();Range.draw();});
   MAP.on("load",()=>{
     Object.keys(PLACE_KINDS).forEach(k=>{if(!MAP.hasImage("pk-"+k))MAP.addImage("pk-"+k,placeIcon(k),{pixelRatio:2});});
     applyLayers();drawMarkers();
@@ -221,7 +224,7 @@ function moreSheet(){
 
 // ---------- tap card ----------
 let CARD=null;
-function closeCard(){const c=$("#mCard");if(c){c.hidden=true;c.innerHTML="";}CARD=null;if(MAP&&MAP.getSource("tap"))MAP.getSource("tap").setData(EMPTY);}
+function closeCard(){const c=$("#mCard");if(c){c.hidden=true;c.innerHTML="";}CARD=null;Range.cast(null);if(MAP&&MAP.getSource("tap"))MAP.getSource("tap").setData(EMPTY);}
 function spotCard(t){
   const c=$("#mCard");if(!c)return;
   const lat=t.lat,lng=t.lng,pl=t.place,sp=t.spot;
@@ -233,14 +236,14 @@ function spotCard(t){
   if(MAP&&MAP.getSource("tap"))MAP.getSource("tap").setData({type:"FeatureCollection",features:[{type:"Feature",geometry:{type:"Point",coordinates:[lng,lat]},properties:{}}]});
   c.hidden=false;
   c.innerHTML=`<div class="grab" aria-hidden="true"></div>
-    <div class="row" style="align-items:flex-start;flex-wrap:nowrap"><div class="grow"><h3 style="margin:0">${esc(title)}</h3><div class="muted small">${pl?esc(PLACE_KINDS[pl.k].name)+" · ":sp?"Your spot · ":""}${fmt.n(lat,4)}, ${fmt.n(lng,4)}</div></div><button class="x" id="cClose" aria-label="Close">✕</button></div>
+    <div class="row" style="align-items:flex-start;flex-wrap:nowrap"><div class="grow"><h3 style="margin:0">${esc(title)}</h3><div class="muted small">${pl?esc(PLACE_KINDS[pl.k].name)+" · ":sp?"Your spot · ":""}<span id="cDist">${fmt.n(lat,4)}, ${fmt.n(lng,4)}</span></div></div></div>
     <div class="cardbtns"><a class="btn" href="${fhash}">Full forecast</a>${sp?"":`<button class="btn ghost" id="cSave">Save spot</button>`}<button class="btn ghost" id="cLog">Log catch</button><a class="btn ghost" href="${mapsLink(lat,lng)}" target="_blank" rel="noopener">Directions</a></div>
     <div id="cWarn"></div>
     <div class="cgrid"><div class="cbox" id="cDepth"><div class="kicker">Depth here</div><div class="muted small">Checking…</div></div>
       <div class="cbox" id="cNow"><div class="kicker">Right now</div><div class="muted small">Loading…</div></div></div>
     <div id="cBite"></div><div id="cFish"><div class="kicker" style="margin-top:12px">What's caught here</div><p class="muted small">Looking…</p></div>`;
-  c.scrollTop=0;c.classList.remove("tall");
-  $("#cClose").onclick=closeCard;c.querySelector(".grab").onclick=()=>c.classList.toggle("tall");
+  c.scrollTop=0;c.classList.remove("tall");Range.cast(lat,lng);
+  c.querySelector(".grab").onclick=()=>c.classList.toggle("tall");
   const sv=$("#cSave");if(sv)sv.onclick=()=>spotSheet(null,{lat,lng,name:pl?pl.n:"",type:pl?PLACE_KINDS[pl.k].type:undefined});
   $("#cLog").onclick=()=>catchSheet(null,{lat,lng,place:sp?sp.name:pl?pl.n:title.replace(/^Dropped pin$/,"").replace(/^On /,""),spot:sp?"spot-"+sp.id:pl?"place-"+pl.id:""});
   const still=()=>CARD&&CARD.id===target.id&&!$("#mCard").hidden;

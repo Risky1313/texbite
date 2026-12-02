@@ -14,7 +14,7 @@ const GUIDE={
   "Southern flounder":{w:"salt",best:[10,11,9],ok:[4,5,6,3],
     where:"Sandy or muddy bottom next to structure: drains, pier pilings, jetty rocks, channel edges.",
     baits:["Live mud minnow","Live shrimp","Finger mullet","Soft plastic on a jighead"],
-    tips:"Drag bait slowly along the bottom; they ambush. The fall run (October into November) is the best time, when they move toward the passes. Check TPWD for the flounder closure in November."},
+    tips:"Drag bait slowly along the bottom; they ambush. The fall run (October into November) is the best time, when they move toward the passes. Flounder season is closed November 1 to December 14 (TexBite shows it on the fish page)."},
   "Black drum":{w:"salt",best:[2,3,4],ok:[1,5,10,11,12],
     where:"Channels, jetties, pier pilings, oyster reefs and the surf.",
     baits:["Dead shrimp","Blue crab (cut)","Clam"],
@@ -48,7 +48,7 @@ const GUIDE={
   "Gafftopsail catfish":{w:"salt",best:[5,6,7,8],ok:[4,9],where:"Bays, piers and the surf in warm months.",baits:["Dead shrimp","Cut bait"],tips:"Slimy but good to eat. Watch the spines on the fins."},
   "Hardhead catfish":{w:"salt",best:[5,6,7,8,9],ok:[4,10],where:"Everywhere in the bays in summer.",baits:["Dead shrimp","Squid"],tips:"Usually a nuisance fish. Careful with the spines."},
   "Shark":{w:"salt",best:[6,7,8,9],ok:[5,10],where:"The surf (deeper guts and beyond the bars), especially on the beaches south of Corpus Christi.",
-    baits:["Cut bait (bonito, mullet, jack)","Whole stingray"],tips:"Kayak or long-cast big baits past the bars. Check TPWD rules: several shark species are protected and there are minimum lengths."},
+    baits:["Cut bait (bonito, mullet, jack)","Whole stingray"],tips:"Kayak or long-cast big baits past the bars. Several sharks are protected and the rest have minimum lengths; the fish page lists each one."},
   "Pinfish":{w:"salt",best:[4,5,6,7,8,9],ok:[3,10],where:"Grass, piers and rocks.",baits:["Small piece of shrimp"],tips:"Great live bait for bigger fish."},
   "Largemouth bass":{w:"fresh",best:[2,3,4,10,11],ok:[5,6,9,12,1],
     where:"Cover in the water: grass edges, docks, laydowns, points and creek channels.",
@@ -70,7 +70,7 @@ const GUIDE={
   "Bluegill":{w:"fresh",best:[4,5,6,7,8],ok:[3,9],where:"Shallow banks, docks and weeds in any pond or lake.",baits:["Worm","Cricket","Small jig"],tips:"Small hooks under a bobber. Great for kids."},
   "Rainbow trout":{w:"fresh",best:[12,1,2],ok:[11,3],where:"Winter-stocked lakes and the Guadalupe River below Canyon Dam.",baits:["PowerBait","Small spinner","Corn (where legal)"],
     tips:"TPWD stocks rainbow trout in winter; check the stocking schedule for your area."},
-  "Alligator gar":{w:"fresh",best:[5,6,7,8],ok:[4,9],where:"Trinity River, Falcon and Choke Canyon reservoirs, slow river stretches.",baits:["Cut carp","Cut shad"],tips:"Very strict limits (one per day) and some waters require a harvest report. Check TPWD before keeping one."},
+  "Alligator gar":{w:"fresh",best:[5,6,7,8],ok:[4,9],where:"Trinity River, Falcon and Choke Canyon reservoirs, slow river stretches.",baits:["Cut carp","Cut shad"],tips:"Very strict limits (one per day) and some waters require a harvest report; the fish page shows the TPWD rules."},
 };
 // Seasonal default list for a spot with no reports yet
 function guideFor(salt,month){

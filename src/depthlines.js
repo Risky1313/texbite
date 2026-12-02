@@ -63,3 +63,36 @@ function updateDepthLines(){
   if(tiles.length>30)return;const want=z+":"+tiles.map(t=>t.join(",")).join(";");if(want===DL.want)return;DL.want=want;
   Promise.all(tiles.map(([x,y])=>depthTile(x,y,z))).then(all=>{if(DL.want!==want)return;setDepthLines({type:"FeatureCollection",features:all.flat()});});
 }
+
+// ---------- cast yardage from your GPS ----------
+// Rings at 25 to 150 yards around you in Depth mode, and a line with the yardage to any spot you tap,
+// so you can judge how far to cast to reach a depth line.
+const YD=0.9144;
+const Range={me:null,to:null,watching:false,
+  here(p){this.me={lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy,at:Date.now()};
+    const ll=[this.me.lng,this.me.lat];
+    if(MAP){if(!meMarker){const d=document.createElement("div");d.className="medot";meMarker=new maplibregl.Marker({element:d}).setLngLat(ll).addTo(MAP);}else meMarker.setLngLat(ll);}
+    this.draw();},
+  watch(){if(this.watching||!navigator.geolocation)return;this.watching=true;
+    navigator.geolocation.watchPosition(p=>this.here(p),()=>{},{enableHighAccuracy:true,maximumAge:5000,timeout:20000});},
+  yards(a,b){return Data.miles(a.lat,a.lng,b.lat,b.lng)*1760;},
+  label(yd){return yd<1760?Math.round(yd)+" yd":fmt.n(yd/1760,yd<17600?1:0)+" mi";},
+  cast(lat,lng){this.to=lat==null?null:{lat,lng};this.draw();
+    if(!this.to||!MAP)return;const c=$("#mCard"),ch=c&&!c.hidden?c.offsetHeight:0,H=MAP.getContainer().offsetHeight;
+    const me=this.me&&this.yards(this.me,this.to)<1760?this.me:null;
+    if(me){const b=[[Math.min(me.lng,lng),Math.min(me.lat,lat)],[Math.max(me.lng,lng),Math.max(me.lat,lat)]];
+      const cam=MAP.cameraForBounds(b,{padding:{top:130,bottom:ch+50,left:60,right:60}});
+      if(cam)MAP.easeTo({center:cam.center,zoom:Math.min(cam.zoom,MAP.getZoom()),duration:450});return;}
+    const pt=MAP.project([lng,lat]);if(pt.y>H-ch-40){const W=MAP.getContainer().offsetWidth;MAP.easeTo({center:MAP.unproject([W/2+(pt.x-W/2),H/2+(pt.y-(H-ch)/2)]),duration:400});}},
+  ring(c,yd){const m=yd*YD,dlat=m/111320,dlng=m/(111320*Math.cos(c.lat*Math.PI/180)),pts=[];
+    for(let i=0;i<=72;i++){const a=i/72*2*Math.PI;pts.push([c.lng+dlng*Math.sin(a),c.lat+dlat*Math.cos(a)]);}return pts;},
+  draw(){if(!MAP||!MAP.getSource("range"))return;const f=[],l=[],me=this.me;
+    const showRings=me&&mapPrefs().mode==="depth"&&MAP.getZoom()>=14.5&&Date.now()-me.at<10*60e3;
+    if(showRings)for(const yd of [25,50,75,100,150]){const r=this.ring(me,yd);f.push({type:"Feature",properties:{t:"ring"},geometry:{type:"LineString",coordinates:r}});
+      l.push({type:"Feature",properties:{t:"ring",l:yd+" yd"},geometry:{type:"Point",coordinates:r[0]}});}
+    let txt=null;
+    if(me&&this.to){const yd=this.yards(me,this.to);txt=this.label(yd)+" from you";
+      if(yd<1760){f.push({type:"Feature",properties:{t:"cast"},geometry:{type:"LineString",coordinates:[[me.lng,me.lat],[this.to.lng,this.to.lat]]}});
+        l.push({type:"Feature",properties:{t:"cast",l:this.label(yd)},geometry:{type:"Point",coordinates:[(me.lng+this.to.lng)/2,(me.lat+this.to.lat)/2]}});}}
+    MAP.getSource("range").setData({type:"FeatureCollection",features:f});const s=MAP.getSource("rangelabels");if(s)s.setData({type:"FeatureCollection",features:l});
+    const d=$("#cDist");if(d&&this.to)d.textContent=txt?txt+(me.acc>15?` (GPS ±${Math.round(me.acc/YD)} yd)`:""):`${fmt.n(this.to.lat,4)}, ${fmt.n(this.to.lng,4)}`;}};

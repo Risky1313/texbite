@@ -273,7 +273,7 @@ function renderCatch(){
       ${bits.length?`<ul class="condlist">${bits.map(b=>`<li>${b}</li>`).join("")}</ul>`:""}
       ${k.cond&&k.cond.tideSt?`<div class="src">Tide: NOAA predictions, ${esc(k.cond.tideSt)} · weather: ${k.cond.windM?"NOAA station":"Open-Meteo forecast"} for that hour</div>`:""}
       ${!k.cond||k.cond.wind==null?`<p class="muted small" style="margin:8px 0 0">${recent&&own?`Tide and weather aren't filled in yet. <button class="x" id="kFill" style="padding:0;min-height:0;color:var(--accent)">Fill in now</button>`:"Only moon and solunar are available for this time; tide and weather are saved when a catch is logged within about a day."}</p>`:""}</div>
-    <div class="card" id="kLimits"><p class="small" style="margin:0">Size and bag limits change. Check the current rules for ${esc(shortSpecies(k.species))} at <a href="https://tpwd.texas.gov/regulations/outdoor-annual/fishing/" target="_blank" rel="noopener">TPWD Outdoor Annual</a>.</p></div>
+    <div class="card" id="kLimits"><button type="button" class="placerow" data-sp="${esc(k.species)}"><span class="grow"><span class="kicker">Texas limits</span><br><span class="muted small">Tap for limits, photos, best months and tips</span></span></button></div>
     <div class="row">${k.place&&k.spot?`<a class="btn ghost" href="#${esc(k.spot)}">Forecast for ${esc(k.place)}</a>`:`<a class="btn ghost" href="#at-${k.lat.toFixed(5)},${k.lng.toFixed(5)}">Forecast here</a>`}
       ${navigator.share?`<button class="btn ghost" id="kShareBtn">Share</button>`:""}</div>
     ${canDel?`<button class="btn danger block" id="kDel" style="margin-top:12px">Delete catch${own?"":" (crew owner)"}</button>`:""}`;

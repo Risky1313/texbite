@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Barlow+Condensed:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&display=swap">
-<script>window.APP_BUILD="0.6.1";</script>
+<script>window.APP_BUILD="0.7.0";</script>
 <script src="firebase-config.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -383,6 +383,39 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 #map .maplibregl-ctrl-bottom-right,#map .maplibregl-ctrl-bottom-left{bottom:74px}
 .modehint{bottom:80px;border-radius:999px;max-width:min(320px,calc(100% - 24px))}
 .brand .star{width:26px;height:26px;filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))}
+/* spot card: same height every time, swipe up for more, swipe down to close */
+.mcard{height:60%;max-height:none}
+.mcard.tall{height:92%;max-height:none}
+#cDist{font-weight:600;color:var(--ink)}
+/* fish page */
+.fishpage .fsec{margin-top:14px;padding-top:14px;border-top:1px solid var(--hair)}
+.gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:12px -18px 0;padding:0 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
+.gal::-webkit-scrollbar{display:none}
+.gal figure{flex:0 0 100%;scroll-snap-align:center;margin:0;border-radius:18px;overflow:hidden;background:#0A1A21;position:relative}
+.gal img{display:block;width:100%;height:240px;object-fit:cover}
+.gal figure.drawing{background:#F7F5EF}.gal figure.drawing img{object-fit:contain}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:16px 10px 6px;font-size:.68rem;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.65));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.galdots{display:flex;justify-content:center;gap:5px;margin:8px 0 2px}.galdots i{width:6px;height:6px;border-radius:50%;background:var(--line)}.galdots i.on{background:var(--accent);width:16px;border-radius:3px}
+.bitecal{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px}
+.bc{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0;border-radius:12px;border:1px solid var(--hair);font-family:var(--f-num);font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.bc.now{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset;color:var(--ink)}
+.bc i,.bclegend i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:.8rem;color:#fff}
+.bc.peak i,.bclegend i.peak{background:#2C9A57}.bc.good i,.bclegend i.good{background:#5AA9D6}.bc.slow i,.bclegend i.slow{background:#C9473A}
+.bc.peak i::after,.bc.good i::after,.bclegend i.peak::after,.bclegend i.good::after{content:"✓"}.bc.slow i::after,.bclegend i.slow::after{content:"✕"}
+.bclegend{display:flex;gap:14px;margin-top:8px;font-size:.82rem;font-weight:600}.bclegend span{display:flex;align-items:center;gap:5px}.bclegend i{width:16px;height:16px;font-size:.6rem}
+.rbars{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;height:70px;margin-top:8px;align-items:end}
+.rbars div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:3px}
+.rbars i{display:block;width:100%;background:linear-gradient(180deg,var(--sea),color-mix(in srgb,var(--sea) 40%,transparent));border-radius:3px 3px 1px 1px}
+.rbars span{font-family:var(--f-num);font-size:.72rem;color:var(--muted)}
+.fishthumb.real{object-fit:cover;background:#0A1A21}
+.fishpage .chips .pick{cursor:default}
+.rates .placerow{padding:6px 0}
+.rate{display:inline-flex;gap:3px}.rate i{width:14px;height:6px;border-radius:3px;background:var(--line)}
+.rate.r1 i:nth-child(-n+1),.rate.r2 i:nth-child(-n+2),.rate.r3 i:nth-child(-n+3),.rate.r4 i{background:var(--sea)}
+.rate.r1 i:first-child{background:#C9473A}
+.rtxt{width:62px;text-align:right;font-weight:600}
+details.more{margin-top:8px;border:1px solid var(--hair);border-radius:14px;padding:8px 12px}
+details.more summary{font-weight:600;font-size:.9rem;cursor:pointer}
 </style>
 </head><body>
 <header class="top">
@@ -1009,7 +1042,7 @@ const Data=(function(){
 if(typeof module!=="undefined")module.exports=Data;
 
 // ---------- Version (bump with every change so home-screen phones reload) ----------
-const APP_V="0.6.1";
+const APP_V="0.7.0";
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -1682,7 +1715,7 @@ function renderCatch(){
       ${bits.length?`<ul class="condlist">${bits.map(b=>`<li>${b}</li>`).join("")}</ul>`:""}
       ${k.cond&&k.cond.tideSt?`<div class="src">Tide: NOAA predictions, ${esc(k.cond.tideSt)} · weather: ${k.cond.windM?"NOAA station":"Open-Meteo forecast"} for that hour</div>`:""}
       ${!k.cond||k.cond.wind==null?`<p class="muted small" style="margin:8px 0 0">${recent&&own?`Tide and weather aren't filled in yet. <button class="x" id="kFill" style="padding:0;min-height:0;color:var(--accent)">Fill in now</button>`:"Only moon and solunar are available for this time; tide and weather are saved when a catch is logged within about a day."}</p>`:""}</div>
-    <div class="card" id="kLimits"><p class="small" style="margin:0">Size and bag limits change. Check the current rules for ${esc(shortSpecies(k.species))} at <a href="https://tpwd.texas.gov/regulations/outdoor-annual/fishing/" target="_blank" rel="noopener">TPWD Outdoor Annual</a>.</p></div>
+    <div class="card" id="kLimits"><button type="button" class="placerow" data-sp="${esc(k.species)}"><span class="grow"><span class="kicker">Texas limits</span><br><span class="muted small">Tap for limits, photos, best months and tips</span></span></button></div>
     <div class="row">${k.place&&k.spot?`<a class="btn ghost" href="#${esc(k.spot)}">Forecast for ${esc(k.place)}</a>`:`<a class="btn ghost" href="#at-${k.lat.toFixed(5)},${k.lng.toFixed(5)}">Forecast here</a>`}
       ${navigator.share?`<button class="btn ghost" id="kShareBtn">Share</button>`:""}</div>
     ${canDel?`<button class="btn danger block" id="kDel" style="margin-top:12px">Delete catch${own?"":" (crew owner)"}</button>`:""}`;
@@ -1716,7 +1749,7 @@ const GUIDE={
   "Southern flounder":{w:"salt",best:[10,11,9],ok:[4,5,6,3],
     where:"Sandy or muddy bottom next to structure: drains, pier pilings, jetty rocks, channel edges.",
     baits:["Live mud minnow","Live shrimp","Finger mullet","Soft plastic on a jighead"],
-    tips:"Drag bait slowly along the bottom; they ambush. The fall run (October into November) is the best time, when they move toward the passes. Check TPWD for the flounder closure in November."},
+    tips:"Drag bait slowly along the bottom; they ambush. The fall run (October into November) is the best time, when they move toward the passes. Flounder season is closed November 1 to December 14 (TexBite shows it on the fish page)."},
   "Black drum":{w:"salt",best:[2,3,4],ok:[1,5,10,11,12],
     where:"Channels, jetties, pier pilings, oyster reefs and the surf.",
     baits:["Dead shrimp","Blue crab (cut)","Clam"],
@@ -1750,7 +1783,7 @@ const GUIDE={
   "Gafftopsail catfish":{w:"salt",best:[5,6,7,8],ok:[4,9],where:"Bays, piers and the surf in warm months.",baits:["Dead shrimp","Cut bait"],tips:"Slimy but good to eat. Watch the spines on the fins."},
   "Hardhead catfish":{w:"salt",best:[5,6,7,8,9],ok:[4,10],where:"Everywhere in the bays in summer.",baits:["Dead shrimp","Squid"],tips:"Usually a nuisance fish. Careful with the spines."},
   "Shark":{w:"salt",best:[6,7,8,9],ok:[5,10],where:"The surf (deeper guts and beyond the bars), especially on the beaches south of Corpus Christi.",
-    baits:["Cut bait (bonito, mullet, jack)","Whole stingray"],tips:"Kayak or long-cast big baits past the bars. Check TPWD rules: several shark species are protected and there are minimum lengths."},
+    baits:["Cut bait (bonito, mullet, jack)","Whole stingray"],tips:"Kayak or long-cast big baits past the bars. Several sharks are protected and the rest have minimum lengths; the fish page lists each one."},
   "Pinfish":{w:"salt",best:[4,5,6,7,8,9],ok:[3,10],where:"Grass, piers and rocks.",baits:["Small piece of shrimp"],tips:"Great live bait for bigger fish."},
   "Largemouth bass":{w:"fresh",best:[2,3,4,10,11],ok:[5,6,9,12,1],
     where:"Cover in the water: grass edges, docks, laydowns, points and creek channels.",
@@ -1772,7 +1805,7 @@ const GUIDE={
   "Bluegill":{w:"fresh",best:[4,5,6,7,8],ok:[3,9],where:"Shallow banks, docks and weeds in any pond or lake.",baits:["Worm","Cricket","Small jig"],tips:"Small hooks under a bobber. Great for kids."},
   "Rainbow trout":{w:"fresh",best:[12,1,2],ok:[11,3],where:"Winter-stocked lakes and the Guadalupe River below Canyon Dam.",baits:["PowerBait","Small spinner","Corn (where legal)"],
     tips:"TPWD stocks rainbow trout in winter; check the stocking schedule for your area."},
-  "Alligator gar":{w:"fresh",best:[5,6,7,8],ok:[4,9],where:"Trinity River, Falcon and Choke Canyon reservoirs, slow river stretches.",baits:["Cut carp","Cut shad"],tips:"Very strict limits (one per day) and some waters require a harvest report. Check TPWD before keeping one."},
+  "Alligator gar":{w:"fresh",best:[5,6,7,8],ok:[4,9],where:"Trinity River, Falcon and Choke Canyon reservoirs, slow river stretches.",baits:["Cut carp","Cut shad"],tips:"Very strict limits (one per day) and some waters require a harvest report; the fish page shows the TPWD rules."},
 };
 // Seasonal default list for a spot with no reports yet
 function guideFor(salt,month){
@@ -1823,7 +1856,7 @@ function mapStyleSpec(){
     chart:{type:"raster",tiles:[`https://gis.charttools.noaa.gov/arcgis/rest/services/MCS/NOAAChartDisplay/MapServer/exts/MaritimeChartService/MapServer/export?bbox={bbox-epsg-3857}&bboxSR=3857&imageSR=3857&size=512,512&format=png&transparent=true&f=image&display_params=${ENC_PARAMS}`],tileSize:512,minzoom:12,maxzoom:18,attribution:"Soundings: NOAA charts (not for navigation)"},
     radar:{type:"raster",tiles:[RADAR()],tileSize:256,maxzoom:10,attribution:"Radar: NWS via Iowa Environmental Mesonet"},
     river:{type:"raster",tiles:["https://tpwd.texas.gov/arcgis/rest/services/Inland/River_Access_and_Conservation_Areas/MapServer/export?bbox={bbox-epsg-3857}&bboxSR=3857&imageSR=3857&size=512,512&format=png32&transparent=true&f=image"],tileSize:512,minzoom:7,attribution:"River access: TPWD"},
-    warnings:{type:"geojson",data:EMPTY},places:{type:"geojson",data:EMPTY},stations:{type:"geojson",data:EMPTY},catches:{type:"geojson",data:EMPTY},tap:{type:"geojson",data:EMPTY},lakedepth:{type:"geojson",data:EMPTY},lakelabels:{type:"geojson",data:EMPTY},depthlines:{type:"geojson",data:EMPTY,tolerance:0.2},depthlabels:{type:"geojson",data:EMPTY,tolerance:0.2}},
+    warnings:{type:"geojson",data:EMPTY},places:{type:"geojson",data:EMPTY},stations:{type:"geojson",data:EMPTY},catches:{type:"geojson",data:EMPTY},tap:{type:"geojson",data:EMPTY},range:{type:"geojson",data:EMPTY},rangelabels:{type:"geojson",data:EMPTY},lakedepth:{type:"geojson",data:EMPTY},lakelabels:{type:"geojson",data:EMPTY},depthlines:{type:"geojson",data:EMPTY,tolerance:0.2},depthlabels:{type:"geojson",data:EMPTY,tolerance:0.2}},
   layers:[
     {id:"sat",type:"raster",source:"sat"},{id:"satoff",type:"raster",source:"satoff",layout:{visibility:"none"}},{id:"osm",type:"raster",source:"osm"},{id:"topo",type:"raster",source:"topo"},
     {id:"depth",type:"raster",source:"depth",paint:{"raster-opacity":0.8}},
@@ -1844,6 +1877,9 @@ function mapStyleSpec(){
     {id:"places-dot",type:"circle",source:"places",maxzoom:9,paint:{"circle-radius":["interpolate",["linear"],["zoom"],5,2.5,9,4.5],"circle-color":["match",["get","k"],...Object.entries(PLACE_KINDS).flatMap(([k,v])=>[k,v.color]),"#555"],"circle-stroke-color":"#fff","circle-stroke-width":1}},
     {id:"places-icon",type:"symbol",source:"places",minzoom:9,layout:{"icon-image":["concat","pk-",["get","k"]],"icon-size":["interpolate",["linear"],["zoom"],9,0.6,13,0.9],"icon-allow-overlap":true,"symbol-sort-key":["match",["get","k"],"pier",0,"jetty",1,"fishing",2,"park",3,4]}},
     {id:"places-label",type:"symbol",source:"places",minzoom:11,layout:{"text-field":["get","n"],"text-font":["Noto Sans Regular"],"text-size":12,"text-offset":[0,1.4],"text-anchor":"top","text-max-width":9,"text-optional":true},paint:{"text-color":"#fff","text-halo-color":"rgba(0,0,0,.85)","text-halo-width":1.6}},
+    {id:"range-ring",type:"line",source:"range",filter:["==",["get","t"],"ring"],paint:{"line-color":"rgba(255,255,255,.85)","line-width":1.3,"line-dasharray":[3,3]}},
+    {id:"range-cast",type:"line",source:"range",filter:["==",["get","t"],"cast"],layout:{"line-cap":"round"},paint:{"line-color":"#F0A443","line-width":3}},
+    {id:"range-label",type:"symbol",source:"rangelabels",layout:{"text-field":["get","l"],"text-font":["Noto Sans Regular"],"text-size":["case",["==",["get","t"],"cast"],15,11],"text-allow-overlap":true,"text-ignore-placement":true},paint:{"text-color":["case",["==",["get","t"],"cast"],"#1B1205","#fff"],"text-halo-color":["case",["==",["get","t"],"cast"],"#F0A443","rgba(4,13,18,.85)"],"text-halo-width":["case",["==",["get","t"],"cast"],4,2]}},
     {id:"tap-ring",type:"circle",source:"tap",paint:{"circle-radius":11,"circle-color":"rgba(240,164,67,.25)","circle-stroke-color":"#F0A443","circle-stroke-width":3}}]};
 }
 // Icons drawn on a canvas so they work offline and need no image files: a colored badge with a white symbol.
@@ -1880,7 +1916,7 @@ function applyLayers(){
       :`<b class="lk">Key</b>`+Object.entries(PLACE_KINDS).map(([k,v])=>`<span><i style="--c:${v.color}"></i>${v.name}</span>`).join("");}
   const h=$("#mModeHint");if(h)h.textContent=m==="depth"?(MAP.getZoom()<9?"Zoom in on the coast to see depth colors":MAP.getZoom()<12.5?"Zoom in closer to see depth lines in feet":"Numbers on the lines are depth in feet"):"";
 }
-function setMode(m){const p=mapPrefs();p.mode=m;saveMapPrefs(p);applyLayers();updateDepthLines();}
+function setMode(m){const p=mapPrefs();p.mode=m;saveMapPrefs(p);applyLayers();updateDepthLines();Range.draw();}
 
 // ---------- the map page ----------
 function renderMap(){
@@ -1903,7 +1939,7 @@ function showMe(fly){
   if(!navigator.geolocation){if(fly)toast("Location isn't available");return;}
   navigator.geolocation.getCurrentPosition(p=>{const ll=[p.coords.longitude,p.coords.latitude];
     try{localStorage.setItem("tb-here",JSON.stringify({lat:ll[1],lng:ll[0],at:Date.now()}))}catch(e){}
-    if(!meMarker){const d=document.createElement("div");d.className="medot";meMarker=new maplibregl.Marker({element:d}).setLngLat(ll).addTo(MAP);}else meMarker.setLngLat(ll);
+    Range.here(p);Range.watch();
     if(fly)MAP.flyTo({center:ll,zoom:Math.max(MAP.getZoom(),fly===true?14:11)});},()=>{if(fly===true)toast("Location permission is off");},{enableHighAccuracy:true,timeout:10000});
 }
 function initMap(){
@@ -1912,7 +1948,7 @@ function initMap(){
   MAP=new maplibregl.Map({container:"map",style:mapStyleSpec(),center:[start.lng,start.lat],zoom:start.zoom,maxZoom:19,attributionControl:{compact:true},dragRotate:false,pitchWithRotate:false});
   MAP.touchZoomRotate.disableRotation();
   if(!saved)showMe("first");
-  MAP.on("moveend",()=>{const c=MAP.getCenter();try{localStorage.setItem("tb-mapview",JSON.stringify({lat:c.lat,lng:c.lng,zoom:MAP.getZoom()}))}catch(e){}applyLayers();loadLakeDepth();warnChip();updateDepthLines();});
+  MAP.on("moveend",()=>{const c=MAP.getCenter();try{localStorage.setItem("tb-mapview",JSON.stringify({lat:c.lat,lng:c.lng,zoom:MAP.getZoom()}))}catch(e){}applyLayers();loadLakeDepth();warnChip();updateDepthLines();Range.draw();});
   MAP.on("load",()=>{
     Object.keys(PLACE_KINDS).forEach(k=>{if(!MAP.hasImage("pk-"+k))MAP.addImage("pk-"+k,placeIcon(k),{pixelRatio:2});});
     applyLayers();drawMarkers();
@@ -2003,7 +2039,7 @@ function moreSheet(){
 
 // ---------- tap card ----------
 let CARD=null;
-function closeCard(){const c=$("#mCard");if(c){c.hidden=true;c.innerHTML="";}CARD=null;if(MAP&&MAP.getSource("tap"))MAP.getSource("tap").setData(EMPTY);}
+function closeCard(){const c=$("#mCard");if(c){c.hidden=true;c.innerHTML="";}CARD=null;Range.cast(null);if(MAP&&MAP.getSource("tap"))MAP.getSource("tap").setData(EMPTY);}
 function spotCard(t){
   const c=$("#mCard");if(!c)return;
   const lat=t.lat,lng=t.lng,pl=t.place,sp=t.spot;
@@ -2015,14 +2051,14 @@ function spotCard(t){
   if(MAP&&MAP.getSource("tap"))MAP.getSource("tap").setData({type:"FeatureCollection",features:[{type:"Feature",geometry:{type:"Point",coordinates:[lng,lat]},properties:{}}]});
   c.hidden=false;
   c.innerHTML=`<div class="grab" aria-hidden="true"></div>
-    <div class="row" style="align-items:flex-start;flex-wrap:nowrap"><div class="grow"><h3 style="margin:0">${esc(title)}</h3><div class="muted small">${pl?esc(PLACE_KINDS[pl.k].name)+" · ":sp?"Your spot · ":""}${fmt.n(lat,4)}, ${fmt.n(lng,4)}</div></div><button class="x" id="cClose" aria-label="Close">✕</button></div>
+    <div class="row" style="align-items:flex-start;flex-wrap:nowrap"><div class="grow"><h3 style="margin:0">${esc(title)}</h3><div class="muted small">${pl?esc(PLACE_KINDS[pl.k].name)+" · ":sp?"Your spot · ":""}<span id="cDist">${fmt.n(lat,4)}, ${fmt.n(lng,4)}</span></div></div></div>
     <div class="cardbtns"><a class="btn" href="${fhash}">Full forecast</a>${sp?"":`<button class="btn ghost" id="cSave">Save spot</button>`}<button class="btn ghost" id="cLog">Log catch</button><a class="btn ghost" href="${mapsLink(lat,lng)}" target="_blank" rel="noopener">Directions</a></div>
     <div id="cWarn"></div>
     <div class="cgrid"><div class="cbox" id="cDepth"><div class="kicker">Depth here</div><div class="muted small">Checking…</div></div>
       <div class="cbox" id="cNow"><div class="kicker">Right now</div><div class="muted small">Loading…</div></div></div>
     <div id="cBite"></div><div id="cFish"><div class="kicker" style="margin-top:12px">What's caught here</div><p class="muted small">Looking…</p></div>`;
-  c.scrollTop=0;c.classList.remove("tall");
-  $("#cClose").onclick=closeCard;c.querySelector(".grab").onclick=()=>c.classList.toggle("tall");
+  c.scrollTop=0;c.classList.remove("tall");Range.cast(lat,lng);
+  c.querySelector(".grab").onclick=()=>c.classList.toggle("tall");
   const sv=$("#cSave");if(sv)sv.onclick=()=>spotSheet(null,{lat,lng,name:pl?pl.n:"",type:pl?PLACE_KINDS[pl.k].type:undefined});
   $("#cLog").onclick=()=>catchSheet(null,{lat,lng,place:sp?sp.name:pl?pl.n:title.replace(/^Dropped pin$/,"").replace(/^On /,""),spot:sp?"spot-"+sp.id:pl?"place-"+pl.id:""});
   const still=()=>CARD&&CARD.id===target.id&&!$("#mCard").hidden;
@@ -2109,12 +2145,48 @@ function updateDepthLines(){
   Promise.all(tiles.map(([x,y])=>depthTile(x,y,z))).then(all=>{if(DL.want!==want)return;setDepthLines({type:"FeatureCollection",features:all.flat()});});
 }
 
+// ---------- cast yardage from your GPS ----------
+// Rings at 25 to 150 yards around you in Depth mode, and a line with the yardage to any spot you tap,
+// so you can judge how far to cast to reach a depth line.
+const YD=0.9144;
+const Range={me:null,to:null,watching:false,
+  here(p){this.me={lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy,at:Date.now()};
+    const ll=[this.me.lng,this.me.lat];
+    if(MAP){if(!meMarker){const d=document.createElement("div");d.className="medot";meMarker=new maplibregl.Marker({element:d}).setLngLat(ll).addTo(MAP);}else meMarker.setLngLat(ll);}
+    this.draw();},
+  watch(){if(this.watching||!navigator.geolocation)return;this.watching=true;
+    navigator.geolocation.watchPosition(p=>this.here(p),()=>{},{enableHighAccuracy:true,maximumAge:5000,timeout:20000});},
+  yards(a,b){return Data.miles(a.lat,a.lng,b.lat,b.lng)*1760;},
+  label(yd){return yd<1760?Math.round(yd)+" yd":fmt.n(yd/1760,yd<17600?1:0)+" mi";},
+  cast(lat,lng){this.to=lat==null?null:{lat,lng};this.draw();
+    if(!this.to||!MAP)return;const c=$("#mCard"),ch=c&&!c.hidden?c.offsetHeight:0,H=MAP.getContainer().offsetHeight;
+    const me=this.me&&this.yards(this.me,this.to)<1760?this.me:null;
+    if(me){const b=[[Math.min(me.lng,lng),Math.min(me.lat,lat)],[Math.max(me.lng,lng),Math.max(me.lat,lat)]];
+      const cam=MAP.cameraForBounds(b,{padding:{top:130,bottom:ch+50,left:60,right:60}});
+      if(cam)MAP.easeTo({center:cam.center,zoom:Math.min(cam.zoom,MAP.getZoom()),duration:450});return;}
+    const pt=MAP.project([lng,lat]);if(pt.y>H-ch-40){const W=MAP.getContainer().offsetWidth;MAP.easeTo({center:MAP.unproject([W/2+(pt.x-W/2),H/2+(pt.y-(H-ch)/2)]),duration:400});}},
+  ring(c,yd){const m=yd*YD,dlat=m/111320,dlng=m/(111320*Math.cos(c.lat*Math.PI/180)),pts=[];
+    for(let i=0;i<=72;i++){const a=i/72*2*Math.PI;pts.push([c.lng+dlng*Math.sin(a),c.lat+dlat*Math.cos(a)]);}return pts;},
+  draw(){if(!MAP||!MAP.getSource("range"))return;const f=[],l=[],me=this.me;
+    const showRings=me&&mapPrefs().mode==="depth"&&MAP.getZoom()>=14.5&&Date.now()-me.at<10*60e3;
+    if(showRings)for(const yd of [25,50,75,100,150]){const r=this.ring(me,yd);f.push({type:"Feature",properties:{t:"ring"},geometry:{type:"LineString",coordinates:r}});
+      l.push({type:"Feature",properties:{t:"ring",l:yd+" yd"},geometry:{type:"Point",coordinates:r[0]}});}
+    let txt=null;
+    if(me&&this.to){const yd=this.yards(me,this.to);txt=this.label(yd)+" from you";
+      if(yd<1760){f.push({type:"Feature",properties:{t:"cast"},geometry:{type:"LineString",coordinates:[[me.lng,me.lat],[this.to.lng,this.to.lat]]}});
+        l.push({type:"Feature",properties:{t:"cast",l:this.label(yd)},geometry:{type:"Point",coordinates:[(me.lng+this.to.lng)/2,(me.lat+this.to.lat)/2]}});}}
+    MAP.getSource("range").setData({type:"FeatureCollection",features:f});const s=MAP.getSource("rangelabels");if(s)s.setData({type:"FeatureCollection",features:l});
+    const d=$("#cDist");if(d&&this.to)d.textContent=txt?txt+(me.acc>15?` (GPS ±${Math.round(me.acc/YD)} yd)`:""):`${fmt.n(this.to.lat,4)}, ${fmt.n(this.to.lng,4)}`;}};
+
 // ---------- Fishing know-how: depth, warnings, bite outlook, what's caught, TPWD limits, offline ----------
 const getJ=(u,ms)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||12000);return fetch(u,{signal:c.signal}).then(r=>{clearTimeout(t);if(!r.ok)throw new Error("HTTP "+r.status);return r.json();});};
 const memo=(fn)=>{let p=null;return()=>p||(p=fn().catch(e=>{p=null;throw e;}));};
 
 // ---------- TPWD limits and fish pictures (refreshed weekly by a GitHub Action) ----------
-const Refs={regs:memo(()=>getJ("data/regs.json").catch(()=>null)),fish:memo(()=>getJ("data/fish.json").catch(()=>({species:{}})))};
+const Refs={regs:memo(()=>getJ("data/regs.json").catch(()=>null)),fish:memo(()=>Promise.all([getJ("data/fish.json").catch(()=>({species:{}})),getJ("data/fish-info.json").catch(()=>null)]).then(([f,i])=>{f.info=(i&&i.species)||{};return f;}))};
+Refs.lakes=memo(()=>getJ("data/lakeguides.json").catch(()=>({lakes:{}})));
+// A real photo that fails to load (no signal) falls back to the saved drawing
+document.addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="IMG"&&t.dataset&&t.dataset.fb){const fb=t.dataset.fb;delete t.dataset.fb;t.src=fb;}},true);
 // Which TPWD entry covers each fish in the species list
 // (TPWD names saltwater entries "Group: species", e.g. "Drum: Red drum", "Mackerel: King"). No entry = no guess.
 const REG_MAP=[[/^Red drum/,/^Drum: Red drum/],[/^Black drum/,/^Drum: Black drum/],[/^Spotted seatrout/,/^Seatrout: Spotted/],[/flounder/i,/^Flounder/],
@@ -2150,32 +2222,82 @@ function legalCheck(r,len){if(!r)return null;if(r.noLimit)return {ok:true,msg:"N
   if(mn&&len<mn)return {ok:false,msg:`Under the ${mn} in minimum. Release it.`};
   if(mx&&len>mx)return {ok:false,msg:`Over the ${mx} in maximum. Release it unless you tag it (see TPWD).`};
   if(mn||mx)return {ok:true,msg:"Within the statewide length limits."};return null;}
-function fishPic(F,R,name,cls){const f=F&&F.species&&F.species[name],r=regFor(R,name);
-  if(f&&f.img)return `<img class="${cls||"fishpic"}" src="${esc(f.img)}" alt="${esc(name)}" loading="lazy">`;
-  if(r&&r.img)return `<img class="${cls||"fishpic"}" src="${esc(r.img)}" alt="${esc(name)}" loading="lazy">`;
+function fishPic(F,R,name,cls){const f=F&&F.species&&F.species[name],r=regFor(R,name),inf=F&&F.info&&F.info[name],ph=inf&&inf.photos&&inf.photos[0];
+  const draw=f&&f.img?f.img:r&&r.img?r.img:"";
+  if(ph)return `<img class="${cls||"fishpic"} real" src="${esc(cls==="fishthumb"?ph.s:ph.m)}" ${draw?`data-fb="${esc(draw)}"`:""} alt="${esc(name)}" loading="lazy">`;
+  if(draw)return `<img class="${cls||"fishpic"}" src="${esc(draw)}" alt="${esc(name)}" loading="lazy">`;
   return `<span class="${cls||"fishpic"} none" aria-hidden="true">🐟</span>`;}
-async function speciesSheet(name){
-  const [R,F]=await Promise.all([Refs.regs(),Refs.fish()]);const r=regFor(R,name),g=GUIDE[name],f=F.species&&F.species[name];
+const MON="JFMAMJJASOND",MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+// iNaturalist details for fish TexBite doesn't list (looked up live, kept a week)
+async function inatTaxon(id){const k="tb-taxon:"+id;try{const c=JSON.parse(localStorage.getItem(k));if(c&&Date.now()-c.at<7*86400e3)return c.v;}catch(e){}
+  const [t,h]=await Promise.all([getJ("https://api.inaturalist.org/v1/taxa/"+id,10000),getJ(`https://api.inaturalist.org/v1/observations/histogram?taxon_id=${id}&place_id=18&interval=month_of_year&quality_grade=research&verifiable=true`,10000).catch(()=>null)]);
+  const x=t.results[0],strip=s=>String(s||"").replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim();
+  const v={id,sci:x.name,common:x.preferred_common_name||x.name,about:strip(x.wikipedia_summary).slice(0,900),
+    photos:(x.taxon_photos||[]).map(p=>p.photo).filter(p=>p&&p.license_code&&p.medium_url).slice(0,10).map(p=>({m:p.medium_url,s:p.square_url,by:String(p.attribution||"").slice(0,120),lic:p.license_code})),
+    txMonths:h&&h.results&&h.results.month_of_year?Object.keys(h.results.month_of_year).sort((a,b)=>a-b).map(k=>h.results.month_of_year[k]):null};
+  try{localStorage.setItem(k,JSON.stringify({at:Date.now(),v}))}catch(e){}return v;}
+// Recent research-grade reports of this fish near a point (iNaturalist)
+async function inatRecent(id,lat,lng){const j=await getJ(`https://api.inaturalist.org/v1/observations?taxon_id=${id}&lat=${lat.toFixed(3)}&lng=${lng.toFixed(3)}&radius=40&quality_grade=research&order_by=observed_on&order=desc&per_page=5`,10000);
+  return {n:j.total_results,list:(j.results||[]).map(o=>({d:o.observed_on,where:o.place_guess||"",img:o.photos&&o.photos[0]&&o.photos[0].url}))};}
+function gallery(photos,draw,name){
+  const slides=photos.map(p=>`<figure><img src="${esc(p.m)}" alt="${esc(name)}" loading="lazy"><figcaption>${esc(String(p.by||"").replace(/,?\s*uploaded by.*$/i,"").replace(/,?\s*some rights reserved/i,""))} · iNaturalist</figcaption></figure>`);
+  if(draw)slides.push(`<figure class="drawing"><img src="${esc(draw.img)}" alt="${esc(name)} drawing"><figcaption>Drawing: ${esc(draw.credit)}</figcaption></figure>`);
+  if(!slides.length)return `<div class="fishbig"><span class="fishbigimg none">🐟</span></div>`;
+  return `<div class="gal" id="fGal">${slides.join("")}</div>${slides.length>1?`<div class="galdots" id="fDots">${slides.map((_,i)=>`<i${i?"":` class="on"`}></i>`).join("")}</div><div class="muted small" style="text-align:center">Swipe for more pictures</div>`:""}`;}
+function monthsChart(g){const now=new Date().getMonth()+1,lvl=i=>g.best.includes(i)?"peak":g.ok.includes(i)?"good":"slow",cur=lvl(now);
+  return `<div class="bitecal">${MONTHS.map((m,i)=>`<div class="bc ${lvl(i+1)}${i+1===now?" now":""}"><span>${m.slice(0,3)}</span><i></i></div>`).join("")}</div>
+    <div class="bclegend"><span><i class="peak"></i>Peak</span><span><i class="good"></i>Good</span><span><i class="slow"></i>Slow</span></div>
+    <p class="small" style="margin:8px 0 0"><b>${MONTHS[now-1]} is ${cur==="peak"?"a peak month":cur==="good"?"a good month":"a slow month"}</b> for this fish in Texas.</p>`;}
+function reportBars(m,total){if(!m||!m.some(v=>v>0))return "";const mx=Math.max(...m);
+  return `<div class="kicker" style="margin-top:14px">When people find it in Texas</div><div class="rbars">${m.map((v,i)=>`<div><i style="height:${Math.max(3,Math.round(v/mx*100))}%"></i><span>${MON[i]}</span></div>`).join("")}</div>
+    <div class="src">${total!=null?fmt.n(total)+" ":""}research-grade iNaturalist reports in Texas, by month</div>`;}
+async function speciesSheet(name,opt){
+  opt=opt||{};const [R,F]=await Promise.all([Refs.regs(),Refs.fish()]);
+  // a fish from iNaturalist that TexBite knows by its scientific name gets the full page
+  if(opt.sci&&!F.species[name]){const k=Object.keys(F.species).find(n=>F.species[n].sci===opt.sci);if(k)name=k;}
+  const known=!!F.species[name]||!!GUIDE[name];
+  const r=regFor(R,name)||(known?null:looseReg(R,name)),g=GUIDE[name],f=F.species[name];
+  let inf=F.info[name]||null;
   const mine=(S.catches||[]).filter(k=>k.species===name),best=mine.reduce((a,k)=>k.len&&(!a||k.len>a.len)?k:a,null);
-  const months=g?[...Array(12)].map((_,i)=>`<span class="mo ${g.best.includes(i+1)?"best":g.ok.includes(i+1)?"ok":""}">${"JFMAMJJASOND"[i]}</span>`).join(""):"";
+  const here=CARD||(MAP?{lat:MAP.getCenter().lat,lng:MAP.getCenter().lng}:null)||(()=>{try{return JSON.parse(localStorage.getItem("tb-here"))}catch(e){return null}})();
   const sh=document.createElement("div");sh.className="sheet";
-  sh.innerHTML=`<div class="card" role="dialog" aria-label="${esc(name)}"><div class="row" style="align-items:center"><h3 class="grow" style="margin:0">${esc(shortSpecies(name))}</h3><button class="x" data-close>Close</button></div>
-    <div class="fishbig">${fishPic(F,R,name,"fishbigimg")}</div>
-    ${f?`<div class="src">Picture: ${esc(f.credit)} (${esc(f.license)}), via Wikimedia Commons</div>`:r&&r.img?`<div class="src">Illustration: Texas Parks and Wildlife Department</div>`:""}
-    <div class="kicker" style="margin-top:14px">TPWD limits (statewide)</div>
-    ${r&&closedNow(r)&&closedNow(r).inside?`<div class="banner bad" style="margin:6px 0 8px"><b>Season closed now</b> (${esc(closedNow(r).txt)}). Release every one you catch.</div>`:""}
+  const draw=f&&f.img?{img:f.img,credit:f.credit}:r&&r.img?{img:r.img,credit:"Texas Parks and Wildlife Department"}:null;
+  const render=()=>{const cl=r&&closedNow(r);
+  sh.innerHTML=`<div class="card fishpage" role="dialog" aria-label="${esc(name)}"><div class="row" style="align-items:center;flex-wrap:nowrap"><div class="grow"><h3 style="margin:0">${esc(shortSpecies(name))}</h3>${(inf&&inf.sci)||opt.sci||(f&&f.sci)?`<div class="muted small"><i>${esc((inf&&inf.sci)||opt.sci||f.sci)}</i></div>`:""}</div><button class="x" data-close>Close</button></div>
+    ${gallery(inf&&inf.photos||[],draw,name)}
+    <section class="fsec"><div class="kicker">Texas limits</div>
+    ${cl&&cl.inside?`<div class="banner bad" style="margin:6px 0 8px"><b>Season closed now</b> (${esc(cl.txt)}). Release every one you catch.</div>`:""}
     ${r&&r.group==="Shark"?`<ul class="list small">${R.species.filter(x=>x.group==="Shark").map(x=>`<li><span class="grow">${esc(x.name.replace(/^Shark: /,""))}</span><b>${esc(/^0/.test(x.bag)?"Release":x.min||"–")}</b></li>`).join("")}</ul><p class="small" style="margin:4px 0 0">One shark a day in total, of any allowed kind. Know which shark you have before keeping it.</p>`:""}
+    ${r&&r.loose?`<p class="small" style="margin:4px 0 6px">TPWD doesn't list this exact fish, but it may fall under: <b>${esc(r.name)}</b>. If it's that fish, these limits apply:</p>`:""}
     ${r?`<div class="limits"><div><span class="muted small">Daily bag</span><b>${esc(r.bag||"–")}</b></div><div><span class="muted small">Minimum</span><b>${esc(r.min||"None")}</b></div>${r.max?`<div><span class="muted small">Maximum</span><b>${esc(r.max)}</b></div>`:""}</div>
       ${Object.entries(r.other||{}).map(([k,v])=>`<p class="small" style="margin:6px 0 0"><b>${esc(k)}:</b> ${esc(v)}</p>`).join("")}
       ${(r.notes||[]).map(n=>`<p class="small" style="margin:6px 0 0">${esc(n)}</p>`).join("")}
-      <div class="src">${r.noLimit?"TPWD Outdoor Annual, statewide limits":`TPWD entry "${esc(r.name)}"`} · ${esc(r.water==="fresh"?R.validFresh:R.validSalt)} · checked ${Data.age(Date.parse(R.updated))} · <a href="${esc(r.url)}" target="_blank" rel="noopener">see TPWD</a>${r.water==="fresh"?` · <a href="${esc(R.exceptions)}" target="_blank" rel="noopener">lake exceptions</a>`:""}</div>`
-     :`<p class="small" style="margin:4px 0 0">${R?"TexBite doesn't have this fish's limits yet.":"Limits haven't loaded yet."} <a href="https://tpwd.texas.gov/regulations/outdoor-annual/fishing/" target="_blank" rel="noopener">Check the Outdoor Annual</a>.</p>`}
-    ${g?`<div class="kicker" style="margin-top:14px">When and how</div><div class="months">${months}</div><div class="muted small">Dark: best months · light: fair</div>
-      <p class="small"><b>Where:</b> ${esc(g.where)}</p><p class="small"><b>Baits:</b> ${g.baits.map(esc).join(", ")}</p><p class="small" style="margin-bottom:0">${esc(g.tips)}</p>`:""}
-    ${mine.length?`<div class="kicker" style="margin-top:14px">Your crew's log</div><p class="small" style="margin:4px 0 0">${mine.reduce((a,k)=>a+k.n,0)} caught${best?`, longest ${lenTxt(best)}`:""}.</p>`:""}</div>`;
-  document.body.appendChild(sh);sh.addEventListener("click",e=>{if(e.target===sh||e.target.closest("[data-close]"))sh.remove();});
+      ${r.water==="fresh"&&!r.noLimit?`<p class="small" style="margin:6px 0 0">A few lakes set their own limits for this fish; TexBite shows the statewide rule.</p>`:""}
+      <div class="src">Texas Parks and Wildlife Outdoor Annual${r.noLimit||r.loose?"":` ("${esc(r.name)}")`} · ${esc(r.water==="fresh"?R.validFresh:R.validSalt)} · checked ${Data.age(Date.parse(R.updated))}</div>`
+     :R?`<p class="small" style="margin:4px 0 0"><b>No limit in Texas.</b> TPWD doesn't list this fish, and its rule is: "${esc(R.noLimitSalt||"")}"</p><div class="src">Texas Parks and Wildlife Outdoor Annual · checked ${Data.age(Date.parse(R.updated))}</div>`
+     :`<p class="small muted" style="margin:4px 0 0">Limits haven't loaded yet. Open this again with a signal.</p>`}</section>
+    ${g?`<section class="fsec"><div class="kicker">Best months to catch</div>${monthsChart(g)}${reportBars(inf&&inf.txMonths,inf&&inf.txReports)}</section>`
+      :inf&&inf.txMonths?`<section class="fsec">${reportBars(inf.txMonths,inf.txReports).replace('style="margin-top:14px"','')}</section>`:""}
+    ${g?`<section class="fsec"><div class="kicker">How to catch it</div>
+      <p class="small"><b>Where:</b> ${esc(g.where)}</p><div class="chips">${g.baits.map(b=>`<span class="pick">${esc(b)}</span>`).join("")}</div><p class="small" style="margin-bottom:0">${esc(g.tips)}</p></section>`:""}
+    <section class="fsec" id="fNear"${here?"":" hidden"}><div class="kicker">Reported near ${CARD?"this spot":"here"}</div><p class="muted small" style="margin:4px 0 0">Looking…</p></section>
+    ${inf&&inf.about?`<section class="fsec"><div class="kicker">About this fish</div><p class="small" style="margin:4px 0 0">${esc(inf.about)}</p><div class="src">Wikipedia, via iNaturalist</div></section>`:""}
+    ${mine.length?`<section class="fsec"><div class="kicker">Your crew's log</div><p class="small" style="margin:4px 0 0">${mine.reduce((a,k)=>a+k.n,0)} caught${best?`, longest ${lenTxt(best)}`:""}.</p></section>`:""}</div>`;
+    const gal=sh.querySelector("#fGal"),dots=sh.querySelectorAll("#fDots i");
+    if(gal&&dots.length)gal.addEventListener("scroll",()=>{const i=Math.round(gal.scrollLeft/gal.clientWidth);dots.forEach((d,j)=>d.classList.toggle("on",i===j));},{passive:true});
+    const id=(inf&&inf.id)||opt.id;
+    if(here&&id&&!offlineNow())inatRecent(id,here.lat,here.lng).then(o=>{const el=sh.querySelector("#fNear");if(!el)return;
+      el.innerHTML=`<div class="kicker">Reported near ${CARD?"this spot":"here"}</div>`+(o.n?`<p class="small" style="margin:4px 0 6px"><b>${fmt.n(o.n)}</b> report${o.n>1?"s":""} within 25 miles.</p><ul class="list">${o.list.map(x=>`<li>${x.img?`<img class="fishthumb real" src="${esc(x.img)}" alt="">`:""}<span class="grow small"><b>${x.d?new Date(x.d+"T12:00").toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"}):""}</b><br><span class="muted">${esc(x.where)}</span></span></li>`).join("")}</ul><div class="src">iNaturalist, research grade</div>`
+        :`<p class="muted small" style="margin:4px 0 0">No reports within 25 miles yet.</p>`);}).catch(()=>{const el=sh.querySelector("#fNear");if(el)el.hidden=true;});
+    else{const el=sh.querySelector("#fNear");if(el)el.hidden=true;}};
+  render();document.body.appendChild(sh);sh.addEventListener("click",e=>{if(e.target===sh||e.target.closest("[data-close]"))sh.remove();});
+  // fish TexBite doesn't list: fetch its photos and background live
+  if(!inf&&opt.id&&!offlineNow())inatTaxon(opt.id).then(v=>{inf=v;if(sh.isConnected)render();}).catch(()=>{});
 }
-document.addEventListener("click",e=>{const b=e.target.closest("[data-sp]");if(b){e.preventDefault();speciesSheet(b.dataset.sp);}});
+// For a fish TPWD doesn't name exactly, a TPWD group it may belong to (e.g. any "Snapper", "Grouper", "Shark")
+function looseReg(R,name){if(!R)return null;const w=String(name).toLowerCase().split(/[^a-z]+/).filter(x=>x.length>3).pop();if(!w)return null;
+  const hit=R.species.find(x=>x.name.toLowerCase().split(/[^a-z]+/).includes(w)||String(x.group||"").toLowerCase()===w);return hit?Object.assign({},hit,{loose:true}):null;}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-sp]");if(b){e.preventDefault();speciesSheet(b.dataset.sp,b.dataset.inat?{id:+b.dataset.inat,sci:b.dataset.sci}:{});}});
 
 // ---------- depth at a point ----------
 const Depth={cache:{},
@@ -2287,11 +2409,21 @@ async function inatNear(lat,lng){
   try{localStorage.setItem(k,JSON.stringify({at:Date.now(),r}))}catch(e){}
   return r;
 }
+// TPWD biologists' write-up for the nearest lake: how good each fish is there, plus tips
+const RATE_FISH=[[/largemouth/i,"Largemouth bass"],[/guadalupe/i,"Guadalupe bass"],[/white bass/i,"White bass"],[/hybrid/i,"Hybrid striped bass"],[/striped/i,"Striped bass"],[/crappie/i,"Crappie"],[/catfish/i,"Channel catfish"],[/sunfish|bluegill/i,"Bluegill"],[/trout/i,"Rainbow trout"],[/gar/i,"Alligator gar"]];
+async function lakeGuideHtml(lat,lng){const [G,RD]=await Promise.all([Refs.lakes(),LAKE_STATE.lakes?null:Data.refData().catch(()=>null)]);const lk=(LAKE_STATE.lakes||(RD&&RD.lakes)||[]).map(l=>({l,d:Data.miles(lat,lng,l.lat,l.lng)})).filter(x=>x.d<8&&G.lakes[x.l.name]).sort((a,b)=>a.d-b.d)[0];
+  if(!lk)return "";const g=G.lakes[lk.l.name],lv={Poor:1,Fair:2,Good:3,Excellent:4},f=g.facts||{};
+  return `<div class="kicker" style="margin-top:12px">${esc(lk.l.name)}: TPWD fishing guide</div>
+    ${g.ratings.length?`<ul class="list rates">${g.ratings.map(x=>{const sp=(RATE_FISH.find(([re])=>re.test(x.f))||[])[1];return `<li>${sp?`<button type="button" class="placerow" data-sp="${esc(sp)}">`:`<div class="placerow">`}<span class="grow"><b>${esc(x.f)}</b></span><span class="rate r${lv[x.r]}"><i></i><i></i><i></i><i></i></span><span class="small rtxt">${esc(x.r)}</span>${sp?"</button>":"</div>"}</li>`;}).join("")}</ul>`:""}
+    ${g.angling?`<p class="small" style="margin:8px 0 0">${esc(g.angling)}</p>`:""}
+    ${g.cover||g.tips?`<details class="more"><summary>Where they hold and how to fish it</summary>${g.cover?`<p class="small"><b>Cover and structure:</b> ${esc(g.cover)}</p>`:""}${g.tips?`<p class="small"><b>Tips:</b> ${esc(g.tips)}</p>`:""}</details>`:""}
+    ${f["Maximum depth"]||f.Clarity?`<p class="small muted" style="margin:6px 0 0">${[f["Surface area"],f["Maximum depth"]&&"max depth "+f["Maximum depth"],f.Clarity&&"water "+f.Clarity.toLowerCase()].filter(Boolean).map(esc).join(" · ")}</p>`:""}
+    <div class="src">Texas Parks and Wildlife fisheries biologists · checked ${Data.age(Date.parse(G.updated))}</div>`;}
 async function whatsCaught(lat,lng,salt){
   const [R,F,inat]=await Promise.all([Refs.regs(),Refs.fish(),offlineNow()?[]:inatNear(lat,lng).catch(()=>[])]);
   const sci2name={};Object.entries(F.species||{}).forEach(([n,f])=>sci2name[f.sci]=n);
   const row=(name,sub,right)=>`<li><button type="button" class="placerow" data-sp="${esc(name)}">${fishPic(F,R,name,"fishthumb")}<span class="grow"><b>${esc(shortSpecies(name))}</b><br><span class="muted small">${sub}</span></span>${right||""}</button></li>`;
-  const lim=name=>{const r=regFor(R,name);return r?esc(limitLine(r)):"Check TPWD for limits";};
+  const lim=name=>{const r=regFor(R,name);return r?esc(limitLine(r)):"Tap for limits";};
   // 1) your crew's catches within 3 miles
   const ks=(S.catches||[]).filter(k=>Data.miles(lat,lng,k.lat,k.lng)<=3),by={};
   ks.forEach(k=>{const b=by[k.species]||(by[k.species]={n:0,baits:{},stages:{}});b.n+=k.n;if(k.bait)b.baits[k.bait]=(b.baits[k.bait]||0)+k.n;if(k.cond&&k.cond.stage)b.stages[k.cond.stage]=(b.stages[k.cond.stage]||0)+k.n;});
@@ -2304,11 +2436,12 @@ async function whatsCaught(lat,lng,salt){
   // 3) what's usually biting this month for this kind of water
   const m=new Date().getMonth()+1,season=guideFor(salt,m).filter(x=>!listed.has(x.n)).slice(0,4);
   const mName=new Date().toLocaleDateString(undefined,{month:"long"});
-  return `<div class="kicker" style="margin-top:12px">What's caught here</div>
+  const lg=salt?"":await lakeGuideHtml(lat,lng).catch(()=>"");
+  return `${lg}<div class="kicker" style="margin-top:12px">What's caught here</div>
     ${crew.length?`<div class="subhead">Your crew, within 3 miles</div><ul class="list">${crew.map(([n,b])=>{const bt=top(b.baits),st=top(b.stages);return row(n,`${b.n} caught${bt?" · best bait: "+esc(bt[0]):""}${st?" · "+esc(st[0])+" tide":""}`,"");}).join("")}</ul>`:""}
     ${rep.length?`<div class="subhead">Reported within 7 miles${inat===rep?"":""} around this time of year</div><ul class="list">${rep.map(x=>x.name?row(x.name,`${x.n} report${x.n>1?"s":""} · ${lim(x.name)}`,"")
-      :`<li><a class="placerow" href="https://www.inaturalist.org/taxa/${x.id}" target="_blank" rel="noopener">${x.img?`<img class="fishthumb" src="${esc(x.img)}" alt="" loading="lazy">`:`<span class="fishthumb none">🐟</span>`}<span class="grow"><b>${esc(x.common)}</b><br><span class="muted small">${x.n} report${x.n>1?"s":""}</span></span></a></li>`).join("")}</ul><div class="src">Sightings and catches people logged on iNaturalist (research grade). Tap a fish for TPWD limits and tips.</div>`:""}
-    ${season.length?`<div class="subhead">Usually biting in ${esc(mName)} (${salt?"saltwater":"freshwater"})</div><ul class="list">${season.map(x=>row(x.n,`${x.score===2?"Peak season":"In season"} · ${esc(x.g.baits.slice(0,2).join(", "))}`,`<span class="muted small">${lim(x.n)}</span>`)).join("")}</ul>`:""}
+      :`<li><button type="button" class="placerow" data-sp="${esc(x.common)}" data-inat="${x.id}" data-sci="${esc(x.sci)}">${x.img?`<img class="fishthumb real" src="${esc(x.img)}" alt="" loading="lazy">`:`<span class="fishthumb none">🐟</span>`}<span class="grow"><b>${esc(x.common)}</b><br><span class="muted small">${x.n} report${x.n>1?"s":""}</span></span></button></li>`).join("")}</ul><div class="src">Sightings and catches people logged on iNaturalist (research grade). Tap any fish for photos, limits, best months and tips.</div>`:""}
+    ${season.length?`<div class="subhead">Usually biting in ${esc(mName)} (${salt?"saltwater":"freshwater"})</div><ul class="list">${season.map(x=>row(x.n,`${x.score===2?"Peak season":"In season"} · ${esc(x.g.baits.slice(0,2).join(", "))}<br>${lim(x.n)}`,"")).join("")}</ul>`:""}
     ${!crew.length&&!rep.length&&!season.length?`<p class="muted small">Nothing reported here yet.</p>`:""}`;
 }
 
