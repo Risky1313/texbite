@@ -9,7 +9,7 @@ const fs=require("fs"),path=require("path"),{execSync}=require("child_process");
 const UA={"User-Agent":"TexBite family fishing app (github.com/Risky1313/texbite)"};
 const PROBE=process.env.PROBE==="1";const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const get=async(u,type)=>{for(let i=0;i<4;i++){try{const r=await fetch(u,{headers:UA});if(r.ok)return type==="buf"?Buffer.from(await r.arrayBuffer()):type==="json"?r.json():r.text();
-  console.log("HTTP",r.status,u);}catch(e){console.log("fail",u,String(e));}await sleep(4000*(i+1));}return null;};
+  console.log("HTTP",r.status,u);if(r.status>=400&&r.status<500&&r.status!==429)return null;}catch(e){console.log("fail",u,String(e));}await sleep(4000*(i+1));}return null;};
 const unent=s=>s.replace(/&amp;/g,"&").replace(/&nbsp;|&#160;/g," ").replace(/&quot;/g,'"').replace(/&#39;|&rsquo;/g,"'").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&ndash;/g,"–").replace(/&mdash;/g,"—");
 const strip=s=>unent(s.replace(/<[^>]+>/g," ")).replace(/\s+/g," ").trim();
 
@@ -75,7 +75,7 @@ async function fish(old){
     const pages=all.map(p=>({p,ii:p.imageinfo&&p.imageinfo[0]})).filter(x=>x.ii&&/\.(jpe?g|png)$/i.test(x.p.title))
       .map(x=>Object.assign(x,{s:score(x.p.title,x.ii.extmetadata||{})})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s);
     if(PROBE){fs.mkdirSync("tests/fixtures/fishcand",{recursive:true});cands[name]=[];
-      for(const [i,x] of pages.slice(0,5).entries()){await sleep(800);const b=await get(x.ii.thumburl.replace(/\/\d+px-/,"/200px-"),"buf");if(!b)continue;
+      for(const [i,x] of pages.slice(0,5).entries()){await sleep(800);const b=await get(x.ii.thumburl,"buf");if(!b)continue;
         const fn="tests/fixtures/fishcand/"+slug(name)+"-"+i+".jpg";fs.writeFileSync(fn,b);cands[name].push({fn,t:x.p.title,s:x.s,a:strip((x.ii.extmetadata.Artist||{}).value||"")});}
       continue;}
     const best=pages[0];if(!best){console.log("no public-domain picture for",name);continue;}
