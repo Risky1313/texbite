@@ -1,0 +1,140 @@
+{
+ "tpwd-salt.html": {
+  "status": 200,
+  "type": "text/html;charset=utf-8",
+  "acao": null,
+  "bytes": 51723
+ },
+ "tpwd-drum.html": {
+  "status": 200,
+  "type": "text/html;charset=utf-8",
+  "acao": null,
+  "bytes": 52047
+ },
+ "tpwd-fresh.html": {
+  "status": 200,
+  "type": "text/html;charset=utf-8",
+  "acao": null,
+  "bytes": 67531
+ },
+ "tpwd-history.html": {
+  "status": 200,
+  "type": "text/html;charset=utf-8",
+  "acao": null,
+  "bytes": 58974
+ },
+ "fws-channel-bass.html": {
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "acao": "https://risky1313.github.io",
+  "bytes": 118445
+ },
+ "strat-root.json": {
+  "status": 200,
+  "type": "application/json; charset=UTF-8",
+  "acao": "https://risky1313.github.io",
+  "bytes": 293
+ },
+ "strat10.json": {
+  "status": 200,
+  "type": "application/json; charset=UTF-8",
+  "acao": "https://risky1313.github.io",
+  "bytes": 8322
+ },
+ "strat01.json": {
+  "status": 200,
+  "type": "application/json; charset=UTF-8",
+  "acao": "https://risky1313.github.io",
+  "bytes": 8325
+ },
+ "strat10-rf.json": {
+  "status": 200,
+  "type": "application/json; charset=UTF-8",
+  "acao": "https://risky1313.github.io",
+  "bytes": 163
+ },
+ "strat10-id-travis.json": {
+  "status": 200,
+  "type": "application/json; charset=UTF-8",
+  "acao": "https://risky1313.github.io",
+  "bytes": 222
+ },
+ "ncei.json": {
+  "status": 200,
+  "type": "application/json;charset=UTF-8",
+  "acao": "*",
+  "bytes": 6756
+ },
+ "ncei-rf.json": {
+  "status": 200,
+  "type": "application/json;charset=UTF-8",
+  "acao": "*",
+  "bytes": 1022
+ },
+ "ncei-id-bobhall.json": {
+  "status": 200,
+  "type": "application/json;charset=UTF-8",
+  "acao": "*",
+  "bytes": 226
+ },
+ "ncei-id-jetty.json": {
+  "status": 200,
+  "type": "application/json;charset=UTF-8",
+  "acao": "*",
+  "bytes": 226
+ },
+ "nws-tx.json": {
+  "status": 200,
+  "type": "application/geo+json",
+  "acao": "*",
+  "bytes": 18533
+ },
+ "nws-gm.json": {
+  "status": 200,
+  "type": "application/geo+json",
+  "acao": "*",
+  "bytes": 4090
+ },
+ "nws-zone.json": {
+  "status": 200,
+  "type": "application/geo+json",
+  "acao": "*",
+  "bytes": 477703
+ },
+ "ofm-liberty.json": {
+  "status": 200,
+  "type": "application/json",
+  "acao": "*",
+  "bytes": 43318
+ },
+ "commons-reddrum.json": {
+  "status": 200,
+  "type": "application/json; charset=utf-8",
+  "acao": null,
+  "bytes": 4125
+ },
+ "strat10-travis.png": {
+  "status": 200,
+  "type": "image/png",
+  "acao": "https://risky1313.github.io",
+  "bytes": 288
+ },
+ "ncei-bobhall.png": {
+  "status": 200,
+  "type": "image/png",
+  "acao": "*",
+  "bytes": 778
+ },
+ "ncei-jetty.png": {
+  "status": 200,
+  "type": "image/png",
+  "acao": "*",
+  "bytes": 1325
+ },
+ "usgs-imagery.jpg": {
+  "status": 200,
+  "type": "image/jpeg",
+  "acao": "*",
+  "bytes": 27215
+ }
+}

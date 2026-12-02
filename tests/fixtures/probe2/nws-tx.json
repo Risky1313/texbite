@@ -1,0 +1,360 @@
+{
+    "@context": [
+        "https://geojson.org/geojson-ld/geojson-context.jsonld",
+        {
+            "@version": "1.1",
+            "wx": "https://api.weather.gov/ontology#",
+            "@vocab": "https://api.weather.gov/ontology#"
+        }
+    ],
+    "type": "FeatureCollection",
+    "features": [
+        {
+            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2f41e422204d767924eebac55f15d70c844a2c9a.001.2",
+            "type": "Feature",
+            "geometry": null,
+            "properties": {
+                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2f41e422204d767924eebac55f15d70c844a2c9a.001.2",
+                "@type": "wx:Alert",
+                "id": "urn:oid:2.49.0.1.840.0.2f41e422204d767924eebac55f15d70c844a2c9a.001.2",
+                "areaDesc": "Guadalupe Mountains of Eddy County; Guadalupe Mountains Above 7000 Feet; Guadalupe and Delaware Mountains",
+                "geocode": {
+                    "SAME": [
+                        "035015",
+                        "048109"
+                    ],
+                    "UGC": [
+                        "NMZ027",
+                        "TXZ270",
+                        "TXZ271"
+                    ]
+                },
+                "affectedZones": [
+                    "https://api.weather.gov/zones/forecast/NMZ027",
+                    "https://api.weather.gov/zones/forecast/TXZ270",
+                    "https://api.weather.gov/zones/forecast/TXZ271"
+                ],
+                "references": [
+                    {
+                        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ea089b5b29558736009981c4bac906cae9bf50a7.001.2",
+                        "identifier": "urn:oid:2.49.0.1.840.0.ea089b5b29558736009981c4bac906cae9bf50a7.001.2",
+                        "sender": "w-nws.webmaster@noaa.gov",
+                        "sent": "2026-12-01T10:21:00-07:00"
+                    }
+                ],
+                "sent": "2026-12-01T23:40:00-07:00",
+                "effective": "2026-12-01T23:40:00-07:00",
+                "onset": "2026-12-02T15:00:00-07:00",
+                "expires": "2026-12-03T17:00:00-07:00",
+                "ends": "2026-12-02T20:00:00-07:00",
+                "status": "Actual",
+                "messageType": "Update",
+                "category": "Met",
+                "severity": "Severe",
+                "certainty": "Likely",
+                "urgency": "Expected",
+                "event": "High Wind Warning",
+                "sender": "w-nws.webmaster@noaa.gov",
+                "senderName": "NWS Midland/Odessa TX",
+                "headline": "High Wind Warning issued December 1 at 11:40PM MST until December 2 at 8:00PM MST by NWS Midland/Odessa TX",
+                "description": "* WHAT...For the High Wind Warning, west winds 35 to 45 mph with\ngusts up to 60 mph expected. For the High Wind Watch, west winds 35\nto 45 mph with gusts up to 65 mph possible.\n\n* WHERE...Guadalupe and Delaware Mountains, as well as Carlsbad\nCaverns National Park.\n\n* WHEN...For the High Wind Warning, from 3 PM MST /4 PM CST/ to 8 PM\nMST /9 PM CST/ Wednesday. For the High Wind Watch, Thursday\nafternoon.\n\n* IMPACTS...Travel will be difficult, especially for high profile\nvehicles like campers, vans, and tractor trailers. Severe\nturbulence near the mountains will be hazardous for low flying\nlight aircraft.",
+                "instruction": "Winds will be particularly hazardous at higher elevations where the\nstrongest winds are likely to occur. Be especially careful driving in\nthese mountainous areas. People driving high-profile vehicles should\nstrongly consider postponing travel in these areas until the winds\nsubside.\n\nDelay travel through Guadalupe Pass or find another route, if\npossible.\n\nUse caution if flying low near the mountains as severe turbulence is\npossible.",
+                "response": "Prepare",
+                "note": null,
+                "parameters": {
+                    "AWIPSidentifier": [
+                        "NPWMAF"
+                    ],
+                    "WMOidentifier": [
+                        "WWUS74 KMAF 020640"
+                    ],
+                    "NWSheadline": [
+                        "HIGH WIND WATCH IN EFFECT THURSDAY AFTERNOON... ...HIGH WIND WARNING NOW IN EFFECT FROM 3 PM MST /4 PM CST/ TO 8 PM MST /9 PM CST/ WEDNESDAY"
+                    ],
+                    "BLOCKCHANNEL": [
+                        "EAS",
+                        "NWEM",
+                        "CMAS"
+                    ],
+                    "EAS-ORG": [
+                        "WXR"
+                    ],
+                    "VTEC": [
+                        "/O.EXT.KMAF.HW.W.0025.261202T2200Z-261203T0300Z/"
+                    ],
+                    "eventEndingTime": [
+                        "2026-12-02T20:00:00-07:00"
+                    ]
+                },
+                "scope": "Public",
+                "code": "IPAWSv1.0",
+                "language": "en-US",
+                "web": "http://www.weather.gov",
+                "eventCode": {
+                    "SAME": [
+                        "HWW"
+                    ],
+                    "NationalWeatherService": [
+                        "HWW"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2f41e422204d767924eebac55f15d70c844a2c9a.001.1",
+            "type": "Feature",
+            "geometry": null,
+            "properties": {
+                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2f41e422204d767924eebac55f15d70c844a2c9a.001.1",
+                "@type": "wx:Alert",
+                "id": "urn:oid:2.49.0.1.840.0.2f41e422204d767924eebac55f15d70c844a2c9a.001.1",
+                "areaDesc": "Guadalupe Mountains of Eddy County; Guadalupe Mountains Above 7000 Feet; Guadalupe and Delaware Mountains",
+                "geocode": {
+                    "SAME": [
+                        "035015",
+                        "048109"
+                    ],
+                    "UGC": [
+                        "NMZ027",
+                        "TXZ270",
+                        "TXZ271"
+                    ]
+                },
+                "affectedZones": [
+                    "https://api.weather.gov/zones/forecast/NMZ027",
+                    "https://api.weather.gov/zones/forecast/TXZ270",
+                    "https://api.weather.gov/zones/forecast/TXZ271"
+                ],
+                "references": [],
+                "sent": "2026-12-01T23:40:00-07:00",
+                "effective": "2026-12-01T23:40:00-07:00",
+                "onset": "2026-12-03T13:00:00-07:00",
+                "expires": "2026-12-03T17:00:00-07:00",
+                "ends": "2026-12-03T17:00:00-07:00",
+                "status": "Actual",
+                "messageType": "Alert",
+                "category": "Met",
+                "severity": "Severe",
+                "certainty": "Possible",
+                "urgency": "Future",
+                "event": "High Wind Watch",
+                "sender": "w-nws.webmaster@noaa.gov",
+                "senderName": "NWS Midland/Odessa TX",
+                "headline": "High Wind Watch issued December 1 at 11:40PM MST until December 3 at 5:00PM MST by NWS Midland/Odessa TX",
+                "description": "* WHAT...For the High Wind Warning, west winds 35 to 45 mph with\ngusts up to 60 mph expected. For the High Wind Watch, west winds 35\nto 45 mph with gusts up to 65 mph possible.\n\n* WHERE...Guadalupe and Delaware Mountains, as well as Carlsbad\nCaverns National Park.\n\n* WHEN...For the High Wind Warning, from 3 PM MST /4 PM CST/ to 8 PM\nMST /9 PM CST/ Wednesday. For the High Wind Watch, Thursday\nafternoon.\n\n* IMPACTS...Travel will be difficult, especially for high profile\nvehicles like campers, vans, and tractor trailers. Severe\nturbulence near the mountains will be hazardous for low flying\nlight aircraft.",
+                "instruction": "Winds will be particularly hazardous at higher elevations where the\nstrongest winds are likely to occur. Be especially careful driving in\nthese mountainous areas. People driving high-profile vehicles should\nstrongly consider postponing travel in these areas until the winds\nsubside.\n\nDelay travel through Guadalupe Pass or find another route, if\npossible.\n\nUse caution if flying low near the mountains as severe turbulence is\npossible.",
+                "response": "Prepare",
+                "note": null,
+                "parameters": {
+                    "AWIPSidentifier": [
+                        "NPWMAF"
+                    ],
+                    "WMOidentifier": [
+                        "WWUS74 KMAF 020640"
+                    ],
+                    "NWSheadline": [
+                        "HIGH WIND WATCH IN EFFECT THURSDAY AFTERNOON... ...HIGH WIND WARNING NOW IN EFFECT FROM 3 PM MST /4 PM CST/ TO 8 PM MST /9 PM CST/ WEDNESDAY"
+                    ],
+                    "BLOCKCHANNEL": [
+                        "EAS",
+                        "NWEM",
+                        "CMAS"
+                    ],
+                    "EAS-ORG": [
+                        "WXR"
+                    ],
+                    "VTEC": [
+                        "/O.NEW.KMAF.HW.A.0019.261203T2000Z-261204T0000Z/"
+                    ],
+                    "eventEndingTime": [
+                        "2026-12-03T17:00:00-07:00"
+                    ]
+                },
+                "scope": "Public",
+                "code": "IPAWSv1.0",
+                "language": "en-US",
+                "web": "http://www.weather.gov",
+                "eventCode": {
+                    "SAME": [
+                        "HWA"
+                    ],
+                    "NationalWeatherService": [
+                        "HWA"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.bf616595d474fc27e1a119da0b67d18d0f400e13.001.1",
+            "type": "Feature",
+            "geometry": null,
+            "properties": {
+                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.bf616595d474fc27e1a119da0b67d18d0f400e13.001.1",
+                "@type": "wx:Alert",
+                "id": "urn:oid:2.49.0.1.840.0.bf616595d474fc27e1a119da0b67d18d0f400e13.001.1",
+                "areaDesc": "Vernon; Rapides; Avoyelles; Beauregard; Allen; Evangeline; St. Landry; Lafayette; Upper St. Martin; Lower St. Martin; West Cameron; East Cameron; Northern Calcasieu; Northern Jefferson Davis; Northern Acadia; Upper Vermilion; Upper Iberia; Upper St. Mary; Southern Calcasieu; Southern Jefferson Davis; Southern Acadia; Lower Vermilion; Lower Iberia; Lower St. Mary; Tyler; Hardin; Northern Jasper; Northern Newton; Southern Jasper; Southern Newton; Upper Jefferson; Northern Orange; Lower Jefferson; Southern Orange",
+                "geocode": {
+                    "SAME": [
+                        "022115",
+                        "022079",
+                        "022009",
+                        "022011",
+                        "022003",
+                        "022039",
+                        "022097",
+                        "022055",
+                        "022099",
+                        "022023",
+                        "022019",
+                        "022053",
+                        "022001",
+                        "022113",
+                        "022045",
+                        "022101",
+                        "048457",
+                        "048199",
+                        "048241",
+                        "048351",
+                        "048245",
+                        "048361"
+                    ],
+                    "UGC": [
+                        "LAZ027",
+                        "LAZ028",
+                        "LAZ029",
+                        "LAZ030",
+                        "LAZ031",
+                        "LAZ032",
+                        "LAZ033",
+                        "LAZ044",
+                        "LAZ045",
+                        "LAZ055",
+                        "LAZ073",
+                        "LAZ074",
+                        "LAZ141",
+                        "LAZ142",
+                        "LAZ143",
+                        "LAZ152",
+                        "LAZ153",
+                        "LAZ154",
+                        "LAZ241",
+                        "LAZ242",
+                        "LAZ243",
+                        "LAZ252",
+                        "LAZ253",
+                        "LAZ254",
+                        "TXZ180",
+                        "TXZ201",
+                        "TXZ259",
+                        "TXZ260",
+                        "TXZ261",
+                        "TXZ262",
+                        "TXZ515",
+                        "TXZ516",
+                        "TXZ615",
+                        "TXZ616"
+                    ]
+                },
+                "affectedZones": [
+                    "https://api.weather.gov/zones/forecast/LAZ027",
+                    "https://api.weather.gov/zones/forecast/LAZ028",
+                    "https://api.weather.gov/zones/forecast/LAZ029",
+                    "https://api.weather.gov/zones/forecast/LAZ030",
+                    "https://api.weather.gov/zones/forecast/LAZ031",
+                    "https://api.weather.gov/zones/forecast/LAZ032",
+                    "https://api.weather.gov/zones/forecast/LAZ033",
+                    "https://api.weather.gov/zones/forecast/LAZ044",
+                    "https://api.weather.gov/zones/forecast/LAZ045",
+                    "https://api.weather.gov/zones/forecast/LAZ055",
+                    "https://api.weather.gov/zones/forecast/LAZ073",
+                    "https://api.weather.gov/zones/forecast/LAZ074",
+                    "https://api.weather.gov/zones/forecast/LAZ141",
+                    "https://api.weather.gov/zones/forecast/LAZ142",
+                    "https://api.weather.gov/zones/forecast/LAZ143",
+                    "https://api.weather.gov/zones/forecast/LAZ152",
+                    "https://api.weather.gov/zones/forecast/LAZ153",
+                    "https://api.weather.gov/zones/forecast/LAZ154",
+                    "https://api.weather.gov/zones/forecast/LAZ241",
+                    "https://api.weather.gov/zones/forecast/LAZ242",
+                    "https://api.weather.gov/zones/forecast/LAZ243",
+                    "https://api.weather.gov/zones/forecast/LAZ252",
+                    "https://api.weather.gov/zones/forecast/LAZ253",
+                    "https://api.weather.gov/zones/forecast/LAZ254",
+                    "https://api.weather.gov/zones/forecast/TXZ180",
+                    "https://api.weather.gov/zones/forecast/TXZ201",
+                    "https://api.weather.gov/zones/forecast/TXZ259",
+                    "https://api.weather.gov/zones/forecast/TXZ260",
+                    "https://api.weather.gov/zones/forecast/TXZ261",
+                    "https://api.weather.gov/zones/forecast/TXZ262",
+                    "https://api.weather.gov/zones/forecast/TXZ515",
+                    "https://api.weather.gov/zones/forecast/TXZ516",
+                    "https://api.weather.gov/zones/forecast/TXZ615",
+                    "https://api.weather.gov/zones/forecast/TXZ616"
+                ],
+                "references": [
+                    {
+                        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b2113646a9ee7e7b7e7ab18f5c34f540b1084bd1.001.1",
+                        "identifier": "urn:oid:2.49.0.1.840.0.b2113646a9ee7e7b7e7ab18f5c34f540b1084bd1.001.1",
+                        "sender": "w-nws.webmaster@noaa.gov",
+                        "sent": "2026-12-01T12:02:00-06:00"
+                    }
+                ],
+                "sent": "2026-12-01T22:36:00-06:00",
+                "effective": "2026-12-01T22:36:00-06:00",
+                "onset": "2026-12-02T00:00:00-06:00",
+                "expires": "2026-12-02T09:00:00-06:00",
+                "ends": "2026-12-02T09:00:00-06:00",
+                "status": "Actual",
+                "messageType": "Update",
+                "category": "Met",
+                "severity": "Moderate",
+                "certainty": "Likely",
+                "urgency": "Expected",
+                "event": "Dense Fog Advisory",
+                "sender": "w-nws.webmaster@noaa.gov",
+                "senderName": "NWS Lake Charles LA",
+                "headline": "Dense Fog Advisory issued December 1 at 10:36PM CST until December 2 at 9:00AM CST by NWS Lake Charles LA",
+                "description": "* WHAT...Visibility one quarter mile or less in dense fog.\n\n* WHERE...Portions of central, south central, southwest, and west\ncentral Louisiana and southeast Texas.\n\n* WHEN...Until 9 AM CST Wednesday.\n\n* IMPACTS...Low visibility could make driving conditions hazardous.",
+                "instruction": "If driving, slow down, use your headlights, and leave plenty of\ndistance ahead of you.",
+                "response": "Execute",
+                "note": null,
+                "parameters": {
+                    "AWIPSidentifier": [
+                        "NPWLCH"
+                    ],
+                    "WMOidentifier": [
+                        "WWUS74 KLCH 020436"
+                    ],
+                    "NWSheadline": [
+                        "DENSE FOG ADVISORY REMAINS IN EFFECT UNTIL 9 AM CST WEDNESDAY"
+                    ],
+                    "BLOCKCHANNEL": [
+                        "EAS",
+                        "NWEM",
+                        "CMAS"
+                    ],
+                    "VTEC": [
+                        "/O.CON.KLCH.FG.Y.0032.261202T0600Z-261202T1500Z/"
+                    ],
+                    "eventEndingTime": [
+                        "2026-12-02T09:00:00-06:00"
+                    ]
+                },
+                "scope": "Public",
+                "code": "IPAWSv1.0",
+                "language": "en-US",
+                "web": "http://www.weather.gov",
+                "eventCode": {
+                    "SAME": [
+                        "NWS"
+                    ],
+                    "NationalWeatherService": [
+                        "FGY"
+                    ]
+                }
+            }
+        }
+    ],
+    "title": "Current watches, warnings, and advisories for Texas",
+    "updated": "2026-12-02T07:05:35+00:00"
+}

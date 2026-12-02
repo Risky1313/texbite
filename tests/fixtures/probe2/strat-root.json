@@ -1,0 +1,1 @@
+{"folders":[],"services":[{"name":"Bathymetry/stratmap_bathy_01m","type":"ImageServer"},{"name":"Bathymetry/stratmap_bathy_03m","type":"ImageServer"},{"name":"Bathymetry/stratmap_bathy_10m","type":"ImageServer"},{"name":"Bathymetry/stratmap_bathy","type":"ImageServer"}],"currentVersion":12.1}
