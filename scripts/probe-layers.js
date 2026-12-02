@@ -1,32 +1,24 @@
-// One-off checks (GitHub Actions): custom depth colors (feet) from NCEI, a TWDB lake survey zip,
-// NWS zone lists. Writes tests/fixtures/probe4/*.
-const fs=require("fs"),{execSync}=require("child_process");const D="tests/fixtures/probe4";fs.mkdirSync(D,{recursive:true});
+// One-off checks (GitHub Actions): raw NCEI depth values as float TIFF tiles, so the app can draw
+// labeled depth lines itself. Writes tests/fixtures/probe5/*.
+const fs=require("fs");const D="tests/fixtures/probe5";fs.mkdirSync(D,{recursive:true});
 const H={"User-Agent":"TexBite (github.com/Risky1313/texbite)",Origin:"https://risky1313.github.io",Accept:"*/*"};
-const m=(lat,lng)=>[lng*20037508.34/180,Math.log(Math.tan((90+lat)*Math.PI/360))/(Math.PI/180)*20037508.34/180];
-const bb=(lat,lng,r)=>{const [x,y]=m(lat,lng);return [x-r,y-r,x+r,y+r].join(",");};
 const NCEI="https://gis.ngdc.noaa.gov/arcgis/rest/services/DEM_mosaics/DEM_all/ImageServer";
-const FT=0.3048,breaks=[0,3,6,10,15,20,30,50,100,10000];
-const ranges=[],outs=[];for(let i=0;i<breaks.length-1;i++){ranges.push(-breaks[i+1]*FT,-breaks[i]*FT);outs.push(i+1);}
-const colors=[[173,232,244],[128,208,232],[84,180,220],[50,150,205],[30,118,186],[22,90,160],[17,66,130],[12,44,96],[8,28,66]];
-const rule={rasterFunction:"Colormap",rasterFunctionArguments:{Colormap:colors.map((c,i)=>[i+1,...c]),
-  Raster:{rasterFunction:"Remap",rasterFunctionArguments:{InputRanges:ranges,OutputValues:outs,NoDataRanges:[0,100000],AllowUnmatched:false}}},variableName:"Raster"};
+const tb=(x,y,z)=>{y=2**z-y-1;const r=(2*Math.PI*6378137/256)/2**z,m=(px,py)=>[px*r-Math.PI*6378137,py*r-Math.PI*6378137];const a=m(x*256,y*256),b=m((x+1)*256,(y+1)*256);return [a[0],a[1],b[0],b[1]].join(",");};
+const tx=(lng,z)=>Math.floor((lng+180)/360*2**z),ty=(lat,z)=>{const r=lat*Math.PI/180;return Math.floor((1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*2**z);};
+const tile=(lat,lng,z)=>tb(tx(lng,z),ty(lat,z),z);
+const base=(bb,extra)=>`${NCEI}/exportImage?bbox=${bb}&bboxSR=3857&imageSR=3857&size=256,256&pixelType=F32&interpolation=RSP_BilinearInterpolation&${extra}`;
+const pa=tile(27.828,-97.062,15),bh=tile(27.59,-97.215,15),jt=tile(27.835,-97.045,16);
 const U={
-  "depth-bh.png":NCEI+`/exportImage?bbox=${bb(27.58,-97.214,1200)}&bboxSR=3857&imageSR=3857&size=512,512&format=png32&f=image&renderingRule=${encodeURIComponent(JSON.stringify(rule))}`,
-  "depth-pa.png":NCEI+`/exportImage?bbox=${bb(27.835,-97.045,2400)}&bboxSR=3857&imageSR=3857&size=512,512&format=png32&f=image&renderingRule=${encodeURIComponent(JSON.stringify(rule))}`,
-  "depth-bh-err.json":NCEI+`/exportImage?bbox=${bb(27.58,-97.214,1200)}&bboxSR=3857&imageSR=3857&size=256,256&format=png32&f=json&renderingRule=${encodeURIComponent(JSON.stringify(rule))}`,
-  "zones-forecast.json":"https://api.weather.gov/zones?area=TX&type=forecast",
-  "zones-county.json":"https://api.weather.gov/zones?area=TX&type=county",
-  "zones-marine.json":"https://api.weather.gov/zones?type=coastal&area=GM",
-  "commons-flounder.json":"https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrsearch=Paralichthys%20lethostigma&gsrlimit=10&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=600",
+  "pa15-none.tif":base(pa,"format=tiff&compression=None&f=image"),
+  "pa15-lz77.tif":base(pa,"format=tiff&compression=LZ77&f=image"),
+  "pa15-lerc.lerc":base(pa,"format=lerc&f=image"),
+  "pa15-bip.bin":base(pa,"format=bip&f=image"),
+  "pa15-json.json":base(pa,"format=tiff&compression=None&f=json"),
+  "bh15-none.tif":base(bh,"format=tiff&compression=None&f=image"),
+  "jt16-none.tif":base(jt,"format=tiff&compression=None&f=image"),
 };
 (async()=>{const sum={};
   for(const [n,u] of Object.entries(U)){try{const r=await fetch(u,{headers:H});const b=Buffer.from(await r.arrayBuffer());
-    sum[n]={status:r.status,type:r.headers.get("content-type"),bytes:b.length};fs.writeFileSync(D+"/"+n,b.subarray(0,3e6));}catch(e){sum[n]={err:String(e)};}}
-  try{const r=await fetch("https://www.twdb.texas.gov/surfacewater/surveys/completed/files/Travis/2019-11/Shapefiles.zip",{headers:H});
-    const b=Buffer.from(await r.arrayBuffer());sum.twdbZip={status:r.status,bytes:b.length};fs.writeFileSync("/tmp/t.zip",b);
-    sum.twdbList=execSync("unzip -l /tmp/t.zip").toString().slice(0,4000);
-    execSync("mkdir -p /tmp/t && cd /tmp/t && unzip -o -q /tmp/t.zip");
-    sum.prj=execSync("cat /tmp/t/**/*.prj /tmp/t/*.prj 2>/dev/null | head -c 1500 || true",{shell:"/bin/bash"}).toString();
-  }catch(e){sum.twdbErr=String(e);}
+    sum[n]={status:r.status,type:r.headers.get("content-type"),cors:r.headers.get("access-control-allow-origin"),bytes:b.length,url:u};fs.writeFileSync(D+"/"+n,b.subarray(0,3e6));}catch(e){sum[n]={err:String(e)};}}
   fs.writeFileSync(D+"/summary.json",JSON.stringify(sum,null,1));console.log(JSON.stringify(sum,null,1));
 })();
