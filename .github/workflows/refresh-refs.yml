@@ -28,5 +28,5 @@ jobs:
         run: |
           git config user.name "texbite-bot"
           git config user.email "texbite-bot@users.noreply.github.com"
-          git add -A data img tests/fixtures/tpwd tests/fixtures/fishcand
+          git add -A data img && git add -A tests/fixtures || true
           git diff --cached --quiet || (git commit -m "Refresh TPWD limits, fish pictures and warning zones" && git pull --rebase && git push)
