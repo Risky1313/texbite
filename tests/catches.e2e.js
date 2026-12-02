@@ -2,7 +2,14 @@
 // Run from the repo root: node tests/catches.e2e.js   (screenshots in tests/shots/catches/)
 const {chromium,devices}=require("playwright");const http=require("http");const fs=require("fs");const path=require("path");
 const ROOT=path.join(__dirname,".."),FIX=path.join(__dirname,"fixtures"),OUT=path.join(__dirname,"shots","catches");fs.mkdirSync(OUT,{recursive:true});
-const fx=n=>{const f=JSON.parse(fs.readFileSync(path.join(FIX,n+".json"),"utf8"));return {status:f.status,body:f.body,contentType:"application/json",headers:{"access-control-allow-origin":"*"}};};
+// Tide fixtures cover one recorded day: move them so their midday lands 2 hours ago (local time), so the
+// catch logged "2 hours ago" is always inside the curve, whatever time the tests run
+const shiftDays=body=>{const m=String(body).match(/"t"\s*:\s*"(\d{4}-\d{2}-\d{2})/);if(!m)return body;
+  const loc=new Date(new Date(Date.now()-2*3600e3).toLocaleString("en-US",{timeZone:"America/Chicago"}));
+  const target=Date.UTC(loc.getFullYear(),loc.getMonth(),loc.getDate(),loc.getHours(),loc.getMinutes()),noon=Date.parse(m[1]+"T12:00Z");
+  const k=Math.round((target-noon)/18e5)*18e5;
+  return String(body).replace(/"t"\s*:\s*"(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2})/g,(x,d,h)=>'"t":"'+new Date(Date.parse(d+"T"+h+"Z")+k).toISOString().slice(0,16).replace("T"," "));};
+const fx=n=>{const f=JSON.parse(fs.readFileSync(path.join(FIX,n+".json"),"utf8"));return {status:f.status,body:/noaa-pred/.test(n)?shiftDays(typeof f.body==="string"?f.body:JSON.stringify(f.body)):f.body,contentType:"application/json",headers:{"access-control-allow-origin":"*"}};};
 const PNG=Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==","base64");
 const srv=http.createServer((q,s)=>{let p=decodeURIComponent(q.url.split("?")[0]);if(p==="/")p="/index.html";
   if(p==="/firebase-config.js"){s.setHeader("content-type","text/javascript");return s.end("window.FIREBASE_CONFIG=null;");}
@@ -19,6 +26,7 @@ let fails=0;const ok=(c,m)=>{console.log((c?"ok   ":"FAIL ")+m);if(!c)fails++;};
   await p.route(/server\.arcgisonline\.com|tile\.openstreetmap\.org|basemap\.nationalmap|mesonet\.agron|tpwd\.texas\.gov/,r=>r.fulfill({body:PNG,contentType:"image/png"}));
   await p.route(/gis\.charttools\.noaa\.gov/,r=>{calls.depth=(calls.depth||0)+1;r.fulfill({body:PNG,contentType:"image/png"});});
   await p.route(/tiles\.openfreemap\.org/,r=>r.fulfill({status:404,body:""}));
+  await p.route(/gis\.ngdc\.noaa\.gov|api\.inaturalist\.org/,r=>r.fulfill(/identify|inaturalist/.test(r.request().url())?{status:200,contentType:"application/json",headers:{"access-control-allow-origin":"*"},body:/inaturalist/.test(r.request().url())?'{"results":[]}':'{"value":"-2.1"}'}:{body:PNG,contentType:"image/png",headers:{"access-control-allow-origin":"*"}}));
   await p.route(/api\.tidesandcurrents\.noaa\.gov/,r=>{const u=r.request().url();const k=/interval=hilo/.test(u)?"noaa-predictions-hilo":/product=predictions/.test(u)?"noaa-predictions-30":/water_level/.test(u)?"noaa-water-level":/product=wind/.test(u)?"noaa-wind":/water_temperature/.test(u)?"noaa-water-temp":"noaa-pressure";calls[k]=(calls[k]||0)+1;r.fulfill(fx(k));});
   await p.route(/marine-api\.open-meteo\.com/,r=>{calls.marine=1;r.fulfill(fx("openmeteo-marine"));});
   await p.route(/\/\/api\.open-meteo\.com/,r=>{calls.forecast=1;r.fulfill(fx("openmeteo-forecast"));});
@@ -37,7 +45,12 @@ let fails=0;const ok=(c,m)=>{console.log((c?"ok   ":"FAIL ")+m);if(!c)fails++;};
   await p.click("#kForm button[type=submit]");
   ok(/Pick the species/.test(await p.textContent("#kErr")),"species is required, with a clear message");
   await p.selectOption("#kSpecies","Red drum (redfish)");
+  await p.fill("#kLen","18");await p.waitForTimeout(400);
+  ok(/Under the 20 in minimum/.test(await p.textContent("#kLimit")),"catch form: warns a 18 in red drum is under the TPWD minimum");
+  await p.fill("#kLen","30");await p.waitForTimeout(300);
+  ok(/Over the 28 in maximum/.test(await p.textContent("#kLimit")),"catch form: warns a 30 in red drum is over the slot");
   await p.fill("#kLen","24.5");await p.fill("#kBait","Live shrimp");
+  await p.waitForTimeout(300);ok(/Within the statewide length limits/.test(await p.textContent("#kLimit")),"catch form: 24.5 in red drum is legal");
   await p.setInputFiles("#kFile",OUT+"/fish.jpg");await p.waitForTimeout(800);
   ok(await p.isVisible("#kThumb"),"photo preview shows");
   await p.screenshot({path:OUT+"/log-filled.png",fullPage:true});
@@ -52,6 +65,7 @@ let fails=0;const ok=(c,m)=>{console.log((c?"ok   ":"FAIL ")+m);if(!c)fails++;};
   await p.goto(U+"#catch-"+k1.id);await p.waitForTimeout(800);
   await p.screenshot({path:OUT+"/detail.png",fullPage:true});
   const det=await p.textContent("#p-catch");
+  await p.waitForSelector("#kLimits .placerow");ok(/Keep 3 a day · 20 to 28 in/.test(await p.textContent("#kLimits")),"detail page: TPWD limits for the fish");
   ok(/Red drum/.test(det)&&/24\.5 in/.test(det)&&/Released/.test(det)&&/Live shrimp/.test(det),"detail page shows the catch");
   ok(/Wind/.test(det)&&/moon|Moon|crescent|gibbous|quarter/.test(det),"detail page shows conditions then");
   ok(/TPWD/.test(det),"links to TPWD size and bag limits");

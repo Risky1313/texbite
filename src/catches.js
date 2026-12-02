@@ -93,6 +93,7 @@ async function catchSheet(k,preset){
       <div><label class="lbl2" for="kLen">Length (inches)</label><input id="kLen" type="number" inputmode="decimal" step="0.25" min="0" max="200" value="${d.len||""}" placeholder="e.g. 22.5"></div>
       <div><label class="lbl2" for="kWt">Weight (lb, optional)</label><input id="kWt" type="number" inputmode="decimal" step="0.01" min="0" max="500" value="${d.wt||""}" placeholder="e.g. 4.2"></div>
     </div>
+    <div id="kLimit" class="small" style="margin-top:6px" aria-live="polite"></div>
     <div class="grid2">
       <div><div class="lbl2">How many</div><div class="stepper"><button type="button" id="kMinus" aria-label="One fewer">−</button><output id="kN">${d.n||1}</output><button type="button" id="kPlus" aria-label="One more">+</button></div></div>
       <div><div class="lbl2">Kept or released</div><div class="seg" id="kKept"><button type="button" data-v="0" aria-pressed="${!d.kept}">Released</button><button type="button" data-v="1" aria-pressed="${!!d.kept}">Kept</button></div></div>
@@ -122,6 +123,13 @@ async function catchSheet(k,preset){
   sp.onchange=()=>{other.hidden=sp.value!=="__other";if(!other.hidden)other.focus();sh.querySelectorAll("#kRecent .pick").forEach(x=>x.setAttribute("aria-pressed",x.dataset.s===sp.value));};
   sh.querySelectorAll("#kRecent .pick").forEach(b=>b.onclick=()=>{const s=b.dataset.s;if(allS.includes(s)){sp.value=s;other.hidden=true;}else{sp.value="__other";other.hidden=false;other.value=s;}
     sh.querySelectorAll("#kRecent .pick").forEach(x=>x.setAttribute("aria-pressed",x===b));});
+  // TPWD statewide limits for the chosen fish, and whether this length is legal to keep
+  const limit=()=>{const name=sp.value==="__other"?other.value.trim():sp.value,len=parseFloat($k("#kLen").value),box=$k("#kLimit");if(!box)return;
+    if(!name){box.innerHTML="";return;}
+    Refs.regs().then(R=>{const r=regFor(R,name);if(!r){box.innerHTML="";return;}const c=legalCheck(r,len);
+      box.innerHTML=`<span class="muted">TPWD: ${esc(limitLine(r))}</span>${c?` · <span class="${c.ok?"limitok":"limitbad"}">${esc(c.msg)}</span>`:""} <button type="button" class="x" data-sp="${esc(name)}" style="padding:0 4px;min-height:0;color:var(--accent)">Details</button>`;});};
+  sp.addEventListener("change",limit);other.addEventListener("input",limit);$k("#kLen").addEventListener("input",limit);
+  sh.querySelectorAll("#kRecent .pick").forEach(b=>b.addEventListener("click",limit));limit();
   sh.querySelectorAll("#kBaits .pick").forEach(b=>b.onclick=()=>{$k("#kBait").value=b.dataset.b;});
   const n=$k("#kN");$k("#kMinus").onclick=()=>{n.value=n.textContent=Math.max(1,+n.textContent-1);};$k("#kPlus").onclick=()=>{n.value=n.textContent=Math.min(999,+n.textContent+1);};
   // where
@@ -265,12 +273,14 @@ function renderCatch(){
       ${bits.length?`<ul class="condlist">${bits.map(b=>`<li>${b}</li>`).join("")}</ul>`:""}
       ${k.cond&&k.cond.tideSt?`<div class="src">Tide: NOAA predictions, ${esc(k.cond.tideSt)} · weather: ${k.cond.windM?"NOAA station":"Open-Meteo forecast"} for that hour</div>`:""}
       ${!k.cond||k.cond.wind==null?`<p class="muted small" style="margin:8px 0 0">${recent&&own?`Tide and weather aren't filled in yet. <button class="x" id="kFill" style="padding:0;min-height:0;color:var(--accent)">Fill in now</button>`:"Only moon and solunar are available for this time; tide and weather are saved when a catch is logged within about a day."}</p>`:""}</div>
-    <div class="card"><p class="small" style="margin:0">Size and bag limits change. Check the current rules for ${esc(shortSpecies(k.species))} at <a href="https://tpwd.texas.gov/regulations/outdoor-annual/fishing/" target="_blank" rel="noopener">TPWD Outdoor Annual</a>.</p></div>
+    <div class="card" id="kLimits"><p class="small" style="margin:0">Size and bag limits change. Check the current rules for ${esc(shortSpecies(k.species))} at <a href="https://tpwd.texas.gov/regulations/outdoor-annual/fishing/" target="_blank" rel="noopener">TPWD Outdoor Annual</a>.</p></div>
     <div class="row">${k.place&&k.spot?`<a class="btn ghost" href="#${esc(k.spot)}">Forecast for ${esc(k.place)}</a>`:`<a class="btn ghost" href="#at-${k.lat.toFixed(5)},${k.lng.toFixed(5)}">Forecast here</a>`}
       ${navigator.share?`<button class="btn ghost" id="kShareBtn">Share</button>`:""}</div>
     ${canDel?`<button class="btn danger block" id="kDel" style="margin-top:12px">Delete catch${own?"":" (crew owner)"}</button>`:""}`;
   if(k.photo)BE.getPhoto(k).then(ph=>{const i=$("#kImg");if(ph&&i&&location.hash==="#catch-"+k.id)i.src=ph;});
   $("#kMap").onclick=()=>showOnMap(k.lat,k.lng);
+  Promise.all([Refs.regs(),Refs.fish()]).then(([R,F])=>{const r=regFor(R,k.species),box=$("#kLimits");if(!box||location.hash!=="#catch-"+k.id||!r)return;const c=legalCheck(r,k.len);
+    box.innerHTML=`<button type="button" class="placerow" data-sp="${esc(k.species)}">${fishPic(F,R,k.species,"fishthumb")}<span class="grow"><span class="kicker">TPWD limits today</span><br><b>${esc(limitLine(r))}</b>${c?`<br><span class="small ${c.ok?"limitok":"limitbad"}">${esc(c.msg)}</span>`:""}<br><span class="muted small">Tap for the full rules, best months and baits</span></span></button>`;});
   const e=$("#kEdit");if(e)e.onclick=()=>catchSheet(k);
   const f=$("#kFill");if(f)f.onclick=()=>{toast("Looking up conditions…");fillConditions(k);};
   const s=$("#kShareBtn");if(s)s.onclick=()=>navigator.share({title:"TexBite catch",text:`${shortSpecies(k.species)}${k.len?" "+lenTxt(k):""}${k.place?" at "+k.place:""}, ${new Date(k.at).toLocaleDateString()}${k.bait?" on "+k.bait:""}`}).catch(()=>{});

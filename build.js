@@ -3,7 +3,7 @@
 const fs=require("fs");
 const read=f=>fs.readFileSync(f,"utf8");
 const css=read("src/styles.css"), body=read("src/body.html");
-const js=["src/regions.js","src/vendor-suncalc.js","src/solunar.js","src/data.js","src/app.js","src/spots.js","src/catches.js","src/boot.js"].map(read).join("\n");
+const js=["src/regions.js","src/vendor-suncalc.js","src/solunar.js","src/data.js","src/app.js","src/spots.js","src/catches.js","src/guide.js","src/map.js","src/fishing.js","src/boot.js"].map(read).join("\n");
 const V=(js.match(/const APP_V="([^"]+)"/)||[])[1]||"0";
 
 // Firebase sign-in loads a helper frame from the project's auth domain.
@@ -15,7 +15,8 @@ const DATA=["https://api.tidesandcurrents.noaa.gov","https://tidesandcurrents.no
   "https://api.weather.gov","https://api.waterdata.usgs.gov","https://waterservices.usgs.gov","https://waterdatafortexas.org"];
 // Map tiles: MapLibre fetches them from its worker, so they need connect-src as well as img-src.
 const TILES=["https://server.arcgisonline.com","https://tile.openstreetmap.org","https://gis.charttools.noaa.gov","https://tiles.openfreemap.org",
-  "https://basemap.nationalmap.gov","https://mesonet.agron.iastate.edu","https://tpwd.texas.gov"];
+  "https://basemap.nationalmap.gov","https://mesonet.agron.iastate.edu","https://tpwd.texas.gov",
+  "https://gis.ngdc.noaa.gov","https://api.inaturalist.org","https://inaturalist-open-data.s3.amazonaws.com","https://static.inaturalist.org"];
 const csp=["default-src 'self'",
   "script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com https://www.google.com",
   "connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://www.gstatic.com wss://*.firebaseio.com "+DATA.concat(TILES).join(" "),
@@ -69,6 +70,9 @@ self.addEventListener("fetch",e=>{
   const r=e.request;if(r.method!=="GET")return;
   const u=new URL(r.url);
   const own=u.origin===location.origin, fb=u.href.startsWith(${JSON.stringify(FB)}), font=/fonts\\.(googleapis|gstatic)\\.com$/.test(u.hostname);
+  // Map tiles saved for offline use (USGS imagery and NOAA depth): saved copy first, else the network
+  if(/basemap\\.nationalmap\\.gov\\/arcgis\\/rest\\/services\\/USGSImageryOnly|gis\\.ngdc\\.noaa\\.gov\\/.*exportImage/.test(u.href)){
+    e.respondWith(caches.open("tb-tiles").then(c=>c.match(r.url)).then(m=>m||fetch(r)));return;}
   if(!own&&!fb&&!font)return; // live data and Firebase traffic always go to the network
   const fresh=own&&(r.mode==="navigate"||u.pathname.endsWith("/")||u.pathname.endsWith(".html")||u.pathname.endsWith("version.json")||u.pathname.endsWith("firebase-config.js")||u.pathname.endsWith("web.js")||u.pathname.includes("/data/"));
   if(fresh){e.respondWith(fetch(r).then(res=>{if(res.ok&&!u.pathname.endsWith("version.json")){const c=res.clone();caches.open(CACHE).then(x=>x.put(r,c));}return res;})

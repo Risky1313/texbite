@@ -14,15 +14,21 @@
   // Get the newest version: iPhone home-screen apps hold on to old copies
   function checkVersion(){fetch("version.json?"+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{
     if(j&&j.v&&window.APP_BUILD&&j.v!==window.APP_BUILD){let n=0;try{n=+sessionStorage.getItem("reloadFor"+j.v)||0;sessionStorage.setItem("reloadFor"+j.v,n+1);}catch(e){}
-      if(n<3)location.replace(location.pathname+"?v="+encodeURIComponent(j.v)+location.hash);}}).catch(()=>{});}
-  function busy(){const a=document.activeElement;return !!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName));}
+      if(n<3){try{sessionStorage.setItem("tb-updated",j.v)}catch(e){}
+        if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{});
+        location.replace(location.pathname+"?v="+encodeURIComponent(j.v)+location.hash);}}}).catch(()=>{});}
+  // Never reload under someone's thumb: not while typing, or while a form or sheet is open.
+  function busy(){const a=document.activeElement;return !!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))||!!document.querySelector(".sheet,#mCard:not([hidden])");}
   function check(){if(navigator.onLine!==false&&document.visibilityState==="visible"&&!busy())checkVersion();}
   checkVersion();document.addEventListener("visibilitychange",check);
   addEventListener("pageshow",check);addEventListener("focus",check);addEventListener("online",check);
-  setInterval(check,60000);
+  setInterval(check,30000);
+  // After an automatic update, say so once
+  addEventListener("DOMContentLoaded",()=>{let v=null;try{v=sessionStorage.getItem("tb-updated");sessionStorage.removeItem("tb-updated")}catch(e){}
+    if(v&&v===window.APP_BUILD)setTimeout(()=>{if(window.toast)toast("TexBite updated to version "+v);},800);});
 
   // Offline: cache the app so it opens with no signal (sw.js is written by build.js)
-  if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+  if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{}));
 
   // Remember an invite link even if sign-in takes a few screens
   const parseJoin=h=>{const m=(h||"").match(/^#?join-([A-Za-z0-9]{12,40})\.([A-Za-z0-9]{16,40})$/);return m?{cid:m[1],code:m[2]}:null;};

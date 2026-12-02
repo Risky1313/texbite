@@ -191,3 +191,45 @@ textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border-radius:
 .bar .bt{height:10px;background:color-mix(in srgb,var(--accent) 12%,transparent);border-radius:6px;overflow:hidden}
 .bar .bt i{display:block;height:100%;background:var(--accent);border-radius:6px}
 .avatar.sm{width:22px;height:22px;font-size:.7rem;display:inline-flex;vertical-align:middle}
+/* Map v0.5: modes, spot card, depth, warnings, species */
+.modes{position:absolute;left:10px;right:10px;bottom:12px;z-index:3;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;border-radius:14px;background:var(--card);box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.modes button{display:flex;flex-direction:column;align-items:center;gap:1px;min-height:52px;border:0;border-radius:10px;background:none;color:var(--ink);font-size:.78rem;font-weight:700}
+.modes button span{font-size:1.15rem;line-height:1}
+.modes button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.modehint{position:absolute;left:50%;transform:translateX(-50%);bottom:76px;z-index:2;max-width:calc(100% - 24px);text-align:center;pointer-events:none;font-size:.78rem;color:#fff;background:rgba(19,38,58,.78);padding:5px 12px;border-radius:999px}
+.modehint:empty{display:none}
+.maphint{bottom:112px;right:12px}
+.legend{max-height:calc(100% - 200px);overflow:auto}
+.legend .sq{border-radius:3px;border:0;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.warnchip{position:absolute;top:62px;right:66px;z-index:3;max-width:60%;border:0;border-radius:999px;padding:8px 12px;background:var(--bad);color:#fff;font-weight:700;font-size:.82rem;box-shadow:0 2px 8px rgba(0,0,0,.3);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mcard{position:absolute;left:0;right:0;bottom:0;z-index:5;max-height:64%;overflow:auto;background:var(--card);color:var(--ink);border-radius:18px 18px 0 0;padding:6px 16px 18px;box-shadow:0 -4px 20px rgba(0,0,0,.3);overscroll-behavior:contain}
+.mcard.tall{max-height:92%}
+.grab{width:44px;height:5px;border-radius:3px;background:var(--line);margin:4px auto 8px;cursor:pointer}
+.cardbtns{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.cardbtns .btn{flex:1 1 auto;min-height:40px;padding:0 12px;font-size:.88rem;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.warnrow{display:block;width:100%;text-align:left;margin:0 0 8px;color:var(--ink)}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cbox{border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-height:84px}
+.cbox .kicker{margin:0 0 2px}
+.bigdepth{font-size:1.6rem;font-family:"Saira Semi Condensed",system-ui,sans-serif;line-height:1.1}
+.bite{margin-top:12px}
+.bitelab{font-size:1.1rem}
+.bitebar{display:flex;align-items:flex-end;gap:2px;height:44px;margin-top:6px;padding:2px;border-radius:8px;background:color-mix(in srgb,var(--line) 50%,transparent)}
+.bitebar i{flex:1;background:var(--accent);border-radius:2px 2px 0 0;opacity:.85}
+.bitebarlab{display:flex;justify-content:space-between}
+.subhead{font-weight:700;font-size:.85rem;margin:12px 0 0;color:var(--muted)}
+.fishthumb{flex:none;width:56px;height:40px;object-fit:contain;border-radius:8px;background:#fff;display:inline-flex;align-items:center;justify-content:center}
+.fishthumb.none{font-size:1.4rem;background:var(--line)}
+.fishbig{display:flex;justify-content:center;background:#fff;border-radius:14px;margin-top:10px;padding:6px}
+.fishbigimg{max-width:100%;max-height:200px;object-fit:contain}
+.fishbigimg.none{font-size:4rem}
+.limits{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}
+.limits>div{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.limits b{font-size:1.05rem}
+.months{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin:6px 0}
+.mo{text-align:center;font-size:.75rem;font-weight:700;padding:5px 0;border-radius:6px;background:color-mix(in srgb,var(--line) 60%,transparent);color:var(--muted)}
+.mo.ok{background:color-mix(in srgb,var(--good) 30%,transparent);color:var(--ink)}
+.mo.best{background:var(--good);color:#fff}
+.walert{border-left:5px solid var(--c);padding:8px 10px;margin:10px 0;border-radius:8px;background:color-mix(in srgb,var(--c) 10%,transparent)}
+.limitok{color:var(--good);font-weight:600}.limitbad{color:var(--bad);font-weight:600}
+#banner .banner{margin:12px 16px 4px}
