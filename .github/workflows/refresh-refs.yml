@@ -1,0 +1,25 @@
+name: Refresh limits, fish pictures and warning zones
+on:
+  schedule:
+    - cron: "23 10 * * 1"   # Mondays, 4:23 AM Central (TPWD limits checked weekly)
+  workflow_dispatch:
+  push:
+    paths: ["scripts/refresh-refs.js", ".github/workflows/refresh-refs.yml"]
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/refresh-refs.js
+      - name: Commit if changed
+        run: |
+          git config user.name "texbite-bot"
+          git config user.email "texbite-bot@users.noreply.github.com"
+          git add -A data img
+          git diff --cached --quiet || (git commit -m "Refresh TPWD limits, fish pictures and warning zones" && git pull --rebase && git push)
