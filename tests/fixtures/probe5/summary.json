@@ -1,4 +1,11 @@
 {
+ "glyphs-0-255.pbf": {
+  "status": 200,
+  "type": "application/x-protobuf",
+  "cors": "*",
+  "bytes": 76580,
+  "url": "https://tiles.openfreemap.org/fonts/Noto%20Sans%20Regular/0-255.pbf"
+ },
  "pa15-none.tif": {
   "status": 200,
   "type": "image/tiff",
