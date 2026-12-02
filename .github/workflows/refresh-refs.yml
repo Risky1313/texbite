@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: "23 10 * * 1"   # Mondays, 4:23 AM Central (TPWD limits checked weekly)
   workflow_dispatch:
+    inputs:
+      probe:
+        description: "Save raw TPWD pages and picture candidates for review"
+        type: boolean
+        default: false
   push:
     paths: ["scripts/refresh-refs.js", ".github/workflows/refresh-refs.yml"]
 permissions:
@@ -17,9 +22,11 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/refresh-refs.js
+        env:
+          PROBE: ${{ inputs.probe && '1' || '0' }}
       - name: Commit if changed
         run: |
           git config user.name "texbite-bot"
           git config user.email "texbite-bot@users.noreply.github.com"
-          git add -A data img
+          git add -A data img tests/fixtures/tpwd tests/fixtures/fishcand
           git diff --cached --quiet || (git commit -m "Refresh TPWD limits, fish pictures and warning zones" && git pull --rebase && git push)

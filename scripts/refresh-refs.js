@@ -7,14 +7,16 @@
 //                  warnings can be drawn on the map. Rebuilt monthly.
 const fs=require("fs"),path=require("path"),{execSync}=require("child_process");
 const UA={"User-Agent":"TexBite family fishing app (github.com/Risky1313/texbite)"};
-const get=async(u,type)=>{for(let i=0;i<3;i++){try{const r=await fetch(u,{headers:UA});if(r.ok)return type==="buf"?Buffer.from(await r.arrayBuffer()):type==="json"?r.json():r.text();
-  console.log("HTTP",r.status,u);}catch(e){console.log("fail",u,String(e));}await new Promise(r=>setTimeout(r,3000*(i+1)));}return null;};
+const PROBE=process.env.PROBE==="1";const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const get=async(u,type)=>{for(let i=0;i<4;i++){try{const r=await fetch(u,{headers:UA});if(r.ok)return type==="buf"?Buffer.from(await r.arrayBuffer()):type==="json"?r.json():r.text();
+  console.log("HTTP",r.status,u);}catch(e){console.log("fail",u,String(e));}await sleep(4000*(i+1));}return null;};
 const unent=s=>s.replace(/&amp;/g,"&").replace(/&nbsp;|&#160;/g," ").replace(/&quot;/g,'"').replace(/&#39;|&rsquo;/g,"'").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&ndash;/g,"–").replace(/&mdash;/g,"—");
 const strip=s=>unent(s.replace(/<[^>]+>/g," ")).replace(/\s+/g," ").trim();
 
 // ---------- TPWD limits ----------
 const OA="https://tpwd.texas.gov/regulations/outdoor-annual/fishing/";
 function parseLimits(html,url,water){
+  if(PROBE){fs.mkdirSync("tests/fixtures/tpwd",{recursive:true});fs.writeFileSync("tests/fixtures/tpwd/"+url.replace(/\/$/,"").split("/").pop()+".html",html);}
   const main=(html.match(/<main[\s\S]*?<\/main>/)||[html])[0];
   const valid=(strip(main).match(/Valid [A-Z][a-z]{2}\.? \d+, \d{4} through [A-Z][a-z]{2}\.? \d+, \d{4}/)||[""])[0];
   const out=[];
@@ -61,21 +63,28 @@ const FISH={"Red drum (redfish)":"Sciaenops ocellatus","Spotted seatrout (speckl
 const slug=s=>s.toLowerCase().replace(/\(.*\)/,"").replace(/[^a-z]+/g,"-").replace(/^-|-$/g,"");
 function score(t,em){const a=(em.Artist&&em.Artist.value||"")+" "+t,lic=em.LicenseShortName&&em.LicenseShortName.value||"";
   if(!/public domain|cc0|no restrictions/i.test(lic))return -1;
-  if(/FMIB|Coast watch|\(\d{4}\)|map|range|distribution|skeleton|fillet|market|\.pdf|\.svg|\.tif/i.test(t))return -1;
+  if(/FMIB|Coast watch|chart|weight|length| vs|harvest|fisherman|angler|manatee|NFH|hatchery|leucistic|albino|mirror|juvenile|larva|egg|stamp|postage|\(\d{4}\)|map|range|distribution|skeleton|fillet|market|\.pdf|\.svg|\.tif/i.test(t))return -1;
   let s=1;if(/Raver/i.test(a))s+=10;if(/Fish and Wildlife|USFWS|FWS/i.test(a))s+=6;if(/NOAA|SEFSC|NMFS/i.test(a))s+=3;if(/drawing|illustration/i.test(t))s+=2;if(/FDA/i.test(a))s-=2;return s;}
 async function fish(old){
   fs.mkdirSync("img/fish",{recursive:true});const out=Object.assign({},old&&old.species||{});
-  for(const [name,sci] of Object.entries(FISH)){
+  const cands={};
+  for(const [name,sci] of Object.entries(FISH)){await sleep(1500);
     const file="img/fish/"+slug(name)+".jpg";if(out[name]&&fs.existsSync(file))continue;
-    const j=await get(`https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=20&gsrsearch=${encodeURIComponent('"'+sci.split(" ").slice(0,2).join(" ")+'"')}&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=640`,"json");
-    const pages=Object.values(j&&j.query&&j.query.pages||{}).map(p=>({p,ii:p.imageinfo&&p.imageinfo[0]})).filter(x=>x.ii&&/\.(jpe?g|png)$/i.test(x.p.title))
+    const q=async t=>{const j=await get(`https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=20&gsrsearch=${encodeURIComponent(t)}&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=640`,"json");return Object.values(j&&j.query&&j.query.pages||{});};
+    const seen=new Set(),all=[...await q('"'+sci.split(" ").slice(0,2).join(" ")+'"'),...(await sleep(1500),await q('"'+name.replace(/\(.*\)/,"").trim()+'" Raver'))].filter(p=>!seen.has(p.title)&&seen.add(p.title));
+    const pages=all.map(p=>({p,ii:p.imageinfo&&p.imageinfo[0]})).filter(x=>x.ii&&/\.(jpe?g|png)$/i.test(x.p.title))
       .map(x=>Object.assign(x,{s:score(x.p.title,x.ii.extmetadata||{})})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s);
+    if(PROBE){fs.mkdirSync("tests/fixtures/fishcand",{recursive:true});cands[name]=[];
+      for(const [i,x] of pages.slice(0,6).entries()){await sleep(800);const b=await get(x.ii.thumburl.replace(/\/\d+px-/,"/200px-"),"buf");if(!b)continue;
+        const fn="tests/fixtures/fishcand/"+slug(name)+"-"+i+".jpg";fs.writeFileSync(fn,b);cands[name].push({fn,t:x.p.title,s:x.s,a:strip((x.ii.extmetadata.Artist||{}).value||"")});}
+      continue;}
     const best=pages[0];if(!best){console.log("no public-domain picture for",name);continue;}
     const buf=await get(best.ii.thumburl,"buf");if(!buf)continue;fs.writeFileSync(file,buf);
     const em=best.ii.extmetadata||{};
     out[name]={sci,img:file,credit:strip(em.Artist&&em.Artist.value||"Unknown").slice(0,80),license:strip(em.LicenseShortName&&em.LicenseShortName.value||""),page:best.ii.descriptionurl};
     console.log("picture",name,"->",best.p.title,out[name].credit);
   }
+  if(PROBE){fs.writeFileSync("tests/fixtures/fishcand/index.json",JSON.stringify(cands,null,1));return old;}
   return {updated:new Date().toISOString(),note:"Public-domain pictures from Wikimedia Commons",species:out};
 }
 
@@ -101,7 +110,7 @@ async function zones(){
   fs.mkdirSync("data",{recursive:true});
   const r=await regs();if(r){fs.writeFileSync("data/regs.json",JSON.stringify(r)+"\n");console.log("regs",r.species.length,r.validSalt,"|",r.validFresh);}
   let old=null;try{old=JSON.parse(fs.readFileSync("data/fish.json","utf8"))}catch(e){}
-  const f=await fish(old);fs.writeFileSync("data/fish.json",JSON.stringify(f,null,0)+"\n");console.log("fish pictures",Object.keys(f.species).length);
+  const f=await fish(PROBE?null:old);if(PROBE)return;fs.writeFileSync("data/fish.json",JSON.stringify(f,null,0)+"\n");console.log("fish pictures",Object.keys(f.species).length);
   let zAge=Infinity;try{zAge=Date.now()-fs.statSync("data/zones.json").mtimeMs}catch(e){}
   const forceZones=process.env.ZONES==="1"||!fs.existsSync("data/zones.json")||new Date().getUTCDate()<=7;
   if(forceZones)console.log("zones",await zones());
