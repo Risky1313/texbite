@@ -1,0 +1,51 @@
+{
+ "pa15-none.tif": {
+  "status": 200,
+  "type": "image/tiff",
+  "cors": "*",
+  "bytes": 263322,
+  "url": "https://gis.ngdc.noaa.gov/arcgis/rest/services/DEM_mosaics/DEM_all/ImageServer/exportImage?bbox=-10805138.318392515,3226254.0898607187,-10803915.325939953,3227477.0823132806&bboxSR=3857&imageSR=3857&size=256,256&pixelType=F32&interpolation=RSP_BilinearInterpolation&format=tiff&compression=None&f=image"
+ },
+ "pa15-lz77.tif": {
+  "status": 200,
+  "type": "image/tiff",
+  "cors": "*",
+  "bytes": 292828,
+  "url": "https://gis.ngdc.noaa.gov/arcgis/rest/services/DEM_mosaics/DEM_all/ImageServer/exportImage?bbox=-10805138.318392515,3226254.0898607187,-10803915.325939953,3227477.0823132806&bboxSR=3857&imageSR=3857&size=256,256&pixelType=F32&interpolation=RSP_BilinearInterpolation&format=tiff&compression=LZ77&f=image"
+ },
+ "pa15-lerc.lerc": {
+  "status": 200,
+  "type": "application/octet-stream",
+  "cors": "*",
+  "bytes": 115085,
+  "url": "https://gis.ngdc.noaa.gov/arcgis/rest/services/DEM_mosaics/DEM_all/ImageServer/exportImage?bbox=-10805138.318392515,3226254.0898607187,-10803915.325939953,3227477.0823132806&bboxSR=3857&imageSR=3857&size=256,256&pixelType=F32&interpolation=RSP_BilinearInterpolation&format=lerc&f=image"
+ },
+ "pa15-bip.bin": {
+  "status": 200,
+  "type": "application/octet-stream",
+  "cors": "*",
+  "bytes": 270336,
+  "url": "https://gis.ngdc.noaa.gov/arcgis/rest/services/DEM_mosaics/DEM_all/ImageServer/exportImage?bbox=-10805138.318392515,3226254.0898607187,-10803915.325939953,3227477.0823132806&bboxSR=3857&imageSR=3857&size=256,256&pixelType=F32&interpolation=RSP_BilinearInterpolation&format=bip&f=image"
+ },
+ "pa15-json.json": {
+  "status": 200,
+  "type": "application/json;charset=UTF-8",
+  "cors": "*",
+  "bytes": 356,
+  "url": "https://gis.ngdc.noaa.gov/arcgis/rest/services/DEM_mosaics/DEM_all/ImageServer/exportImage?bbox=-10805138.318392515,3226254.0898607187,-10803915.325939953,3227477.0823132806&bboxSR=3857&imageSR=3857&size=256,256&pixelType=F32&interpolation=RSP_BilinearInterpolation&format=tiff&compression=None&f=json"
+ },
+ "bh15-none.tif": {
+  "status": 200,
+  "type": "image/tiff",
+  "cors": "*",
+  "bytes": 263322,
+  "url": "https://gis.ngdc.noaa.gov/arcgis/rest/services/DEM_mosaics/DEM_all/ImageServer/exportImage?bbox=-10822260.212728394,3196902.270999212,-10821037.220275832,3198125.2634517737&bboxSR=3857&imageSR=3857&size=256,256&pixelType=F32&interpolation=RSP_BilinearInterpolation&format=tiff&compression=None&f=image"
+ },
+ "jt16-none.tif": {
+  "status": 200,
+  "type": "image/tiff",
+  "cors": "*",
+  "bytes": 263322,
+  "url": "https://gis.ngdc.noaa.gov/arcgis/rest/services/DEM_mosaics/DEM_all/ImageServer/exportImage?bbox=-10803303.82971367,3228088.578539565,-10802692.33348739,3228700.074765846&bboxSR=3857&imageSR=3857&size=256,256&pixelType=F32&interpolation=RSP_BilinearInterpolation&format=tiff&compression=None&f=image"
+ }
+}
