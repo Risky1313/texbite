@@ -1,0 +1,8 @@
+{
+ "fetched": "2026-12-02T04:42:31.355Z",
+ "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=TexBite&units=english&time_zone=lst_ldt&format=json&product=wind&station=8775237&date=latest",
+ "status": 200,
+ "cors": "*",
+ "type": "application/json;charset=UTF-8",
+ "body": "\n{\"metadata\":{\"id\":\"8775237\",\"name\":\"Port Aransas\",\"lat\":\"27.8397\",\"lon\":\"-97.0725\"},\"data\":[{\"t\":\"2026-12-01 22:30\", \"s\":\"3.89\", \"d\":\"7.0\", \"dr\":\"N\", \"g\":\"6.8\", \"f\":\"0,0\"}]}\n"
+}

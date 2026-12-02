@@ -1,0 +1,8 @@
+{
+ "fetched": "2026-12-02T04:42:31.292Z",
+ "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=TexBite&units=english&time_zone=lst_ldt&format=json&product=predictions&station=8775237&begin_date=today&range=72&datum=MLLW&interval=hilo",
+ "status": 400,
+ "cors": "*",
+ "type": "application/json;charset=UTF-8",
+ "body": "\n{\"error\": {\"message\":\" Wrong Date: The requested begin/end date or range are not valid. \"}}\n\n\n"
+}

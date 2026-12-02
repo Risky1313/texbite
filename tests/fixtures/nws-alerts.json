@@ -1,0 +1,8 @@
+{
+ "fetched": "2026-12-02T04:42:32.123Z",
+ "url": "https://api.weather.gov/alerts/active?point=27.84,-97.07",
+ "status": 200,
+ "cors": "*",
+ "type": "application/geo+json",
+ "body": "{\n    \"@context\": {\n        \"@version\": \"1.1\"\n    },\n    \"type\": \"FeatureCollection\",\n    \"features\": [],\n    \"title\": \"Current watches, warnings, and advisories for 27.84 N, 97.07 W\",\n    \"updated\": \"2026-12-02T04:42:00+00:00\"\n}"
+}

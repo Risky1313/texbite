@@ -1,0 +1,100 @@
+{
+ "noaa-predictions-hilo": {
+  "status": 400,
+  "cors": "*",
+  "type": "application/json;charset=UTF-8",
+  "bytes": 95,
+  "error": null
+ },
+ "noaa-predictions-30": {
+  "status": 200,
+  "cors": "*",
+  "type": "application/json;charset=UTF-8",
+  "bytes": 1843,
+  "error": null
+ },
+ "noaa-water-level": {
+  "status": 200,
+  "cors": "*",
+  "type": "application/json;charset=UTF-8",
+  "bytes": 4514,
+  "error": null
+ },
+ "noaa-wind": {
+  "status": 200,
+  "cors": "*",
+  "type": "application/json;charset=UTF-8",
+  "bytes": 175,
+  "error": null
+ },
+ "noaa-water-temp": {
+  "status": 200,
+  "cors": "*",
+  "type": "application/json;charset=UTF-8",
+  "bytes": 145,
+  "error": null
+ },
+ "noaa-pressure": {
+  "status": 200,
+  "cors": "*",
+  "type": "application/json;charset=UTF-8",
+  "bytes": 3164,
+  "error": null
+ },
+ "openmeteo-forecast": {
+  "status": 200,
+  "cors": "*",
+  "type": "application/json; charset=utf-8",
+  "bytes": 4960,
+  "error": null
+ },
+ "openmeteo-marine": {
+  "status": 200,
+  "cors": "*",
+  "type": "application/json; charset=utf-8",
+  "bytes": 3426,
+  "error": null
+ },
+ "nws-alerts": {
+  "status": 200,
+  "cors": "*",
+  "type": "application/geo+json",
+  "bytes": 229,
+  "error": null
+ },
+ "usgs-iv-bbox": {
+  "status": 200,
+  "cors": "*",
+  "type": "application/json",
+  "bytes": 106191,
+  "error": null
+ },
+ "usgs-ogc-latest": {
+  "status": 200,
+  "cors": "*",
+  "type": "application/json; charset=utf-8",
+  "bytes": 26215,
+  "error": null
+ },
+ "twdb-travis-csv": {
+  "status": 200,
+  "cors": null,
+  "type": "text/plain",
+  "bytes": 1904156,
+  "error": null
+ },
+ "twdb-travis-30day": {
+  "status": 200,
+  "cors": null,
+  "type": "text/plain",
+  "bytes": 4459,
+  "error": null
+ },
+ "twdb-statewide-recent": {
+  "status": 200,
+  "cors": null,
+  "type": "application/json",
+  "bytes": 74453,
+  "error": null
+ }
+}
