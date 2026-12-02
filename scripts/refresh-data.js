@@ -33,11 +33,22 @@ const inTexasBox=s=>s.lat>=25.7&&s.lat<=30.3&&s.lng>=-97.9&&s.lng<=-93.4;
   console.log("Texas NOAA stations:",stations.length);
 
   // 2. Fixtures: one real response per source (Port Aransas for salt, Lake Travis for fresh)
+  // 2. Lake levels: TWDB has no CORS, so the Action copies the daily statewide file for the app.
+  const lk=await get("https://waterdatafortexas.org/reservoirs/recent-conditions.json");
+  if(lk.status===200){try{const j=JSON.parse(lk.body);const lakes=Object.values(j).filter(l=>l.gauge_location&&l.gauge_location.coordinates).map(l=>({
+      name:l.full_name,lat:+l.gauge_location.coordinates[1].toFixed(4),lng:+l.gauge_location.coordinates[0].toFixed(4),
+      elev:l.elevation,pool:l.conservation_pool_elevation,pct:l.percent_full,date:l.timestamp}));
+    fs.writeFileSync("data/lakes.json",JSON.stringify({updated:new Date().toISOString(),source:"Texas Water Development Board, waterdatafortexas.org",lakes})+"\n");
+    console.log("Lakes:",lakes.length);}catch(e){console.log("lakes parse failed",e);}}
+  else console.log("lakes fetch failed",lk.status);
+
+  // 3. Source checks
+  const ymd=new Date(Date.now()-6*3600e3).toISOString().slice(0,10).replace(/-/g,"");
   const T="https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=TexBite&units=english&time_zone=lst_ldt&format=json";
   const salt={lat:27.84,lng:-97.07}, fresh={lat:30.42,lng:-97.92};
   const OM="hourly=temperature_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m,pressure_msl,precipitation_probability,weather_code,cloud_cover&current=temperature_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m,pressure_msl,weather_code&daily=sunrise,sunset&wind_speed_unit=mph&temperature_unit=fahrenheit&precipitation_unit=inch&timezone=America%2FChicago&forecast_days=3";
   const calls={
-    "noaa-predictions-hilo":T+"&product=predictions&station=8775237&begin_date=today&range=72&datum=MLLW&interval=hilo",
+    "noaa-predictions-hilo":`${T}&product=predictions&station=8775237&begin_date=${ymd}&range=72&datum=MLLW&interval=hilo`,
     "noaa-predictions-30":T+"&product=predictions&station=8775237&date=today&datum=MLLW&interval=30",
     "noaa-water-level":T+"&product=water_level&station=8775237&range=6&datum=MLLW",
     "noaa-wind":T+"&product=wind&station=8775237&date=latest",

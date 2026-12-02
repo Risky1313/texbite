@@ -1,7 +1,7 @@
 name: Refresh data
 on:
   schedule:
-    - cron: "17 10 * * 1"   # Mondays, 4:17 AM Central: Texas station list and source checks
+    - cron: "17 11 * * *"   # daily, 5:17 AM Central: lake levels, Texas station list and source checks
   workflow_dispatch:
   push:
     paths: ["scripts/refresh-data.js", ".github/workflows/refresh-data.yml"]
