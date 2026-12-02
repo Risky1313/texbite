@@ -14,9 +14,10 @@ async function get(url){
 }
 const inTexasBox=s=>s.lat>=25.7&&s.lat<=30.3&&s.lng>=-97.9&&s.lng<=-93.4;
 (async()=>{
+  fs.mkdirSync("data",{recursive:true});fs.mkdirSync("tests/fixtures",{recursive:true});
   // 1. Station list
   const MD="https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations.json?type=";
-  const types={tidepredictions:"tide",waterlevels:"level",wind:"wind",watertemp:"wtemp",airpressure:"pressure"};
+  const types={tidepredictions:"tide",waterlevels:"level",met:"met",watertemp:"wtemp"};
   const all={};
   for(const [t,k] of Object.entries(types)){
     const r=await get(MD+t);
