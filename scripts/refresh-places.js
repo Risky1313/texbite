@@ -28,11 +28,14 @@ function kind(t){
 }
 (async()=>{
   let j=null;
+  // Overpass servers are often busy: three rounds over all servers, waiting longer each time
+  for(let round=0;round<3&&!j;round++){
+  if(round)await new Promise(r=>setTimeout(r,90000*round));
   for(const s of SERVERS){
     try{const r=await fetch(s,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded","User-Agent":"TexBite (github.com/Risky1313/texbite)"},body:"data="+encodeURIComponent(Q)});
       if(!r.ok){console.log(s,"HTTP",r.status);continue;}j=await r.json();console.log("from",s);break;}
     catch(e){console.log(s,String(e));}
-  }
+  }}
   if(!j||!j.elements){console.log("no data; keeping the old file");return;}
   const seen=new Set(),out=[];
   for(const e of j.elements){
