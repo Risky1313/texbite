@@ -1,0 +1,79 @@
+{
+ "rep-index.html": {
+  "status": 200,
+  "type": "text/html; charset=UTF-8",
+  "cors": null,
+  "bytes": 48060,
+  "url": "https://tpwd.texas.gov/fishboat/fish/action/reptform2.php"
+ },
+ "rep-index2.html": {
+  "status": 404,
+  "type": "text/html; charset=UTF-8",
+  "cors": null,
+  "bytes": 47167,
+  "url": "https://tpwd.texas.gov/fishboat/fish/recreational/fishreport.html"
+ },
+ "rep-index3.html": {
+  "status": 404,
+  "type": "text/html; charset=UTF-8",
+  "cors": null,
+  "bytes": 16,
+  "url": "https://tpwd.texas.gov/fishboat/fish/action/fishreport.php"
+ },
+ "rep-travis.html": {
+  "status": 200,
+  "type": "text/html; charset=UTF-8",
+  "cors": null,
+  "bytes": 48877,
+  "url": "https://tpwd.texas.gov/fishboat/fish/action/reptform2.php?lake=TRAVIS&archive=latest&yearcat=current&Submit=Go"
+ },
+ "rep-corpus.html": {
+  "status": 200,
+  "type": "text/html; charset=UTF-8",
+  "cors": null,
+  "bytes": 48835,
+  "url": "https://tpwd.texas.gov/fishboat/fish/action/reptform2.php?lake=CORPUS+CHRISTI+BAY&archive=latest&yearcat=current&Submit=Go"
+ },
+ "rep-port.html": {
+  "status": 200,
+  "type": "text/html; charset=UTF-8",
+  "cors": null,
+  "bytes": 48919,
+  "url": "https://tpwd.texas.gov/fishboat/fish/action/reptform2.php?lake=PORT+ARANSAS&archive=latest&yearcat=current&Submit=Go"
+ },
+ "stock-index.html": {
+  "status": 200,
+  "type": "text/html; charset=UTF-8",
+  "cors": null,
+  "bytes": 48076,
+  "url": "https://tpwd.texas.gov/fishboat/fish/action/stock_bywater.php"
+ },
+ "lakes-index.html": {
+  "status": 200,
+  "type": "text/html; charset=UTF-8",
+  "cors": null,
+  "bytes": 55491,
+  "url": "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/"
+ },
+ "lake-travis.html": {
+  "status": 200,
+  "type": "text/html; charset=UTF-8",
+  "cors": null,
+  "bytes": 61329,
+  "url": "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/travis/"
+ },
+ "gbif-red-drum.json": {
+  "status": 200,
+  "type": "application/json",
+  "cors": null,
+  "bytes": 19481,
+  "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Sciaenops%20ocellatus&stateProvince=Texas&limit=3"
+ },
+ "gbif-tx-fish-facet.json": {
+  "status": 200,
+  "type": "application/json",
+  "cors": null,
+  "bytes": 112,
+  "url": "https://api.gbif.org/v1/occurrence/search?classKey=204&stateProvince=Texas&limit=0&facet=datasetKey&facetLimit=25"
+ }
+}
