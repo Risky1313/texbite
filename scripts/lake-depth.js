@@ -25,7 +25,8 @@ async function surveys(){
 // Skips land/lidar contours and single-elevation outlines like "Travis19_681ftcont".
 function pickContours(list){
   const shp=list.filter(n=>/\.shp$/i.test(n)&&/cont/i.test(n)&&!/land|lidar|_edi_/i.test(n));
-  const withStep=shp.map(n=>{const m=path.basename(n).match(/(\d+(?:p\d+)?)ft_?cont/i);return {n,step:m?parseFloat(m[1].replace("p",".")):null};})
+  // Newer surveys: "Travis19_3ftcont…"; older ones: "Murvaul_cont_2", "Phantom_cont2", "Medina_cont5" (spacing in feet)
+  const withStep=shp.filter(n=>!/poly/i.test(n)).map(n=>{const b=path.basename(n);const m=b.match(/(\d+(?:p\d+)?)ft_?cont/i)||b.match(/cont_?(\d+)(?:\.shp)$/i);return {n,step:m?parseFloat(m[1].replace("p",".")):null};})
     .filter(x=>x.step&&x.step<=20);
   if(!withStep.length)return {files:[],step:null};
   const step=Math.min(...withStep.map(x=>x.step));
@@ -45,18 +46,24 @@ async function doLake(s,lk){
   const parts=files.flatMap(f=>{const b=f.replace(/\.shp$/i,"");return list.filter(n=>n.startsWith(b+".")&&/\.(shp|shx|dbf|prj)$/i.test(n));});
   sh("unzip",["-o","-j",zip,...parts,"-d",TMP]);fs.rmSync(zip);
   // Keep a line every 5 or 6 ft or so (every second 3 ft contour) so the map stays readable and small
-  const every=step*Math.max(1,Math.round(5/step));
-  const feats=[];let field=null;
-  for(const f of files){const shp=TMP+"/"+path.basename(f);field=field||elevField(shp);if(!field){console.log("  no elevation field in",shp);continue;}
-    const out=TMP+"/"+path.basename(f,".shp")+".geojson";
-    // Simplify in the survey's own units (State Plane feet): 15 ft tolerance, then to WGS84
-    sh("ogr2ogr",["-f","GeoJSON","-t_srs","EPSG:4326","-simplify","15","-select",field,"-lco","COORDINATE_PRECISION=5",out,shp]);
-    const gj=JSON.parse(fs.readFileSync(out,"utf8"));fs.rmSync(out);
-    for(const x of gj.features){const e=+x.properties[field];if(!isFinite(e)||!x.geometry)continue;
-      if(Math.abs((e/every)-Math.round(e/every))>0.01)continue;
-      const g=x.geometry,lines=g.type==="MultiLineString"?g.coordinates:g.type==="LineString"?[g.coordinates]:[];
-      const keep=lines.filter(l=>l.length>=3);if(!keep.length)continue;
-      feats.push({type:"Feature",properties:{e:Math.round(e*10)/10},geometry:keep.length===1?{type:"LineString",coordinates:keep[0]}:{type:"MultiLineString",coordinates:keep}});}}
+  let every=step*Math.max(1,Math.round(5/step));
+  let field=null;const shps=files.map(f=>TMP+"/"+path.basename(f));
+  // Phones load these, so keep each lake under about 2.5 MB: simplify harder, then thin to 10 ft lines if needed
+  const build=(tol,ev,minPts)=>{const feats=[];
+    for(const shp of shps){field=field||elevField(shp);if(!field){console.log("  no elevation field in",shp);continue;}
+      const out=shp.replace(/\.shp$/i,".geojson");fs.rmSync(out,{force:true});
+      // Simplify in the survey's own units (State Plane feet), then to WGS84
+      sh("ogr2ogr",["-f","GeoJSON","-t_srs","EPSG:4326","-simplify",String(tol),"-select",field,"-lco","COORDINATE_PRECISION=5",out,shp]);
+      const gj=JSON.parse(fs.readFileSync(out,"utf8"));fs.rmSync(out);
+      for(const x of gj.features){const e=+x.properties[field];if(!isFinite(e)||!x.geometry)continue;
+        if(Math.abs((e/ev)-Math.round(e/ev))>0.01)continue;
+        const g=x.geometry,lines=g.type==="MultiLineString"?g.coordinates:g.type==="LineString"?[g.coordinates]:[];
+        const keep=lines.filter(l=>l.length>=minPts);if(!keep.length)continue;
+        feats.push({type:"Feature",properties:{e:Math.round(e*10)/10},geometry:keep.length===1?{type:"LineString",coordinates:keep[0]}:{type:"MultiLineString",coordinates:keep}});}}
+    return feats;};
+  let feats=[];
+  for(const [tol,ev,minPts] of [[15,every,3],[40,every,5],[60,Math.max(every,10),6],[100,Math.max(every,10),8]]){
+    feats=build(tol,ev,minPts);const mb=JSON.stringify(feats).length/1e6;console.log(`  try ${tol} ft / every ${ev} ft: ${mb.toFixed(1)} MB`);every=ev;if(mb<=2.5)break;}
   if(!feats.length)return {skip:"no lines kept"};
   let b=[180,90,-180,-90];feats.forEach(f=>(f.geometry.type==="LineString"?[f.geometry.coordinates]:f.geometry.coordinates).forEach(l=>l.forEach(([x,y])=>{b=[Math.min(b[0],x),Math.min(b[1],y),Math.max(b[2],x),Math.max(b[3],y)];})));
   const id=norm(s.lake),file=id+".json";
@@ -71,14 +78,15 @@ async function doLake(s,lk){
   const lakes=JSON.parse(fs.readFileSync("data/lakes.json","utf8")).lakes;
   const byNorm={};lakes.forEach(l=>byNorm[norm(l.name)]=l);
   const all=await surveys();console.log("TWDB surveys with shapefiles:",all.length);
+  const big=s=>{try{return fs.statSync(OUT+"/"+norm(s.lake)+".json").size>2.6e6}catch(e){return false}};
   const only=(process.env.LAKES||"").split(",").map(s=>s.trim()).filter(Boolean);
   const todo=all.filter(s=>byNorm[norm(s.lake)]).filter(s=>only.length?only.includes(s.lake):true)
-    .filter(s=>process.env.REDO==="1"||only.length||!(idx.lakes.find(l=>l.id===norm(s.lake)&&l.year===s.date.slice(0,4))||idx.skipped[s.lake]===s.date));
+    .filter(s=>process.env.REDO==="1"||only.length||big(s)||!(idx.lakes.find(l=>l.id===norm(s.lake)&&l.year===s.date.slice(0,4))||idx.skipped[s.lake]===s.date+"|v2"));
   console.log("matched to TexBite lakes:",all.filter(s=>byNorm[norm(s.lake)]).length,"to do:",todo.length);
   const max=+process.env.MAX||4;let n=0;
   for(const s of todo){if(n>=max||Date.now()-started>BUDGET)break;n++;
     try{const r=await doLake(s,byNorm[norm(s.lake)]);
-      if(r.entry){idx.lakes=idx.lakes.filter(l=>l.id!==r.entry.id).concat(r.entry);delete idx.skipped[s.lake];}else idx.skipped[s.lake]=s.date;
+      if(r.entry){idx.lakes=idx.lakes.filter(l=>l.id!==r.entry.id).concat(r.entry);delete idx.skipped[s.lake];}else idx.skipped[s.lake]=s.date+"|v2";
     }catch(e){console.log("  failed",s.lake,String(e).slice(0,300));}
     idx.updated=new Date().toISOString();idx.source="Texas Water Development Board lake surveys";
     fs.writeFileSync(OUT+"/index.json",JSON.stringify(idx,null,0)+"\n");}
