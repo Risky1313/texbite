@@ -1,9 +1,9 @@
 {
  "noaa-predictions-hilo": {
-  "status": 400,
+  "status": 200,
   "cors": "*",
   "type": "application/json;charset=UTF-8",
-  "bytes": 95,
+  "bytes": 522,
   "error": null
  },
  "noaa-predictions-30": {
@@ -17,7 +17,7 @@
   "status": 200,
   "cors": "*",
   "type": "application/json;charset=UTF-8",
-  "bytes": 4514,
+  "bytes": 4439,
   "error": null
  },
  "noaa-wind": {
@@ -38,7 +38,7 @@
   "status": 200,
   "cors": "*",
   "type": "application/json;charset=UTF-8",
-  "bytes": 3164,
+  "bytes": 3112,
   "error": null
  },
  "openmeteo-forecast": {
@@ -73,7 +73,7 @@
   "status": 200,
   "cors": "*",
   "type": "application/json; charset=utf-8",
-  "bytes": 26215,
+  "bytes": 26214,
   "error": null
  },
  "twdb-travis-csv": {
