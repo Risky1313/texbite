@@ -11,6 +11,8 @@ const strip=s=>String(s||"").replace(/<[^>]+>/g,"").replace(/&amp;/g,"&").replac
 (async()=>{
   const F=JSON.parse(fs.readFileSync("data/fish.json","utf8")).species;
   let old={species:{}};try{old=JSON.parse(fs.readFileSync("data/fish-info.json","utf8"))}catch(e){}
+  let PICKS={};try{PICKS=JSON.parse(fs.readFileSync("data/fish-photo-picks.json","utf8"))}catch(e){}
+  const OLD_PH={};Object.entries(old.species||{}).forEach(([n,v])=>OLD_PH[n]=v.photos||[]);const CANDS={};
   const out={updated:new Date().toISOString(),source:"iNaturalist (photos by their authors, openly licensed; summaries from Wikipedia)",species:{}};
   for(const [name,f] of Object.entries(F)){
     try{
@@ -19,12 +21,16 @@ const strip=s=>String(s||"").replace(/<[^>]+>/g,"").replace(/&amp;/g,"&").replac
       const hit=(q&&q.results||[]).find(t=>t.name.toLowerCase()===f.sci.toLowerCase())||(q&&q.results||[])[0];
       if(!hit){console.log("no taxon",name);if(old.species[name])out.species[name]=old.species[name];continue;}
       const t=(await j(API+"taxa/"+hit.id))?.results?.[0];await sleep(1100);
-      const photos=(t&&t.taxon_photos||[]).map(x=>x.photo).filter(p=>p&&p.license_code&&p.medium_url)
-        .slice(0,10).map(p=>({m:p.medium_url,l:(p.large_url||p.medium_url),s:p.square_url,by:strip(p.attribution).slice(0,120),lic:p.license_code}));
-      // few taxon photos: add good research-grade photos people took in Texas
-      if(photos.length<5){const o=await j(API+"observations?taxon_id="+hit.id+"&place_id="+TX+"&quality_grade=research&photos=true&photo_license=cc0,cc-by,cc-by-nc,cc-by-sa,cc-by-nc-sa&order_by=votes&per_page=10");await sleep(1100);
-        for(const ob of (o&&o.results||[])){const p=(ob.photos||[])[0];if(!p||!p.license_code||photos.length>=8)continue;const m=p.url.replace("/square.","/medium.");
-          photos.push({m,l:p.url.replace("/square.","/large."),s:p.url,by:strip(p.attribution).slice(0,120),lic:p.license_code});}}
+      // candidates: the taxon's curated photos plus the best-voted research-grade photos from Texas
+      const pid=u=>(String(u).match(/photos\/(\d+)\//)||[])[1];
+      const cand=[];const seen=new Set();const add=(p,src)=>{const id=pid(p.m);if(!id||seen.has(id))return;seen.add(id);cand.push(Object.assign({id,src},p));};
+      (t&&t.taxon_photos||[]).map(x=>x.photo).filter(p=>p&&p.license_code&&p.medium_url).forEach(p=>add({m:p.medium_url,l:p.large_url||p.medium_url,s:p.square_url,by:strip(p.attribution).slice(0,120),lic:p.license_code},"taxon"));
+      for(const place of [TX,""]){if(cand.length>=24)break;
+        const o=await j(API+"observations?taxon_id="+hit.id+(place?"&place_id="+place:"")+"&quality_grade=research&photos=true&photo_license=cc0,cc-by,cc-by-nc,cc-by-sa,cc-by-nc-sa&order_by=votes&per_page=20");await sleep(1100);
+        for(const ob of (o&&o.results||[])){for(const p of (ob.photos||[]).slice(0,2)){if(!p.license_code||!p.url)continue;add({m:p.url.replace("/square.","/medium."),l:p.url.replace("/square.","/large."),s:p.url,by:strip(p.attribution).slice(0,120),lic:p.license_code},"obs");}}}
+      CANDS[name]=cand;
+      // hand-checked picks (whole fish, right species, no repeats) win when present
+      const pk=PICKS[name];const photos=pk?pk.map(id=>cand.find(c=>c.id===String(id))||(OLD_PH[name]||[]).find(c=>pid(c.m)===String(id))).filter(Boolean).map(({id,src,...p})=>p):cand.slice(0,8).map(({id,src,...p})=>p);
       const h=await j(API+"observations/histogram?taxon_id="+hit.id+"&place_id="+TX+"&interval=month_of_year&quality_grade=research&verifiable=true");await sleep(1100);
       const months=h&&h.results&&h.results.month_of_year?Object.keys(h.results.month_of_year).sort((a,b)=>a-b).map(k=>h.results.month_of_year[k]):null;
       const c=await j(API+"observations?taxon_id="+hit.id+"&place_id="+TX+"&quality_grade=research&per_page=0");await sleep(1100);
@@ -34,5 +40,6 @@ const strip=s=>String(s||"").replace(/<[^>]+>/g,"").replace(/&amp;/g,"&").replac
     }catch(e){console.log("failed",name,String(e).slice(0,200));if(old.species[name])out.species[name]=old.species[name];}
   }
   fs.writeFileSync("data/fish-info.json",JSON.stringify(out)+"\n");
+  fs.mkdirSync("tests/fixtures",{recursive:true});fs.writeFileSync("tests/fixtures/fish-photo-cands.json",JSON.stringify(CANDS));
   console.log("done",Object.keys(out.species).length);
 })();

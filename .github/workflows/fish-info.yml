@@ -4,7 +4,7 @@ on:
     - cron: "41 11 * * 1"   # Mondays
   workflow_dispatch:
   push:
-    paths: ["scripts/fish-info.js", ".github/workflows/fish-info.yml"]
+    paths: ["scripts/fish-info.js", ".github/workflows/fish-info.yml", "data/fish-photo-picks.json"]
 permissions:
   contents: write
 jobs:
@@ -21,5 +21,5 @@ jobs:
         run: |
           git config user.name "texbite-bot"
           git config user.email "texbite-bot@users.noreply.github.com"
-          git add data/fish-info.json
+          git add data/fish-info.json tests/fixtures/fish-photo-cands.json
           git diff --cached --quiet || (git commit -m "Refresh fish photos and info" && git pull --rebase -X theirs && git push)
