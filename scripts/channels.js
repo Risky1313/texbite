@@ -13,7 +13,7 @@ const started=Date.now(),BUDGET=(+process.env.MINUTES||45)*60e3,MAXN=+process.en
 const since=Date.now()-3*365*86400e3;
 async function q(params){const u=SVC+"?"+new URLSearchParams(Object.assign({f:"json"},params));for(let i=0;i<4;i++){try{const r=await fetch(u,{headers:UA});if(r.ok)return r.json();}catch(e){}await new Promise(r=>setTimeout(r,3000*(i+1)));}throw new Error("eHydro query failed");}
 async function surveys(){const all=[];for(let off=0;;off+=1000){
-  const j=await q({where:`usacedistrictcode='CESWG' AND surveydateend>=${since}`,outFields:"surveyjobidpk,channelareaidfk,sdsfeaturename,surveytype,surveydateend,sourcedatalocation",
+  const j=await q({where:`usacedistrictcode='CESWG' AND surveydateend>=TIMESTAMP '${new Date(since).toISOString().slice(0,10)} 00:00:00'`,outFields:"surveyjobidpk,channelareaidfk,sdsfeaturename,surveytype,surveydateend,sourcedatalocation",
     returnGeometry:"true",outSR:"4326",maxAllowableOffset:"0.0003",geometryPrecision:"5",orderByFields:"surveydateend DESC",resultOffset:String(off),resultRecordCount:"1000"});
   const f=j.features||[];all.push(...f);if(f.length<1000||!j.exceededTransferLimit&&f.length<1000)break;}
   return all;}
