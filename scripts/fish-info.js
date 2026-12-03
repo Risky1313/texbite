@@ -33,9 +33,14 @@ const strip=s=>String(s||"").replace(/<[^>]+>/g,"").replace(/&amp;/g,"&").replac
       const pk=PICKS[name];const photos=pk?pk.map(id=>cand.find(c=>c.id===String(id))||(OLD_PH[name]||[]).find(c=>pid(c.m)===String(id))).filter(Boolean).map(({id,src,...p})=>p):cand.slice(0,8).map(({id,src,...p})=>p);
       const h=await j(API+"observations/histogram?taxon_id="+hit.id+"&place_id="+TX+"&interval=month_of_year&quality_grade=research&verifiable=true");await sleep(1100);
       const months=h&&h.results&&h.results.month_of_year?Object.keys(h.results.month_of_year).sort((a,b)=>a-b).map(k=>h.results.month_of_year[k]):null;
-      // what hour of the day people report it in Texas (feeds the "time of day" arc on the fish page)
-      const hh=await j(API+"observations/histogram?taxon_id="+hit.id+"&place_id="+TX+"&interval=hour_of_day&quality_grade=research&verifiable=true");await sleep(1100);
-      const hours=hh&&hh.results&&hh.results.hour_of_day?Array.from({length:24},(_,i)=>+hh.results.hour_of_day[i]||0):null;
+      // what hour of the day people report it in Texas, Central time (feeds the "time of day" arc on the fish page)
+      // iNaturalist has no hour-of-day histogram, so bucket the local clock time of recent Texas reports
+      let hours=Array(24).fill(0),nh=0;
+      for(const pg of [1,2]){const o=await j(API+"observations?taxon_id="+hit.id+"&place_id="+TX+"&quality_grade=research&per_page=200&page="+pg+"&order_by=observed_on");await sleep(1100);
+        for(const ob of (o&&o.results||[])){const d=new Date(ob.time_observed_at||NaN);if(isNaN(d))continue;
+          const hr=+new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",hour:"numeric",hourCycle:"h23"}).format(d);hours[hr%24]++;nh++;}
+        if(!o||(o.results||[]).length<200)break;}
+      if(nh<25)hours=null;
       const c=await j(API+"observations?taxon_id="+hit.id+"&place_id="+TX+"&quality_grade=research&per_page=0");await sleep(1100);
       out.species[name]={id:hit.id,sci:hit.name,common:t&&t.preferred_common_name||hit.preferred_common_name||"",photos,
         about:strip(t&&t.wikipedia_summary).slice(0,900),txReports:c?c.total_results:null,txMonths:months,txHours:hours};
