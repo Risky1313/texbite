@@ -37,8 +37,11 @@ let BE=null, S=null;
 const PAGES=["today","map","catches","go","crew","me","spot","catch"];
 const page=()=>{const h=(location.hash||"#today").slice(1);if(/^(spot|place|at)-/.test(h))return "spot";if(h.startsWith("catch-"))return "catch";return PAGES.includes(h)?h:"today";};
 function route(){if((location.hash||"").startsWith("#join-"))return;const p=page();
+  const was=document.body.dataset.page;
   PAGES.forEach(x=>{$("#p-"+x).hidden=x!==p;});
   document.body.dataset.page=p;
+  // a gentle fade-up when you switch tabs (the map stays put so it never flickers)
+  if(was&&was!==p&&p!=="map"){const el=$("#p-"+p);el.classList.remove("page-in");void el.offsetWidth;el.classList.add("page-in");}
   document.querySelectorAll(".tabs a").forEach(a=>a.setAttribute("aria-current",a.dataset.p===(p==="spot"?(/^#spot-/.test(location.hash)?"today":"map"):p==="catch"?"catches":p)?"page":"false"));
   render();if(p!=="map")scrollTo(0,0);}
 addEventListener("hashchange",route);
@@ -120,6 +123,14 @@ $("#crewChip").onclick=()=>{
 
 
 // ---------- Bottom sheets feel like iPhone sheets ----------
+// Every sheet slides away when it closes instead of vanishing. All sheets close with .remove(),
+// so this wraps remove for sheets only: the sheet is renamed (so nothing finds it any more),
+// slides down from wherever the finger left it, then goes.
+const REDUCED=matchMedia("(prefers-reduced-motion: reduce)");
+(()=>{const rm=Element.prototype.remove;Element.prototype.remove=function(){
+  if(this.classList&&this.classList.contains("sheet")&&this.isConnected&&!REDUCED.matches){const el=this;
+    el.classList.replace("sheet","shx");setTimeout(()=>rm.call(el),260);return;}
+  return rm.call(this);};})();
 // Drag a sheet (or the map's spot card) down to close it. Pinch and double-tap zoom are off,
 // so the app doesn't zoom by accident; the map still pinch-zooms on its own.
 function swipeDown(panel,onClose,onUp){
@@ -132,8 +143,9 @@ function swipeDown(panel,onClose,onUp){
     if(!drag&&dy>8&&panel.scrollTop<=0){drag=true;panel.style.transition="none";}
     if(drag){if(e.cancelable)e.preventDefault();panel.style.transform=`translateY(${Math.max(0,dy)}px)`;}},{passive:false});
   const end=()=>{if(y0==null)return;const v=dy/Math.max(1,Date.now()-t0);y0=null;
-    panel.style.transition="transform .18s ease-out";
-    if(drag&&(dy>110||(dy>35&&v>0.6))){panel.style.transform="translateY(110%)";setTimeout(()=>{panel.style.transform="";panel.style.transition="";onClose();},170);}
+    panel.style.transition="transform .32s cubic-bezier(.22,1,.36,1)";
+    // let go far or fast enough: it keeps going from where your finger left it
+    if(drag&&(dy>110||(dy>35&&v>0.6))){panel.style.transition="";onClose();setTimeout(()=>{panel.style.transform="";},300);}
     else{panel.style.transform="";if(!drag&&dy<-40&&onUp)onUp();}drag=false;};
   panel.addEventListener("touchend",end);panel.addEventListener("touchcancel",end);
 }

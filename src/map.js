@@ -226,7 +226,10 @@ function moreSheet(){
 
 // ---------- tap card ----------
 let CARD=null;
-function closeCard(){const c=$("#mCard");if(c){c.hidden=true;c.innerHTML="";}CARD=null;Range.cast(null);if(MAP&&MAP.getSource("tap"))MAP.getSource("tap").setData(EMPTY);}
+function closeCard(){const c=$("#mCard");if(c&&!c.hidden){
+    // slide the card down, then clear it (unless a new card opened meanwhile)
+    if(REDUCED.matches){c.hidden=true;c.innerHTML="";}
+    else{c.classList.add("out");const tok=c.dataset.tok=String(Math.random());setTimeout(()=>{if(c.dataset.tok!==tok)return;c.classList.remove("out");c.hidden=true;c.innerHTML="";},220);}}CARD=null;Range.cast(null);if(MAP&&MAP.getSource("tap"))MAP.getSource("tap").setData(EMPTY);}
 function spotCard(t){
   const c=$("#mCard");if(!c)return;
   const lat=t.lat,lng=t.lng,pl=t.place,sp=t.spot;
@@ -236,6 +239,7 @@ function spotCard(t){
   const fhash=sp?"#spot-"+sp.id:pl?"#place-"+pl.id:"#at-"+lat.toFixed(5)+","+lng.toFixed(5);
   CARD={lat,lng,id:target.id};
   if(MAP&&MAP.getSource("tap"))MAP.getSource("tap").setData({type:"FeatureCollection",features:[{type:"Feature",geometry:{type:"Point",coordinates:[lng,lat]},properties:{}}]});
+  c.dataset.tok="";c.classList.remove("out");
   c.hidden=false;
   c.innerHTML=`<div class="grab" aria-hidden="true"></div>
     <div class="row" style="align-items:flex-start;flex-wrap:nowrap"><div class="grow"><h3 style="margin:0">${esc(title)}</h3><div class="muted small">${pl?esc(PLACE_KINDS[pl.k].name)+" · ":sp?"Your spot · ":""}<span id="cDist">${fmt.n(lat,4)}, ${fmt.n(lng,4)}</span></div></div></div>

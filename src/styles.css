@@ -86,8 +86,8 @@ input[type=text],input[type=email],input[type=password],input[type=number],input
 .tabs a[aria-current="page"]{color:var(--accent)}
 
 /* sheet (crew switcher) */
-.sheet{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
-.sheet .card{width:100%;max-width:520px;border-radius:18px 18px 0 0;padding-bottom:calc(16px + env(safe-area-inset-bottom));max-height:85vh;overflow:auto}
+:is(.sheet,.shx){position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+:is(.sheet,.shx) .card{width:100%;max-width:520px;border-radius:18px 18px 0 0;padding-bottom:calc(16px + env(safe-area-inset-bottom));max-height:85vh;overflow:auto}
 
 /* sign-in gate (web.js) */
 #gate{position:fixed;inset:0;z-index:1000;background:linear-gradient(160deg,#13263A,#1F4B6E);display:flex;align-items:center;justify-content:center;padding:16px}
@@ -243,8 +243,8 @@ textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border-radius:
 #banner .banner{margin:12px 16px 4px}
 /* no accidental zoom: double-tap zoom off everywhere, pinch off on sheets and cards */
 html{touch-action:manipulation}
-.sheet,.sheet .card,.mcard{touch-action:pan-y;overscroll-behavior:contain}
-.sheet .card::before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:var(--line);margin:-6px auto 10px}
+:is(.sheet,.shx),:is(.sheet,.shx) .card,.mcard{touch-action:pan-y;overscroll-behavior:contain}
+:is(.sheet,.shx) .card::before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:var(--line);margin:-6px auto 10px}
 
 /* ================= v0.6 premium layer ================= */
 body{background:
@@ -305,12 +305,12 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 .tabs a[aria-current="page"] svg{color:var(--accent)}
 
 /* sheets */
-.sheet{background:rgba(3,10,14,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:tbfade .18s ease-out}
-.sheet .card{border-radius:28px 28px 0 0;border-bottom:0;padding:18px 18px calc(20px + env(safe-area-inset-bottom));animation:tbup .26s cubic-bezier(.2,.9,.25,1)}
-.sheet .card::before{background:color-mix(in srgb,var(--ink) 22%,transparent);width:40px}
+:is(.sheet,.shx){background:rgba(3,10,14,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:tbfade .18s ease-out}
+:is(.sheet,.shx) .card{border-radius:28px 28px 0 0;border-bottom:0;padding:18px 18px calc(20px + env(safe-area-inset-bottom));animation:tbup .26s cubic-bezier(.2,.9,.25,1)}
+:is(.sheet,.shx) .card::before{background:color-mix(in srgb,var(--ink) 22%,transparent);width:40px}
 @keyframes tbup{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
 @keyframes tbfade{from{opacity:0}to{opacity:1}}
-@media (prefers-reduced-motion:reduce){.sheet,.sheet .card,.mcard{animation:none!important}}
+@media (prefers-reduced-motion:reduce){:is(.sheet,.shx),:is(.sheet,.shx) .card,.mcard{animation:none!important}}
 
 /* sign-in gate: night water with depth rings */
 #gate{background:
@@ -424,3 +424,47 @@ details.more summary{font-weight:600;font-size:.9rem;cursor:pointer}
 .ff{padding:5px 10px;border-radius:999px;border:1px solid var(--hair);background:color-mix(in srgb,var(--ink) 4%,transparent);font-size:.8rem;font-weight:600}
 .ff i{font-style:normal;color:var(--line)}.ff.peak{background:#2C9A57;color:#fff;border-color:#2C9A57}.ff.good{background:#5AA9D6;color:#fff;border-color:#5AA9D6}.ff.slow{color:#C9473A;border-color:color-mix(in srgb,#C9473A 50%,transparent)}
 .ff:first-child{color:var(--ink)}
+
+/* ---------- v0.8.1 motion: everything slides and settles instead of popping ---------- */
+:root{--ease-out:cubic-bezier(.22,1,.36,1);--ease-in:cubic-bezier(.4,0,1,1)}
+.sheet .card{animation:tbsheet .34s var(--ease-out)}
+@keyframes tbsheet{from{transform:translateY(100%)}to{transform:none}}
+/* closing sheet: renamed .shx so code no longer finds it, keeps its look while it slides away */
+.shx{pointer-events:none;animation:tbfadeout .24s ease-in forwards}
+.shx>.card,.shx>form{overflow:hidden;transform:translateY(105%)!important;transition:transform .24s var(--ease-in)!important;animation:none}
+@keyframes tbfadeout{from{background:rgba(3,10,14,.55)}to{background:rgba(3,10,14,0)}}
+/* map spot card */
+.mcard{animation:tbsheet .34s var(--ease-out)}
+.mcard.out{transform:translateY(105%)!important;transition:transform .22s var(--ease-in)!important;pointer-events:none}
+/* tab changes */
+.page-in{animation:tbpage .26s var(--ease-out)}
+@keyframes tbpage{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* things you press give a little */
+.btn,.chip,.tabs a,.list button,.golist .gorow,.mctl button,button.x{transition:transform .12s var(--ease-out),background .15s,color .15s,opacity .15s}
+.btn:active,.chip:active,.list button:active,.golist .gorow:active,.mctl button:active{transform:scale(.97)}
+.tabs a:active{transform:scale(.92)}
+/* photos fade in as they load instead of popping */
+.fhero img{transition:opacity .25s}
+@media (prefers-reduced-motion:reduce){.sheet .card,.mcard,.page-in,.shx,.shx>*{animation:none!important;transition:none!important}}
+/* fish page: limits as tiles, time-of-day arc */
+.rgrid{grid-template-columns:1fr 1fr!important;gap:8px}
+.rgrid>div{padding:10px 12px;min-height:72px}
+.rgrid b{font-size:1.35rem;line-height:1.15;margin-top:2px}
+.rgrid em{font-style:normal;font-size:.74rem;color:var(--muted);margin-top:1px}
+.rgrid .open{background:color-mix(in srgb,var(--good) 13%,transparent);border-color:color-mix(in srgb,var(--good) 40%,transparent)}
+.rgrid .open b{color:var(--good)}
+.rgrid .closed{background:color-mix(in srgb,var(--bad) 13%,transparent);border-color:color-mix(in srgb,var(--bad) 45%,transparent)}
+.rgrid .closed b{color:var(--bad)}
+.tod svg{width:100%;height:auto;display:block;margin-top:6px}
+.tod .night{fill:color-mix(in srgb,#0b2133 55%,transparent)}
+.tod .arc{fill:none;stroke:#F0A443;stroke-width:1.6;stroke-dasharray:3 4;opacity:.75}
+.tod .bar{fill:color-mix(in srgb,var(--ink) 28%,transparent)}
+.tod .bar.hot{fill:var(--accent)}
+.tod .base{stroke:var(--hair);stroke-width:1}
+.tod .sun{fill:#F7C64B;filter:drop-shadow(0 0 6px rgba(247,198,75,.8))}
+.tod .moon{fill:#dfe6ee}
+.tod text{font:600 9px var(--f-body);fill:var(--muted)}
+.tod text.lt{font-size:8px;opacity:.85}
+.fishpage .fsec{animation:tbpage .4s var(--ease-out) both}
+.fishpage .fsec:nth-of-type(2){animation-delay:.04s}.fishpage .fsec:nth-of-type(3){animation-delay:.08s}.fishpage .fsec:nth-of-type(n+4){animation-delay:.12s}
+@media (prefers-reduced-motion:reduce){.fishpage .fsec{animation:none}}

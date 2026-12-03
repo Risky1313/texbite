@@ -69,6 +69,27 @@ function gallery(photos,draw,name){
     ${slides.length>1?`<span class="gcount" id="fCount">1 / ${slides.length}</span>`:""}</div>
     <div class="gcap" id="fCap">${slides[0].cap}</div>
     ${slides.length>1?`<div class="galdots" id="fDots">${slides.map((_,i)=>`<i${i?"":` class="on"`}></i>`).join("")}</div>`:""}`;}
+// When people report this fish in Texas, by hour, under today's sun arc (first light to last light)
+function hourLabel(h){h=(h+24)%24;return h===0?"midnight":h===12?"noon":(h%12)+(h<12?" AM":" PM");}
+function timeChart(hours,lat,lng){
+  if(!hours||hours.reduce((a,b)=>a+b,0)<25)return "";
+  const tot=hours.reduce((a,b)=>a+b,0),mx=Math.max(...hours);
+  let bi=0,bs=-1;for(let i=0;i<24;i++){const v=hours[i]+hours[(i+1)%24]+hours[(i+2)%24];if(v>bs){bs=v;bi=i;}}
+  const st=SunCalc.getTimes(new Date(),lat||29.5,lng||-97.5),hr=d=>d.getHours()+d.getMinutes()/60,
+    rise=isNaN(st.dawn)?6:hr(st.dawn),set=isNaN(st.dusk)?20:hr(st.dusk);
+  const W=336,X=h=>8+h*(W-16)/24,B=104,H=58,arc=t=>{const x=X(rise+(set-rise)*t),y=B-6-Math.sin(Math.PI*t)*62;return [x,y];};
+  const pk=bi+1.5,dayPk=pk>rise&&pk<set,[sx,sy]=dayPk?arc((pk-rise)/(set-rise)):[X(pk),22];
+  const path=Array.from({length:41},(_,i)=>arc(i/40)).map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)).join("");
+  const word=pk<5?"Night":pk<10?"Morning":pk<14?"Midday":pk<18?"Afternoon":pk<21?"Evening":"Night";
+  return `<div class="tod"><svg viewBox="0 0 ${W} 124" role="img" aria-label="Reports by hour of the day. Most between ${hourLabel(bi)} and ${hourLabel(bi+3)}.">
+    <rect class="night" x="${X(0)}" y="8" width="${X(rise)-X(0)}" height="${B-8}" rx="8"/><rect class="night" x="${X(set)}" y="8" width="${X(24)-X(set)}" height="${B-8}" rx="8"/>
+    <path class="arc" d="${path}"/>
+    ${hours.map((v,i)=>`<rect class="bar${i>=bi&&i<bi+3||i+24<bi+3?" hot":""}" x="${(X(i)+1.5).toFixed(1)}" y="${(B-v/mx*H).toFixed(1)}" width="${((W-16)/24-3).toFixed(1)}" height="${(v/mx*H).toFixed(1)}" rx="2"/>`).join("")}
+    <line class="base" x1="${X(0)}" x2="${X(24)}" y1="${B}" y2="${B}"/>
+    <circle class="${dayPk?"sun":"moon"}" cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="7"/>
+    ${[[0,"12a"],[6,"6a"],[12,"12p"],[18,"6p"]].map(([h,t])=>`<text x="${X(h)+2}" y="119">${t}</text>`).join("")}
+    <text class="lt" x="${X(rise)}" y="${B-8}" text-anchor="middle">first light</text><text class="lt" x="${X(set)}" y="${B-8}" text-anchor="middle">last light</text></svg>
+    <p class="small" style="margin:2px 0 0"><b>${word}</b> is when it's reported most, ${hourLabel(bi)} to ${hourLabel(bi+3)} (${Math.round(bs/tot*100)}% of ${fmt.n(tot)} Texas reports).</p></div>`;}
 function monthsChart(g){const now=new Date().getMonth()+1,lvl=i=>g.best.includes(i)?"peak":g.ok.includes(i)?"good":"slow",cur=lvl(now);
   return `<div class="bitecal">${MONTHS.map((m,i)=>`<div class="bc ${lvl(i+1)}${i+1===now?" now":""}"><span>${m.slice(0,3)}</span><i></i></div>`).join("")}</div>
     <div class="bclegend"><span><i class="peak"></i>Peak</span><span><i class="good"></i>Good</span><span><i class="slow"></i>Slow</span></div>
@@ -94,7 +115,11 @@ async function speciesSheet(name,opt){
     ${cl&&cl.inside?`<div class="banner bad" style="margin:6px 0 8px"><b>Season closed now</b> (${esc(cl.txt)}). Release every one you catch.</div>`:""}
     ${r&&r.group==="Shark"?`<ul class="list small">${R.species.filter(x=>x.group==="Shark").map(x=>`<li><span class="grow">${esc(x.name.replace(/^Shark: /,""))}</span><b>${esc(/^0/.test(x.bag)?"Release":x.min||"–")}</b></li>`).join("")}</ul><p class="small" style="margin:4px 0 0">One shark a day in total, of any allowed kind. Know which shark you have before keeping it.</p>`:""}
     ${r&&r.loose?`<p class="small" style="margin:4px 0 6px">TPWD doesn't list this exact fish, but it may fall under: <b>${esc(r.name)}</b>. If it's that fish, these limits apply:</p>`:""}
-    ${r?`<div class="limits"><div><span class="muted small">Daily bag</span><b>${esc(r.bag||"–")}</b></div><div><span class="muted small">Minimum</span><b>${esc(r.min||"None")}</b></div>${r.max?`<div><span class="muted small">Maximum</span><b>${esc(r.max)}</b></div>`:""}</div>
+    ${r?`<div class="limits rgrid">
+        <div class="${cl&&cl.inside?"closed":"open"}"><span class="muted small">Season</span><b>${cl&&cl.inside?"Closed":"Open"}</b><em>${cl?(cl.inside?"until "+esc(cl.txt.split(" to ")[1]):"closed "+esc(cl.txt)):"all year"}</em></div>
+        <div><span class="muted small">Daily bag</span><b>${esc(r.noLimit?"No limit":r.bag||"–")}</b></div>
+        <div><span class="muted small">Minimum</span><b>${esc(r.min||"None")}</b></div>
+        <div><span class="muted small">${r.max?"Maximum":"Measured"}</span><b>${r.max?esc(r.max):"Total length"}</b>${r.max?"":`<em>nose to pinched tail</em>`}</div></div>
       ${Object.entries(r.other||{}).map(([k,v])=>`<p class="small" style="margin:6px 0 0"><b>${esc(k)}:</b> ${esc(v)}</p>`).join("")}
       ${(r.notes||[]).map(n=>`<p class="small" style="margin:6px 0 0">${esc(n)}</p>`).join("")}
       ${r.water==="fresh"&&!r.noLimit?`<p class="small" style="margin:6px 0 0">A few lakes set their own limits for this fish; TexBite shows the statewide rule.</p>`:""}
@@ -102,6 +127,7 @@ async function speciesSheet(name,opt){
      :R?`<p class="small" style="margin:4px 0 0"><b>No limit in Texas.</b> TPWD doesn't list this fish, and its rule is: "${esc(R.noLimitSalt||"")}"</p><div class="src">Texas Parks and Wildlife Outdoor Annual · checked ${Data.age(Date.parse(R.updated))}</div>`
      :`<p class="small muted" style="margin:4px 0 0">Limits haven't loaded yet. Open this again with a signal.</p>`}</section>
     ${g?`<section class="fsec"><div class="kicker">Best months to catch</div>${monthsChart(g)}</section>`:""}
+    ${inf&&inf.txHours&&timeChart(inf.txHours,here&&here.lat,here&&here.lng)?`<section class="fsec"><div class="kicker">Time of day</div>${timeChart(inf.txHours,here&&here.lat,here&&here.lng)}<div class="src">iNaturalist research-grade reports in Texas, by hour · sun arc for today</div></section>`:""}
     ${EAT[name]?`<section class="fsec"><div class="kicker">On the table</div><div class="eat"><span class="stars" aria-label="${EAT[name].r} out of 5">${"★".repeat(EAT[name].r)}<i>${"★".repeat(5-EAT[name].r)}</i></span><b>${["","Poor","Fair","Good","Very good","Excellent"][EAT[name].r]} eating</b></div>
       <p class="small" style="margin:6px 0 0">${esc(EAT[name].taste)}</p><p class="small" style="margin:6px 0 0"><b>Best dish:</b> ${esc(EAT[name].dish)}</p><p class="small muted" style="margin:6px 0 0">${esc(EAT[name].tip)}</p></section>`:""}
     ${g?`<section class="fsec"><div class="kicker">How to catch it</div>

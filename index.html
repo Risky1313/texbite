@@ -109,8 +109,8 @@ input[type=text],input[type=email],input[type=password],input[type=number],input
 .tabs a[aria-current="page"]{color:var(--accent)}
 
 /* sheet (crew switcher) */
-.sheet{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
-.sheet .card{width:100%;max-width:520px;border-radius:18px 18px 0 0;padding-bottom:calc(16px + env(safe-area-inset-bottom));max-height:85vh;overflow:auto}
+:is(.sheet,.shx){position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+:is(.sheet,.shx) .card{width:100%;max-width:520px;border-radius:18px 18px 0 0;padding-bottom:calc(16px + env(safe-area-inset-bottom));max-height:85vh;overflow:auto}
 
 /* sign-in gate (web.js) */
 #gate{position:fixed;inset:0;z-index:1000;background:linear-gradient(160deg,#13263A,#1F4B6E);display:flex;align-items:center;justify-content:center;padding:16px}
@@ -266,8 +266,8 @@ textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border-radius:
 #banner .banner{margin:12px 16px 4px}
 /* no accidental zoom: double-tap zoom off everywhere, pinch off on sheets and cards */
 html{touch-action:manipulation}
-.sheet,.sheet .card,.mcard{touch-action:pan-y;overscroll-behavior:contain}
-.sheet .card::before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:var(--line);margin:-6px auto 10px}
+:is(.sheet,.shx),:is(.sheet,.shx) .card,.mcard{touch-action:pan-y;overscroll-behavior:contain}
+:is(.sheet,.shx) .card::before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:var(--line);margin:-6px auto 10px}
 
 /* ================= v0.6 premium layer ================= */
 body{background:
@@ -328,12 +328,12 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 .tabs a[aria-current="page"] svg{color:var(--accent)}
 
 /* sheets */
-.sheet{background:rgba(3,10,14,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:tbfade .18s ease-out}
-.sheet .card{border-radius:28px 28px 0 0;border-bottom:0;padding:18px 18px calc(20px + env(safe-area-inset-bottom));animation:tbup .26s cubic-bezier(.2,.9,.25,1)}
-.sheet .card::before{background:color-mix(in srgb,var(--ink) 22%,transparent);width:40px}
+:is(.sheet,.shx){background:rgba(3,10,14,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:tbfade .18s ease-out}
+:is(.sheet,.shx) .card{border-radius:28px 28px 0 0;border-bottom:0;padding:18px 18px calc(20px + env(safe-area-inset-bottom));animation:tbup .26s cubic-bezier(.2,.9,.25,1)}
+:is(.sheet,.shx) .card::before{background:color-mix(in srgb,var(--ink) 22%,transparent);width:40px}
 @keyframes tbup{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
 @keyframes tbfade{from{opacity:0}to{opacity:1}}
-@media (prefers-reduced-motion:reduce){.sheet,.sheet .card,.mcard{animation:none!important}}
+@media (prefers-reduced-motion:reduce){:is(.sheet,.shx),:is(.sheet,.shx) .card,.mcard{animation:none!important}}
 
 /* sign-in gate: night water with depth rings */
 #gate{background:
@@ -447,6 +447,50 @@ details.more summary{font-weight:600;font-size:.9rem;cursor:pointer}
 .ff{padding:5px 10px;border-radius:999px;border:1px solid var(--hair);background:color-mix(in srgb,var(--ink) 4%,transparent);font-size:.8rem;font-weight:600}
 .ff i{font-style:normal;color:var(--line)}.ff.peak{background:#2C9A57;color:#fff;border-color:#2C9A57}.ff.good{background:#5AA9D6;color:#fff;border-color:#5AA9D6}.ff.slow{color:#C9473A;border-color:color-mix(in srgb,#C9473A 50%,transparent)}
 .ff:first-child{color:var(--ink)}
+
+/* ---------- v0.8.1 motion: everything slides and settles instead of popping ---------- */
+:root{--ease-out:cubic-bezier(.22,1,.36,1);--ease-in:cubic-bezier(.4,0,1,1)}
+.sheet .card{animation:tbsheet .34s var(--ease-out)}
+@keyframes tbsheet{from{transform:translateY(100%)}to{transform:none}}
+/* closing sheet: renamed .shx so code no longer finds it, keeps its look while it slides away */
+.shx{pointer-events:none;animation:tbfadeout .24s ease-in forwards}
+.shx>.card,.shx>form{overflow:hidden;transform:translateY(105%)!important;transition:transform .24s var(--ease-in)!important;animation:none}
+@keyframes tbfadeout{from{background:rgba(3,10,14,.55)}to{background:rgba(3,10,14,0)}}
+/* map spot card */
+.mcard{animation:tbsheet .34s var(--ease-out)}
+.mcard.out{transform:translateY(105%)!important;transition:transform .22s var(--ease-in)!important;pointer-events:none}
+/* tab changes */
+.page-in{animation:tbpage .26s var(--ease-out)}
+@keyframes tbpage{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* things you press give a little */
+.btn,.chip,.tabs a,.list button,.golist .gorow,.mctl button,button.x{transition:transform .12s var(--ease-out),background .15s,color .15s,opacity .15s}
+.btn:active,.chip:active,.list button:active,.golist .gorow:active,.mctl button:active{transform:scale(.97)}
+.tabs a:active{transform:scale(.92)}
+/* photos fade in as they load instead of popping */
+.fhero img{transition:opacity .25s}
+@media (prefers-reduced-motion:reduce){.sheet .card,.mcard,.page-in,.shx,.shx>*{animation:none!important;transition:none!important}}
+/* fish page: limits as tiles, time-of-day arc */
+.rgrid{grid-template-columns:1fr 1fr!important;gap:8px}
+.rgrid>div{padding:10px 12px;min-height:72px}
+.rgrid b{font-size:1.35rem;line-height:1.15;margin-top:2px}
+.rgrid em{font-style:normal;font-size:.74rem;color:var(--muted);margin-top:1px}
+.rgrid .open{background:color-mix(in srgb,var(--good) 13%,transparent);border-color:color-mix(in srgb,var(--good) 40%,transparent)}
+.rgrid .open b{color:var(--good)}
+.rgrid .closed{background:color-mix(in srgb,var(--bad) 13%,transparent);border-color:color-mix(in srgb,var(--bad) 45%,transparent)}
+.rgrid .closed b{color:var(--bad)}
+.tod svg{width:100%;height:auto;display:block;margin-top:6px}
+.tod .night{fill:color-mix(in srgb,#0b2133 55%,transparent)}
+.tod .arc{fill:none;stroke:#F0A443;stroke-width:1.6;stroke-dasharray:3 4;opacity:.75}
+.tod .bar{fill:color-mix(in srgb,var(--ink) 28%,transparent)}
+.tod .bar.hot{fill:var(--accent)}
+.tod .base{stroke:var(--hair);stroke-width:1}
+.tod .sun{fill:#F7C64B;filter:drop-shadow(0 0 6px rgba(247,198,75,.8))}
+.tod .moon{fill:#dfe6ee}
+.tod text{font:600 9px var(--f-body);fill:var(--muted)}
+.tod text.lt{font-size:8px;opacity:.85}
+.fishpage .fsec{animation:tbpage .4s var(--ease-out) both}
+.fishpage .fsec:nth-of-type(2){animation-delay:.04s}.fishpage .fsec:nth-of-type(3){animation-delay:.08s}.fishpage .fsec:nth-of-type(n+4){animation-delay:.12s}
+@media (prefers-reduced-motion:reduce){.fishpage .fsec{animation:none}}
 </style>
 </head><body>
 <header class="top">
@@ -1112,8 +1156,11 @@ let BE=null, S=null;
 const PAGES=["today","map","catches","go","crew","me","spot","catch"];
 const page=()=>{const h=(location.hash||"#today").slice(1);if(/^(spot|place|at)-/.test(h))return "spot";if(h.startsWith("catch-"))return "catch";return PAGES.includes(h)?h:"today";};
 function route(){if((location.hash||"").startsWith("#join-"))return;const p=page();
+  const was=document.body.dataset.page;
   PAGES.forEach(x=>{$("#p-"+x).hidden=x!==p;});
   document.body.dataset.page=p;
+  // a gentle fade-up when you switch tabs (the map stays put so it never flickers)
+  if(was&&was!==p&&p!=="map"){const el=$("#p-"+p);el.classList.remove("page-in");void el.offsetWidth;el.classList.add("page-in");}
   document.querySelectorAll(".tabs a").forEach(a=>a.setAttribute("aria-current",a.dataset.p===(p==="spot"?(/^#spot-/.test(location.hash)?"today":"map"):p==="catch"?"catches":p)?"page":"false"));
   render();if(p!=="map")scrollTo(0,0);}
 addEventListener("hashchange",route);
@@ -1195,6 +1242,14 @@ $("#crewChip").onclick=()=>{
 
 
 // ---------- Bottom sheets feel like iPhone sheets ----------
+// Every sheet slides away when it closes instead of vanishing. All sheets close with .remove(),
+// so this wraps remove for sheets only: the sheet is renamed (so nothing finds it any more),
+// slides down from wherever the finger left it, then goes.
+const REDUCED=matchMedia("(prefers-reduced-motion: reduce)");
+(()=>{const rm=Element.prototype.remove;Element.prototype.remove=function(){
+  if(this.classList&&this.classList.contains("sheet")&&this.isConnected&&!REDUCED.matches){const el=this;
+    el.classList.replace("sheet","shx");setTimeout(()=>rm.call(el),260);return;}
+  return rm.call(this);};})();
 // Drag a sheet (or the map's spot card) down to close it. Pinch and double-tap zoom are off,
 // so the app doesn't zoom by accident; the map still pinch-zooms on its own.
 function swipeDown(panel,onClose,onUp){
@@ -1207,8 +1262,9 @@ function swipeDown(panel,onClose,onUp){
     if(!drag&&dy>8&&panel.scrollTop<=0){drag=true;panel.style.transition="none";}
     if(drag){if(e.cancelable)e.preventDefault();panel.style.transform=`translateY(${Math.max(0,dy)}px)`;}},{passive:false});
   const end=()=>{if(y0==null)return;const v=dy/Math.max(1,Date.now()-t0);y0=null;
-    panel.style.transition="transform .18s ease-out";
-    if(drag&&(dy>110||(dy>35&&v>0.6))){panel.style.transform="translateY(110%)";setTimeout(()=>{panel.style.transform="";panel.style.transition="";onClose();},170);}
+    panel.style.transition="transform .32s cubic-bezier(.22,1,.36,1)";
+    // let go far or fast enough: it keeps going from where your finger left it
+    if(drag&&(dy>110||(dy>35&&v>0.6))){panel.style.transition="";onClose();setTimeout(()=>{panel.style.transform="";},300);}
     else{panel.style.transform="";if(!drag&&dy<-40&&onUp)onUp();}drag=false;};
   panel.addEventListener("touchend",end);panel.addEventListener("touchcancel",end);
 }
@@ -2127,7 +2183,10 @@ function moreSheet(){
 
 // ---------- tap card ----------
 let CARD=null;
-function closeCard(){const c=$("#mCard");if(c){c.hidden=true;c.innerHTML="";}CARD=null;Range.cast(null);if(MAP&&MAP.getSource("tap"))MAP.getSource("tap").setData(EMPTY);}
+function closeCard(){const c=$("#mCard");if(c&&!c.hidden){
+    // slide the card down, then clear it (unless a new card opened meanwhile)
+    if(REDUCED.matches){c.hidden=true;c.innerHTML="";}
+    else{c.classList.add("out");const tok=c.dataset.tok=String(Math.random());setTimeout(()=>{if(c.dataset.tok!==tok)return;c.classList.remove("out");c.hidden=true;c.innerHTML="";},220);}}CARD=null;Range.cast(null);if(MAP&&MAP.getSource("tap"))MAP.getSource("tap").setData(EMPTY);}
 function spotCard(t){
   const c=$("#mCard");if(!c)return;
   const lat=t.lat,lng=t.lng,pl=t.place,sp=t.spot;
@@ -2137,6 +2196,7 @@ function spotCard(t){
   const fhash=sp?"#spot-"+sp.id:pl?"#place-"+pl.id:"#at-"+lat.toFixed(5)+","+lng.toFixed(5);
   CARD={lat,lng,id:target.id};
   if(MAP&&MAP.getSource("tap"))MAP.getSource("tap").setData({type:"FeatureCollection",features:[{type:"Feature",geometry:{type:"Point",coordinates:[lng,lat]},properties:{}}]});
+  c.dataset.tok="";c.classList.remove("out");
   c.hidden=false;
   c.innerHTML=`<div class="grab" aria-hidden="true"></div>
     <div class="row" style="align-items:flex-start;flex-wrap:nowrap"><div class="grow"><h3 style="margin:0">${esc(title)}</h3><div class="muted small">${pl?esc(PLACE_KINDS[pl.k].name)+" · ":sp?"Your spot · ":""}<span id="cDist">${fmt.n(lat,4)}, ${fmt.n(lng,4)}</span></div></div></div>
@@ -2393,6 +2453,27 @@ function gallery(photos,draw,name){
     ${slides.length>1?`<span class="gcount" id="fCount">1 / ${slides.length}</span>`:""}</div>
     <div class="gcap" id="fCap">${slides[0].cap}</div>
     ${slides.length>1?`<div class="galdots" id="fDots">${slides.map((_,i)=>`<i${i?"":` class="on"`}></i>`).join("")}</div>`:""}`;}
+// When people report this fish in Texas, by hour, under today's sun arc (first light to last light)
+function hourLabel(h){h=(h+24)%24;return h===0?"midnight":h===12?"noon":(h%12)+(h<12?" AM":" PM");}
+function timeChart(hours,lat,lng){
+  if(!hours||hours.reduce((a,b)=>a+b,0)<25)return "";
+  const tot=hours.reduce((a,b)=>a+b,0),mx=Math.max(...hours);
+  let bi=0,bs=-1;for(let i=0;i<24;i++){const v=hours[i]+hours[(i+1)%24]+hours[(i+2)%24];if(v>bs){bs=v;bi=i;}}
+  const st=SunCalc.getTimes(new Date(),lat||29.5,lng||-97.5),hr=d=>d.getHours()+d.getMinutes()/60,
+    rise=isNaN(st.dawn)?6:hr(st.dawn),set=isNaN(st.dusk)?20:hr(st.dusk);
+  const W=336,X=h=>8+h*(W-16)/24,B=104,H=58,arc=t=>{const x=X(rise+(set-rise)*t),y=B-6-Math.sin(Math.PI*t)*62;return [x,y];};
+  const pk=bi+1.5,dayPk=pk>rise&&pk<set,[sx,sy]=dayPk?arc((pk-rise)/(set-rise)):[X(pk),22];
+  const path=Array.from({length:41},(_,i)=>arc(i/40)).map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)).join("");
+  const word=pk<5?"Night":pk<10?"Morning":pk<14?"Midday":pk<18?"Afternoon":pk<21?"Evening":"Night";
+  return `<div class="tod"><svg viewBox="0 0 ${W} 124" role="img" aria-label="Reports by hour of the day. Most between ${hourLabel(bi)} and ${hourLabel(bi+3)}.">
+    <rect class="night" x="${X(0)}" y="8" width="${X(rise)-X(0)}" height="${B-8}" rx="8"/><rect class="night" x="${X(set)}" y="8" width="${X(24)-X(set)}" height="${B-8}" rx="8"/>
+    <path class="arc" d="${path}"/>
+    ${hours.map((v,i)=>`<rect class="bar${i>=bi&&i<bi+3||i+24<bi+3?" hot":""}" x="${(X(i)+1.5).toFixed(1)}" y="${(B-v/mx*H).toFixed(1)}" width="${((W-16)/24-3).toFixed(1)}" height="${(v/mx*H).toFixed(1)}" rx="2"/>`).join("")}
+    <line class="base" x1="${X(0)}" x2="${X(24)}" y1="${B}" y2="${B}"/>
+    <circle class="${dayPk?"sun":"moon"}" cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="7"/>
+    ${[[0,"12a"],[6,"6a"],[12,"12p"],[18,"6p"]].map(([h,t])=>`<text x="${X(h)+2}" y="119">${t}</text>`).join("")}
+    <text class="lt" x="${X(rise)}" y="${B-8}" text-anchor="middle">first light</text><text class="lt" x="${X(set)}" y="${B-8}" text-anchor="middle">last light</text></svg>
+    <p class="small" style="margin:2px 0 0"><b>${word}</b> is when it's reported most, ${hourLabel(bi)} to ${hourLabel(bi+3)} (${Math.round(bs/tot*100)}% of ${fmt.n(tot)} Texas reports).</p></div>`;}
 function monthsChart(g){const now=new Date().getMonth()+1,lvl=i=>g.best.includes(i)?"peak":g.ok.includes(i)?"good":"slow",cur=lvl(now);
   return `<div class="bitecal">${MONTHS.map((m,i)=>`<div class="bc ${lvl(i+1)}${i+1===now?" now":""}"><span>${m.slice(0,3)}</span><i></i></div>`).join("")}</div>
     <div class="bclegend"><span><i class="peak"></i>Peak</span><span><i class="good"></i>Good</span><span><i class="slow"></i>Slow</span></div>
@@ -2418,7 +2499,11 @@ async function speciesSheet(name,opt){
     ${cl&&cl.inside?`<div class="banner bad" style="margin:6px 0 8px"><b>Season closed now</b> (${esc(cl.txt)}). Release every one you catch.</div>`:""}
     ${r&&r.group==="Shark"?`<ul class="list small">${R.species.filter(x=>x.group==="Shark").map(x=>`<li><span class="grow">${esc(x.name.replace(/^Shark: /,""))}</span><b>${esc(/^0/.test(x.bag)?"Release":x.min||"–")}</b></li>`).join("")}</ul><p class="small" style="margin:4px 0 0">One shark a day in total, of any allowed kind. Know which shark you have before keeping it.</p>`:""}
     ${r&&r.loose?`<p class="small" style="margin:4px 0 6px">TPWD doesn't list this exact fish, but it may fall under: <b>${esc(r.name)}</b>. If it's that fish, these limits apply:</p>`:""}
-    ${r?`<div class="limits"><div><span class="muted small">Daily bag</span><b>${esc(r.bag||"–")}</b></div><div><span class="muted small">Minimum</span><b>${esc(r.min||"None")}</b></div>${r.max?`<div><span class="muted small">Maximum</span><b>${esc(r.max)}</b></div>`:""}</div>
+    ${r?`<div class="limits rgrid">
+        <div class="${cl&&cl.inside?"closed":"open"}"><span class="muted small">Season</span><b>${cl&&cl.inside?"Closed":"Open"}</b><em>${cl?(cl.inside?"until "+esc(cl.txt.split(" to ")[1]):"closed "+esc(cl.txt)):"all year"}</em></div>
+        <div><span class="muted small">Daily bag</span><b>${esc(r.noLimit?"No limit":r.bag||"–")}</b></div>
+        <div><span class="muted small">Minimum</span><b>${esc(r.min||"None")}</b></div>
+        <div><span class="muted small">${r.max?"Maximum":"Measured"}</span><b>${r.max?esc(r.max):"Total length"}</b>${r.max?"":`<em>nose to pinched tail</em>`}</div></div>
       ${Object.entries(r.other||{}).map(([k,v])=>`<p class="small" style="margin:6px 0 0"><b>${esc(k)}:</b> ${esc(v)}</p>`).join("")}
       ${(r.notes||[]).map(n=>`<p class="small" style="margin:6px 0 0">${esc(n)}</p>`).join("")}
       ${r.water==="fresh"&&!r.noLimit?`<p class="small" style="margin:6px 0 0">A few lakes set their own limits for this fish; TexBite shows the statewide rule.</p>`:""}
@@ -2426,6 +2511,7 @@ async function speciesSheet(name,opt){
      :R?`<p class="small" style="margin:4px 0 0"><b>No limit in Texas.</b> TPWD doesn't list this fish, and its rule is: "${esc(R.noLimitSalt||"")}"</p><div class="src">Texas Parks and Wildlife Outdoor Annual · checked ${Data.age(Date.parse(R.updated))}</div>`
      :`<p class="small muted" style="margin:4px 0 0">Limits haven't loaded yet. Open this again with a signal.</p>`}</section>
     ${g?`<section class="fsec"><div class="kicker">Best months to catch</div>${monthsChart(g)}</section>`:""}
+    ${inf&&inf.txHours&&timeChart(inf.txHours,here&&here.lat,here&&here.lng)?`<section class="fsec"><div class="kicker">Time of day</div>${timeChart(inf.txHours,here&&here.lat,here&&here.lng)}<div class="src">iNaturalist research-grade reports in Texas, by hour · sun arc for today</div></section>`:""}
     ${EAT[name]?`<section class="fsec"><div class="kicker">On the table</div><div class="eat"><span class="stars" aria-label="${EAT[name].r} out of 5">${"★".repeat(EAT[name].r)}<i>${"★".repeat(5-EAT[name].r)}</i></span><b>${["","Poor","Fair","Good","Very good","Excellent"][EAT[name].r]} eating</b></div>
       <p class="small" style="margin:6px 0 0">${esc(EAT[name].taste)}</p><p class="small" style="margin:6px 0 0"><b>Best dish:</b> ${esc(EAT[name].dish)}</p><p class="small muted" style="margin:6px 0 0">${esc(EAT[name].tip)}</p></section>`:""}
     ${g?`<section class="fsec"><div class="kicker">How to catch it</div>
