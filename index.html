@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Barlow+Condensed:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&display=swap">
-<script>window.APP_BUILD="0.8.0";</script>
+<script>window.APP_BUILD="0.8.1";</script>
 <script src="firebase-config.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -430,6 +430,23 @@ details.more summary{font-weight:600;font-size:.9rem;cursor:pointer}
 .gohourlab{display:flex;justify-content:space-between;margin-top:4px}
 .gobest{border-left:6px solid var(--line)}.gobest.v-go{border-left-color:#2C9A57}.gobest.v-maybe{border-left-color:#E0A43A}.gobest.v-skip{border-left-color:#C9473A}
 #goDay{margin:0}
+/* fish screen v2: full-bleed photo hero that shows the whole fish */
+.fishpage{padding-top:0!important;overflow-x:hidden}
+.fishpage::before{position:relative;z-index:3;margin:8px auto -13px!important;background:rgba(255,255,255,.75)!important}
+.fhero{position:relative;margin:0 -18px;height:min(62vw,300px);background:radial-gradient(120% 90% at 50% 40%,#1A3A44,#071318);border-radius:28px 28px 0 0;overflow:hidden}
+.fhero.empty{display:grid;place-items:center;font-size:4rem}
+.fhero .gal{margin:0;padding:0;gap:0;height:100%;overscroll-behavior-x:contain}
+.fhero .gal figure{flex:0 0 100%;height:100%;border-radius:0;background:none;display:grid;place-items:center}
+.fhero .gal img{width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
+.fhero .gal figure.drawing{background:#F7F5EF}
+.gcount{position:absolute;right:12px;bottom:12px;padding:3px 10px;border-radius:999px;background:rgba(4,13,18,.62);color:#fff;font-family:var(--f-num);font-size:.85rem;letter-spacing:.06em;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.gcap{font-size:.68rem;color:var(--muted);margin:6px 0 0;min-height:1.1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fishpage .galdots{margin:6px 0 0}.galdots i{transition:width .2s,background .2s}
+.fhead{margin-top:10px}.fhead h3{font-size:1.7rem;margin:0}
+.ffacts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ff{padding:5px 10px;border-radius:999px;border:1px solid var(--hair);background:color-mix(in srgb,var(--ink) 4%,transparent);font-size:.8rem;font-weight:600}
+.ff i{font-style:normal;color:var(--line)}.ff.peak{background:#2C9A57;color:#fff;border-color:#2C9A57}.ff.good{background:#5AA9D6;color:#fff;border-color:#5AA9D6}.ff.slow{color:#C9473A;border-color:color-mix(in srgb,#C9473A 50%,transparent)}
+.ff:first-child{color:var(--ink)}
 </style>
 </head><body>
 <header class="top">
@@ -1057,7 +1074,7 @@ const Data=(function(){
 if(typeof module!=="undefined")module.exports=Data;
 
 // ---------- Version (bump with every change so home-screen phones reload) ----------
-const APP_V="0.8.0";
+const APP_V="0.8.1";
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -1181,10 +1198,12 @@ $("#crewChip").onclick=()=>{
 // Drag a sheet (or the map's spot card) down to close it. Pinch and double-tap zoom are off,
 // so the app doesn't zoom by accident; the map still pinch-zooms on its own.
 function swipeDown(panel,onClose,onUp){
-  let y0=null,dy=0,t0=0,drag=false;
-  panel.addEventListener("touchstart",e=>{if(e.touches.length!==1||panel.scrollTop>0||e.target.closest("input,textarea,select"))return;
-    y0=e.touches[0].clientY;dy=0;t0=Date.now();drag=false;},{passive:true});
-  panel.addEventListener("touchmove",e=>{if(y0==null)return;dy=e.touches[0].clientY-y0;
+  let y0=null,x0=0,dy=0,t0=0,drag=false;
+  // sideways swipes (photo galleries, chip rows) never start a close
+  panel.addEventListener("touchstart",e=>{if(e.touches.length!==1||panel.scrollTop>0||e.target.closest("input,textarea,select,.gal,.hscroll"))return;
+    y0=e.touches[0].clientY;x0=e.touches[0].clientX;dy=0;t0=Date.now();drag=false;},{passive:true});
+  panel.addEventListener("touchmove",e=>{if(y0==null)return;dy=e.touches[0].clientY-y0;const dx=e.touches[0].clientX-x0;
+    if(!drag&&Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>8){y0=null;return;}
     if(!drag&&dy>8&&panel.scrollTop<=0){drag=true;panel.style.transition="none";}
     if(drag){if(e.cancelable)e.preventDefault();panel.style.transform=`translateY(${Math.max(0,dy)}px)`;}},{passive:false});
   const end=()=>{if(y0==null)return;const v=dy/Math.max(1,Date.now()-t0);y0=null;
@@ -2365,10 +2384,15 @@ async function inatTaxon(id){const k="tb-taxon:"+id;try{const c=JSON.parse(local
 async function inatRecent(id,lat,lng){const j=await getJ(`https://api.inaturalist.org/v1/observations?taxon_id=${id}&lat=${lat.toFixed(3)}&lng=${lng.toFixed(3)}&radius=40&quality_grade=research&order_by=observed_on&order=desc&per_page=5`,10000);
   return {n:j.total_results,list:(j.results||[]).map(o=>({d:o.observed_on,where:o.place_guess||"",img:o.photos&&o.photos[0]&&o.photos[0].url}))};}
 function gallery(photos,draw,name){
-  const slides=photos.map(p=>`<figure><img src="${esc(p.m)}" alt="${esc(name)}" loading="lazy"><figcaption>${esc(String(p.by||"").replace(/,?\s*uploaded by.*$/i,"").replace(/,?\s*some rights reserved/i,""))} · iNaturalist</figcaption></figure>`);
-  if(draw)slides.push(`<figure class="drawing"><img src="${esc(draw.img)}" alt="${esc(name)} drawing"><figcaption>Drawing: ${esc(draw.credit)}</figcaption></figure>`);
-  if(!slides.length)return `<div class="fishbig"><span class="fishbigimg none">🐟</span></div>`;
-  return `<div class="gal" id="fGal">${slides.join("")}</div>${slides.length>1?`<div class="galdots" id="fDots">${slides.map((_,i)=>`<i${i?"":` class="on"`}></i>`).join("")}</div><div class="muted small" style="text-align:center">Swipe for more pictures</div>`:""}`;}
+  const seen=new Set(),ph=photos.filter(p=>{const k=(String(p.m).match(/photos\/(\d+)\//)||[])[1]||p.m;if(seen.has(k))return false;seen.add(k);return true;});
+  const credit=p=>esc(String(p.by||"").replace(/,?\s*uploaded by.*$/i,"").replace(/,?\s*some rights reserved/i,""));
+  const slides=ph.map((p,i)=>({img:p.m,alt:name,cap:credit(p)+" · iNaturalist",eager:i<2}));
+  if(draw)slides.push({img:draw.img,alt:name+" drawing",cap:"Drawing: "+esc(draw.credit),drawing:true});
+  if(!slides.length)return `<div class="fhero empty"><span>🐟</span></div>`;
+  return `<div class="fhero"><div class="gal" id="fGal">${slides.map(s=>`<figure class="${s.drawing?"drawing":""}" data-cap="${s.cap}"><img src="${esc(s.img)}" alt="${esc(s.alt)}" ${s.eager?"":`loading="lazy"`} decoding="async" draggable="false"></figure>`).join("")}</div>
+    ${slides.length>1?`<span class="gcount" id="fCount">1 / ${slides.length}</span>`:""}</div>
+    <div class="gcap" id="fCap">${slides[0].cap}</div>
+    ${slides.length>1?`<div class="galdots" id="fDots">${slides.map((_,i)=>`<i${i?"":` class="on"`}></i>`).join("")}</div>`:""}`;}
 function monthsChart(g){const now=new Date().getMonth()+1,lvl=i=>g.best.includes(i)?"peak":g.ok.includes(i)?"good":"slow",cur=lvl(now);
   return `<div class="bitecal">${MONTHS.map((m,i)=>`<div class="bc ${lvl(i+1)}${i+1===now?" now":""}"><span>${m.slice(0,3)}</span><i></i></div>`).join("")}</div>
     <div class="bclegend"><span><i class="peak"></i>Peak</span><span><i class="good"></i>Good</span><span><i class="slow"></i>Slow</span></div>
@@ -2385,8 +2409,11 @@ async function speciesSheet(name,opt){
   const sh=document.createElement("div");sh.className="sheet";
   const draw=f&&f.img?{img:f.img,credit:f.credit}:r&&r.img?{img:r.img,credit:"Texas Parks and Wildlife Department"}:null;
   const render=()=>{const cl=r&&closedNow(r);
-  sh.innerHTML=`<div class="card fishpage" role="dialog" aria-label="${esc(name)}"><div><h3 style="margin:0">${esc(shortSpecies(name))}</h3>${(inf&&inf.sci)||opt.sci||(f&&f.sci)?`<div class="muted small"><i>${esc((inf&&inf.sci)||opt.sci||f.sci)}</i></div>`:""}</div>
+  const now=new Date().getMonth()+1,season=g?(g.best.includes(now)?["peak","Peak season now"]:g.ok.includes(now)?["good","Good month"]:["slow","Slow month"]):null,eat=EAT[name];
+  sh.innerHTML=`<div class="card fishpage" role="dialog" aria-label="${esc(name)}">
     ${gallery(inf&&inf.photos||[],draw,name)}
+    <div class="fhead"><h3>${esc(shortSpecies(name))}</h3>${(inf&&inf.sci)||opt.sci||(f&&f.sci)?`<div class="muted small"><i>${esc((inf&&inf.sci)||opt.sci||f.sci)}</i></div>`:""}
+      <div class="ffacts">${r?`<span class="ff">${esc(limitLine(r))}</span>`:""}${season?`<span class="ff ${season[0]}">${season[1]}</span>`:""}${eat?`<span class="ff">${"★".repeat(eat.r)}<i>${"★".repeat(5-eat.r)}</i> eating</span>`:""}</div></div>
     <section class="fsec"><div class="kicker">Texas limits</div>
     ${cl&&cl.inside?`<div class="banner bad" style="margin:6px 0 8px"><b>Season closed now</b> (${esc(cl.txt)}). Release every one you catch.</div>`:""}
     ${r&&r.group==="Shark"?`<ul class="list small">${R.species.filter(x=>x.group==="Shark").map(x=>`<li><span class="grow">${esc(x.name.replace(/^Shark: /,""))}</span><b>${esc(/^0/.test(x.bag)?"Release":x.min||"–")}</b></li>`).join("")}</ul><p class="small" style="margin:4px 0 0">One shark a day in total, of any allowed kind. Know which shark you have before keeping it.</p>`:""}
@@ -2406,8 +2433,9 @@ async function speciesSheet(name,opt){
     <section class="fsec" id="fNear"${here?"":" hidden"}><div class="kicker">Reported near ${CARD?"this spot":"here"}</div><p class="muted small" style="margin:4px 0 0">Looking…</p></section>
     ${inf&&inf.about?`<section class="fsec"><div class="kicker">About this fish</div><p class="small" style="margin:4px 0 0">${esc(inf.about)}</p><div class="src">Wikipedia, via iNaturalist</div></section>`:""}
     ${mine.length?`<section class="fsec"><div class="kicker">Your crew's log</div><p class="small" style="margin:4px 0 0">${mine.reduce((a,k)=>a+k.n,0)} caught${best?`, longest ${lenTxt(best)}`:""}.</p></section>`:""}</div>`;
-    const gal=sh.querySelector("#fGal"),dots=sh.querySelectorAll("#fDots i");
-    if(gal&&dots.length)gal.addEventListener("scroll",()=>{const i=Math.round(gal.scrollLeft/gal.clientWidth);dots.forEach((d,j)=>d.classList.toggle("on",i===j));},{passive:true});
+    const gal=sh.querySelector("#fGal"),dots=sh.querySelectorAll("#fDots i"),caps=[...sh.querySelectorAll("#fGal figure")].map(f=>f.dataset.cap||"");let cur=0;
+    if(gal&&dots.length)gal.addEventListener("scroll",()=>{const i=Math.round(gal.scrollLeft/gal.clientWidth);if(i===cur)return;cur=i;
+      dots.forEach((d,j)=>d.classList.toggle("on",i===j));const c=sh.querySelector("#fCount");if(c)c.textContent=(i+1)+" / "+dots.length;const cp=sh.querySelector("#fCap");if(cp)cp.textContent=caps[i]||"";},{passive:true});
     const id=(inf&&inf.id)||opt.id;
     if(here&&id&&!offlineNow())inatRecent(id,here.lat,here.lng).then(o=>{const el=sh.querySelector("#fNear");if(!el)return;
       el.innerHTML=`<div class="kicker">Reported near ${CARD?"this spot":"here"}</div>`+(o.n?`<p class="small" style="margin:4px 0 6px"><b>${fmt.n(o.n)}</b> report${o.n>1?"s":""} within 25 miles.</p><ul class="list">${o.list.map(x=>`<li>${x.img?`<img class="fishthumb real" src="${esc(x.img)}" alt="">`:""}<span class="grow small"><b>${x.d?new Date(x.d+"T12:00").toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"}):""}</b><br><span class="muted">${esc(x.where)}</span></span></li>`).join("")}</ul><div class="src">iNaturalist, research grade</div>`

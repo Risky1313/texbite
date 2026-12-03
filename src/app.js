@@ -1,5 +1,5 @@
 // ---------- Version (bump with every change so home-screen phones reload) ----------
-const APP_V="0.8.0";
+const APP_V="0.8.1";
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -123,10 +123,12 @@ $("#crewChip").onclick=()=>{
 // Drag a sheet (or the map's spot card) down to close it. Pinch and double-tap zoom are off,
 // so the app doesn't zoom by accident; the map still pinch-zooms on its own.
 function swipeDown(panel,onClose,onUp){
-  let y0=null,dy=0,t0=0,drag=false;
-  panel.addEventListener("touchstart",e=>{if(e.touches.length!==1||panel.scrollTop>0||e.target.closest("input,textarea,select"))return;
-    y0=e.touches[0].clientY;dy=0;t0=Date.now();drag=false;},{passive:true});
-  panel.addEventListener("touchmove",e=>{if(y0==null)return;dy=e.touches[0].clientY-y0;
+  let y0=null,x0=0,dy=0,t0=0,drag=false;
+  // sideways swipes (photo galleries, chip rows) never start a close
+  panel.addEventListener("touchstart",e=>{if(e.touches.length!==1||panel.scrollTop>0||e.target.closest("input,textarea,select,.gal,.hscroll"))return;
+    y0=e.touches[0].clientY;x0=e.touches[0].clientX;dy=0;t0=Date.now();drag=false;},{passive:true});
+  panel.addEventListener("touchmove",e=>{if(y0==null)return;dy=e.touches[0].clientY-y0;const dx=e.touches[0].clientX-x0;
+    if(!drag&&Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>8){y0=null;return;}
     if(!drag&&dy>8&&panel.scrollTop<=0){drag=true;panel.style.transition="none";}
     if(drag){if(e.cancelable)e.preventDefault();panel.style.transform=`translateY(${Math.max(0,dy)}px)`;}},{passive:false});
   const end=()=>{if(y0==null)return;const v=dy/Math.max(1,Date.now()-t0);y0=null;

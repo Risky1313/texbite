@@ -60,10 +60,15 @@ async function inatTaxon(id){const k="tb-taxon:"+id;try{const c=JSON.parse(local
 async function inatRecent(id,lat,lng){const j=await getJ(`https://api.inaturalist.org/v1/observations?taxon_id=${id}&lat=${lat.toFixed(3)}&lng=${lng.toFixed(3)}&radius=40&quality_grade=research&order_by=observed_on&order=desc&per_page=5`,10000);
   return {n:j.total_results,list:(j.results||[]).map(o=>({d:o.observed_on,where:o.place_guess||"",img:o.photos&&o.photos[0]&&o.photos[0].url}))};}
 function gallery(photos,draw,name){
-  const slides=photos.map(p=>`<figure><img src="${esc(p.m)}" alt="${esc(name)}" loading="lazy"><figcaption>${esc(String(p.by||"").replace(/,?\s*uploaded by.*$/i,"").replace(/,?\s*some rights reserved/i,""))} · iNaturalist</figcaption></figure>`);
-  if(draw)slides.push(`<figure class="drawing"><img src="${esc(draw.img)}" alt="${esc(name)} drawing"><figcaption>Drawing: ${esc(draw.credit)}</figcaption></figure>`);
-  if(!slides.length)return `<div class="fishbig"><span class="fishbigimg none">🐟</span></div>`;
-  return `<div class="gal" id="fGal">${slides.join("")}</div>${slides.length>1?`<div class="galdots" id="fDots">${slides.map((_,i)=>`<i${i?"":` class="on"`}></i>`).join("")}</div><div class="muted small" style="text-align:center">Swipe for more pictures</div>`:""}`;}
+  const seen=new Set(),ph=photos.filter(p=>{const k=(String(p.m).match(/photos\/(\d+)\//)||[])[1]||p.m;if(seen.has(k))return false;seen.add(k);return true;});
+  const credit=p=>esc(String(p.by||"").replace(/,?\s*uploaded by.*$/i,"").replace(/,?\s*some rights reserved/i,""));
+  const slides=ph.map((p,i)=>({img:p.m,alt:name,cap:credit(p)+" · iNaturalist",eager:i<2}));
+  if(draw)slides.push({img:draw.img,alt:name+" drawing",cap:"Drawing: "+esc(draw.credit),drawing:true});
+  if(!slides.length)return `<div class="fhero empty"><span>🐟</span></div>`;
+  return `<div class="fhero"><div class="gal" id="fGal">${slides.map(s=>`<figure class="${s.drawing?"drawing":""}" data-cap="${s.cap}"><img src="${esc(s.img)}" alt="${esc(s.alt)}" ${s.eager?"":`loading="lazy"`} decoding="async" draggable="false"></figure>`).join("")}</div>
+    ${slides.length>1?`<span class="gcount" id="fCount">1 / ${slides.length}</span>`:""}</div>
+    <div class="gcap" id="fCap">${slides[0].cap}</div>
+    ${slides.length>1?`<div class="galdots" id="fDots">${slides.map((_,i)=>`<i${i?"":` class="on"`}></i>`).join("")}</div>`:""}`;}
 function monthsChart(g){const now=new Date().getMonth()+1,lvl=i=>g.best.includes(i)?"peak":g.ok.includes(i)?"good":"slow",cur=lvl(now);
   return `<div class="bitecal">${MONTHS.map((m,i)=>`<div class="bc ${lvl(i+1)}${i+1===now?" now":""}"><span>${m.slice(0,3)}</span><i></i></div>`).join("")}</div>
     <div class="bclegend"><span><i class="peak"></i>Peak</span><span><i class="good"></i>Good</span><span><i class="slow"></i>Slow</span></div>
@@ -80,8 +85,11 @@ async function speciesSheet(name,opt){
   const sh=document.createElement("div");sh.className="sheet";
   const draw=f&&f.img?{img:f.img,credit:f.credit}:r&&r.img?{img:r.img,credit:"Texas Parks and Wildlife Department"}:null;
   const render=()=>{const cl=r&&closedNow(r);
-  sh.innerHTML=`<div class="card fishpage" role="dialog" aria-label="${esc(name)}"><div><h3 style="margin:0">${esc(shortSpecies(name))}</h3>${(inf&&inf.sci)||opt.sci||(f&&f.sci)?`<div class="muted small"><i>${esc((inf&&inf.sci)||opt.sci||f.sci)}</i></div>`:""}</div>
+  const now=new Date().getMonth()+1,season=g?(g.best.includes(now)?["peak","Peak season now"]:g.ok.includes(now)?["good","Good month"]:["slow","Slow month"]):null,eat=EAT[name];
+  sh.innerHTML=`<div class="card fishpage" role="dialog" aria-label="${esc(name)}">
     ${gallery(inf&&inf.photos||[],draw,name)}
+    <div class="fhead"><h3>${esc(shortSpecies(name))}</h3>${(inf&&inf.sci)||opt.sci||(f&&f.sci)?`<div class="muted small"><i>${esc((inf&&inf.sci)||opt.sci||f.sci)}</i></div>`:""}
+      <div class="ffacts">${r?`<span class="ff">${esc(limitLine(r))}</span>`:""}${season?`<span class="ff ${season[0]}">${season[1]}</span>`:""}${eat?`<span class="ff">${"★".repeat(eat.r)}<i>${"★".repeat(5-eat.r)}</i> eating</span>`:""}</div></div>
     <section class="fsec"><div class="kicker">Texas limits</div>
     ${cl&&cl.inside?`<div class="banner bad" style="margin:6px 0 8px"><b>Season closed now</b> (${esc(cl.txt)}). Release every one you catch.</div>`:""}
     ${r&&r.group==="Shark"?`<ul class="list small">${R.species.filter(x=>x.group==="Shark").map(x=>`<li><span class="grow">${esc(x.name.replace(/^Shark: /,""))}</span><b>${esc(/^0/.test(x.bag)?"Release":x.min||"–")}</b></li>`).join("")}</ul><p class="small" style="margin:4px 0 0">One shark a day in total, of any allowed kind. Know which shark you have before keeping it.</p>`:""}
@@ -101,8 +109,9 @@ async function speciesSheet(name,opt){
     <section class="fsec" id="fNear"${here?"":" hidden"}><div class="kicker">Reported near ${CARD?"this spot":"here"}</div><p class="muted small" style="margin:4px 0 0">Looking…</p></section>
     ${inf&&inf.about?`<section class="fsec"><div class="kicker">About this fish</div><p class="small" style="margin:4px 0 0">${esc(inf.about)}</p><div class="src">Wikipedia, via iNaturalist</div></section>`:""}
     ${mine.length?`<section class="fsec"><div class="kicker">Your crew's log</div><p class="small" style="margin:4px 0 0">${mine.reduce((a,k)=>a+k.n,0)} caught${best?`, longest ${lenTxt(best)}`:""}.</p></section>`:""}</div>`;
-    const gal=sh.querySelector("#fGal"),dots=sh.querySelectorAll("#fDots i");
-    if(gal&&dots.length)gal.addEventListener("scroll",()=>{const i=Math.round(gal.scrollLeft/gal.clientWidth);dots.forEach((d,j)=>d.classList.toggle("on",i===j));},{passive:true});
+    const gal=sh.querySelector("#fGal"),dots=sh.querySelectorAll("#fDots i"),caps=[...sh.querySelectorAll("#fGal figure")].map(f=>f.dataset.cap||"");let cur=0;
+    if(gal&&dots.length)gal.addEventListener("scroll",()=>{const i=Math.round(gal.scrollLeft/gal.clientWidth);if(i===cur)return;cur=i;
+      dots.forEach((d,j)=>d.classList.toggle("on",i===j));const c=sh.querySelector("#fCount");if(c)c.textContent=(i+1)+" / "+dots.length;const cp=sh.querySelector("#fCap");if(cp)cp.textContent=caps[i]||"";},{passive:true});
     const id=(inf&&inf.id)||opt.id;
     if(here&&id&&!offlineNow())inatRecent(id,here.lat,here.lng).then(o=>{const el=sh.querySelector("#fNear");if(!el)return;
       el.innerHTML=`<div class="kicker">Reported near ${CARD?"this spot":"here"}</div>`+(o.n?`<p class="small" style="margin:4px 0 6px"><b>${fmt.n(o.n)}</b> report${o.n>1?"s":""} within 25 miles.</p><ul class="list">${o.list.map(x=>`<li>${x.img?`<img class="fishthumb real" src="${esc(x.img)}" alt="">`:""}<span class="grow small"><b>${x.d?new Date(x.d+"T12:00").toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"}):""}</b><br><span class="muted">${esc(x.where)}</span></span></li>`).join("")}</ul><div class="src">iNaturalist, research grade</div>`
