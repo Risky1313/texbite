@@ -171,6 +171,18 @@ let fails=0;const ok=(c,m)=>{console.log((c?"ok   ":"FAIL ")+m);if(!c)fails++;};
   await p.click("#mMore");await p.waitForSelector("#oSave");await p.screenshot({path:OUT+"/map-more.png"});
   await p.click(".sheet [data-close]");
   await p.click("#mModes [data-m=fish]");
+  // Should I go? tab replaces Crew
+  ok(await p.locator('.tabs a[data-p="go"]').count()===1&&await p.locator('.tabs a[data-p="crew"]').count()===0,"Go tab replaces the Crew tab");
+  await p.goto("http://127.0.0.1:8767/#go");await p.waitForTimeout(3500);
+  const go=await p.textContent("#p-go");
+  ok(/Should I go\?/.test(go)&&await p.locator("#p-go .gorow").count()===3&&await p.locator("#p-go .verdict.v-go, #p-go .verdict.v-maybe, #p-go .verdict.v-skip").count()===3,"each saved spot gets Go, Maybe or Skip");
+  ok(/best \d/.test(go)&&/Surf \d/.test(go),"each spot shows its best window and conditions (the recorded wind fixture is too old to match)");
+  ok(/What's biting now/.test(go)&&await p.locator("#p-go #goBite [data-sp]").count()>3,"what's biting now lists fish");
+  await p.screenshot({path:OUT+"/go.png",fullPage:true});
+  await p.click('#goDay [data-d="1"]');await p.waitForTimeout(1500);
+  ok(/Tomorrow/.test(await p.textContent("#goDay"))&&await p.locator("#p-go .gorow .verdict.v-go, #p-go .gorow .verdict.v-maybe, #p-go .gorow .verdict.v-skip").count()===3,"tomorrow's ratings");
+  await p.goto("http://127.0.0.1:8767/#me");await p.waitForTimeout(500);
+  ok(await p.locator('#p-me a[href="#crew"]').count()===1,"crew is still reachable from Me");
   // offline: cached copy still shows
   await c.setOffline(true);await p.goto("http://127.0.0.1:8767/#spot-"+salt).catch(()=>{});await p.waitForTimeout(800);
   ok(/Tide/.test(await p.textContent("#p-spot").catch(()=>"")),"offline: last forecast still shows");

@@ -1,5 +1,5 @@
 // ---------- Version (bump with every change so home-screen phones reload) ----------
-const APP_V="0.7.1";
+const APP_V="0.8.0";
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -34,7 +34,7 @@ function localBackend(){
 
 // ---------- State and routing ----------
 let BE=null, S=null;
-const PAGES=["today","map","catches","crew","me","spot","catch"];
+const PAGES=["today","map","catches","go","crew","me","spot","catch"];
 const page=()=>{const h=(location.hash||"#today").slice(1);if(/^(spot|place|at)-/.test(h))return "spot";if(h.startsWith("catch-"))return "catch";return PAGES.includes(h)?h:"today";};
 function route(){if((location.hash||"").startsWith("#join-"))return;const p=page();
   PAGES.forEach(x=>{$("#p-"+x).hidden=x!==p;});
@@ -50,7 +50,7 @@ function render(){
   $("#crewName").textContent=live?(S.crew?S.crew.name:"Loading crew…"):"This device only";
   $("#syncDot").className="dot "+(live?S.status:"");
   $("#banner").innerHTML=S.error?`<div class="banner bad">${esc(S.error)}</div>`:(S.status==="offline"?`<div class="banner">No signal. Showing what's saved on this phone; changes sync when you're back online.</div>`:"");
-  ({today:renderToday,map:renderMap,catches:renderCatches,crew:renderCrew,me:renderMe,spot:renderSpot,catch:renderCatch}[page()]||renderToday)();
+  ({today:renderToday,map:renderMap,catches:renderCatches,go:renderGo,crew:renderCrew,me:renderMe,spot:renderSpot,catch:renderCatch}[page()]||renderToday)();
 }
 
 // ---------- Crew ----------
@@ -96,6 +96,7 @@ function renderMe(){
     <div class="card"><h3>You</h3>
       <label class="sr" for="mName">Name</label><input id="mName" type="text" maxlength="30" value="${esc(me.name)}">
       <div class="swatches" style="margin-top:10px">${COLORS.map(c=>`<button type="button" class="sw" style="--c:${c}" data-c="${c}" aria-pressed="${c===me.color}" aria-label="Color ${c}"></button>`).join("")}</div></div>
+    <a class="card spotcard" href="#crew"><div class="row" style="align-items:center;flex-wrap:nowrap"><div class="grow"><h3 style="margin:0">Your crew</h3><div class="muted small">${live&&S.crew?esc(S.crew.name)+" · invite people, see who's in":"Share spots and catches with family"}</div></div><span class="muted">›</span></div></a>
     <div class="card"><h3>Boat or kayak</h3>
       <label class="toggle"><input type="checkbox" id="mBoat" ${me.boat?"checked":""}><span>I fish from a boat or kayak<br><span class="muted small">Coming soon: small-craft wind and wave warnings on each spot. Water depth and boat ramps are already on the map under Layers.</span></span></label></div>
     <div class="card"><h3>About</h3>

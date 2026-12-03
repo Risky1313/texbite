@@ -395,3 +395,15 @@ details.more{margin-top:8px;border:1px solid var(--hair);border-radius:14px;padd
 details.more summary{font-weight:600;font-size:.9rem;cursor:pointer}
 .eat{display:flex;align-items:center;gap:10px;margin-top:6px}
 .stars{font-size:1.25rem;letter-spacing:2px;color:var(--accent)}.stars i{font-style:normal;color:var(--line)}
+/* Should I go? */
+.golist{display:flex;flex-direction:column;gap:12px}
+.gorow{display:block;text-decoration:none;color:inherit}
+.verdict{flex:none;min-width:64px;text-align:center;padding:8px 10px;border-radius:999px;font-family:var(--f-num);font-weight:700;font-size:1.05rem;letter-spacing:.08em;text-transform:uppercase;background:var(--line);color:var(--ink)}
+.verdict.v-go{background:#2C9A57;color:#fff}.verdict.v-maybe{background:#E0A43A;color:#1B1205}.verdict.v-skip{background:#C9473A;color:#fff}
+.gochips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip.good{border-color:color-mix(in srgb,#2C9A57 60%,transparent);color:#2C9A57}.chip.bad{border-color:color-mix(in srgb,#C9473A 60%,transparent);color:#C9473A}
+.gohours{display:flex;gap:2px;margin-top:10px;height:10px}.gohours i{flex:1;border-radius:3px;background:var(--line)}
+.gohours i.g{background:#2C9A57}.gohours i.m{background:#E0A43A}.gohours i.s{background:#C9473A;opacity:.55}.gohours i.best{outline:2px solid var(--ink);outline-offset:1px}
+.gohourlab{display:flex;justify-content:space-between;margin-top:4px}
+.gobest{border-left:6px solid var(--line)}.gobest.v-go{border-left-color:#2C9A57}.gobest.v-maybe{border-left-color:#E0A43A}.gobest.v-skip{border-left-color:#C9473A}
+#goDay{margin:0}
