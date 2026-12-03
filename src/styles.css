@@ -430,7 +430,7 @@ details.more summary{font-weight:600;font-size:.9rem;cursor:pointer}
 .sheet .card{animation:tbsheet .34s var(--ease-out)}
 @keyframes tbsheet{from{transform:translateY(100%)}to{transform:none}}
 /* closing sheet: renamed .shx so code no longer finds it, keeps its look while it slides away */
-.shx{pointer-events:none;animation:tbfadeout .24s ease-in forwards}
+.shx{pointer-events:none;animation:tbfadeout .24s ease-in forwards;-webkit-backdrop-filter:blur(0)!important;backdrop-filter:blur(0)!important;transition:backdrop-filter .24s,-webkit-backdrop-filter .24s}
 .shx>.card,.shx>form{overflow:hidden;transform:translateY(105%)!important;transition:transform .24s var(--ease-in)!important;animation:none}
 @keyframes tbfadeout{from{background:rgba(3,10,14,.55)}to{background:rgba(3,10,14,0)}}
 /* map spot card */
@@ -456,7 +456,7 @@ details.more summary{font-weight:600;font-size:.9rem;cursor:pointer}
 .rgrid .closed{background:color-mix(in srgb,var(--bad) 13%,transparent);border-color:color-mix(in srgb,var(--bad) 45%,transparent)}
 .rgrid .closed b{color:var(--bad)}
 .tod svg{width:100%;height:auto;display:block;margin-top:6px}
-.tod .night{fill:color-mix(in srgb,#0b2133 55%,transparent)}
+.tod .night{fill:color-mix(in srgb,var(--ink) 7%,transparent)}
 .tod .arc{fill:none;stroke:#F0A443;stroke-width:1.6;stroke-dasharray:3 4;opacity:.75}
 .tod .bar{fill:color-mix(in srgb,var(--ink) 28%,transparent)}
 .tod .bar.hot{fill:var(--accent)}

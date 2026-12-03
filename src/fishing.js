@@ -88,7 +88,7 @@ function timeChart(hours,lat,lng){
     <line class="base" x1="${X(0)}" x2="${X(24)}" y1="${B}" y2="${B}"/>
     <circle class="${dayPk?"sun":"moon"}" cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="7"/>
     ${[[0,"12a"],[6,"6a"],[12,"12p"],[18,"6p"]].map(([h,t])=>`<text x="${X(h)+2}" y="119">${t}</text>`).join("")}
-    <text class="lt" x="${X(rise)}" y="${B-8}" text-anchor="middle">first light</text><text class="lt" x="${X(set)}" y="${B-8}" text-anchor="middle">last light</text></svg>
+    <text class="lt" x="${X(rise)-4}" y="20" text-anchor="end">first light</text><text class="lt" x="${X(set)+4}" y="20">last light</text></svg>
     <p class="small" style="margin:2px 0 0"><b>${word}</b> is when it's reported most, ${hourLabel(bi)} to ${hourLabel(bi+3)} (${Math.round(bs/tot*100)}% of ${fmt.n(tot)} Texas reports).</p></div>`;}
 function monthsChart(g){const now=new Date().getMonth()+1,lvl=i=>g.best.includes(i)?"peak":g.ok.includes(i)?"good":"slow",cur=lvl(now);
   return `<div class="bitecal">${MONTHS.map((m,i)=>`<div class="bc ${lvl(i+1)}${i+1===now?" now":""}"><span>${m.slice(0,3)}</span><i></i></div>`).join("")}</div>

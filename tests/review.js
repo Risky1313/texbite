@@ -50,6 +50,8 @@ let fails=0;const ok=(c,m)=>{console.log((c?"ok   ":"FAIL ")+m);if(!c)fails++;};
   await p.evaluate(()=>{const c=document.querySelector(".sheet .card");c.scrollTop=c.scrollHeight*0.45;});await shot("20-fish-mid");
   await p.evaluate(()=>{const c=document.querySelector(".sheet .card");c.scrollTop=c.scrollHeight;});await shot("21-fish-end");
   await p.evaluate(()=>document.querySelectorAll(".sheet").forEach(x=>x.remove()));
+  ok(await p.locator(".shx").count()===1&&await p.locator(".sheet").count()===0,"closing sheet slides away and is no longer found");await p.waitForTimeout(500);
+  ok(await p.locator(".shx").count()===0,"closed sheet is gone after its slide");
   await go("#at-30.42,-97.92");await p.waitForTimeout(2500);await shot("22-lake-spot",true);
   console.log("errors",JSON.stringify(errs));
   const d=await b.newContext({viewport:{width:1280,height:860},colorScheme:"dark",timezoneId:"America/Chicago"});const q=await d.newPage();
