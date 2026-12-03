@@ -29,6 +29,19 @@ const inTexasBox=s=>s.lat>=25.7&&s.lat<=30.3&&s.lng>=-97.9&&s.lng<=-93.4;
       if(!e.has.includes(k))e.has.push(k);}
   }
   const stations=Object.values(all).sort((a,b)=>a.id.localeCompare(b.id));
+  // Tide datums for gauges on the water: how far NAVD88 (the land and seafloor survey datum the depth map uses)
+  // and mean sea level sit above MLLW (the datum tide readings use). Lets the app turn map depths into depth right now.
+  let oldSt={};try{(JSON.parse(fs.readFileSync("data/noaa-stations.json","utf8")).stations||[]).forEach(s=>oldSt[s.id]=s);}catch(e){}
+  for(const st of stations){if(!st.has.includes("level")&&!st.has.includes("tide"))continue;
+    const r=await get(`https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/${st.id}/datums.json?units=english`);
+    if(r.status!==200){const o=oldSt[st.id];if(o&&o.navd!=null)st.navd=o.navd;if(o&&o.msl!=null)st.msl=o.msl;continue;}
+    let j=null;try{j=JSON.parse(r.body)}catch(e){}
+    if(st.id==="8775237")fs.writeFileSync("tests/fixtures/noaa-datums.json",r.body);
+    const d={};(j&&j.datums||[]).forEach(x=>{if(x&&x.name!=null&&x.value!=null)d[String(x.name).toUpperCase()]=+x.value;});
+    const navd=d.NAVD88!=null?d.NAVD88:j&&j.NAVD88!=null&&!isNaN(+j.NAVD88)?+j.NAVD88:null;
+    if(d.MLLW!=null&&navd!=null)st.navd=+(navd-d.MLLW).toFixed(3);
+    if(d.MLLW!=null&&d.MSL!=null)st.msl=+(d.MSL-d.MLLW).toFixed(3);}
+  console.log("stations with NAVD88 tie:",stations.filter(s=>s.navd!=null).length,"with MSL:",stations.filter(s=>s.msl!=null).length);
   if(stations.length>10){fs.writeFileSync("data/noaa-stations.json",JSON.stringify({updated:new Date().toISOString(),source:"NOAA CO-OPS metadata API",stations})+"\n");}
   console.log("Texas NOAA stations:",stations.length);
 
