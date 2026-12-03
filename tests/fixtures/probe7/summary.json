@@ -1,0 +1,22 @@
+{
+ "svc.json": {
+  "status": 200,
+  "type": "application/json; charset=utf-8",
+  "bytes": 13038,
+  "url": "https://services7.arcgis.com/n1YM8pTrFmm7L4hs/arcgis/rest/services/eHydro_Survey_Data/FeatureServer/0?f=json"
+ },
+ "pa-surveys.json": {
+  "status": 200,
+  "type": "application/json; charset=utf-8",
+  "bytes": 29943,
+  "url": "https://services7.arcgis.com/n1YM8pTrFmm7L4hs/arcgis/rest/services/eHydro_Survey_Data/FeatureServer/0/query?where=1%3D1&geometry=%7B%22xmin%22%3A-97.3%2C%22ymin%22%3A27.75%2C%22xmax%22%3A-96.95%2C%22ymax%22%3A27.95%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&returnGeometry=false&orderByFields=surveydateend%20DESC&resultRecordCount=20&f=json"
+ },
+ "tx-count.json": {
+  "status": 200,
+  "type": "application/json; charset=utf-8",
+  "bytes": 13,
+  "url": "https://services7.arcgis.com/n1YM8pTrFmm7L4hs/arcgis/rest/services/eHydro_Survey_Data/FeatureServer/0/query?where=usacedistrictcode%3D%27SWG%27&returnCountOnly=true&f=json"
+ },
+ "zipUrl": "https://ehydroprod.blob.core.usgovcloudapi.net/ehydro-surveys/CESWG/CESWG_DIS_CC_06_LQB_20261119_XC.ZIP",
+ "zipBytes": 304610528
+}

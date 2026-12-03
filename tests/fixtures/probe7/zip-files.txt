@@ -1,0 +1,2 @@
+/tmp/s/CC_06_LQB_20261119_XC.gdb
+/tmp/s/CC_06_LQB_20261119_XC.XYZ

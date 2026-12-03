@@ -1,0 +1,146 @@
+INFO: Open of `/tmp/s/CC_06_LQB_20261119_XC.gdb'
+      using driver `OpenFileGDB' successful.
+
+Layer name: ElevationContour_ALL
+Geometry: Multi Line String
+Feature Count: 32959
+Extent: (1346479.989750, 17184479.979822) - (1399276.861190, 17187515.954065)
+Layer SRS WKT:
+PROJCRS["NAD83 / Texas South (ftUS)",
+    BASEGEOGCRS["NAD83",
+        DATUM["North American Datum 1983",
+            ELLIPSOID["GRS 1980",6378137,298.257222101,
+                LENGTHUNIT["metre",1]]],
+        PRIMEM["Greenwich",0,
+            ANGLEUNIT["degree",0.0174532925199433]],
+        ID["EPSG",4269]],
+    CONVERSION["SPCS83 Texas South zone (US survey foot)",
+        METHOD["Lambert Conic Conformal (2SP)",
+            ID["EPSG",9802]],
+        PARAMETER["Latitude of false origin",25.6666666666667,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8821]],
+        PARAMETER["Longitude of false origin",-98.5,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8822]],
+        PARAMETER["Latitude of 1st standard parallel",27.8333333333333,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8823]],
+        PARAMETER["Latitude of 2nd standard parallel",26.1666666666667,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8824]],
+        PARAMETER["Easting at false origin",984250,
+            LENGTHUNIT["US survey foot",0.304800609601219],
+            ID["EPSG",8826]],
+        PARAMETER["Northing at false origin",16404166.667,
+            LENGTHUNIT["US survey foot",0.304800609601219],
+            ID["EPSG",8827]]],
+    CS[Cartesian,2],
+        AXIS["easting (X)",east,
+            ORDER[1],
+            LENGTHUNIT["US survey foot",0.304800609601219]],
+        AXIS["northing (Y)",north,
+            ORDER[2],
+            LENGTHUNIT["US survey foot",0.304800609601219]],
+    USAGE[
+        SCOPE["Engineering survey, topographic mapping."],
+        AREA["United States (USA) - Texas - counties of Brooks; Cameron; Duval; Hidalgo; Jim Hogg; Jim Wells; Kenedy; Kleberg; Nueces; San Patricio; Starr; Webb; Willacy; Zapata."],
+        BBOX[25.83,-100.2,28.21,-96.85]],
+    ID["EPSG",2279]]
+Data axis to CRS axis mapping: 1,2
+FID Column = OBJECTID
+Geometry Column = Shape
+contourElevation: Real (0.0) NOT NULL
+elevationContourIDPK: String (255.0)
+sdsID: String (255.0)
+sdsFeatureName: String (255.0)
+sdsFeatureDescription: String (255.0)
+sdsMetadataID: String (255.0)
+elevationDatum: String (255.0)
+elevationUOM: String (255.0)
+mediaIDFK: String (255.0)
+sourceType: String (255.0)
+surveyJobIDFK: String (255.0)
+channelAreaIDFK: String (255.0)
+Shape_Length: Real (0.0) DEFAULT FILEGEODATABASE_SHAPE_LENGTH
+
+INFO: Open of `/tmp/s/CC_06_LQB_20261119_XC.gdb'
+      using driver `OpenFileGDB' successful.
+
+Layer name: ElevationContour_ALL
+Geometry: Multi Line String
+Feature Count: 32959
+Extent: (1346479.989750, 17184479.979822) - (1399276.861190, 17187515.954065)
+Layer SRS WKT:
+PROJCRS["NAD83 / Texas South (ftUS)",
+    BASEGEOGCRS["NAD83",
+        DATUM["North American Datum 1983",
+            ELLIPSOID["GRS 1980",6378137,298.257222101,
+                LENGTHUNIT["metre",1]]],
+        PRIMEM["Greenwich",0,
+            ANGLEUNIT["degree",0.0174532925199433]],
+        ID["EPSG",4269]],
+    CONVERSION["SPCS83 Texas South zone (US survey foot)",
+        METHOD["Lambert Conic Conformal (2SP)",
+            ID["EPSG",9802]],
+        PARAMETER["Latitude of false origin",25.6666666666667,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8821]],
+        PARAMETER["Longitude of false origin",-98.5,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8822]],
+        PARAMETER["Latitude of 1st standard parallel",27.8333333333333,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8823]],
+        PARAMETER["Latitude of 2nd standard parallel",26.1666666666667,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8824]],
+        PARAMETER["Easting at false origin",984250,
+            LENGTHUNIT["US survey foot",0.304800609601219],
+            ID["EPSG",8826]],
+        PARAMETER["Northing at false origin",16404166.667,
+            LENGTHUNIT["US survey foot",0.304800609601219],
+            ID["EPSG",8827]]],
+    CS[Cartesian,2],
+        AXIS["easting (X)",east,
+            ORDER[1],
+            LENGTHUNIT["US survey foot",0.304800609601219]],
+        AXIS["northing (Y)",north,
+            ORDER[2],
+            LENGTHUNIT["US survey foot",0.304800609601219]],
+    USAGE[
+        SCOPE["Engineering survey, topographic mapping."],
+        AREA["United States (USA) - Texas - counties of Brooks; Cameron; Duval; Hidalgo; Jim Hogg; Jim Wells; Kenedy; Kleberg; Nueces; San Patricio; Starr; Webb; Willacy; Zapata."],
+        BBOX[25.83,-100.2,28.21,-96.85]],
+    ID["EPSG",2279]]
+Data axis to CRS axis mapping: 1,2
+FID Column = OBJECTID
+Geometry Column = Shape
+contourElevation: Real (0.0) NOT NULL
+elevationContourIDPK: String (255.0)
+sdsID: String (255.0)
+sdsFeatureName: String (255.0)
+sdsFeatureDescription: String (255.0)
+sdsMetadataID: String (255.0)
+elevationDatum: String (255.0)
+elevationUOM: String (255.0)
+mediaIDFK: String (255.0)
+sourceType: String (255.0)
+surveyJobIDFK: String (255.0)
+channelAreaIDFK: String (255.0)
+Shape_Length: Real (0.0) DEFAULT FILEGEODATABASE_SHAPE_LENGTH
+OGRFeature(ElevationContour_ALL):1
+  contourElevation (Real) = 9.0000000001
+  elevationContourIDPK (String) = (null)
+  sdsID (String) = (null)
+  sdsFeatureName (String) = (null)
+  sdsFeatureDescription (String) = (null)
+  sdsMetadataID (String) = (null)
+  elevationDatum (String) = MLLW
+  elevationUOM (String) = usSurveyFoot
+  mediaIDFK (String) = (null)
+  sourceType (String) = sonarSingleBeam
+  surveyJobIDFK (String) = CC_06_LQB_20261119_XC
+  channelAreaIDFK (String) = CESWG_CC_06_LQB
+  Shape_Length (Real) = 172.504231140415
+  MULTILINESTRING ((1398083.0877 17186396.2237,1398081.7622 17186395.9593,1398080.545 17186395.6725,1398078.38 17186395.2529,1398076.4286 17186394.8047,1398074.8013 17186394.353,1398071.8419 17186393.6758,1398068.0322 17186392.4573,1398064.4076 17186391.4688,1398090.442 17186394.3612,1398139.3093 17186407.9983,1398135.3559 17186407.4474,1398130.9698 17186406.8493,1398126.1292 17186406.3034,1398122.6394 17186406.0455,1398122.9737 17186406.6666,1398123.3717 17186407.4146,1398117.4075 17186406.7276,1398124.0082 17186408.68,1398117.9331 17186407.7788,1398100.2399 17186405.43,1398100.2399 17186405.43,1398100.0463 17186405.036,1398098.5745 17186404.204,1398097.9213 17186403.8109,1398097.9616 17186402.9786,1398097.9085 17186402.9707,1398097.0597 17186402.2368,1398096.5683 17186401.3

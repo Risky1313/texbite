@@ -1,0 +1,174 @@
+INFO: Open of `/tmp/s/CC_06_LQB_20261119_XC.gdb'
+      using driver `OpenFileGDB' successful.
+
+Layer name: SurveyPoint
+Geometry: Point
+Feature Count: 2997700
+Extent: (1346479.989855, 17184479.979850) - (1399277.259916, 17187518.299889)
+Layer SRS WKT:
+PROJCRS["NAD83 / Texas South (ftUS)",
+    BASEGEOGCRS["NAD83",
+        DATUM["North American Datum 1983",
+            ELLIPSOID["GRS 1980",6378137,298.257222101,
+                LENGTHUNIT["metre",1]]],
+        PRIMEM["Greenwich",0,
+            ANGLEUNIT["degree",0.0174532925199433]],
+        ID["EPSG",4269]],
+    CONVERSION["SPCS83 Texas South zone (US survey foot)",
+        METHOD["Lambert Conic Conformal (2SP)",
+            ID["EPSG",9802]],
+        PARAMETER["Latitude of false origin",25.6666666666667,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8821]],
+        PARAMETER["Longitude of false origin",-98.5,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8822]],
+        PARAMETER["Latitude of 1st standard parallel",27.8333333333333,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8823]],
+        PARAMETER["Latitude of 2nd standard parallel",26.1666666666667,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8824]],
+        PARAMETER["Easting at false origin",984250,
+            LENGTHUNIT["US survey foot",0.304800609601219],
+            ID["EPSG",8826]],
+        PARAMETER["Northing at false origin",16404166.667,
+            LENGTHUNIT["US survey foot",0.304800609601219],
+            ID["EPSG",8827]]],
+    CS[Cartesian,2],
+        AXIS["easting (X)",east,
+            ORDER[1],
+            LENGTHUNIT["US survey foot",0.304800609601219]],
+        AXIS["northing (Y)",north,
+            ORDER[2],
+            LENGTHUNIT["US survey foot",0.304800609601219]],
+    USAGE[
+        SCOPE["Engineering survey, topographic mapping."],
+        AREA["United States (USA) - Texas - counties of Brooks; Cameron; Duval; Hidalgo; Jim Hogg; Jim Wells; Kenedy; Kleberg; Nueces; San Patricio; Starr; Webb; Willacy; Zapata."],
+        BBOX[25.83,-100.2,28.21,-96.85]],
+    ID["EPSG",2279]]
+Data axis to CRS axis mapping: 1,2
+FID Column = OBJECTID
+Geometry Column = Shape
+xLocation: Real (0.0)
+yLocation: Real (0.0)
+surveyPointElev: Real(Float32) (0.0)
+Z_depth: Real(Float32) (0.0)
+Z_use: Real(Float32) (0.0)
+Z_label: String (255.0)
+SurveyDateStamp: DateTime
+SurveyId: String (255.0)
+surveyPointIDPK: String (255.0)
+sdsID: String (255.0)
+sdsFeatureName: String (255.0)
+sdsFeatureDescription: String (255.0)
+sdsMetadataID: String (255.0)
+elevationDatum: String (255.0)
+elevationUOM: String (255.0)
+mediaIDFK: String (255.0)
+sourceType: String (255.0)
+surveyJobIDFK: String (255.0)
+channelAreaIDFK: String (255.0)
+xLocationUOM: String (255.0)
+yLocationUOM: String (255.0)
+Z_use_tin: Real(Float32) (0.0)
+
+INFO: Open of `/tmp/s/CC_06_LQB_20261119_XC.gdb'
+      using driver `OpenFileGDB' successful.
+
+Layer name: SurveyPoint
+Geometry: Point
+Feature Count: 2997700
+Extent: (1346479.989855, 17184479.979850) - (1399277.259916, 17187518.299889)
+Layer SRS WKT:
+PROJCRS["NAD83 / Texas South (ftUS)",
+    BASEGEOGCRS["NAD83",
+        DATUM["North American Datum 1983",
+            ELLIPSOID["GRS 1980",6378137,298.257222101,
+                LENGTHUNIT["metre",1]]],
+        PRIMEM["Greenwich",0,
+            ANGLEUNIT["degree",0.0174532925199433]],
+        ID["EPSG",4269]],
+    CONVERSION["SPCS83 Texas South zone (US survey foot)",
+        METHOD["Lambert Conic Conformal (2SP)",
+            ID["EPSG",9802]],
+        PARAMETER["Latitude of false origin",25.6666666666667,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8821]],
+        PARAMETER["Longitude of false origin",-98.5,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8822]],
+        PARAMETER["Latitude of 1st standard parallel",27.8333333333333,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8823]],
+        PARAMETER["Latitude of 2nd standard parallel",26.1666666666667,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8824]],
+        PARAMETER["Easting at false origin",984250,
+            LENGTHUNIT["US survey foot",0.304800609601219],
+            ID["EPSG",8826]],
+        PARAMETER["Northing at false origin",16404166.667,
+            LENGTHUNIT["US survey foot",0.304800609601219],
+            ID["EPSG",8827]]],
+    CS[Cartesian,2],
+        AXIS["easting (X)",east,
+            ORDER[1],
+            LENGTHUNIT["US survey foot",0.304800609601219]],
+        AXIS["northing (Y)",north,
+            ORDER[2],
+            LENGTHUNIT["US survey foot",0.304800609601219]],
+    USAGE[
+        SCOPE["Engineering survey, topographic mapping."],
+        AREA["United States (USA) - Texas - counties of Brooks; Cameron; Duval; Hidalgo; Jim Hogg; Jim Wells; Kenedy; Kleberg; Nueces; San Patricio; Starr; Webb; Willacy; Zapata."],
+        BBOX[25.83,-100.2,28.21,-96.85]],
+    ID["EPSG",2279]]
+Data axis to CRS axis mapping: 1,2
+FID Column = OBJECTID
+Geometry Column = Shape
+xLocation: Real (0.0)
+yLocation: Real (0.0)
+surveyPointElev: Real(Float32) (0.0)
+Z_depth: Real(Float32) (0.0)
+Z_use: Real(Float32) (0.0)
+Z_label: String (255.0)
+SurveyDateStamp: DateTime
+SurveyId: String (255.0)
+surveyPointIDPK: String (255.0)
+sdsID: String (255.0)
+sdsFeatureName: String (255.0)
+sdsFeatureDescription: String (255.0)
+sdsMetadataID: String (255.0)
+elevationDatum: String (255.0)
+elevationUOM: String (255.0)
+mediaIDFK: String (255.0)
+sourceType: String (255.0)
+surveyJobIDFK: String (255.0)
+channelAreaIDFK: String (255.0)
+xLocationUOM: String (255.0)
+yLocationUOM: String (255.0)
+Z_use_tin: Real(Float32) (0.0)
+OGRFeature(SurveyPoint):1
+  xLocation (Real) = 1389355.71
+  yLocation (Real) = 17185095.28
+  surveyPointElev (Real(Float32)) = -20.32
+  Z_depth (Real(Float32)) = 20.32
+  Z_use (Real(Float32)) = 19.82
+  Z_label (String) = 20
+  SurveyDateStamp (DateTime) = 2026/11/19 00:00:00+00
+  SurveyId (String) = CC_06_LQB_20261119_XC
+  surveyPointIDPK (String) = (null)
+  sdsID (String) = (null)
+  sdsFeatureName (String) = (null)
+  sdsFeatureDescription (String) = (null)
+  sdsMetadataID (String) = (null)
+  elevationDatum (String) = MLLW
+  elevationUOM (String) = usSurveyFoot
+  mediaIDFK (String) = (null)
+  sourceType (String) = sonarSingleBeam
+  surveyJobIDFK (String) = (null)
+  channelAreaIDFK (String) = CESWG_CC_06_LQB
+  xLocationUOM (String) = usSurveyFoot
+  yLocationUOM (String) = usSurveyFoot
+  Z_use_tin (Real(Float32)) = 19.82
+  POINT (1389355.7099 17185095.2801)
+

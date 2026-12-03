@@ -1,0 +1,12 @@
+INFO: Open of `/tmp/s/CC_06_LQB_20261119_XC.gdb'
+      using driver `OpenFileGDB' successful.
+Layer: Bathymetry_Vector (Multi Polygon)
+Layer: SurveyJob (3D Multi Polygon)
+Layer: ElevationContour (Multi Line String)
+Layer: ElevationContour_ALL (Multi Line String)
+Layer: Channel_Availability (Point)
+Layer: ShoalPolygon (Multi Polygon)
+Layer: SurveyPoint (Point)
+Layer: SPQ_Numbers (None)
+Layer: Channel_Availability_Table (None)
+Layer: version (None)
