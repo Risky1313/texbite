@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-03T06:48:27.507Z",
+ "fetched": "2026-12-03T13:20:33.860Z",
  "url": "https://api.open-meteo.com/v1/forecast?latitude=27.84&longitude=-97.07&hourly=temperature_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m,pressure_msl,precipitation_probability,weather_code,cloud_cover&current=temperature_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m,pressure_msl,weather_code&daily=sunrise,sunset&wind_speed_unit=mph&temperature_unit=fahrenheit&precipitation_unit=inch&timezone=America%2FChicago&forecast_days=3",
  "status": 0,
  "cors": null,

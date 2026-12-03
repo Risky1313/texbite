@@ -17,14 +17,14 @@
   "status": 200,
   "cors": "*",
   "type": "application/json;charset=UTF-8",
-  "bytes": 4502,
+  "bytes": 4443,
   "error": null
  },
  "noaa-wind": {
   "status": 200,
   "cors": "*",
   "type": "application/json;charset=UTF-8",
-  "bytes": 179,
+  "bytes": 180,
   "error": null
  },
  "noaa-water-temp": {
@@ -38,7 +38,7 @@
   "status": 200,
   "cors": "*",
   "type": "application/json;charset=UTF-8",
-  "bytes": 3164,
+  "bytes": 3112,
   "error": null
  },
  "openmeteo-forecast": {
@@ -73,14 +73,14 @@
   "status": 200,
   "cors": "*",
   "type": "application/json; charset=utf-8",
-  "bytes": 26263,
+  "bytes": 26269,
   "error": null
  },
  "twdb-travis-csv": {
   "status": 200,
   "cors": null,
   "type": "text/plain",
-  "bytes": 1904207,
+  "bytes": 1904270,
   "error": null
  },
  "twdb-travis-30day": {
@@ -94,7 +94,7 @@
   "status": 200,
   "cors": null,
   "type": "application/json",
-  "bytes": 74457,
+  "bytes": 74466,
   "error": null
  }
 }
