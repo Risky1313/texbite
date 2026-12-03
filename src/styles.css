@@ -393,3 +393,5 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 .rtxt{width:62px;text-align:right;font-weight:600}
 details.more{margin-top:8px;border:1px solid var(--hair);border-radius:14px;padding:8px 12px}
 details.more summary{font-weight:600;font-size:.9rem;cursor:pointer}
+.eat{display:flex;align-items:center;gap:10px;margin-top:6px}
+.stars{font-size:1.25rem;letter-spacing:2px;color:var(--accent)}.stars i{font-style:normal;color:var(--line)}

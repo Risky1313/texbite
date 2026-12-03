@@ -68,9 +68,6 @@ function monthsChart(g){const now=new Date().getMonth()+1,lvl=i=>g.best.includes
   return `<div class="bitecal">${MONTHS.map((m,i)=>`<div class="bc ${lvl(i+1)}${i+1===now?" now":""}"><span>${m.slice(0,3)}</span><i></i></div>`).join("")}</div>
     <div class="bclegend"><span><i class="peak"></i>Peak</span><span><i class="good"></i>Good</span><span><i class="slow"></i>Slow</span></div>
     <p class="small" style="margin:8px 0 0"><b>${MONTHS[now-1]} is ${cur==="peak"?"a peak month":cur==="good"?"a good month":"a slow month"}</b> for this fish in Texas.</p>`;}
-function reportBars(m,total){if(!m||!m.some(v=>v>0))return "";const mx=Math.max(...m);
-  return `<div class="kicker" style="margin-top:14px">When people find it in Texas</div><div class="rbars">${m.map((v,i)=>`<div><i style="height:${Math.max(3,Math.round(v/mx*100))}%"></i><span>${MON[i]}</span></div>`).join("")}</div>
-    <div class="src">${total!=null?fmt.n(total)+" ":""}research-grade iNaturalist reports in Texas, by month</div>`;}
 async function speciesSheet(name,opt){
   opt=opt||{};const [R,F]=await Promise.all([Refs.regs(),Refs.fish()]);
   // a fish from iNaturalist that TexBite knows by its scientific name gets the full page
@@ -83,7 +80,7 @@ async function speciesSheet(name,opt){
   const sh=document.createElement("div");sh.className="sheet";
   const draw=f&&f.img?{img:f.img,credit:f.credit}:r&&r.img?{img:r.img,credit:"Texas Parks and Wildlife Department"}:null;
   const render=()=>{const cl=r&&closedNow(r);
-  sh.innerHTML=`<div class="card fishpage" role="dialog" aria-label="${esc(name)}"><div class="row" style="align-items:center;flex-wrap:nowrap"><div class="grow"><h3 style="margin:0">${esc(shortSpecies(name))}</h3>${(inf&&inf.sci)||opt.sci||(f&&f.sci)?`<div class="muted small"><i>${esc((inf&&inf.sci)||opt.sci||f.sci)}</i></div>`:""}</div><button class="x" data-close>Close</button></div>
+  sh.innerHTML=`<div class="card fishpage" role="dialog" aria-label="${esc(name)}"><div><h3 style="margin:0">${esc(shortSpecies(name))}</h3>${(inf&&inf.sci)||opt.sci||(f&&f.sci)?`<div class="muted small"><i>${esc((inf&&inf.sci)||opt.sci||f.sci)}</i></div>`:""}</div>
     ${gallery(inf&&inf.photos||[],draw,name)}
     <section class="fsec"><div class="kicker">Texas limits</div>
     ${cl&&cl.inside?`<div class="banner bad" style="margin:6px 0 8px"><b>Season closed now</b> (${esc(cl.txt)}). Release every one you catch.</div>`:""}
@@ -96,8 +93,9 @@ async function speciesSheet(name,opt){
       <div class="src">Texas Parks and Wildlife Outdoor Annual${r.noLimit||r.loose?"":` ("${esc(r.name)}")`} · ${esc(r.water==="fresh"?R.validFresh:R.validSalt)} · checked ${Data.age(Date.parse(R.updated))}</div>`
      :R?`<p class="small" style="margin:4px 0 0"><b>No limit in Texas.</b> TPWD doesn't list this fish, and its rule is: "${esc(R.noLimitSalt||"")}"</p><div class="src">Texas Parks and Wildlife Outdoor Annual · checked ${Data.age(Date.parse(R.updated))}</div>`
      :`<p class="small muted" style="margin:4px 0 0">Limits haven't loaded yet. Open this again with a signal.</p>`}</section>
-    ${g?`<section class="fsec"><div class="kicker">Best months to catch</div>${monthsChart(g)}${reportBars(inf&&inf.txMonths,inf&&inf.txReports)}</section>`
-      :inf&&inf.txMonths?`<section class="fsec">${reportBars(inf.txMonths,inf.txReports).replace('style="margin-top:14px"','')}</section>`:""}
+    ${g?`<section class="fsec"><div class="kicker">Best months to catch</div>${monthsChart(g)}</section>`:""}
+    ${EAT[name]?`<section class="fsec"><div class="kicker">On the table</div><div class="eat"><span class="stars" aria-label="${EAT[name].r} out of 5">${"★".repeat(EAT[name].r)}<i>${"★".repeat(5-EAT[name].r)}</i></span><b>${["","Poor","Fair","Good","Very good","Excellent"][EAT[name].r]} eating</b></div>
+      <p class="small" style="margin:6px 0 0">${esc(EAT[name].taste)}</p><p class="small" style="margin:6px 0 0"><b>Best dish:</b> ${esc(EAT[name].dish)}</p><p class="small muted" style="margin:6px 0 0">${esc(EAT[name].tip)}</p></section>`:""}
     ${g?`<section class="fsec"><div class="kicker">How to catch it</div>
       <p class="small"><b>Where:</b> ${esc(g.where)}</p><div class="chips">${g.baits.map(b=>`<span class="pick">${esc(b)}</span>`).join("")}</div><p class="small" style="margin-bottom:0">${esc(g.tips)}</p></section>`:""}
     <section class="fsec" id="fNear"${here?"":" hidden"}><div class="kicker">Reported near ${CARD?"this spot":"here"}</div><p class="muted small" style="margin:4px 0 0">Looking…</p></section>
@@ -121,13 +119,24 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-sp]");if(b
 
 // ---------- depth at a point ----------
 const Depth={cache:{},
-  at(lat,lng){const k=lat.toFixed(4)+","+lng.toFixed(4);if(this.cache[k])return Promise.resolve(this.cache[k]);
+  at(lat,lng){const k=lat.toFixed(4)+","+lng.toFixed(4),c=this.cache[k];if(c&&(!c.until||c.until>Date.now()))return Promise.resolve(c);
     const lake=lakeDepthAt(lat,lng);if(lake)return Promise.resolve(lake);
+    return Chan.near(lat,lng).then(ch=>{
+    if(ch.length){const hit=Chan.at(ch,lat,lng),c0=ch[0];const when=new Date(c0.date+"T12:00").toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"});
+      return Tide.now(lat,lng).catch(()=>null).then(t=>({html:hit?`<div><b class="bigdepth">${fmt.n(hit.c+(t?t.mllw:0),1)} ft</b>${t?` <span class="muted small">now</span>`:""}</div><div class="muted small">${fmt.n(hit.c)} ft at low tide (MLLW)${t?`; tide ${fmt.n(t.mllw,1)} ft (NOAA ${esc(t.st)}, ${t.kind})`:""}</div><div class="src">Army Corps channel survey, ${esc(when)}</div>`
+        :`<div class="muted small">In the ${esc(c0.name.toLowerCase().replace(/\b\w/g,m=>m.toUpperCase()))} channel. Read the depth off the nearest line.</div><div class="src">Army Corps channel survey, ${esc(when)}</div>`,until:Date.now()+6*60e3}));}
+    return this.general(lat,lng,k);});},
+  general(lat,lng,k){
     if(offlineNow())return Promise.resolve({html:`<div class="muted small">Needs a signal.</div>`});
     const u=`${NCEI}/identify?geometry=${encodeURIComponent(JSON.stringify({x:lng,y:lat,spatialReference:{wkid:4326}}))}&geometryType=esriGeometryPoint&returnGeometry=false&returnCatalogItems=false&f=json`;
     return getJ(u,10000).then(j=>{const v=parseFloat(j&&j.value);let html;
       if(!isFinite(v))html=`<div class="muted small">No depth data here.</div>`;
-      else if(v<0){const ft=-v/FT;html=`<div><b class="bigdepth">${ft<10?fmt.n(ft,1):fmt.n(ft)} ft</b></div><div class="muted small">at average sea level. The tide moves it up or down; see the forecast.</div><div class="src">NOAA NCEI elevation model</div>`;}
+      else if(v<0){const ft=-v/FT,F=x=>x<10?fmt.n(x,1):fmt.n(x);
+        return Tide.now(lat,lng).catch(()=>null).then(t=>{const now=t?ft+t.off:null;
+          html=t&&now>0?`<div><b class="bigdepth">${F(now)} ft</b> <span class="muted small">now</span></div><div class="muted small">${F(ft)} ft at average sea level; ${tideTxt(t)}</div><div class="src">Depth: NOAA NCEI elevation model · tide: NOAA</div>`
+            :t&&now<=0?`<div><b class="bigdepth">Dry now</b></div><div class="muted small">${F(ft)} ft at average sea level; ${tideTxt(t)}</div><div class="src">NOAA NCEI elevation model · NOAA tides</div>`
+            :`<div><b class="bigdepth">${F(ft)} ft</b></div><div class="muted small">at average sea level. No tide gauge nearby to adjust it.</div><div class="src">NOAA NCEI elevation model</div>`;
+          return this.cache[k]={html,until:Date.now()+6*60e3};});}
       else html=nearLake(lat,lng)?`<div class="muted small">Lake depth map isn't available for this spot yet.</div>`:`<div class="muted small">Dry land (${fmt.n(v/FT)} ft above sea level).</div>`;
       return this.cache[k]={html};}).catch(()=>({html:`<div class="muted small">Couldn't reach the depth service.</div>`}));}};
 function nearLake(lat,lng){return !!(LAKE_STATE.lakes||[]).find(l=>Data.miles(lat,lng,l.lat,l.lng)<8);}

@@ -41,7 +41,7 @@ function mapStyleSpec(){
     chart:{type:"raster",tiles:[`https://gis.charttools.noaa.gov/arcgis/rest/services/MCS/NOAAChartDisplay/MapServer/exts/MaritimeChartService/MapServer/export?bbox={bbox-epsg-3857}&bboxSR=3857&imageSR=3857&size=512,512&format=png&transparent=true&f=image&display_params=${ENC_PARAMS}`],tileSize:512,minzoom:12,maxzoom:18,attribution:"Soundings: NOAA charts (not for navigation)"},
     radar:{type:"raster",tiles:[RADAR()],tileSize:256,maxzoom:10,attribution:"Radar: NWS via Iowa Environmental Mesonet"},
     river:{type:"raster",tiles:["https://tpwd.texas.gov/arcgis/rest/services/Inland/River_Access_and_Conservation_Areas/MapServer/export?bbox={bbox-epsg-3857}&bboxSR=3857&imageSR=3857&size=512,512&format=png32&transparent=true&f=image"],tileSize:512,minzoom:7,attribution:"River access: TPWD"},
-    warnings:{type:"geojson",data:EMPTY},places:{type:"geojson",data:EMPTY},stations:{type:"geojson",data:EMPTY},catches:{type:"geojson",data:EMPTY},tap:{type:"geojson",data:EMPTY},range:{type:"geojson",data:EMPTY},rangelabels:{type:"geojson",data:EMPTY},lakedepth:{type:"geojson",data:EMPTY},lakelabels:{type:"geojson",data:EMPTY},depthlines:{type:"geojson",data:EMPTY,tolerance:0.2},depthlabels:{type:"geojson",data:EMPTY,tolerance:0.2}},
+    warnings:{type:"geojson",data:EMPTY},places:{type:"geojson",data:EMPTY},stations:{type:"geojson",data:EMPTY},catches:{type:"geojson",data:EMPTY},tap:{type:"geojson",data:EMPTY},range:{type:"geojson",data:EMPTY},rangelabels:{type:"geojson",data:EMPTY},lakedepth:{type:"geojson",data:EMPTY},lakelabels:{type:"geojson",data:EMPTY},depthlines:{type:"geojson",data:EMPTY,tolerance:0.2},depthlabels:{type:"geojson",data:EMPTY,tolerance:0.2},channels:{type:"geojson",data:EMPTY,tolerance:0.2},channellabels:{type:"geojson",data:EMPTY,tolerance:0.2}},
   layers:[
     {id:"sat",type:"raster",source:"sat"},{id:"satoff",type:"raster",source:"satoff",layout:{visibility:"none"}},{id:"osm",type:"raster",source:"osm"},{id:"topo",type:"raster",source:"topo"},
     {id:"depth",type:"raster",source:"depth",paint:{"raster-opacity":0.8}},
@@ -50,6 +50,8 @@ function mapStyleSpec(){
     {id:"labels",type:"raster",source:"labels"},
     {id:"depthlines-line",type:"line",source:"depthlines",paint:{"line-color":["case",["==",["get","major"],1],"rgba(10,30,60,.85)","rgba(10,30,60,.55)"],"line-width":["case",["==",["get","major"],1],1.4,0.8]}},
     {id:"depthlines-label",type:"symbol",source:"depthlabels",layout:{"symbol-placement":"line","symbol-spacing":220,"text-field":["to-string",["get","d"]],"text-font":["Noto Sans Regular"],"text-size":["case",["==",["get","major"],1],13,11],"text-keep-upright":true,"text-max-angle":35},paint:{"text-color":"#0A1E3C","text-halo-color":"rgba(255,255,255,.95)","text-halo-width":2}},
+    {id:"chan-line",type:"line",source:"channels",paint:{"line-color":["case",["==",["%",["get","c"],5],0],"rgba(0,70,90,.95)","rgba(0,70,90,.6)"],"line-width":["case",["==",["%",["get","c"],5],0],1.5,0.9]}},
+    {id:"chan-label",type:"symbol",source:"channellabels",layout:{"symbol-placement":"line","symbol-spacing":200,"text-field":["to-string",["get","c"]],"text-font":["Noto Sans Regular"],"text-size":12,"text-keep-upright":true,"text-max-angle":35},paint:{"text-color":"#003A4A","text-halo-color":"rgba(255,255,255,.95)","text-halo-width":2}},
     {id:"chart",type:"raster",source:"chart",paint:{"raster-opacity":0.9}},
     {id:"river",type:"raster",source:"river"},
     {id:"radar",type:"raster",source:"radar",paint:{"raster-opacity":0.7}},
@@ -88,7 +90,7 @@ function applyLayers(){
   const photo=m==="fish"||m==="depth";
   vis("sat",photo&&!p.topo&&!offlineNow());vis("satoff",photo&&!p.topo&&offlineNow());vis("labels",photo&&!p.topo&&!offlineNow());
   vis("osm",m==="street"&&!p.topo);vis("topo",p.topo);
-  vis("depth",m==="depth");vis("chart",m==="depth"&&p.chart);vis("depthlines-line",m==="depth");vis("depthlines-label",m==="depth");vis("lakedepth-line",m==="depth");vis("lakedepth-label",m==="depth");
+  vis("depth",m==="depth");vis("chart",m==="depth"&&p.chart);vis("depthlines-line",m==="depth");vis("depthlines-label",m==="depth");vis("chan-line",m==="depth");vis("chan-label",m==="depth");vis("lakedepth-line",m==="depth");vis("lakedepth-label",m==="depth");
   vis("radar",p.radar);
   vis("warn-fill",p.warnings);vis("warn-line",p.warnings);
   ["places-dot","places-icon","places-label"].forEach(l=>vis(l,p.places));
@@ -99,7 +101,7 @@ function applyLayers(){
   const lg=$("#mLegend");if(lg){lg.hidden=!(m==="depth"||(m==="fish"&&p.places));lg.classList.toggle("min",(m!=="depth"||MAP.getZoom()>=12.5)&&lsGet("tb-legend")!=="open");
     lg.innerHTML=m==="depth"?`<b>Depth (ft)</b>`+DEPTH_BANDS.map(b=>`<span><i class="sq" style="--c:${b[2]}"></i>${b[1]>100?b[0]+"+":b[0]+"–"+b[1]}</span>`).join("")
       :`<b class="lk">Key</b>`+Object.entries(PLACE_KINDS).map(([k,v])=>`<span><i style="--c:${v.color}"></i>${v.name}</span>`).join("");}
-  const h=$("#mModeHint");if(h)h.textContent=m==="depth"?(MAP.getZoom()<9?"Zoom in on the coast to see depth colors":MAP.getZoom()<12.5?"Zoom in closer to see depth lines in feet":"Numbers on the lines are depth in feet"):"";
+  const h=$("#mModeHint");if(h)h.textContent=m==="depth"?(MAP.getZoom()<9?"Zoom in on the coast to see depth colors":MAP.getZoom()<12.5?"Zoom in closer to see depth lines in feet":(DL.tide?`Depth in feet right now · tide ${DL.tide.off>=0?"+":"−"}${fmt.n(Math.abs(DL.tide.off),1)} ft (${DL.tide.kind})`:"Depth in feet at average sea level")):"";
 }
 function setMode(m){const p=mapPrefs();p.mode=m;saveMapPrefs(p);applyLayers();updateDepthLines();Range.draw();}
 

@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Barlow+Condensed:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&display=swap">
-<script>window.APP_BUILD="0.7.0";</script>
+<script>window.APP_BUILD="0.7.1";</script>
 <script src="firebase-config.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -416,6 +416,8 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 .rtxt{width:62px;text-align:right;font-weight:600}
 details.more{margin-top:8px;border:1px solid var(--hair);border-radius:14px;padding:8px 12px}
 details.more summary{font-weight:600;font-size:.9rem;cursor:pointer}
+.eat{display:flex;align-items:center;gap:10px;margin-top:6px}
+.stars{font-size:1.25rem;letter-spacing:2px;color:var(--accent)}.stars i{font-style:normal;color:var(--line)}
 </style>
 </head><body>
 <header class="top">
@@ -1042,7 +1044,7 @@ const Data=(function(){
 if(typeof module!=="undefined")module.exports=Data;
 
 // ---------- Version (bump with every change so home-screen phones reload) ----------
-const APP_V="0.7.0";
+const APP_V="0.7.1";
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -1813,6 +1815,57 @@ function guideFor(salt,month){
     .filter(x=>x.score>0).sort((a,b)=>b.score-a.score);
 }
 
+// ---------- On the table: how good each fish is to eat and how Texans cook it ----------
+// r = eating rating out of 5 (common angler consensus), dish = best way to cook it, tip = cleaning or eating advice.
+const EAT={
+  "Red drum (redfish)":{r:4,taste:"Mild, sweet, firm white meat. Slot-size reds (20 to 28 in) eat best.",dish:"Redfish on the half shell: fillets grilled skin-and-scales down with butter, garlic and Cajun seasoning.",tip:"Bleed and ice it right away. Cut out the dark red bloodline for a milder taste."},
+  "Spotted seatrout (speckled trout)":{r:5,taste:"Delicate, flaky, mild white meat. One of the best-eating fish on the coast.",dish:"Pan-fried or fried trout fillets in a cornmeal crust, or trout almondine.",tip:"The meat is soft and spoils fast: keep it on plenty of ice and cook it within a day or two."},
+  "Southern flounder":{r:5,taste:"Thin, sweet, flaky white fillets, among the best-eating fish in Texas.",dish:"Stuffed flounder with crab dressing, or whole fried flounder.",tip:"Remember the closed season, Nov 1 to Dec 14."},
+  "Black drum":{r:3,taste:"Firm, mild white meat when small; big drum get coarse and can carry worms.",dish:"Blackened or fried \"puppy drum\" fillets (under about 5 lb).",tip:"Keep the smaller ones and release the big bull drum: they eat poorly and are the spawners."},
+  "Sheepshead":{r:4,taste:"Sweet, white, shellfish-like meat (they eat crabs and barnacles).",dish:"Fried sheepshead fillets or sheepshead tacos.",tip:"Thick scales and sharp spines: fillet with a stout knife and skin the fillets."},
+  "Gafftopsail catfish":{r:4,taste:"Mild, firm white meat; the best-eating saltwater catfish.",dish:"Fried in cornmeal like freshwater catfish.",tip:"Wipe off the slime and watch the spines, which hurt. Skin before cooking."},
+  "Hardhead catfish":{r:1,taste:"Small and slimy, with little meat; most anglers release them.",dish:"Not worth keeping. Some use them for cut bait.",tip:"Their spines cause painful wounds: handle with pliers."},
+  "Atlantic croaker":{r:3,taste:"Mild and sweet but small and bony.",dish:"Whole fried croaker, scaled and gutted.",tip:"Bigger ones are worth keeping; small ones make great trout bait."},
+  "Sand seatrout (white trout)":{r:4,taste:"Soft, mild white meat like speckled trout.",dish:"Fried fillets or whole fried white trout.",tip:"Ice right away; the meat is soft."},
+  "Whiting (Gulf kingfish)":{r:4,taste:"Sweet, flaky, mild white meat, a surf favorite.",dish:"Fried whiting, whole or filleted.",tip:"Great surf fish to keep: small but tasty."},
+  "Florida pompano":{r:5,taste:"Rich, buttery, sweet meat, one of the most prized fish to eat.",dish:"Pompano en papillote, or whole on the grill with lemon and butter.",tip:"Cook skin-on; the fat under the skin is the best part."},
+  "Spanish mackerel":{r:3,taste:"Oily, rich and flavorful; best eaten fresh.",dish:"Grilled or smoked, or fresh mackerel fish dip.",tip:"Bleed and ice right away, and remove the dark meat. It doesn't freeze well."},
+  "King mackerel":{r:3,taste:"Strong, oily meat; smaller kings eat better.",dish:"Smoked king mackerel steaks or smoked fish dip.",tip:"Big kings are high in mercury, so eat the smaller ones and limit how often."},
+  "Jack crevalle":{r:1,taste:"Dark, strong, bloody meat.",dish:"Mostly released. If kept, bleed it and smoke it.",tip:"A great fight, but most anglers release jacks."},
+  "Tarpon":{r:1,taste:"Bony and not eaten.",dish:"Catch and release.",tip:"Texas allows keeping one a year only with a tarpon tag; nearly all are released."},
+  "Snook":{r:4,taste:"Mild, flaky white meat.",dish:"Pan-seared or grilled fillets.",tip:"Remove the skin: it gives a soapy taste."},
+  "Mangrove snapper":{r:5,taste:"Sweet, mild, firm white meat.",dish:"Whole fried snapper or grilled fillets with lime.",tip:"Excellent on the grill skin-on."},
+  "Red snapper":{r:5,taste:"Sweet, nutty, firm white meat, a classic Gulf table fish.",dish:"Whole snapper Veracruz, or grilled fillets.",tip:"Check the federal season if you fish beyond 9 nautical miles."},
+  "Cobia":{r:5,taste:"Firm, rich, sweet white meat.",dish:"Grilled cobia steaks or blackened cobia.",tip:"Ice it well; it's a big fish with lots of meat."},
+  "Tripletail":{r:5,taste:"Very mild, sweet, flaky white meat.",dish:"Fried or broiled with butter and lemon.",tip:"Thick skin: fillet and skin it."},
+  "Pinfish":{r:2,taste:"Small and bony.",dish:"Mostly used as live bait for trout and reds.",tip:"The best bait you can catch yourself."},
+  "Shark":{r:3,taste:"Firm, mild meat when handled right (blacktips eat best).",dish:"Grilled shark steaks or blackened shark.",tip:"Bleed it and soak the meat in milk or salted ice water to remove any ammonia taste."},
+  "Stingray":{r:2,taste:"The wing meat is scallop-like, but few people keep them.",dish:"Fried stingray wings.",tip:"Handle with great care: the tail barb causes serious wounds."},
+  "Largemouth bass":{r:3,taste:"Mild, white, slightly firm meat; smaller bass eat best.",dish:"Fried bass fillets or bass tacos.",tip:"Many anglers release bass, especially the big ones."},
+  "Guadalupe bass":{r:3,taste:"Mild white meat, but small.",dish:"Pan-fried.",tip:"Texas's state fish: many anglers release them."},
+  "Spotted bass":{r:3,taste:"Mild white meat, like largemouth.",dish:"Fried fillets.",tip:"Smaller ones eat best."},
+  "Smallmouth bass":{r:3,taste:"Firm, mild white meat.",dish:"Pan-fried or grilled fillets.",tip:"Often released."},
+  "White bass":{r:4,taste:"Mild white meat with a dark strip.",dish:"Fried white bass, a Texas favorite during the spring run.",tip:"Cut out the red bloodline for the best taste."},
+  "Striped bass":{r:4,taste:"Firm, mild, slightly sweet white meat.",dish:"Blackened or grilled striper fillets.",tip:"Remove the dark meat strip along the fillet."},
+  "Hybrid striped bass":{r:4,taste:"Firm, mild white meat.",dish:"Fried or grilled fillets.",tip:"Remove the dark meat strip."},
+  "Yellow bass":{r:4,taste:"Sweet, mild white meat, small fillets.",dish:"Fried, like crappie.",tip:"Keep a cooler full: they school."},
+  "Flathead catfish":{r:5,taste:"The best-eating catfish: firm, white, sweet meat.",dish:"Fried catfish in cornmeal.",tip:"Skin it and trim off the yellow fat."},
+  "Bluegill":{r:4,taste:"Sweet, flaky white meat.",dish:"Whole fried bream.",tip:"Scale and gut, or fillet the bigger ones."},
+  "Redear sunfish":{r:4,taste:"Sweet, flaky white meat.",dish:"Whole fried.",tip:"Bigger than most sunfish, so worth filleting."},
+  "Other sunfish":{r:4,taste:"Sweet, flaky white meat.",dish:"Whole fried panfish.",tip:"Great for a family fish fry."},
+  "Rainbow trout":{r:4,taste:"Mild, delicate, slightly nutty.",dish:"Pan-fried whole trout with butter and lemon.",tip:"Texas stocks them in winter for anglers to keep."},
+  "Walleye":{r:5,taste:"Sweet, mild, flaky white meat, considered among the best freshwater fish.",dish:"Pan-fried walleye fillets.",tip:"Rare in Texas outside a few northern lakes."},
+  "Alligator gar":{r:2,taste:"Firm white meat, but hard to clean.",dish:"Gar balls (fried fish cakes).",tip:"Never eat gar eggs: they are poisonous."},
+  "Longnose gar":{r:2,taste:"Firm white backstrap meat.",dish:"Gar balls.",tip:"Never eat gar eggs: they are poisonous. Use tin snips to open the armor."},
+  "Freshwater drum":{r:2,taste:"Coarse and a bit rubbery.",dish:"Fried or in fish cakes.",tip:"Better eating when small and kept cold."},
+  "Common carp":{r:2,taste:"Oily with many Y-bones.",dish:"Smoked or pressure-canned carp.",tip:"Score the fillets to cut through the bones."},
+  "Ladyfish":{r:1,taste:"Very bony.",dish:"Not eaten. Great cut bait.",tip:"Fun on light tackle; use for bait."},
+  "Bluefish":{r:3,taste:"Oily and strong; best very fresh.",dish:"Smoked bluefish or bluefish dip.",tip:"Bleed right away and remove the dark meat."},
+  "Crappie":{r:5,taste:"Sweet, flaky, mild white meat, one of the best freshwater fish to eat.",dish:"Fried crappie fillets.",tip:"Fillet and skin; the meat is delicate."},
+  "Channel catfish":{r:5,taste:"Mild, sweet, flaky white meat.",dish:"Southern fried catfish in cornmeal.",tip:"Fish from clean, flowing water eat best."},
+  "Blue catfish":{r:5,taste:"Mild, firm white meat; fish under 10 lb eat best.",dish:"Fried catfish, or blackened catfish.",tip:"Trim the dark red meat and fat."}
+};
+
 // ---------- Map: four simple modes, tap anywhere for a fishing report of that spot ----------
 // Fishing: satellite photo with piers, jetties, ramps, parks and catches.
 // Depth: water depth in colored bands (feet) with chart soundings when zoomed in.
@@ -1856,7 +1909,7 @@ function mapStyleSpec(){
     chart:{type:"raster",tiles:[`https://gis.charttools.noaa.gov/arcgis/rest/services/MCS/NOAAChartDisplay/MapServer/exts/MaritimeChartService/MapServer/export?bbox={bbox-epsg-3857}&bboxSR=3857&imageSR=3857&size=512,512&format=png&transparent=true&f=image&display_params=${ENC_PARAMS}`],tileSize:512,minzoom:12,maxzoom:18,attribution:"Soundings: NOAA charts (not for navigation)"},
     radar:{type:"raster",tiles:[RADAR()],tileSize:256,maxzoom:10,attribution:"Radar: NWS via Iowa Environmental Mesonet"},
     river:{type:"raster",tiles:["https://tpwd.texas.gov/arcgis/rest/services/Inland/River_Access_and_Conservation_Areas/MapServer/export?bbox={bbox-epsg-3857}&bboxSR=3857&imageSR=3857&size=512,512&format=png32&transparent=true&f=image"],tileSize:512,minzoom:7,attribution:"River access: TPWD"},
-    warnings:{type:"geojson",data:EMPTY},places:{type:"geojson",data:EMPTY},stations:{type:"geojson",data:EMPTY},catches:{type:"geojson",data:EMPTY},tap:{type:"geojson",data:EMPTY},range:{type:"geojson",data:EMPTY},rangelabels:{type:"geojson",data:EMPTY},lakedepth:{type:"geojson",data:EMPTY},lakelabels:{type:"geojson",data:EMPTY},depthlines:{type:"geojson",data:EMPTY,tolerance:0.2},depthlabels:{type:"geojson",data:EMPTY,tolerance:0.2}},
+    warnings:{type:"geojson",data:EMPTY},places:{type:"geojson",data:EMPTY},stations:{type:"geojson",data:EMPTY},catches:{type:"geojson",data:EMPTY},tap:{type:"geojson",data:EMPTY},range:{type:"geojson",data:EMPTY},rangelabels:{type:"geojson",data:EMPTY},lakedepth:{type:"geojson",data:EMPTY},lakelabels:{type:"geojson",data:EMPTY},depthlines:{type:"geojson",data:EMPTY,tolerance:0.2},depthlabels:{type:"geojson",data:EMPTY,tolerance:0.2},channels:{type:"geojson",data:EMPTY,tolerance:0.2},channellabels:{type:"geojson",data:EMPTY,tolerance:0.2}},
   layers:[
     {id:"sat",type:"raster",source:"sat"},{id:"satoff",type:"raster",source:"satoff",layout:{visibility:"none"}},{id:"osm",type:"raster",source:"osm"},{id:"topo",type:"raster",source:"topo"},
     {id:"depth",type:"raster",source:"depth",paint:{"raster-opacity":0.8}},
@@ -1865,6 +1918,8 @@ function mapStyleSpec(){
     {id:"labels",type:"raster",source:"labels"},
     {id:"depthlines-line",type:"line",source:"depthlines",paint:{"line-color":["case",["==",["get","major"],1],"rgba(10,30,60,.85)","rgba(10,30,60,.55)"],"line-width":["case",["==",["get","major"],1],1.4,0.8]}},
     {id:"depthlines-label",type:"symbol",source:"depthlabels",layout:{"symbol-placement":"line","symbol-spacing":220,"text-field":["to-string",["get","d"]],"text-font":["Noto Sans Regular"],"text-size":["case",["==",["get","major"],1],13,11],"text-keep-upright":true,"text-max-angle":35},paint:{"text-color":"#0A1E3C","text-halo-color":"rgba(255,255,255,.95)","text-halo-width":2}},
+    {id:"chan-line",type:"line",source:"channels",paint:{"line-color":["case",["==",["%",["get","c"],5],0],"rgba(0,70,90,.95)","rgba(0,70,90,.6)"],"line-width":["case",["==",["%",["get","c"],5],0],1.5,0.9]}},
+    {id:"chan-label",type:"symbol",source:"channellabels",layout:{"symbol-placement":"line","symbol-spacing":200,"text-field":["to-string",["get","c"]],"text-font":["Noto Sans Regular"],"text-size":12,"text-keep-upright":true,"text-max-angle":35},paint:{"text-color":"#003A4A","text-halo-color":"rgba(255,255,255,.95)","text-halo-width":2}},
     {id:"chart",type:"raster",source:"chart",paint:{"raster-opacity":0.9}},
     {id:"river",type:"raster",source:"river"},
     {id:"radar",type:"raster",source:"radar",paint:{"raster-opacity":0.7}},
@@ -1903,7 +1958,7 @@ function applyLayers(){
   const photo=m==="fish"||m==="depth";
   vis("sat",photo&&!p.topo&&!offlineNow());vis("satoff",photo&&!p.topo&&offlineNow());vis("labels",photo&&!p.topo&&!offlineNow());
   vis("osm",m==="street"&&!p.topo);vis("topo",p.topo);
-  vis("depth",m==="depth");vis("chart",m==="depth"&&p.chart);vis("depthlines-line",m==="depth");vis("depthlines-label",m==="depth");vis("lakedepth-line",m==="depth");vis("lakedepth-label",m==="depth");
+  vis("depth",m==="depth");vis("chart",m==="depth"&&p.chart);vis("depthlines-line",m==="depth");vis("depthlines-label",m==="depth");vis("chan-line",m==="depth");vis("chan-label",m==="depth");vis("lakedepth-line",m==="depth");vis("lakedepth-label",m==="depth");
   vis("radar",p.radar);
   vis("warn-fill",p.warnings);vis("warn-line",p.warnings);
   ["places-dot","places-icon","places-label"].forEach(l=>vis(l,p.places));
@@ -1914,7 +1969,7 @@ function applyLayers(){
   const lg=$("#mLegend");if(lg){lg.hidden=!(m==="depth"||(m==="fish"&&p.places));lg.classList.toggle("min",(m!=="depth"||MAP.getZoom()>=12.5)&&lsGet("tb-legend")!=="open");
     lg.innerHTML=m==="depth"?`<b>Depth (ft)</b>`+DEPTH_BANDS.map(b=>`<span><i class="sq" style="--c:${b[2]}"></i>${b[1]>100?b[0]+"+":b[0]+"–"+b[1]}</span>`).join("")
       :`<b class="lk">Key</b>`+Object.entries(PLACE_KINDS).map(([k,v])=>`<span><i style="--c:${v.color}"></i>${v.name}</span>`).join("");}
-  const h=$("#mModeHint");if(h)h.textContent=m==="depth"?(MAP.getZoom()<9?"Zoom in on the coast to see depth colors":MAP.getZoom()<12.5?"Zoom in closer to see depth lines in feet":"Numbers on the lines are depth in feet"):"";
+  const h=$("#mModeHint");if(h)h.textContent=m==="depth"?(MAP.getZoom()<9?"Zoom in on the coast to see depth colors":MAP.getZoom()<12.5?"Zoom in closer to see depth lines in feet":(DL.tide?`Depth in feet right now · tide ${DL.tide.off>=0?"+":"−"}${fmt.n(Math.abs(DL.tide.off),1)} ft (${DL.tide.kind})`:"Depth in feet at average sea level")):"";
 }
 function setMode(m){const p=mapPrefs();p.mode=m;saveMapPrefs(p);applyLayers();updateDepthLines();Range.draw();}
 
@@ -2126,23 +2181,30 @@ function isolines(G,level){
 function smooth(l){if(l.length<3)return l;const o=[l[0]];for(let i=0;i<l.length-1;i++){const [a,b]=[l[i],l[i+1]];o.push([a[0]*.75+b[0]*.25,a[1]*.75+b[1]*.25],[a[0]*.25+b[0]*.75,a[1]*.25+b[1]*.75]);}o.push(l[l.length-1]);return o;}
 function depthLevels(z){const all=[1,2,3,4,5,6,7,8,9,10,12,14,16,18,20,25,30,35,40,45,50,60,70,80,90,100,120,150];
   return all.filter(d=>z>=15?true:z>=14?(d<=10?d%2===0:d%5===0):d%5===0);}
-async function depthTile(x,y,z){const k=z+"/"+x+"/"+y;if(DL.cache.has(k))return DL.cache.get(k);
-  const p=fetch(NCEI_RAW(tileBBox(x,y,z))).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.arrayBuffer();}).then(readFloatTiff)
-    .then(G=>{const n=2**z,feats=[];
+// Raw depth grids are kept per tile; lines are drawn for the tide right now (off = feet the water
+// stands above NAVD88, the datum of the depth survey), so a line marked 6 is 6 ft deep at this moment.
+const GRIDS=new Map();
+function depthGrid(x,y,z){const k=z+"/"+x+"/"+y;if(GRIDS.has(k))return GRIDS.get(k);
+  const p=fetch(NCEI_RAW(tileBBox(x,y,z))).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.arrayBuffer();}).then(readFloatTiff).catch(()=>{GRIDS.delete(k);return null;});
+  GRIDS.set(k,p);if(GRIDS.size>80)GRIDS.delete(GRIDS.keys().next().value);return p;}
+async function depthTile(x,y,z,off){off=Math.round((off||0)*10)/10;const k=z+"/"+x+"/"+y+"@"+off;if(DL.cache.has(k))return DL.cache.get(k);
+  const p=depthGrid(x,y,z).then(G=>{if(!G)return [];const n=2**z,feats=[];
       const toLL=(px,py)=>{const X=(x+px/G.W)/n,Y=(y+py/G.H)/n;return [+(X*360-180).toFixed(6),+(Math.atan(Math.sinh(Math.PI*(1-2*Y)))*180/Math.PI).toFixed(6)];};
-      for(const d of depthLevels(z))for(const l of isolines(G,-d*FT))feats.push({type:"Feature",properties:{d,major:d%5===0?1:0},geometry:{type:"LineString",coordinates:smooth(l).map(p=>toLL(p[0],p[1]))}});
-      return feats;}).catch(()=>{DL.cache.delete(k);return [];});
+      for(const d of depthLevels(z)){const surv=d-off;if(surv<=0.2)continue;for(const l of isolines(G,-surv*FT))feats.push({type:"Feature",properties:{d,major:d%5===0?1:0},geometry:{type:"LineString",coordinates:smooth(l).map(p=>toLL(p[0],p[1]))}});}
+      return feats;});
   DL.cache.set(k,p);if(DL.cache.size>120)DL.cache.delete(DL.cache.keys().next().value);return p;}
 // Labels sit on their own copy of the data: if the label font can't load (no signal), the lines still draw
 function setDepthLines(fc){MAP.getSource("depthlines").setData(fc);const l=MAP.getSource("depthlabels");if(l)l.setData(fc);}
 function updateDepthLines(){
   if(!MAP||!MAP.getSource("depthlines"))return;const p=mapPrefs(),zf=MAP.getZoom();
-  if(p.mode!=="depth"||zf<12.5||offlineNow()&&!("caches" in window)){if(DL.want){DL.want="";setDepthLines(EMPTY);}return;}
+  if(p.mode!=="depth"||zf<12.5||offlineNow()&&!("caches" in window)){if(DL.want){DL.want="";setDepthLines(EMPTY);Chan.show([],null);}return;}
   const z=Math.max(13,Math.min(16,Math.round(zf))),b=MAP.getBounds(),tx=lng=>Math.floor((lng+180)/360*2**z),
     ty=lat=>{const r=lat*Math.PI/180;return Math.floor((1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*2**z);};
   const tiles=[];for(let x=tx(b.getWest());x<=tx(b.getEast());x++)for(let y=ty(b.getNorth());y<=ty(b.getSouth());y++)tiles.push([x,y]);
-  if(tiles.length>30)return;const want=z+":"+tiles.map(t=>t.join(",")).join(";");if(want===DL.want)return;DL.want=want;
-  Promise.all(tiles.map(([x,y])=>depthTile(x,y,z))).then(all=>{if(DL.want!==want)return;setDepthLines({type:"FeatureCollection",features:all.flat()});});
+  if(tiles.length>30)return;const c=MAP.getCenter();
+  Promise.all([Tide.now(c.lat,c.lng),Chan.inView(b)]).then(([t,ch])=>{const off=t?t.off:0;const want=z+":"+tiles.map(t=>t.join(",")).join(";")+"@"+off.toFixed(1)+"#"+ch.map(x=>x.id).join(",");
+    DL.tide=t;DL.chan=ch;depthHint();Chan.show(ch,t);if(want===DL.want)return;DL.want=want;
+    Promise.all(tiles.map(([x,y])=>depthTile(x,y,z,off))).then(all=>{if(DL.want!==want)return;setDepthLines({type:"FeatureCollection",features:Chan.mask(all.flat(),ch)});});});
 }
 
 // ---------- cast yardage from your GPS ----------
@@ -2177,6 +2239,55 @@ const Range={me:null,to:null,watching:false,
         l.push({type:"Feature",properties:{t:"cast",l:this.label(yd)},geometry:{type:"Point",coordinates:[(me.lng+this.to.lng)/2,(me.lat+this.to.lat)/2]}});}}
     MAP.getSource("range").setData({type:"FeatureCollection",features:f});const s=MAP.getSource("rangelabels");if(s)s.setData({type:"FeatureCollection",features:l});
     const d=$("#cDist");if(d&&this.to)d.textContent=txt?txt+(me.acc>15?` (GPS ±${Math.round(me.acc/YD)} yd)`:""):`${fmt.n(this.to.lat,4)}, ${fmt.n(this.to.lng,4)}`;}};
+
+// ---------- water level right now, against the depth map's datum ----------
+// Depth surveys are measured from NAVD88. NOAA gauges report water level above MLLW, and the daily
+// Action stores each gauge's NAVD88 (and mean sea level) height above MLLW, so:
+// feet of water above NAVD88 now = gauge reading (MLLW) - NAVD88 above MLLW.
+const Tide={cache:{},
+  async now(lat,lng){if(offlineNow())return null;const R=await Data.refData().catch(()=>null);if(!R)return null;
+    let best=null;for(const s of R.stations){if(s.navd==null&&s.msl==null)continue;if(!(s.has.includes("level")||s.has.includes("tide")))continue;
+      const d=Data.miles(lat,lng,s.lat,s.lng);if(d<=20&&(!best||d<best.d))best={s,d};}
+    if(!best)return null;const s=best.s,k=s.id,c=this.cache[k];if(c&&Date.now()-c.got<6*60e3)return c.v;
+    const NO="https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=TexBite&units=english&time_zone=lst_ldt&format=json&datum=MLLW&station="+s.id;
+    const p=(async()=>{let v=null,kind=null,at=Date.now();
+      if(s.has.includes("level")){const j=await getJ(NO+"&product=water_level&date=latest",8000).catch(()=>null);const d=j&&j.data&&j.data.at(-1);
+        if(d&&isFinite(parseFloat(d.v))){v=parseFloat(d.v);kind="measured";at=new Date(d.t.replace(" ","T")).getTime();}}
+      if(v==null){const j=await getJ(NO+"&product=predictions&date=today&interval=6",8000).catch(()=>null);const ps=(j&&j.predictions||[]).map(x=>({t:new Date(x.t.replace(" ","T")).getTime(),v:parseFloat(x.v)}));
+        const n=Date.now();const q=ps.reduce((a,x)=>!a||Math.abs(x.t-n)<Math.abs(a.t-n)?x:a,null);if(q&&Math.abs(q.t-n)<30*60e3){v=q.v;kind="predicted";at=q.t;}}
+      if(v==null)return null;const ref=s.navd!=null?"NAVD88":"MSL";
+      return {off:+(v-(s.navd!=null?s.navd:s.msl)).toFixed(2),mllw:v,st:s.name,miles:best.d,kind,at,ref};})();
+    this.cache[k]={got:Date.now(),v:p};p.then(v=>{if(!v)delete this.cache[k];});return p;}};
+function tideTxt(t){if(!t)return "";const sign=t.off>=0?"+":"−";return `water ${sign}${fmt.n(Math.abs(t.off),1)} ft vs average (NOAA ${esc(t.st)}, ${t.kind} ${Data.age(t.at)})`;}
+function depthHint(){const h=$("#mModeHint");if(!h||mapPrefs().mode!=="depth"||!MAP||MAP.getZoom()<12.5)return;const t=DL.tide;
+  const c=(DL.chan||[])[0];h.textContent=(t?`Depth in feet right now · tide ${t.off>=0?"+":"−"}${fmt.n(Math.abs(t.off),1)} ft (${t.kind})`:"Depth in feet at average sea level")+(c?` · channel surveyed ${new Date(c.date+"T12:00").toLocaleDateString(undefined,{month:"short",day:"numeric"})}`:"");}
+
+// ---------- Army Corps channel surveys (eHydro, refreshed daily by a GitHub Action) ----------
+// Recent surveys of the dredged channels. Inside a survey's outline these lines replace the general
+// NOAA depth model. Survey depths are feet below MLLW; adding the tide reading (also MLLW) gives depth now.
+const Chan={idx:null,files:{},
+  index(){return this.idx||(this.idx=getJ("data/channels/index.json").then(j=>j.channels||[]).catch(()=>{this.idx=null;return [];}));},
+  async inView(b){const all=await this.index();const v=[b.getWest(),b.getSouth(),b.getEast(),b.getNorth()];
+    const hit=all.filter(c=>c.b&&c.b[0]<=v[2]&&c.b[2]>=v[0]&&c.b[1]<=v[3]&&c.b[3]>=v[1]).slice(0,6);
+    await Promise.all(hit.map(c=>this.files[c.id]||(this.files[c.id]=getJ("data/channels/"+c.file,30000).catch(()=>{delete this.files[c.id];return null;}))));
+    const out=[];for(const c of hit){const g=await this.files[c.id];if(g)out.push(Object.assign({gj:g},c));}return out;},
+  async near(lat,lng){const all=await this.index();const hit=all.filter(c=>this.inside([c],lng,lat));
+    await Promise.all(hit.map(c=>this.files[c.id]||(this.files[c.id]=getJ("data/channels/"+c.file,30000).catch(()=>{delete this.files[c.id];return null;}))));
+    const out=[];for(const c of hit){const g=await this.files[c.id];if(g)out.push(Object.assign({gj:g},c));}return out;},
+  show(ch,t){if(!MAP||!MAP.getSource("channels"))return;const add=t?t.mllw:0;
+    const feats=ch.flatMap(c=>c.gj.features.map(f=>({type:"Feature",properties:{c:Math.round(f.properties.c+add)},geometry:f.geometry})));
+    const fc={type:"FeatureCollection",features:feats};MAP.getSource("channels").setData(fc);const l=MAP.getSource("channellabels");if(l)l.setData(fc);},
+  inside(ch,x,y){return ch.some(c=>c.b&&x>=c.b[0]&&x<=c.b[2]&&y>=c.b[1]&&y<=c.b[3]&&(c.poly||[]).some(r=>inRing(r,x,y)));},
+  // cut the general depth lines where a channel survey covers the water
+  mask(feats,ch){if(!ch.length)return feats;const out=[];
+    for(const f of feats){let run=[];const flush=()=>{if(run.length>=3)out.push({type:"Feature",properties:f.properties,geometry:{type:"LineString",coordinates:run}});run=[];};
+      for(const pt of f.geometry.coordinates){if(this.inside(ch,pt[0],pt[1]))flush();else run.push(pt);}flush();}
+    return out;},
+  // depth at a point from the nearest survey contour (within about 25 yards)
+  at(ch,lat,lng){let best=null;const kx=Math.cos(lat*Math.PI/180);
+    for(const c of ch){if(!this.inside([c],lng,lat))continue;for(const f of c.gj.features){const ls=f.geometry.type==="LineString"?[f.geometry.coordinates]:f.geometry.coordinates;
+      for(const l of ls)for(const [x,y] of l){const d=Math.hypot((x-lng)*kx,y-lat)*111320;if(!best||d<best.d)best={d,c:f.properties.c,ch:c};}}}
+    return best&&best.d<25?best:null;}};
 
 // ---------- Fishing know-how: depth, warnings, bite outlook, what's caught, TPWD limits, offline ----------
 const getJ=(u,ms)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||12000);return fetch(u,{signal:c.signal}).then(r=>{clearTimeout(t);if(!r.ok)throw new Error("HTTP "+r.status);return r.json();});};
@@ -2248,9 +2359,6 @@ function monthsChart(g){const now=new Date().getMonth()+1,lvl=i=>g.best.includes
   return `<div class="bitecal">${MONTHS.map((m,i)=>`<div class="bc ${lvl(i+1)}${i+1===now?" now":""}"><span>${m.slice(0,3)}</span><i></i></div>`).join("")}</div>
     <div class="bclegend"><span><i class="peak"></i>Peak</span><span><i class="good"></i>Good</span><span><i class="slow"></i>Slow</span></div>
     <p class="small" style="margin:8px 0 0"><b>${MONTHS[now-1]} is ${cur==="peak"?"a peak month":cur==="good"?"a good month":"a slow month"}</b> for this fish in Texas.</p>`;}
-function reportBars(m,total){if(!m||!m.some(v=>v>0))return "";const mx=Math.max(...m);
-  return `<div class="kicker" style="margin-top:14px">When people find it in Texas</div><div class="rbars">${m.map((v,i)=>`<div><i style="height:${Math.max(3,Math.round(v/mx*100))}%"></i><span>${MON[i]}</span></div>`).join("")}</div>
-    <div class="src">${total!=null?fmt.n(total)+" ":""}research-grade iNaturalist reports in Texas, by month</div>`;}
 async function speciesSheet(name,opt){
   opt=opt||{};const [R,F]=await Promise.all([Refs.regs(),Refs.fish()]);
   // a fish from iNaturalist that TexBite knows by its scientific name gets the full page
@@ -2263,7 +2371,7 @@ async function speciesSheet(name,opt){
   const sh=document.createElement("div");sh.className="sheet";
   const draw=f&&f.img?{img:f.img,credit:f.credit}:r&&r.img?{img:r.img,credit:"Texas Parks and Wildlife Department"}:null;
   const render=()=>{const cl=r&&closedNow(r);
-  sh.innerHTML=`<div class="card fishpage" role="dialog" aria-label="${esc(name)}"><div class="row" style="align-items:center;flex-wrap:nowrap"><div class="grow"><h3 style="margin:0">${esc(shortSpecies(name))}</h3>${(inf&&inf.sci)||opt.sci||(f&&f.sci)?`<div class="muted small"><i>${esc((inf&&inf.sci)||opt.sci||f.sci)}</i></div>`:""}</div><button class="x" data-close>Close</button></div>
+  sh.innerHTML=`<div class="card fishpage" role="dialog" aria-label="${esc(name)}"><div><h3 style="margin:0">${esc(shortSpecies(name))}</h3>${(inf&&inf.sci)||opt.sci||(f&&f.sci)?`<div class="muted small"><i>${esc((inf&&inf.sci)||opt.sci||f.sci)}</i></div>`:""}</div>
     ${gallery(inf&&inf.photos||[],draw,name)}
     <section class="fsec"><div class="kicker">Texas limits</div>
     ${cl&&cl.inside?`<div class="banner bad" style="margin:6px 0 8px"><b>Season closed now</b> (${esc(cl.txt)}). Release every one you catch.</div>`:""}
@@ -2276,8 +2384,9 @@ async function speciesSheet(name,opt){
       <div class="src">Texas Parks and Wildlife Outdoor Annual${r.noLimit||r.loose?"":` ("${esc(r.name)}")`} · ${esc(r.water==="fresh"?R.validFresh:R.validSalt)} · checked ${Data.age(Date.parse(R.updated))}</div>`
      :R?`<p class="small" style="margin:4px 0 0"><b>No limit in Texas.</b> TPWD doesn't list this fish, and its rule is: "${esc(R.noLimitSalt||"")}"</p><div class="src">Texas Parks and Wildlife Outdoor Annual · checked ${Data.age(Date.parse(R.updated))}</div>`
      :`<p class="small muted" style="margin:4px 0 0">Limits haven't loaded yet. Open this again with a signal.</p>`}</section>
-    ${g?`<section class="fsec"><div class="kicker">Best months to catch</div>${monthsChart(g)}${reportBars(inf&&inf.txMonths,inf&&inf.txReports)}</section>`
-      :inf&&inf.txMonths?`<section class="fsec">${reportBars(inf.txMonths,inf.txReports).replace('style="margin-top:14px"','')}</section>`:""}
+    ${g?`<section class="fsec"><div class="kicker">Best months to catch</div>${monthsChart(g)}</section>`:""}
+    ${EAT[name]?`<section class="fsec"><div class="kicker">On the table</div><div class="eat"><span class="stars" aria-label="${EAT[name].r} out of 5">${"★".repeat(EAT[name].r)}<i>${"★".repeat(5-EAT[name].r)}</i></span><b>${["","Poor","Fair","Good","Very good","Excellent"][EAT[name].r]} eating</b></div>
+      <p class="small" style="margin:6px 0 0">${esc(EAT[name].taste)}</p><p class="small" style="margin:6px 0 0"><b>Best dish:</b> ${esc(EAT[name].dish)}</p><p class="small muted" style="margin:6px 0 0">${esc(EAT[name].tip)}</p></section>`:""}
     ${g?`<section class="fsec"><div class="kicker">How to catch it</div>
       <p class="small"><b>Where:</b> ${esc(g.where)}</p><div class="chips">${g.baits.map(b=>`<span class="pick">${esc(b)}</span>`).join("")}</div><p class="small" style="margin-bottom:0">${esc(g.tips)}</p></section>`:""}
     <section class="fsec" id="fNear"${here?"":" hidden"}><div class="kicker">Reported near ${CARD?"this spot":"here"}</div><p class="muted small" style="margin:4px 0 0">Looking…</p></section>
@@ -2301,13 +2410,24 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-sp]");if(b
 
 // ---------- depth at a point ----------
 const Depth={cache:{},
-  at(lat,lng){const k=lat.toFixed(4)+","+lng.toFixed(4);if(this.cache[k])return Promise.resolve(this.cache[k]);
+  at(lat,lng){const k=lat.toFixed(4)+","+lng.toFixed(4),c=this.cache[k];if(c&&(!c.until||c.until>Date.now()))return Promise.resolve(c);
     const lake=lakeDepthAt(lat,lng);if(lake)return Promise.resolve(lake);
+    return Chan.near(lat,lng).then(ch=>{
+    if(ch.length){const hit=Chan.at(ch,lat,lng),c0=ch[0];const when=new Date(c0.date+"T12:00").toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"});
+      return Tide.now(lat,lng).catch(()=>null).then(t=>({html:hit?`<div><b class="bigdepth">${fmt.n(hit.c+(t?t.mllw:0),1)} ft</b>${t?` <span class="muted small">now</span>`:""}</div><div class="muted small">${fmt.n(hit.c)} ft at low tide (MLLW)${t?`; tide ${fmt.n(t.mllw,1)} ft (NOAA ${esc(t.st)}, ${t.kind})`:""}</div><div class="src">Army Corps channel survey, ${esc(when)}</div>`
+        :`<div class="muted small">In the ${esc(c0.name.toLowerCase().replace(/\b\w/g,m=>m.toUpperCase()))} channel. Read the depth off the nearest line.</div><div class="src">Army Corps channel survey, ${esc(when)}</div>`,until:Date.now()+6*60e3}));}
+    return this.general(lat,lng,k);});},
+  general(lat,lng,k){
     if(offlineNow())return Promise.resolve({html:`<div class="muted small">Needs a signal.</div>`});
     const u=`${NCEI}/identify?geometry=${encodeURIComponent(JSON.stringify({x:lng,y:lat,spatialReference:{wkid:4326}}))}&geometryType=esriGeometryPoint&returnGeometry=false&returnCatalogItems=false&f=json`;
     return getJ(u,10000).then(j=>{const v=parseFloat(j&&j.value);let html;
       if(!isFinite(v))html=`<div class="muted small">No depth data here.</div>`;
-      else if(v<0){const ft=-v/FT;html=`<div><b class="bigdepth">${ft<10?fmt.n(ft,1):fmt.n(ft)} ft</b></div><div class="muted small">at average sea level. The tide moves it up or down; see the forecast.</div><div class="src">NOAA NCEI elevation model</div>`;}
+      else if(v<0){const ft=-v/FT,F=x=>x<10?fmt.n(x,1):fmt.n(x);
+        return Tide.now(lat,lng).catch(()=>null).then(t=>{const now=t?ft+t.off:null;
+          html=t&&now>0?`<div><b class="bigdepth">${F(now)} ft</b> <span class="muted small">now</span></div><div class="muted small">${F(ft)} ft at average sea level; ${tideTxt(t)}</div><div class="src">Depth: NOAA NCEI elevation model · tide: NOAA</div>`
+            :t&&now<=0?`<div><b class="bigdepth">Dry now</b></div><div class="muted small">${F(ft)} ft at average sea level; ${tideTxt(t)}</div><div class="src">NOAA NCEI elevation model · NOAA tides</div>`
+            :`<div><b class="bigdepth">${F(ft)} ft</b></div><div class="muted small">at average sea level. No tide gauge nearby to adjust it.</div><div class="src">NOAA NCEI elevation model</div>`;
+          return this.cache[k]={html,until:Date.now()+6*60e3};});}
       else html=nearLake(lat,lng)?`<div class="muted small">Lake depth map isn't available for this spot yet.</div>`:`<div class="muted small">Dry land (${fmt.n(v/FT)} ft above sea level).</div>`;
       return this.cache[k]={html};}).catch(()=>({html:`<div class="muted small">Couldn't reach the depth service.</div>`}));}};
 function nearLake(lat,lng){return !!(LAKE_STATE.lakes||[]).find(l=>Data.miles(lat,lng,l.lat,l.lng)<8);}
