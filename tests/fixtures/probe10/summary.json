@@ -1,0 +1,292 @@
+{
+ "search-0.json": {
+  "status": 200,
+  "type": "application/json;charset=utf-8",
+  "bytes": 68174,
+  "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=30&q=boat%20ramps%20texas%20type%3A%22Feature%20Service%22"
+ },
+ "search-1.json": {
+  "status": 200,
+  "type": "application/json;charset=utf-8",
+  "bytes": 32484,
+  "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=30&q=tpwd%20boat%20ramps%20type%3A%22Feature%20Service%22"
+ },
+ "search-2.json": {
+  "status": 200,
+  "type": "application/json;charset=utf-8",
+  "bytes": 68174,
+  "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=30&q=texas%20boat%20ramp%20type%3A%22Feature%20Service%22"
+ },
+ "search-3.json": {
+  "status": 200,
+  "type": "application/json;charset=utf-8",
+  "bytes": 32484,
+  "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=30&q=boat%20ramp%20TPWD%20type%3A%22Feature%20Service%22"
+ },
+ "search-4.json": {
+  "status": 200,
+  "type": "application/json;charset=utf-8",
+  "bytes": 8527,
+  "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=30&q=Texas%20Parks%20and%20Wildlife%20boat%20ramps%20type%3A%22Feature%20Service%22"
+ },
+ "search-5.json": {
+  "status": 200,
+  "type": "application/json;charset=utf-8",
+  "bytes": 2621,
+  "url": "https://www.arcgis.com/sharing/rest/search?f=json&num=30&q=saltwater%20boat%20ramps%20texas%20type%3A%22Feature%20Service%22"
+ },
+ "found": {
+  "d784c027ca19442f906dec7ffa1000c1": {
+   "title": "Public Boat Ramps",
+   "owner": "TPWD_InlandFisheries",
+   "type": "Feature Service",
+   "url": "https://services1.arcgis.com/1mtXwieMId59thmg/arcgis/rest/services/BoatRamps_Public/FeatureServer",
+   "snippet": "Location of boat ramps in Texas for freshwater and saltwater. ",
+   "modified": "2023-04-25"
+  },
+  "6712698e62544b438aa05f70b24fdaf9": {
+   "title": "Recreational Facilities 2013",
+   "owner": "ncei_cds_noaa",
+   "type": "Feature Service",
+   "url": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/US_Recreational_Facilities/FeatureServer",
+   "snippet": "Boat ramps and marinas for U.S. Gulf coastal counties.",
+   "modified": "2025-07-28"
+  },
+  "f54b17c4e1df4c2b81a86cff7c7c073d": {
+   "title": "Boat Ramps of Lake Travis by CR",
+   "owner": "cynthia.roush@g.austincc.edu",
+   "type": "Feature Service",
+   "url": "https://services.arcgis.com/8vL8ZFWfQxhb4uIP/arcgis/rest/services/BoatRamps_Public_LT/FeatureServer",
+   "snippet": "The feature class was created from points collected by TPWD employees locating public access boat ramps in Texas.\nThis feature class is a component of TPWD 'bas",
+   "modified": "2020-05-16"
+  },
+  "53b3b969f0ef44d48b98985bb24b5ba2": {
+   "title": "Public Boat Ramps",
+   "owner": "wwagner@atcog.org",
+   "type": "Feature Service",
+   "url": "https://services3.arcgis.com/lrBbpth805k9reJi/arcgis/rest/services/Boat_Ramps/FeatureServer",
+   "snippet": "The feature class was created from points collected by TPWD employees locating public access boat ramps in Texas.\n\nThese data were exported on 10/20/2020",
+   "modified": "2022-03-08"
+  },
+  "d966c4db2d82426bb2b241a04bd6d3f6": {
+   "title": "Texas Beach and Bay Access (Public)",
+   "owner": "danielgao",
+   "type": "Feature Service",
+   "url": "https://services1.arcgis.com/YWG34dhJxrbxQWdF/arcgis/rest/services/Texas_Beach_and_Bay_Access_(Public)/FeatureServer",
+   "snippet": "From fishing and boat ramps to camping and BBQ - the Texas Coast provides a wealth of resources to all visitors. The GLO is proud to offer this free resource to",
+   "modified": "2026-10-20"
+  },
+  "afcc5faf44eb49c382712c5943dc6359": {
+   "title": "Texas_Beach_and_Bay_Access",
+   "owner": "danielgao",
+   "type": "Feature Service",
+   "url": "https://services1.arcgis.com/YWG34dhJxrbxQWdF/arcgis/rest/services/Texas_Beach_and_Bay_Access/FeatureServer",
+   "snippet": "From fishing and boat ramps to camping and BBQ - the Texas Coast provides a wealth of resources to all visitors. The GLO is proud to offer this free resource to",
+   "modified": "2026-11-17"
+  },
+  "2cb6ac78d50140db87da9b2121240dbb": {
+   "title": "navigation_control_zones",
+   "owner": "PARD.Administrator",
+   "type": "Feature Service",
+   "url": "https://services.arcgis.com/0L95CJ0VTaxqcmED/arcgis/rest/services/navigation_control_zones/FeatureServer",
+   "snippet": "This data is used to serve other city departments and public entities for general references in map production, planning, and analysis.\nThis GIS feature class i",
+   "modified": "2026-09-25"
+  },
+  "8f7293b98f1c41389f3dc6b49baf15bc": {
+   "title": "CTX - Condensed Measures (20200504)",
+   "owner": "usace_kds",
+   "type": "Feature Service",
+   "url": "https://services5.arcgis.com/1Q69X8bhNiDzwAVJ/arcgis/rest/services/CoastalTexas_Condensed_Measures/FeatureServer",
+   "snippet": "Condensed layers of Coastal Texas measures.",
+   "modified": "2024-02-14"
+  },
+  "60b1bb818fa6420fbc85e2f2f25025e5": {
+   "title": "CTX - Project Features (20200408)",
+   "owner": "usace_kds",
+   "type": "Feature Service",
+   "url": "https://services5.arcgis.com/1Q69X8bhNiDzwAVJ/arcgis/rest/services/Coastal_Texas_New_Upload/FeatureServer",
+   "snippet": "Ring Barrier Map for StoryMap",
+   "modified": "2024-02-26"
+  },
+  "5d57270c211f4bdc96af5be540ee4893": {
+   "title": "BoatRamps_ATCOG",
+   "owner": "wwagner@atcog.org",
+   "type": "Feature Service",
+   "url": "https://services3.arcgis.com/lrBbpth805k9reJi/arcgis/rest/services/BoatRamps_ATCOG/FeatureServer",
+   "snippet": "The feature class was created from points collected by TPWD employees locating public access boat ramps in Texas.\n\nThese data were exported on 10/20/2020",
+   "modified": "2023-08-28"
+  },
+  "ee7825cb7751460fb07de45d3d0426c5": {
+   "title": "Water Access",
+   "owner": "kimvoros",
+   "type": "Feature Service",
+   "url": "https://services2.arcgis.com/8uN5i97bMkq2Mzrt/arcgis/rest/services/Water_Access/FeatureServer",
+   "snippet": "The feature class was created from points collected by TPWD employees locating public access boat ramps in Texas.\n\nThese data were exported on 10/20/2020",
+   "modified": "2026-05-14"
+  },
+  "ece06caf8d4b41f284e1480589ab7c11": {
+   "title": "BoatRamps",
+   "owner": "wwagner@atcog.org",
+   "type": "Feature Service",
+   "url": "https://services3.arcgis.com/lrBbpth805k9reJi/arcgis/rest/services/BoatRamps/FeatureServer",
+   "snippet": "The feature class was created from points collected by TPWD employees locating public access boat ramps in Texas.\n\nThese data were exported on 10/20/2020",
+   "modified": "2024-01-11"
+  },
+  "b362647ca7854be1b112edf460ebf7ac": {
+   "title": "BoatRamps_Public_Clip",
+   "owner": "henry.reissig@g.austincc.edu",
+   "type": "Feature Service",
+   "url": "https://services.arcgis.com/8vL8ZFWfQxhb4uIP/arcgis/rest/services/BoatRamps_Public_Clip/FeatureServer",
+   "snippet": "The feature class was created from points collected by TPWD employees locating public access boat ramps in Texas.\nThis feature class is a component of TPWD 'bas",
+   "modified": "2019-05-15"
+  },
+  "34b4523673a0450b8fde541f8fdb7c8d": {
+   "title": "Ramps_Clipped",
+   "owner": "amanda.covington1@g.austincc.edu",
+   "type": "Feature Service",
+   "url": "https://services.arcgis.com/8vL8ZFWfQxhb4uIP/arcgis/rest/services/Ramps_Clipped/FeatureServer",
+   "snippet": "The feature class was created from points collected by TPWD employees locating public access boat ramps in Texas.\nThis feature class is a component of TPWD 'bas",
+   "modified": "2019-05-14"
+  },
+  "c4b0340e597243609768d84a65d967e2": {
+   "title": "Texas Reefs Accessible By Kayak or Boat_WFL1",
+   "owner": "joseph.borek@g.austincc.edu",
+   "type": "Feature Service",
+   "url": "https://services.arcgis.com/8vL8ZFWfQxhb4uIP/arcgis/rest/services/Texas_Reefs_Accessible_By_Kayak_or_Boat_WFL1/FeatureServer",
+   "snippet": "This map shows the beach access points along with the location of Texas Artificial reefs.",
+   "modified": "2025-05-15"
+  },
+  "2bcbd96c7e4746ffa0f3407992a711ae": {
+   "title": "Geographic Response Plans TGLO",
+   "owner": "TxGLOGIS",
+   "type": "Feature Service",
+   "url": "https://services1.arcgis.com/YWG34dhJxrbxQWdF/arcgis/rest/services/Geographic_Response_Plans_TGLO_v/FeatureServer",
+   "snippet": "Geographic Response Plans (GRPs) are plans that guide oil spill response in Texas jurisdicational waters.",
+   "modified": "2026-06-08"
+  },
+  "cf53e6767d854a4b818b5f49051768a2": {
+   "title": "Geographic Response Plans TGLO",
+   "owner": "TxGLOGIS",
+   "type": "Feature Service",
+   "url": "https://services1.arcgis.com/YWG34dhJxrbxQWdF/arcgis/rest/services/GeographicResponsePlansTGLO/FeatureServer",
+   "snippet": "Geographic Response Plans (GRPs) are plans that guide oil spill response in Texas jurisdictional waters.",
+   "modified": "2026-10-08"
+  },
+  "7171401e8b7b4530ae77bc678c744fb7": {
+   "title": "Texas Coast Application_WFL1",
+   "owner": "anhernandez@hntb.com_HNTBCorp",
+   "type": "Feature Service",
+   "url": "https://services.arcgis.com/rD2ylXRs80UroD90/arcgis/rest/services/Texas_Coast_Application_WFL1/FeatureServer",
+   "snippet": "Teas Coast Application",
+   "modified": "2025-04-07"
+  },
+  "d9e5ae15a9c54f2cb3175a5c26f277b4": {
+   "title": "GF",
+   "owner": "CTBS2020",
+   "type": "Feature Service",
+   "url": "https://services1.arcgis.com/qr14biwnHA6Vis6l/arcgis/rest/services/GF/FeatureServer",
+   "snippet": "Geological features",
+   "modified": "2021-07-27"
+  },
+  "4c6b2c3db29c495580824e6c658ce3a1": {
+   "title": "Fishing Research Map_WFL1",
+   "owner": "krenekhunter",
+   "type": "Feature Service",
+   "url": "https://services8.arcgis.com/w7N9YnX8JwXK2oGX/arcgis/rest/services/Fishing_Research_Map_WFL1/FeatureServer",
+   "snippet": "",
+   "modified": "2026-07-25"
+  },
+  "a3ac7cad768f421e90fc2ba65f2e47e8": {
+   "title": "Web App Activity Centers_Base Map Layers_WFL1",
+   "owner": "dssadmin",
+   "type": "Feature Service",
+   "url": "https://services5.arcgis.com/jZ5BrzylRcCMNevR/arcgis/rest/services/Web_App_Activity_Centers_Base_Map_Layers_WFL1/FeatureServer",
+   "snippet": "Web App Activity Centers_Base Map Layers",
+   "modified": "2020-10-26"
+  }
+ },
+ "count-d784c027ca19442f906dec7ffa1000c1.json": {
+  "status": 200,
+  "type": "application/json; charset=utf-8",
+  "bytes": 167,
+  "url": "https://services1.arcgis.com/1mtXwieMId59thmg/arcgis/rest/services/BoatRamps_Public/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json"
+ },
+ "sample-d784c027ca19442f906dec7ffa1000c1.json": {
+  "status": 200,
+  "type": "application/json; charset=utf-8",
+  "bytes": 2244,
+  "url": "https://services1.arcgis.com/1mtXwieMId59thmg/arcgis/rest/services/BoatRamps_Public/FeatureServer/0/query?where=1%3D1&outFields=*&resultRecordCount=3&outSR=4326&f=json"
+ },
+ "count-f54b17c4e1df4c2b81a86cff7c7c073d.json": {
+  "status": 200,
+  "type": "application/json; charset=utf-8",
+  "bytes": 12,
+  "url": "https://services.arcgis.com/8vL8ZFWfQxhb4uIP/arcgis/rest/services/BoatRamps_Public_LT/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json"
+ },
+ "sample-f54b17c4e1df4c2b81a86cff7c7c073d.json": {
+  "status": 200,
+  "type": "application/json; charset=utf-8",
+  "bytes": 1594,
+  "url": "https://services.arcgis.com/8vL8ZFWfQxhb4uIP/arcgis/rest/services/BoatRamps_Public_LT/FeatureServer/0/query?where=1%3D1&outFields=*&resultRecordCount=3&outSR=4326&f=json"
+ },
+ "count-53b3b969f0ef44d48b98985bb24b5ba2.json": {
+  "status": 200,
+  "type": "application/json; charset=utf-8",
+  "bytes": 12,
+  "url": "https://services3.arcgis.com/lrBbpth805k9reJi/arcgis/rest/services/Boat_Ramps/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json"
+ },
+ "sample-53b3b969f0ef44d48b98985bb24b5ba2.json": {
+  "status": 200,
+  "type": "application/json; charset=utf-8",
+  "bytes": 1840,
+  "url": "https://services3.arcgis.com/lrBbpth805k9reJi/arcgis/rest/services/Boat_Ramps/FeatureServer/0/query?where=1%3D1&outFields=*&resultRecordCount=3&outSR=4326&f=json"
+ },
+ "count-5d57270c211f4bdc96af5be540ee4893.json": {
+  "status": 200,
+  "type": "application/json; charset=utf-8",
+  "bytes": 178,
+  "url": "https://services3.arcgis.com/lrBbpth805k9reJi/arcgis/rest/services/BoatRamps_ATCOG/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json"
+ },
+ "sample-5d57270c211f4bdc96af5be540ee4893.json": {
+  "status": 200,
+  "type": "application/json; charset=utf-8",
+  "bytes": 1840,
+  "url": "https://services3.arcgis.com/lrBbpth805k9reJi/arcgis/rest/services/BoatRamps_ATCOG/FeatureServer/0/query?where=1%3D1&outFields=*&resultRecordCount=3&outSR=4326&f=json"
+ },
+ "count-ece06caf8d4b41f284e1480589ab7c11.json": {
+  "status": 200,
+  "type": "application/json; charset=utf-8",
+  "bytes": 72,
+  "url": "https://services3.arcgis.com/lrBbpth805k9reJi/arcgis/rest/services/BoatRamps/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json"
+ },
+ "sample-ece06caf8d4b41f284e1480589ab7c11.json": {
+  "status": 200,
+  "type": "application/json; charset=utf-8",
+  "bytes": 72,
+  "url": "https://services3.arcgis.com/lrBbpth805k9reJi/arcgis/rest/services/BoatRamps/FeatureServer/0/query?where=1%3D1&outFields=*&resultRecordCount=3&outSR=4326&f=json"
+ },
+ "count-b362647ca7854be1b112edf460ebf7ac.json": {
+  "status": 200,
+  "type": "application/json; charset=utf-8",
+  "bytes": 180,
+  "url": "https://services.arcgis.com/8vL8ZFWfQxhb4uIP/arcgis/rest/services/BoatRamps_Public_Clip/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json"
+ },
+ "sample-b362647ca7854be1b112edf460ebf7ac.json": {
+  "status": 200,
+  "type": "application/json; charset=utf-8",
+  "bytes": 1592,
+  "url": "https://services.arcgis.com/8vL8ZFWfQxhb4uIP/arcgis/rest/services/BoatRamps_Public_Clip/FeatureServer/0/query?where=1%3D1&outFields=*&resultRecordCount=3&outSR=4326&f=json"
+ },
+ "count-34b4523673a0450b8fde541f8fdb7c8d.json": {
+  "status": 200,
+  "type": "application/json; charset=utf-8",
+  "bytes": 12,
+  "url": "https://services.arcgis.com/8vL8ZFWfQxhb4uIP/arcgis/rest/services/Ramps_Clipped/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json"
+ },
+ "sample-34b4523673a0450b8fde541f8fdb7c8d.json": {
+  "status": 200,
+  "type": "application/json; charset=utf-8",
+  "bytes": 1592,
+  "url": "https://services.arcgis.com/8vL8ZFWfQxhb4uIP/arcgis/rest/services/Ramps_Clipped/FeatureServer/0/query?where=1%3D1&outFields=*&resultRecordCount=3&outSR=4326&f=json"
+ }
+}
