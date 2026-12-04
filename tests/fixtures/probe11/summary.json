@@ -1,0 +1,79 @@
+{
+ "tpwd-types.json": {
+  "status": 200,
+  "type": "application/json; charset=utf-8",
+  "cors": "*",
+  "bytes": 515,
+  "url": "https://services1.arcgis.com/1mtXwieMId59thmg/arcgis/rest/services/BoatRamps_Public/FeatureServer/0/query?where=1%3D1&outFields=AccessType&returnDistinctValues=true&returnGeometry=false&f=json"
+ },
+ "tpwd-coast.json": {
+  "status": 200,
+  "type": "application/json; charset=utf-8",
+  "cors": "*",
+  "bytes": 85391,
+  "url": "https://services1.arcgis.com/1mtXwieMId59thmg/arcgis/rest/services/BoatRamps_Public/FeatureServer/0/query?where=1%3D1&geometry=-97.8,25.8,-93.5,30.2&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&outSR=4326&f=json&resultRecordCount=400"
+ },
+ "tpwd-layer.json": {
+  "status": 200,
+  "type": "application/json; charset=utf-8",
+  "cors": "*",
+  "bytes": 9127,
+  "url": "https://services1.arcgis.com/1mtXwieMId59thmg/arcgis/rest/services/BoatRamps_Public/FeatureServer/0?f=json"
+ },
+ "glo-svc.json": {
+  "status": 200,
+  "type": "application/json; charset=utf-8",
+  "cors": "*",
+  "bytes": 2998,
+  "url": "https://services1.arcgis.com/YWG34dhJxrbxQWdF/arcgis/rest/services/Texas_Beach_and_Bay_Access_(Public)/FeatureServer?f=json"
+ },
+ "glo-L0.json": {
+  "status": 200,
+  "type": "application/json; charset=utf-8",
+  "cors": "*",
+  "bytes": 30893,
+  "url": "https://services1.arcgis.com/YWG34dhJxrbxQWdF/arcgis/rest/services/Texas_Beach_and_Bay_Access_(Public)/FeatureServer/0?f=json"
+ },
+ "glo-L0-count.json": {
+  "status": 200,
+  "type": "application/json; charset=utf-8",
+  "cors": "*",
+  "bytes": 172,
+  "url": "https://services1.arcgis.com/YWG34dhJxrbxQWdF/arcgis/rest/services/Texas_Beach_and_Bay_Access_(Public)/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json"
+ },
+ "glo-L0-sample.json": {
+  "status": 200,
+  "type": "application/json; charset=utf-8",
+  "cors": "*",
+  "bytes": 27290,
+  "url": "https://services1.arcgis.com/YWG34dhJxrbxQWdF/arcgis/rest/services/Texas_Beach_and_Bay_Access_(Public)/FeatureServer/0/query?where=1%3D1&outFields=*&resultRecordCount=5&outSR=4326&f=json"
+ },
+ "glo2-svc.json": {
+  "status": 200,
+  "type": "application/json; charset=utf-8",
+  "cors": "*",
+  "bytes": 3726,
+  "url": "https://services1.arcgis.com/YWG34dhJxrbxQWdF/arcgis/rest/services/Texas_Beach_and_Bay_Access/FeatureServer?f=json"
+ },
+ "glo2-L0.json": {
+  "status": 200,
+  "type": "application/json; charset=utf-8",
+  "cors": "*",
+  "bytes": 35768,
+  "url": "https://services1.arcgis.com/YWG34dhJxrbxQWdF/arcgis/rest/services/Texas_Beach_and_Bay_Access/FeatureServer/0?f=json"
+ },
+ "glo2-L0-count.json": {
+  "status": 200,
+  "type": "application/json; charset=utf-8",
+  "cors": "*",
+  "bytes": 13,
+  "url": "https://services1.arcgis.com/YWG34dhJxrbxQWdF/arcgis/rest/services/Texas_Beach_and_Bay_Access/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json"
+ },
+ "glo2-L0-sample.json": {
+  "status": 200,
+  "type": "application/json; charset=utf-8",
+  "cors": "*",
+  "bytes": 35188,
+  "url": "https://services1.arcgis.com/YWG34dhJxrbxQWdF/arcgis/rest/services/Texas_Beach_and_Bay_Access/FeatureServer/0/query?where=1%3D1&outFields=*&resultRecordCount=5&outSR=4326&f=json"
+ }
+}
