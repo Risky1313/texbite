@@ -120,8 +120,11 @@ function renderMap(){
       <div class="mcard" id="mCard" hidden></div>`;
     swipeDown($("#mCard"),closeCard,()=>$("#mCard").classList.add("tall"));
     loadMapLib().then(initMap).catch(e=>{el.querySelector("#map").innerHTML=`<div class="card" style="margin:16px"><p class="muted" style="margin:0">The map needs a connection the first time it opens. ${esc(e.message)}</p></div>`;});
-  }else if(MAP){MAP.resize();drawMarkers();}
+  }else if(MAP){MAP.resize();drawMarkers();if(MAP.getSource("places")&&placesData.k!==String(craft()))placesData();}
 }
+// Places on the map (every public boat ramp shows once you pick Kayak or Boat on the Me tab)
+function placesData(){placesData.k=String(craft());
+  return loadPlaces().then(list=>{const s=MAP&&MAP.getSource("places");if(s)s.setData({type:"FeatureCollection",features:list.filter(placeShown).map(p=>({type:"Feature",geometry:{type:"Point",coordinates:[p.lng,p.lat]},properties:{id:p.id,k:p.k,n:p.n}}))});});}
 function showMe(fly){
   if(!navigator.geolocation){if(fly)toast("Location isn't available");return;}
   // the button pulses while it finds you, then turns solid while the map is centered on you
@@ -142,7 +145,7 @@ function initMap(){
   MAP.on("load",()=>{
     Object.keys(PLACE_KINDS).forEach(k=>{if(!MAP.hasImage("pk-"+k))MAP.addImage("pk-"+k,placeIcon(k),{pixelRatio:2});});
     applyLayers();drawMarkers();
-    loadPlaces().then(list=>MAP.getSource("places").setData({type:"FeatureCollection",features:list.map(p=>({type:"Feature",geometry:{type:"Point",coordinates:[p.lng,p.lat]},properties:{id:p.id,k:p.k,n:p.n}}))}));
+    placesData();
     Data.refData().then(R=>MAP.getSource("stations").setData({type:"FeatureCollection",features:
       R.stations.map(s=>({type:"Feature",geometry:{type:"Point",coordinates:[s.lng,s.lat]},properties:{n:s.name,t:"noaa"}})).concat(
       R.lakes.map(l=>({type:"Feature",geometry:{type:"Point",coordinates:[l.lng,l.lat]},properties:{n:l.name+(l.pct!=null?" · "+(+l.pct).toFixed(1)+"% full":""),t:"lake"}})))}));
@@ -250,6 +253,7 @@ function spotCard(t){
     <div id="cWarn"></div>
     <div class="cgrid"><div class="cbox" id="cDepth"><div class="kicker">Depth here</div><div class="muted small">Checking…</div></div>
       <div class="cbox" id="cNow"><div class="kicker">Right now</div><div class="muted small">Loading…</div></div></div>
+    <div class="cbox cboat" id="cBoat" hidden></div>
     <div class="cbox cwater" id="cWater" hidden></div>
     <div id="cBite"></div><div id="cFish"><div class="kicker" style="margin-top:12px">What's caught here</div><p class="muted small">Looking…</p></div>`;
   c.scrollTop=0;c.classList.remove("tall");Range.cast(lat,lng);
@@ -270,6 +274,7 @@ function spotCard(t){
       ${nt?`<div class="small">${nt.type==="H"?"High":"Low"} tide ${fmt.time(nt.t)}</div>`:cond.lake?`<div class="small">${esc(cond.lake.name)} ${fmt.n(cond.lake.pct,1)}% full</div>`:""}
       ${wt&&(wt.v!=null||wt.sst!=null)?`<div class="small">Water ${fmt.n(wt.v!=null?wt.v:wt.sst)}°F</div>`:""}`;
     $("#cBite").innerHTML=biteHtml(Bite.outlook(cond,lat,lng));
+    if(craft())Launch.at({lat,lng,type:sp?sp.type:pl?PLACE_KINDS[pl.k].type:null},cond,0).then(L=>{const el=$("#cBoat");if(!still()||!el||!L)return;el.hidden=false;el.innerHTML=`<div class="kicker">${CRAFT_NAME[L.kind]}</div>${launchHtml(L,null,true)}`;}).catch(()=>{});
     WaterNow.at({lat,lng,type:sp?sp.type:pl?PLACE_KINDS[pl.k].type:null},cond,0).then(w=>{const el=$("#cWater");if(!still()||!el)return;const h=waterHtml(w,true);el.hidden=!h;el.innerHTML=h?`<div class="kicker">The water</div>${h}`:"";}).catch(()=>{});
     whatsCaught(lat,lng,!!cond.coastal).then(h=>{if(still())$("#cFish").innerHTML=h;});
   });

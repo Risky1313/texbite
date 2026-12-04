@@ -524,3 +524,8 @@ details.more summary{font-weight:600;font-size:.9rem;cursor:pointer}
 .chip.water.w-danger,.chip.water.w-muddy{color:#C9473A;border-color:color-mix(in srgb,#C9473A 55%,transparent)}
 .cwater{margin-top:10px}
 .cwater .wrow{padding:5px 0}
+/* boat and kayak */
+.launch .gochips{margin-top:8px}
+.cboat{margin-top:10px}
+.cboat .verdict{min-width:0;font-size:.9rem;padding:6px 10px}
+.gomode{margin:0 0 10px}

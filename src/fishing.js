@@ -211,7 +211,7 @@ const Warn={zones:null,list:[],at0:0,
       this.list=a.features.concat(b.features).map(f=>{const p=f.properties;let g=f.geometry;
         if(!g){const polys=(p.affectedZones||[]).map(u=>this.zones[u.split("/").pop()]).filter(Boolean);
           g=polys.length?{type:"MultiPolygon",coordinates:polys.flatMap(x=>x.type==="Polygon"?[x.coordinates]:x.coordinates)}:null;}
-        return g&&{id:p.id,event:p.event,headline:p.headline,desc:p.description,instr:p.instruction,area:p.areaDesc,ends:p.ends?Date.parse(p.ends):null,expires:Date.parse(p.expires),sender:p.senderName,geom:g,bbox:bboxOf(g)};}).filter(Boolean);
+        return g&&{id:p.id,zones:(p.affectedZones||[]).map(u=>u.split("/").pop()),event:p.event,headline:p.headline,desc:p.description,instr:p.instruction,area:p.areaDesc,ends:p.ends?Date.parse(p.ends):null,expires:Date.parse(p.expires),sender:p.senderName,geom:g,bbox:bboxOf(g)};}).filter(Boolean);
       this.at0=Date.now();}catch(e){}
     return this.list;},
   at(lat,lng){return this.list.filter(w=>lng>=w.bbox[0]&&lng<=w.bbox[2]&&lat>=w.bbox[1]&&lat<=w.bbox[3]&&inGeom(w.geom,lng,lat));},

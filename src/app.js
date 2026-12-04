@@ -1,5 +1,5 @@
 // ---------- Version (bump with every change so home-screen phones reload) ----------
-const APP_V="0.9.1";
+const APP_V="0.10.0";
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -100,15 +100,16 @@ function renderMe(){
       <label class="sr" for="mName">Name</label><input id="mName" type="text" maxlength="30" value="${esc(me.name)}">
       <div class="swatches" style="margin-top:10px">${COLORS.map(c=>`<button type="button" class="sw" style="--c:${c}" data-c="${c}" aria-pressed="${c===me.color}" aria-label="Color ${c}"></button>`).join("")}</div></div>
     <a class="card spotcard" href="#crew"><div class="row" style="align-items:center;flex-wrap:nowrap"><div class="grow"><h3 style="margin:0">Your crew</h3><div class="muted small">${live&&S.crew?esc(S.crew.name)+" · invite people, see who's in":"Share spots and catches with family"}</div></div><span class="muted">›</span></div></a>
-    <div class="card"><h3>Boat or kayak</h3>
-      <label class="toggle"><input type="checkbox" id="mBoat" ${me.boat?"checked":""}><span>I fish from a boat or kayak<br><span class="muted small">Coming soon: small-craft wind and wave warnings on each spot. Water depth and boat ramps are already on the map under Layers.</span></span></label></div>
+    <div class="card"><h3>How do you fish?</h3>
+      <div class="seg" id="mCraft" role="group" aria-label="How do you fish">${[["","From shore"],["kayak","Kayak"],["boat","Boat"]].map(([k,n])=>`<button type="button" data-k="${k}" aria-pressed="${(me.boat==="kayak"?"kayak":me.boat?"boat":"")===k}">${n}</button>`).join("")}</div>
+      <p class="muted small" style="margin:8px 0 0">${me.boat?`Every spot and the Go tab now check if it's safe to launch your ${me.boat==="kayak"?"kayak":"boat"}: wind, gusts, bay chop, seas, fog, storms and small craft advisories, plus the nearest boat ramps.`:"Pick Kayak or Boat and every spot shows whether it's safe to launch, from the National Weather Service marine forecast."}</p></div>
     <div class="card"><h3>About</h3>
-      <p class="muted small">Data comes from NOAA, Texas A&amp;M Conrad Blucher Institute (TCOON), Open-Meteo (CC BY 4.0), NWS, USGS, the Texas Water Development Board and Texas Parks and Wildlife. Map data and fishing places © OpenStreetMap contributors (ODbL). Depths from NOAA nautical charts. Charts and depths are for planning only, not for navigation. Always check tpwd.texas.gov for current regulations.</p>
+      <p class="muted small">Data comes from NOAA, Texas A&amp;M Conrad Blucher Institute (TCOON), Open-Meteo (CC BY 4.0), NWS, USGS, the Texas Water Development Board, Texas Parks and Wildlife and the Texas General Land Office (boat ramps). Map data and fishing places © OpenStreetMap contributors (ODbL). Depths from NOAA nautical charts. Charts and depths are for planning only, not for navigation. Always check tpwd.texas.gov for current regulations.</p>
       <p class="muted small" style="margin:0">Version ${APP_V} · ${live?"Signed in as "+esc(S.email)+" · live sync":"Saved on this device only"}</p>
       ${live?`<button class="btn ghost block" id="mOut" style="margin-top:12px">Sign out</button>`:""}</div>`;
   const n=$("#mName");n.onchange=()=>{const v=n.value.trim();if(v)BE.updateProfile({name:v});};
   document.querySelectorAll("#p-me .sw").forEach(b=>b.onclick=()=>BE.updateProfile({color:b.dataset.c}));
-  $("#mBoat").onchange=e=>BE.updateProfile({boat:e.target.checked});
+  $("#mCraft").onclick=e=>{const b=e.target.closest("[data-k]");if(b)BE.updateProfile({boat:b.dataset.k||false});};
   const o=$("#mOut");if(o)o.onclick=()=>BE.signOut();
 }
 
@@ -129,7 +130,7 @@ $("#crewChip").onclick=()=>{
 const REDUCED=matchMedia("(prefers-reduced-motion: reduce)");
 (()=>{const rm=Element.prototype.remove;Element.prototype.remove=function(){
   if(this.classList&&this.classList.contains("sheet")&&this.isConnected&&!REDUCED.matches){const el=this;
-    el.classList.replace("sheet","shx");setTimeout(()=>rm.call(el),260);return;}
+    el.classList.replace("sheet","shx");const f=document.activeElement;if(f&&el.contains(f))f.blur();setTimeout(()=>rm.call(el),260);return;}
   return rm.call(this);};})();
 // Drag a sheet (or the map's spot card) down to close it. Pinch and double-tap zoom are off,
 // so the app doesn't zoom by accident; the map still pinch-zooms on its own.

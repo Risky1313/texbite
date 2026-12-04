@@ -2,7 +2,7 @@
 // Weighs what makes a shore trip worth it: wind and gusts, surf height (beach, jetty, pier, wade),
 // rain and storms, active NWS warnings, moving tide, solunar periods and sunrise/sunset, and cold water.
 // Then "What's biting now": your crew's recent catches and what's in season this month.
-const GO={day:0,days:7};
+const GO={day:0,days:7,mode:null,pick:null};
 const WAVY=new Set(["surf","jetty","pier","wade"]);
 function goTideMove(hilo,t){if(!hilo||hilo.length<2)return null;const j=hilo.findIndex(x=>x.t>=t);if(j<1)return null;const a=hilo[j-1],b=hilo[j];
   const ph=(t-a.t)/(b.t-a.t);return {move:Math.sin(Math.PI*ph)*Math.abs(b.v-a.v),rising:b.v>a.v};}
@@ -56,38 +56,47 @@ function goSpots(){const sp=(S.spots||[]).map(s=>({id:s.id,name:s.name,lat:s.lat
 function goDayName(i,long){const d=new Date();d.setDate(d.getDate()+i);
   return i===0?"Today":i===1?"Tomorrow":d.toLocaleDateString(undefined,{weekday:long?"long":"short"});}
 const GO_RANK={Go:3,Maybe:2,Skip:1};
+// In kayak or boat mode the rating is "safe to launch?" (Go / Use caution / Stay in shown as Go / Maybe / Skip)
+const goBoat=()=>GO.mode&&GO.mode!=="shore";
+const vOf=r=>!r?null:goBoat()?(r.launch?{go:"Go",caution:"Maybe",stay:"Skip"}[r.launch.v]:null):r.verdict;
+const sOf=r=>!r?-99:goBoat()?(r.launch?({go:20,caution:10,stay:0}[r.launch.v]+(r.score||0)):-50):r.score;
 function renderGo(){
   const el=$("#p-go");const N=GO.days;GO.day=Math.min(GO.day,N-1);
+  GO.mode=!craft()||GO.pick==="shore"?"shore":craft();
   const cell=i=>{const d=new Date();d.setDate(d.getDate()+i);
     return `<button type="button" data-d="${i}" aria-pressed="${GO.day===i}"><span>${i===0?"Today":d.toLocaleDateString(undefined,{weekday:"short"})}</span><b>${d.getDate()}</b><i class="vdot"></i></button>`;};
   el.innerHTML=`<div class="hello row" style="align-items:flex-end;flex-wrap:nowrap"><div class="grow"><div class="kicker">${new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"})}</div><h2>Should I go?</h2></div>
       <button type="button" class="infobtn" id="goHelp" aria-label="What do these mean?"><span aria-hidden="true">?</span>What it means</button></div>
+    ${craft()?`<div class="seg gomode" id="goMode" role="group" aria-label="Rate for">${[["shore","From shore"],[craft(),"By "+craft()]].map(([k,n])=>`<button type="button" data-m="${k}" aria-pressed="${GO.mode===k}">${n}</button>`).join("")}</div>`:""}
     <div class="goweek" id="goDay" role="group" aria-label="Pick a day">${Array.from({length:N},(_,i)=>cell(i)).join("")}</div>
     <div id="goBest"></div><div id="goList" class="golist"><div class="card"><p class="muted" style="margin:0">Checking your spots…</p></div></div>
     <div class="card" id="goBite"><div class="kicker">What's biting now</div><p class="muted small" style="margin:4px 0 0">Loading…</p></div>
     <p class="small muted" style="margin:0 4px">Go means comfortable conditions and a good bite window. It's a guide from forecasts, not a promise. Always check the water and sky yourself.</p>`;
   $("#goHelp").onclick=goHelp;
   Warn.load().catch(()=>{});
-  let spots=[];const res={};
+  let spots=[];const res={},ok={},lk={};
   const pick=i=>{GO.day=i;document.querySelectorAll("#goDay [data-d]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.d===i));draw(true);};
   $("#goDay").onclick=e=>{const b=e.target.closest("[data-d]");if(b)pick(+b.dataset.d);};
+  const gm=$("#goMode");if(gm)gm.onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;GO.mode=GO.pick=b.dataset.m;gm.querySelectorAll("[data-m]").forEach(x=>x.setAttribute("aria-pressed",x===b));draw(true);};
   // each day's dot shows the best rating among your spots that day
   const dots=()=>document.querySelectorAll("#goDay [data-d]").forEach(b=>{const d=+b.dataset.d;let top=null;
-    spots.forEach(s=>{const r=res[s.id]&&res[s.id][d];if(r&&r.verdict&&(!top||GO_RANK[r.verdict]>GO_RANK[top]))top=r.verdict;});
+    spots.forEach(s=>{const r=res[s.id]&&res[s.id][d],v=vOf(r);if(v&&(!top||GO_RANK[v]>GO_RANK[top]))top=v;});
     const i=b.querySelector(".vdot");i.className="vdot"+(top?" v-"+top.toLowerCase():"");b.title=top?top:"";});
   const draw=(fresh)=>{if(!$("#goList"))return;dots();const D=GO.day,dn=goDayName(D,true);
-    const rows=spots.map(s=>({s,r:res[s.id]&&res[s.id][D]})).sort((a,b)=>(b.r?b.r.score:-99)-(a.r?a.r.score:-99));
-    const top=rows.find(x=>x.r&&x.r.verdict&&x.r.verdict!=="Skip"),done=rows.every(x=>x.r);
+    const rows=spots.map(s=>({s,r:res[s.id]&&res[s.id][D]})).sort((a,b)=>sOf(b.r)-sOf(a.r));
+    const top=rows.find(x=>vOf(x.r)&&vOf(x.r)!=="Skip"),done=spots.every(s=>ok[s.id]&&(!goBoat()||lk[s.id]));
     const far=D>=3?`<div class="small muted" style="margin-top:4px">Forecasts this far out can still change. Check again closer to the day.</div>`:"";
-    $("#goBest").innerHTML=top?`<div class="card gobest v-${top.r.verdict.toLowerCase()}"><div class="kicker">Best bet ${D===0?"today":D===1?"tomorrow":"on "+dn}</div><div class="big">${esc(top.s.name)}</div><div>${fmt.time(top.r.start)} to ${fmt.time(top.r.end)}${top.r.why.length?` · ${esc(top.r.why.slice(0,2).join(", "))}`:""}</div>${far}</div>`
-      :done&&rows.some(x=>x.r.verdict)?`<div class="card gobest v-skip"><div class="kicker">${esc(dn)}</div><div class="big">Rough day at your spots</div><div>${esc([...new Set(rows.flatMap(x=>x.r.bad||[]))].slice(0,3).join(", ")||"Conditions don't line up")}. Look at another day.</div>${far}</div>`:"";
+    $("#goBest").innerHTML=top?`<div class="card gobest v-${vOf(top.r).toLowerCase()}"><div class="kicker">${goBoat()?(CRAFT_NAME[GO.mode]+": best launch"):"Best bet"} ${D===0?"today":D===1?"tomorrow":"on "+dn}</div><div class="big">${esc(top.s.name)}</div><div>${fmt.time(top.r.start)} to ${fmt.time(top.r.end)}${top.r.why.length?` · ${esc(top.r.why.slice(0,2).join(", "))}`:""}</div>${far}</div>`
+      :done&&rows.some(x=>vOf(x.r))?`<div class="card gobest v-skip"><div class="kicker">${esc(dn)}</div><div class="big">${goBoat()?"Stay in "+(D===0?"today":D===1?"tomorrow":"on "+dn):"Rough day at your spots"}</div><div>${esc([...new Set(rows.flatMap(x=>goBoat()?(x.r.launch?x.r.launch.warn:[]):(x.r.bad||[])))].slice(0,3).join(", ")||"Conditions don't line up")}. Look at another day.</div>${far}</div>`:"";
     $("#goList").innerHTML=(spots[0].near?`<div class="kicker" style="margin:0 4px">Closest piers and jetties to you</div>`:"")+rows.map(({s,r})=>{
-      const v=r&&r.verdict;
+      const v=vOf(r),L=goBoat()&&r&&r.launch,L0=goBoat()&&lk[s.id]&&r&&!r.launch;
       return `<a class="card gorow" href="${s.href}">
-        <div class="row" style="align-items:center;flex-wrap:nowrap;gap:12px"><span class="verdict ${v?"v-"+v.toLowerCase():""}">${v||(r&&r.nofc?"–":"…")}</span>
-          <div class="grow"><b>${esc(s.name)}</b><div class="small muted">${esc(typeName(s.type))}${v?` · best ${fmt.time(r.start)} to ${fmt.time(r.end)}`:r&&r.nofc?" · forecast isn't out yet for this day":""}</div></div></div>
-        ${v?`<div class="gochips">${r.tide?`<span class="chip tide t-${r.tideK}"><span aria-hidden="true">${goArrow(r.tideK)}</span> ${esc(r.tide)}</span>`:""}${r.water&&r.water.waves?`<span class="chip water w-${r.water.waves.k}">${esc(r.water.waves.label)}${r.water.wavy&&r.water.waves.ft?" · "+esc(r.water.waves.ft):""}</span>`:""}${r.water&&r.water.clarity?`<span class="chip water w-${r.water.clarity.k}">${esc(r.water.clarity.label)} water</span>`:""}${r.facts.filter(f=>!(r.water&&r.water.waves&&r.water.wavy&&/^Surf /.test(f))).map(f=>`<span class="chip">${esc(f)}</span>`).join("")}${r.water&&r.water.rip&&!/^low/i.test(r.water.rip)?`<span class="chip bad">${esc(r.water.rip)} rip risk</span>`:""}${r.why.filter(f=>!/tide/.test(f)).slice(0,3).map(f=>`<span class="chip good">${esc(f)}</span>`).join("")}${r.bad.map(f=>`<span class="chip bad">${esc(f)}</span>`).join("")}${r.warns.map(w=>`<span class="chip bad">${esc(w.event)}</span>`).join("")}</div>
-          <div class="gohours">${r.hours.map(h=>`<i class="${h.s>=6?"g":h.s>=3.5?"m":"s"}${h.t>=r.start&&h.t<r.end?" best":""}" title="${fmt.time(h.t)}"></i>`).join("")}</div>
+        <div class="row" style="align-items:center;flex-wrap:nowrap;gap:12px"><span class="verdict ${v?"v-"+v.toLowerCase():""}">${v||(r&&(r.nofc||L0)?"–":"…")}</span>
+          <div class="grow"><b>${esc(s.name)}</b><div class="small muted">${esc(typeName(s.type))}${v&&L&&L.v==="stay"?" · not safe to launch":v?` · best ${fmt.time(r.start)} to ${fmt.time(r.end)}`:r&&(r.nofc||L0)?" · forecast isn't out yet for this day":""}</div></div></div>
+        ${v&&L?`<div class="gochips">${L.warn.map(f=>`<span class="chip bad">${esc(f)}</span>`).join("")}${L.why.map(f=>`<span class="chip good">${esc(f)}</span>`).join("")}${r.tide?`<span class="chip tide t-${r.tideK}"><span aria-hidden="true">${goArrow(r.tideK)}</span> ${esc(r.tide)}</span>`:""}${r.why.filter(f=>!/tide/.test(f)).slice(0,2).map(f=>`<span class="chip good">${esc(f)}</span>`).join("")}</div>`:""}
+        ${v&&!L?`<div class="gochips">${r.tide?`<span class="chip tide t-${r.tideK}"><span aria-hidden="true">${goArrow(r.tideK)}</span> ${esc(r.tide)}</span>`:""}${r.water&&r.water.waves?`<span class="chip water w-${r.water.waves.k}">${esc(r.water.waves.label)}${r.water.wavy&&r.water.waves.ft?" · "+esc(r.water.waves.ft):""}</span>`:""}${r.water&&r.water.clarity?`<span class="chip water w-${r.water.clarity.k}">${esc(r.water.clarity.label)} water</span>`:""}${r.facts.filter(f=>!(r.water&&r.water.waves&&r.water.wavy&&/^Surf /.test(f))).map(f=>`<span class="chip">${esc(f)}</span>`).join("")}${r.water&&r.water.rip&&!/^low/i.test(r.water.rip)?`<span class="chip bad">${esc(r.water.rip)} rip risk</span>`:""}${r.why.filter(f=>!/tide/.test(f)).slice(0,3).map(f=>`<span class="chip good">${esc(f)}</span>`).join("")}${r.bad.map(f=>`<span class="chip bad">${esc(f)}</span>`).join("")}${r.warns.map(w=>`<span class="chip bad">${esc(w.event)}</span>`).join("")}</div>
+`:""}
+        ${v?`<div class="gohours">${r.hours.map(h=>`<i class="${h.s>=6?"g":h.s>=3.5?"m":"s"}${h.t>=r.start&&h.t<r.end?" best":""}" title="${fmt.time(h.t)}"></i>`).join("")}</div>
           ${r.hours.some(h=>h.tide)?`<div class="gotide" aria-label="Tide by hour">${r.hours.map(h=>`<i class="t-${h.tide?h.tide.k:"none"}">${h.tide?goArrow(h.tide.k):""}</i>`).join("")}</div>`:""}
           <div class="gohourlab small muted"><span>${fmt.time(r.hours[0].t)}</span><span>${fmt.time(r.hours[Math.floor(r.hours.length/2)].t)}</span><span>${fmt.time(r.hours.at(-1).t)}</span></div>`
          :r?"":`<p class="small muted" style="margin:8px 0 0">Loading forecast…</p>`}</a>`;}).join("");
@@ -95,11 +104,13 @@ function renderGo(){
   goSpots().then(sp=>{spots=sp;const list=$("#goList");if(!list)return;
     if(!spots.length){list.innerHTML=`<div class="card"><h3>No spots yet</h3><p class="muted" style="margin:0 0 10px">Save your beaches, jetties and piers from the map, and TexBite rates each one here every day.</p><a class="btn" href="#map">Open the map</a></div>`;return;}
     draw();
-    spots.forEach(s=>Data.load({id:s.id,lat:s.lat,lng:s.lng},(cond)=>{if(!cond)return;
+    spots.forEach(s=>Data.load({id:s.id,lat:s.lat,lng:s.lng},(cond)=>{ok[s.id]=1;if(!cond){lk[s.id]=1;draw();return;}
       res[s.id]=Array.from({length:N},(_,d)=>goScore(cond,s,d));draw();
       // then the water in words for each day (and the NWS surf height, which re-scores beach spots)
       Promise.all(Array.from({length:N},(_,d)=>WaterNow.at(s,cond,d).catch(()=>null))).then(ws=>{
-        res[s.id]=ws.map((w,d)=>{const ft=w&&w.wavy&&w.waves&&w.waves.ftR;const r=ft?goScore(cond,s,d,{wave:(ft[0]+ft[1])/2}):res[s.id][d];if(r)r.water=w;return r;});draw();});}));});
+        res[s.id]=ws.map((w,d)=>{const ft=w&&w.wavy&&w.waves&&w.waves.ftR,old=res[s.id][d];const r=ft?goScore(cond,s,d,{wave:(ft[0]+ft[1])/2}):old;if(r){r.water=w;if(old&&old.launch)r.launch=old.launch;}return r;});draw();});
+      // kayak or boat: is it safe to launch each day?
+      if(craft())Promise.all(Array.from({length:N},(_,d)=>Launch.at(s,cond,d,craft()).catch(()=>null))).then(ls=>{ls.forEach((L,d)=>{const r=res[s.id][d];if(r&&L)r.launch=L;});lk[s.id]=1;draw();});}));});
   goBite().then(h=>{const b=$("#goBite");if(b)b.innerHTML=h;});
 }
 function goArrow(k){return /^strong-in/.test(k)?"⇈":/^strong-out/.test(k)?"⇊":k==="in"?"↑":k==="out"?"↓":k==="slack"?"•":"";}
@@ -129,6 +140,12 @@ function goHelp(){
     ${item("Water clarity","From NOAA satellites, which measure how fast light fades in the water, twice a day. <b>Clear, blue-green</b> and <b>Green</b> are clean water. <b>Sandy green</b> is a little stained. <b>Murky</b> and <b>Muddy</b> mean fish hunt by smell, so use cut bait or scented lures. Clouds hide the water from the satellite, so when there's no reading in the last few days TexBite says \"Likely\" and estimates from recent waves or wind. Lakes show TPWD's usual clarity for that lake.")}
     ${item("Rain and storms","Thunderstorms always mean Skip: lightning and fishing rods don't mix. Rain likely (60% or more) counts against it.")}
     ${item("Cold water","Gulf water under 58°F makes fish slow and sluggish. TexBite uses today's measured water temperature.")}
+    <div class="kicker">Kayak and boat</div>
+    ${item("Where it comes from","Pick Kayak or Boat on the Me tab. TexBite reads the National Weather Service marine forecast for the nearest bay, or for the Gulf out 20 miles at beach, jetty and pier spots, plus any marine alerts. Lakes and rivers use the wind forecast. Wind is in knots, like on the water (10 knots is about 12 mph).")}
+    ${item(`<span class="verdict v-go">Go</span> Good to launch`,"Kayak: wind under 10 knots, smooth water or a light chop, Gulf seas under 2 ft. Boat: wind under 15 knots, bays no worse than slightly choppy, seas under 4 ft.")}
+    ${item(`<span class="verdict v-maybe">Careful</span> Use caution`,"Kayak: wind 10 to 14 knots, gusts 18 or more, slightly choppy bays, seas 2 ft, dense fog or a chance of storms. Boat: wind 15 to 24 knots, gusts 25 or more, choppy bays, seas 4 to 5 ft, dense fog, or a small craft advisory in the bays.")}
+    ${item(`<span class="verdict v-skip">Stay in</span>`,"Kayak: wind 15 knots or more, gusts 20 or more, choppy bays, seas 3 ft or more, thunderstorms, or any small craft advisory. Boat: wind 25 knots or more, gusts 35 or more, rough bays, seas 6 ft or more, thunderstorms, a gale or special marine warning, or a small craft advisory in the Gulf.")}
+    ${item("Bay chop words","The NWS describes bays from calm to worst as smooth, light chop, slightly choppy (or a moderate chop), choppy, rough and very rough.")}
   </div>`;
   sh.addEventListener("click",e=>{if(e.target===sh)sh.remove();});document.body.appendChild(sh);}
 async function goBite(){const [R,F]=await Promise.all([Refs.regs(),Refs.fish()]);const m=new Date().getMonth()+1;

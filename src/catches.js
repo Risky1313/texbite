@@ -72,7 +72,7 @@ async function catchSheet(k,preset){
   // where: preset spot, the person's GPS, a saved spot, a nearby place or the middle of the map
   let here=null;try{here=JSON.parse(localStorage.getItem("tb-here"))}catch(e){}
   const ref=d.lat!=null?{lat:d.lat,lng:d.lng}:here||homeCenter()||TX_CENTER;
-  const nearbyOf=r=>(PLACES||[]).map(p=>({p,mi:Data.miles(r.lat,r.lng,p.lat,p.lng)})).sort((a,b)=>a.mi-b.mi).slice(0,12).filter(x=>x.mi<40)
+  const nearbyOf=r=>(PLACES||[]).filter(placeShown).map(p=>({p,mi:Data.miles(r.lat,r.lng,p.lat,p.lng)})).sort((a,b)=>a.mi-b.mi).slice(0,12).filter(x=>x.mi<40)
     .map(({p,mi})=>({v:"p:"+p.id,label:`${p.n} (${fmt.n(mi,mi<10?1:0)} mi)`,group:"Nearby places",lat:p.lat,lng:p.lng,place:p.n,spot:"place-"+p.id}));
   let whereOpts=[];
   if(d.lat!=null)whereOpts.push({v:"cur",label:d.place||"This spot",lat:d.lat,lng:d.lng,place:d.place||"",spot:d.spot||""});

@@ -13,20 +13,30 @@ const spotById=id=>(S&&S.spots||[]).find(x=>x.id===id)||null;
 // Public fishing places (piers, jetties, ramps, parks) from OpenStreetMap, refreshed weekly.
 const PLACE_KINDS={pier:{name:"Pier",color:"#C8553D",type:"pier"},jetty:{name:"Jetty",color:"#6B4E9B",type:"jetty"},fishing:{name:"Fishing spot",color:"#2F7D4F",type:"other"},park:{name:"Park",color:"#3B7A2A",type:"bank"},ramp:{name:"Boat ramp",color:"#2E86AB",type:"ramp"}};
 let PLACES=null,placesP=null;
-function loadPlaces(){if(PLACES)return Promise.resolve(PLACES);if(!placesP)placesP=fetch("data/places.json").then(r=>r.ok?r.json():{places:[]}).catch(()=>({places:[]})).then(j=>{PLACES=j.places||[];PLACES_META=j;return PLACES;});return placesP;}
+// Fishing places from OpenStreetMap, with boat ramps from the official Texas lists (TPWD and GLO) when they load
+function loadPlaces(){if(PLACES)return Promise.resolve(PLACES);
+  const get=u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null);
+  if(!placesP)placesP=Promise.all([get("data/places.json"),get("data/ramps.json")]).then(([j,rj])=>{j=j||{places:[]};let list=j.places||[];
+    if(rj&&rj.ramps&&rj.ramps.length)list=list.filter(p=>p.k!=="ramp").concat(rj.ramps);PLACES=list;PLACES_META=j;return PLACES;});return placesP;}
+// Shore anglers see the ramps OpenStreetMap shows; kayak and boat anglers see every public ramp
+const placeShown=p=>p.k!=="ramp"||p.osm||!p.src||!!craft();
+function rampInfo(p){if(!p||p.k!=="ramp")return [];const o=[];if(p.w&&!new RegExp(p.w.replace(/[^\w ]/g,"."),"i").test(p.n))o.push(p.w);
+  if(p.fee)o.push(p.fee==="Free"?"Free ramp":p.fee==="Fee"?"Ramp fee":p.fee+" ramp fee");if(p.park)o.push(p.park==="Free"?"Free parking":p.park+" parking");
+  if(p.wc)o.push("Restrooms");if(p.lit)o.push("Lights");if(p.clean)o.push("Fish cleaning");return o;}
 let PLACES_META=null;
 // What the spot page is showing: a saved spot (#spot-id), a public place (#place-id) or a point (#at-lat,lng)
 function currentTarget(){
   const h=decodeURIComponent((location.hash||"").slice(1));
   if(h.startsWith("spot-"))return spotById(h.slice(5));
   if(h.startsWith("place-")){const pl=(PLACES||[]).find(x=>x.id===h.slice(6));if(!pl)return PLACES?false:null;
-    return {id:"place-"+pl.id,name:pl.n,lat:pl.lat,lng:pl.lng,type:PLACE_KINDS[pl.k].type,share:"place",kind:pl.k,notes:"",fee:pl.fee,access:pl.access};}
+    return {id:"place-"+pl.id,name:pl.n,lat:pl.lat,lng:pl.lng,type:PLACE_KINDS[pl.k].type,share:"place",kind:pl.k,notes:"",fee:pl.fee&&pl.fee!=="Free"&&pl.k!=="ramp"?pl.fee:null,access:pl.access,info:rampInfo(pl),at:pl.at};}
   if(h.startsWith("at-")){const [a,b]=h.slice(3).split(",").map(Number);if(!isFinite(a)||!isFinite(b))return false;
     return {id:"at-"+a.toFixed(4)+","+b.toFixed(4),name:nearName(a,b),lat:a,lng:b,type:"other",share:"point",notes:""};}
   return false;
 }
 // Closest public place to a point, for naming dropped pins and the "near you" list
-function nearPlace(lat,lng,maxMi){const n=Data.nearest(PLACES||[],lat,lng);return n&&n.miles<=(maxMi||3)?{p:n.s,miles:n.miles}:null;}
+// names a dropped pin after the nearest fishing landmark (official-list ramps without a local name don't count)
+function nearPlace(lat,lng,maxMi){const n=Data.nearest((PLACES||[]).filter(p=>p.k!=="ramp"||p.osm||!p.src),lat,lng);return n&&n.miles<=(maxMi||3)?{p:n.s,miles:n.miles}:null;}
 function nearName(lat,lng){const n=nearPlace(lat,lng,5);return n?(n.miles<0.15?n.p.n:"Near "+n.p.n):"Dropped pin";}
 function mapsLink(lat,lng){return /iPhone|iPad|Macintosh/.test(navigator.userAgent)?`https://maps.apple.com/?daddr=${lat},${lng}`:`https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;}
 function showOnMap(lat,lng){try{localStorage.setItem("tb-mapview",JSON.stringify({lat,lng,zoom:15}))}catch(e){}if(MAP)MAP.jumpTo({center:[lng,lat],zoom:15});location.hash="#map";}
@@ -95,10 +105,10 @@ function recentCatchesCard(){const ks=(S.catches||[]).slice(0,3);if(!ks.length)r
 // Closest public fishing places to the person (or to where the map was last left)
 function nearYou(n){
   const draw=(lat,lng,where)=>loadPlaces().then(list=>{const el=$("#nearYou");if(!el||!list.length)return;
-    const near=list.map(p=>({p,mi:Data.miles(lat,lng,p.lat,p.lng)})).sort((a,b)=>a.mi-b.mi).slice(0,n).filter(x=>x.mi<60);
+    const near=list.filter(placeShown).map(p=>({p,mi:Data.miles(lat,lng,p.lat,p.lng)})).sort((a,b)=>a.mi-b.mi).slice(0,n).filter(x=>x.mi<60);
     if(!near.length)return;
     el.innerHTML=`<div class="row" style="align-items:baseline;margin-top:6px"><h3 class="grow">Places ${where}</h3><a href="#map" class="x">Map</a></div>
-      <div class="card" style="padding:4px 14px"><ul class="list">${near.map(({p,mi})=>`<li><a class="placerow" href="#place-${esc(p.id)}"><i style="--c:${PLACE_KINDS[p.k].color}"></i><span class="grow"><b>${esc(p.n)}</b><br><span class="muted small">${PLACE_KINDS[p.k].name}${p.fee?" · fee":""}</span></span><span class="muted small">${fmt.n(mi,mi<10?1:0)} mi</span></a></li>`).join("")}</ul></div>`;});
+      <div class="card" style="padding:4px 14px"><ul class="list">${near.map(({p,mi})=>`<li><a class="placerow" href="#place-${esc(p.id)}"><i style="--c:${PLACE_KINDS[p.k].color}"></i><span class="grow"><b>${esc(p.n)}</b><br><span class="muted small">${PLACE_KINDS[p.k].name}${p.fee&&p.fee!=="Free"?" · fee":""}</span></span><span class="muted small">${fmt.n(mi,mi<10?1:0)} mi</span></a></li>`).join("")}</ul></div>`;});
   let v=null;try{v=JSON.parse(localStorage.getItem("tb-here"))}catch(e){}
   if(v&&Date.now()-v.at<30*60e3)return draw(v.lat,v.lng,"near you");
   const mv=homeCenter();if(mv)draw(mv.lat,mv.lng,"near "+(mv.name==="map area"?"the map area":mv.name));
@@ -124,7 +134,7 @@ function renderSpot(){
   const c=COND[sp.id]||Data.cached(sp.id);
   el.innerHTML=`<div class="row" style="align-items:center"><a href="${saved?"#today":"#map"}" class="x" style="padding-left:0">‹ ${saved?"Today":"Map"}</a><span class="grow"></span>
       <button class="x" id="spRefresh">Refresh</button>${saved?`<button class="x" id="spEdit">Edit</button>`:""}</div>
-    <div><h2>${esc(sp.name)}</h2><div class="muted small">${sp.share==="place"?esc(PLACE_KINDS[sp.kind].name):typeName(sp.type)} · ${shareChip(sp)}${sp.fee?" · fee":""}${sp.access?" · access: "+esc(sp.access):""}</div>
+    <div><h2>${esc(sp.name)}</h2><div class="muted small">${sp.share==="place"?esc(PLACE_KINDS[sp.kind].name):typeName(sp.type)} · ${shareChip(sp)}${sp.fee?" · fee":""}${sp.access?" · access: "+esc(sp.access):""}</div>${sp.at?`<div class="muted small">${esc(sp.at)}</div>`:""}${sp.info&&sp.info.length?`<div class="gochips" style="margin-top:6px">${sp.info.map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div>`:""}
       ${sp.notes?`<p class="small" style="margin:6px 0 0">${esc(sp.notes)}</p>`:""}
       <div class="row" style="margin-top:10px;flex-wrap:wrap">${saved?"":`<button class="btn" id="spSave">Save to my spots</button>`}
         <button class="btn ghost" id="spCatch">Log a catch here</button><a class="btn ghost" href="${mapsLink(sp.lat,sp.lng)}" target="_blank" rel="noopener">Directions</a><button class="btn ghost" id="spMap">On map</button></div></div>
@@ -138,7 +148,7 @@ function renderSpot(){
   if(saved)$("#spEdit").onclick=()=>spotSheet(sp);
   else $("#spSave").onclick=()=>spotSheet(null,{lat:sp.lat,lng:sp.lng,name:sp.share==="place"||sp.name!=="Dropped pin"?sp.name:"",type:sp.type});
   $("#spRefresh").onclick=()=>{toast("Refreshing…");load(true);};
-  const load=force=>Data.load(sp,(n,fromCache,err)=>{if(n){COND[sp.id]=n;fish(n);}const b=$("#spBody");if(b&&page()==="spot"&&(currentTarget()||{}).id===sp.id)b.innerHTML=n?spotBody(sp,n):`<div class="card"><p class="muted" style="margin:0">${err==="offline"?"No signal and nothing saved for this spot yet.":"Couldn't reach the data sources. Pull to refresh or try again."}</p></div>`;if(n&&b&&page()==="spot"&&(currentTarget()||{}).id===sp.id)WaterNow.at(sp,n,0).then(w=>{const el=$("#spWater");if(!el)return;const h=waterHtml(w);if(h)el.innerHTML=`<div class="kicker">The water</div>${h}`;else el.remove();}).catch(()=>{const el=$("#spWater");if(el)el.remove();});},force);
+  const load=force=>Data.load(sp,(n,fromCache,err)=>{if(n){COND[sp.id]=n;fish(n);}const b=$("#spBody");if(b&&page()==="spot"&&(currentTarget()||{}).id===sp.id)b.innerHTML=n?spotBody(sp,n):`<div class="card"><p class="muted" style="margin:0">${err==="offline"?"No signal and nothing saved for this spot yet.":"Couldn't reach the data sources. Pull to refresh or try again."}</p></div>`;if(n&&b&&page()==="spot"&&(currentTarget()||{}).id===sp.id)(craft()?Promise.all([Launch.at(sp,n,0),Launch.ramps(sp.lat,sp.lng)]).then(([L,R])=>{const el=$("#spBoat");if(!el)return;if(L)el.innerHTML=`<div class="kicker">${CRAFT_NAME[L.kind]}: on the water</div>${launchHtml(L,R)}`;else el.remove();}).catch(()=>{const el=$("#spBoat");if(el)el.remove();}):0);WaterNow.at(sp,n,0).then(w=>{const el=$("#spWater");if(!el)return;const h=waterHtml(w);if(h)el.innerHTML=`<div class="kicker">The water</div>${h}`;else el.remove();}).catch(()=>{const el=$("#spWater");if(el)el.remove();});},force);
   load(false);
   clearInterval(spotTimer);spotTimer=setInterval(()=>{if(page()==="spot"&&document.visibilityState==="visible")load(false);else clearInterval(spotTimer);},30*60e3);
 }
@@ -148,6 +158,8 @@ function spotCatches(sp){const ks=(S.catches||[]).filter(k=>Data.miles(sp.lat,sp
 function spotBody(sp,c){
   const out=[],now=Date.now();
   if(c.alerts&&c.alerts.length)out.push(`<div class="banner bad"><b>${c.alerts.map(a=>esc(a.event)).join(", ")}</b><br><span class="small">${esc(c.alerts[0].headline||"")}</span><div class="src">National Weather Service · ${Data.age(c.alertsAt)}</div></div>`);
+  // Boat or kayak: safe to launch? (filled in by Launch.at)
+  if(craft())out.push(`<div class="card" id="spBoat"><div class="kicker">${CRAFT_NAME[craft()]}: on the water</div><p class="muted small" style="margin:0">Checking the marine forecast…</p></div>`);
   // Wind
   const w=Data.windNow(c);
   if(w||c.forecast){

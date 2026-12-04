@@ -17,6 +17,7 @@ const zoneAt=(x,y)=>zones.find(f=>/^GMZ/.test(f.properties.id)&&(f.geometry.type
 const ZJ=zoneAt(-97.04,27.833)||zoneAt(-97.0,27.8);
 const ALERT={type:"FeatureCollection",features:[{type:"Feature",geometry:null,properties:{id:"urn:test:sca",event:"Small Craft Advisory",headline:"Small Craft Advisory until 6 PM",description:"Seas 5 to 7 ft.",instruction:"Inexperienced mariners should avoid navigating.",areaDesc:ZJ?ZJ.properties.n:"",affectedZones:ZJ?["https://api.weather.gov/zones/forecast/"+ZJ.properties.id]:[],expires:new Date(Date.now()+6*3600e3).toISOString(),ends:new Date(Date.now()+8*3600e3).toISOString(),senderName:"NWS Corpus Christi TX"}}]};
 const INAT={results:[{count:41,taxon:{id:49867,name:"Sciaenops ocellatus",preferred_common_name:"Red Drum"}},{count:12,taxon:{id:50454,name:"Archosargus probatocephalus",preferred_common_name:"Sheepshead"}},{count:3,taxon:{id:1,name:"Mugil cephalus",preferred_common_name:"Striped Mullet"}}]};
+const CWF_ID=JSON.parse(JSON.parse(fs.readFileSync(path.join(FIX,"nws-cwf-list.json"),"utf8")).body)["@graph"][0].id;
 let fails=0;const ok=(c,m)=>{console.log((c?"ok   ":"FAIL ")+m);if(!c)fails++;};
 (async()=>{
   const b=await chromium.launch({args:["--use-gl=swiftshader","--enable-unsafe-swiftshader"]});
@@ -33,7 +34,7 @@ let fails=0;const ok=(c,m)=>{console.log((c?"ok   ":"FAIL ")+m);if(!c)fails++;};
   await p.route(/api\.tidesandcurrents\.noaa\.gov/,r=>{const u=r.request().url();const k=/interval=hilo/.test(u)?"noaa-predictions-hilo":/product=predictions/.test(u)?"noaa-predictions-30":/water_level/.test(u)?"noaa-water-level":/product=wind/.test(u)?"noaa-wind":/water_temperature/.test(u)?"noaa-water-temp":"noaa-pressure";calls[k]=(calls[k]||0)+1;r.fulfill(fx(k));});
   await p.route(/marine-api\.open-meteo\.com/,r=>{calls.marine=1;r.fulfill(fx("openmeteo-marine"));});
   await p.route(/\/\/api\.open-meteo\.com/,r=>{calls.forecast=1;r.fulfill(fx("openmeteo-forecast"));});
-  await p.route(/api\.weather\.gov/,r=>{const U=r.request().url();if(/products\/types\/SRF\/locations\/CRP/.test(U)){calls.srf=1;return r.fulfill(fx("nws-srf-list"));}if(/products\/types\/SRF/.test(U))return r.fulfill({status:200,contentType:"application/ld+json",headers:{"access-control-allow-origin":"*"},body:JSON.stringify({"@graph":[]})});if(/\/products\//.test(U))return r.fulfill(fx("nws-srf"));calls.alerts=1;if(/alerts\/active\?area=GM/.test(r.request().url()))return r.fulfill({status:200,contentType:"application/geo+json",headers:{"access-control-allow-origin":"*"},body:JSON.stringify(ALERT)});r.fulfill(fx("nws-alerts"));});
+  await p.route(/api\.weather\.gov/,r=>{const U=r.request().url();if(/products\/types\/SRF\/locations\/CRP/.test(U)){calls.srf=1;return r.fulfill(fx("nws-srf-list"));}if(/products\/types\/SRF/.test(U))return r.fulfill({status:200,contentType:"application/ld+json",headers:{"access-control-allow-origin":"*"},body:JSON.stringify({"@graph":[]})});if(/CWF\/locations\/CRP/.test(U))return r.fulfill(fx("nws-cwf-list"));if(/CWF\/locations/.test(U))return r.fulfill({status:200,contentType:"application/ld+json",headers:{"access-control-allow-origin":"*"},body:JSON.stringify({"@graph":[]})});if(U.includes(CWF_ID))return r.fulfill(fx("nws-cwf"));if(/\/products\//.test(U))return r.fulfill(fx("nws-srf"));calls.alerts=1;if(/alerts\/active\?area=GM/.test(r.request().url()))return r.fulfill({status:200,contentType:"application/geo+json",headers:{"access-control-allow-origin":"*"},body:JSON.stringify(ALERT)});r.fulfill(fx("nws-alerts"));});
   await p.route(/gis\.ngdc\.noaa\.gov.*identify/,r=>r.fulfill({status:200,contentType:"application/json",headers:{"access-control-allow-origin":"*"},body:fs.readFileSync(path.join(FIX,"probe2/ncei-id-jetty.json"))}));
   await p.route(/gis\.ngdc\.noaa\.gov.*exportImage.*format=tiff/,r=>{calls.raw=(calls.raw||0)+1;r.fulfill({body:fs.readFileSync(path.join(FIX,"probe5/jt16-none.tif")),contentType:"image/tiff",headers:{"access-control-allow-origin":"*"}});});
   await p.route(/gis\.ngdc\.noaa\.gov.*exportImage(?!.*format=tiff)/,r=>{calls.ncei=(calls.ncei||0)+1;nceiUrls.push(r.request().url());r.fulfill({body:PNG,contentType:"image/png",headers:{"access-control-allow-origin":"*"}});});
@@ -185,7 +186,7 @@ let fails=0;const ok=(c,m)=>{console.log((c?"ok   ":"FAIL ")+m);if(!c)fails++;};
   await p.click("#mModes [data-m=fish]");
   // Should I go? tab replaces Crew
   ok(await p.locator('.tabs a[data-p="go"]').count()===1&&await p.locator('.tabs a[data-p="crew"]').count()===0,"Go tab replaces the Crew tab");
-  await p.goto("http://127.0.0.1:8767/#go");await p.waitForTimeout(3500);
+  await p.goto("http://127.0.0.1:8767/#go");await p.waitForTimeout(3000);await p.click('#goDay [data-d="0"]');await p.waitForTimeout(500);
   const go=await p.textContent("#p-go");
   ok(/Should I go\?/.test(go)&&await p.locator("#p-go .gorow").count()===3&&await p.locator("#p-go .verdict.v-go, #p-go .verdict.v-maybe, #p-go .verdict.v-skip").count()===3,"each saved spot gets Go, Maybe or Skip");
   ok(/best \d/.test(go)&&await p.locator("#p-go .chip.water").count()>=3,"each spot shows its best window, the surf or chop in words, and clarity");
@@ -200,6 +201,25 @@ let fails=0;const ok=(c,m)=>{console.log((c?"ok   ":"FAIL ")+m);if(!c)fails++;};
   ok(await p.getAttribute('#goDay [data-d="1"]',"aria-pressed")==="true"&&await p.locator("#p-go .gorow .verdict.v-go, #p-go .gorow .verdict.v-maybe, #p-go .gorow .verdict.v-skip").count()===3,"tomorrow's ratings");
   await p.goto("http://127.0.0.1:8767/#me");await p.waitForTimeout(500);
   ok(await p.locator('#p-me a[href="#crew"]').count()===1,"crew is still reachable from Me");
+  // Boat and kayak
+  await p.click('#mCraft [data-k="kayak"]');await p.waitForTimeout(400);
+  ok(await p.getAttribute('#mCraft [data-k="kayak"]',"aria-pressed")==="true","Me: pick Kayak");
+  await p.screenshot({path:OUT+"/me-kayak.png"});
+  await p.goto("http://127.0.0.1:8767/#spot-"+salt);await p.waitForTimeout(3000);
+  const kb=await p.textContent("#spBoat").catch(()=>"");console.log("kayak:",kb.replace(/\s+/g," ").slice(0,400));
+  ok(/(Good to launch|Use caution|Stay in)/.test(kb)&&/NWS Coastal Waters Forecast/.test(kb)&&/knots|kt/.test(kb),"spot: kayak launch check from the NWS marine forecast");
+  ok(/Nearest boat ramps/.test(kb),"spot: nearest boat ramps");
+  await p.screenshot({path:OUT+"/spot-kayak.png",fullPage:true});
+  await p.click(".launch .placerow");await p.waitForTimeout(1200);
+  const rp=await p.textContent("#p-spot");console.log("ramp:",rp.replace(/\s+/g," ").slice(0,200));
+  ok(/Boat ramp/.test(rp)&&/(Free|\$\d+) ramp|parking|Restrooms/.test(rp)&&/Kayak: on the water/i.test(rp),"ramp page: fee, parking and the launch check");
+  await p.screenshot({path:OUT+"/ramp.png"});
+  await p.goto("http://127.0.0.1:8767/#go");await p.waitForTimeout(3000);await p.click('#goDay [data-d="0"]');await p.waitForTimeout(500);
+  ok(await p.locator("#goMode [data-m]").count()===2&&await p.getAttribute('#goMode [data-m="kayak"]',"aria-pressed")==="true"&&/Kayak: best launch|Stay in/.test(await p.textContent("#goBest")),"Go: rates the days for the kayak");
+  await p.screenshot({path:OUT+"/go-kayak.png",fullPage:true});
+  await p.click('#goMode [data-m="shore"]');await p.waitForTimeout(400);
+  ok(/Best bet|Rough day/.test(await p.textContent("#goBest")),"Go: switch back to shore");
+  await p.goto("http://127.0.0.1:8767/#me");await p.waitForTimeout(400);await p.click('#mCraft [data-k=""]');await p.waitForTimeout(300);
   // offline: cached copy still shows
   await c.setOffline(true);await p.goto("http://127.0.0.1:8767/#spot-"+salt).catch(()=>{});await p.waitForTimeout(800);
   ok(/Tide/.test(await p.textContent("#p-spot").catch(()=>"")),"offline: last forecast still shows");

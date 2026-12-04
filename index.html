@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Barlow+Condensed:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&display=swap">
-<script>window.APP_BUILD="0.9.1";</script>
+<script>window.APP_BUILD="0.10.0";</script>
 <script src="firebase-config.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -547,6 +547,11 @@ details.more summary{font-weight:600;font-size:.9rem;cursor:pointer}
 .chip.water.w-danger,.chip.water.w-muddy{color:#C9473A;border-color:color-mix(in srgb,#C9473A 55%,transparent)}
 .cwater{margin-top:10px}
 .cwater .wrow{padding:5px 0}
+/* boat and kayak */
+.launch .gochips{margin-top:8px}
+.cboat{margin-top:10px}
+.cboat .verdict{min-width:0;font-size:.9rem;padding:6px 10px}
+.gomode{margin:0 0 10px}
 </style>
 </head><body>
 <header class="top">
@@ -1174,7 +1179,7 @@ const Data=(function(){
 if(typeof module!=="undefined")module.exports=Data;
 
 // ---------- Version (bump with every change so home-screen phones reload) ----------
-const APP_V="0.9.1";
+const APP_V="0.10.0";
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -1275,15 +1280,16 @@ function renderMe(){
       <label class="sr" for="mName">Name</label><input id="mName" type="text" maxlength="30" value="${esc(me.name)}">
       <div class="swatches" style="margin-top:10px">${COLORS.map(c=>`<button type="button" class="sw" style="--c:${c}" data-c="${c}" aria-pressed="${c===me.color}" aria-label="Color ${c}"></button>`).join("")}</div></div>
     <a class="card spotcard" href="#crew"><div class="row" style="align-items:center;flex-wrap:nowrap"><div class="grow"><h3 style="margin:0">Your crew</h3><div class="muted small">${live&&S.crew?esc(S.crew.name)+" · invite people, see who's in":"Share spots and catches with family"}</div></div><span class="muted">›</span></div></a>
-    <div class="card"><h3>Boat or kayak</h3>
-      <label class="toggle"><input type="checkbox" id="mBoat" ${me.boat?"checked":""}><span>I fish from a boat or kayak<br><span class="muted small">Coming soon: small-craft wind and wave warnings on each spot. Water depth and boat ramps are already on the map under Layers.</span></span></label></div>
+    <div class="card"><h3>How do you fish?</h3>
+      <div class="seg" id="mCraft" role="group" aria-label="How do you fish">${[["","From shore"],["kayak","Kayak"],["boat","Boat"]].map(([k,n])=>`<button type="button" data-k="${k}" aria-pressed="${(me.boat==="kayak"?"kayak":me.boat?"boat":"")===k}">${n}</button>`).join("")}</div>
+      <p class="muted small" style="margin:8px 0 0">${me.boat?`Every spot and the Go tab now check if it's safe to launch your ${me.boat==="kayak"?"kayak":"boat"}: wind, gusts, bay chop, seas, fog, storms and small craft advisories, plus the nearest boat ramps.`:"Pick Kayak or Boat and every spot shows whether it's safe to launch, from the National Weather Service marine forecast."}</p></div>
     <div class="card"><h3>About</h3>
-      <p class="muted small">Data comes from NOAA, Texas A&amp;M Conrad Blucher Institute (TCOON), Open-Meteo (CC BY 4.0), NWS, USGS, the Texas Water Development Board and Texas Parks and Wildlife. Map data and fishing places © OpenStreetMap contributors (ODbL). Depths from NOAA nautical charts. Charts and depths are for planning only, not for navigation. Always check tpwd.texas.gov for current regulations.</p>
+      <p class="muted small">Data comes from NOAA, Texas A&amp;M Conrad Blucher Institute (TCOON), Open-Meteo (CC BY 4.0), NWS, USGS, the Texas Water Development Board, Texas Parks and Wildlife and the Texas General Land Office (boat ramps). Map data and fishing places © OpenStreetMap contributors (ODbL). Depths from NOAA nautical charts. Charts and depths are for planning only, not for navigation. Always check tpwd.texas.gov for current regulations.</p>
       <p class="muted small" style="margin:0">Version ${APP_V} · ${live?"Signed in as "+esc(S.email)+" · live sync":"Saved on this device only"}</p>
       ${live?`<button class="btn ghost block" id="mOut" style="margin-top:12px">Sign out</button>`:""}</div>`;
   const n=$("#mName");n.onchange=()=>{const v=n.value.trim();if(v)BE.updateProfile({name:v});};
   document.querySelectorAll("#p-me .sw").forEach(b=>b.onclick=()=>BE.updateProfile({color:b.dataset.c}));
-  $("#mBoat").onchange=e=>BE.updateProfile({boat:e.target.checked});
+  $("#mCraft").onclick=e=>{const b=e.target.closest("[data-k]");if(b)BE.updateProfile({boat:b.dataset.k||false});};
   const o=$("#mOut");if(o)o.onclick=()=>BE.signOut();
 }
 
@@ -1304,7 +1310,7 @@ $("#crewChip").onclick=()=>{
 const REDUCED=matchMedia("(prefers-reduced-motion: reduce)");
 (()=>{const rm=Element.prototype.remove;Element.prototype.remove=function(){
   if(this.classList&&this.classList.contains("sheet")&&this.isConnected&&!REDUCED.matches){const el=this;
-    el.classList.replace("sheet","shx");setTimeout(()=>rm.call(el),260);return;}
+    el.classList.replace("sheet","shx");const f=document.activeElement;if(f&&el.contains(f))f.blur();setTimeout(()=>rm.call(el),260);return;}
   return rm.call(this);};})();
 // Drag a sheet (or the map's spot card) down to close it. Pinch and double-tap zoom are off,
 // so the app doesn't zoom by accident; the map still pinch-zooms on its own.
@@ -1344,20 +1350,30 @@ const spotById=id=>(S&&S.spots||[]).find(x=>x.id===id)||null;
 // Public fishing places (piers, jetties, ramps, parks) from OpenStreetMap, refreshed weekly.
 const PLACE_KINDS={pier:{name:"Pier",color:"#C8553D",type:"pier"},jetty:{name:"Jetty",color:"#6B4E9B",type:"jetty"},fishing:{name:"Fishing spot",color:"#2F7D4F",type:"other"},park:{name:"Park",color:"#3B7A2A",type:"bank"},ramp:{name:"Boat ramp",color:"#2E86AB",type:"ramp"}};
 let PLACES=null,placesP=null;
-function loadPlaces(){if(PLACES)return Promise.resolve(PLACES);if(!placesP)placesP=fetch("data/places.json").then(r=>r.ok?r.json():{places:[]}).catch(()=>({places:[]})).then(j=>{PLACES=j.places||[];PLACES_META=j;return PLACES;});return placesP;}
+// Fishing places from OpenStreetMap, with boat ramps from the official Texas lists (TPWD and GLO) when they load
+function loadPlaces(){if(PLACES)return Promise.resolve(PLACES);
+  const get=u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null);
+  if(!placesP)placesP=Promise.all([get("data/places.json"),get("data/ramps.json")]).then(([j,rj])=>{j=j||{places:[]};let list=j.places||[];
+    if(rj&&rj.ramps&&rj.ramps.length)list=list.filter(p=>p.k!=="ramp").concat(rj.ramps);PLACES=list;PLACES_META=j;return PLACES;});return placesP;}
+// Shore anglers see the ramps OpenStreetMap shows; kayak and boat anglers see every public ramp
+const placeShown=p=>p.k!=="ramp"||p.osm||!p.src||!!craft();
+function rampInfo(p){if(!p||p.k!=="ramp")return [];const o=[];if(p.w&&!new RegExp(p.w.replace(/[^\w ]/g,"."),"i").test(p.n))o.push(p.w);
+  if(p.fee)o.push(p.fee==="Free"?"Free ramp":p.fee==="Fee"?"Ramp fee":p.fee+" ramp fee");if(p.park)o.push(p.park==="Free"?"Free parking":p.park+" parking");
+  if(p.wc)o.push("Restrooms");if(p.lit)o.push("Lights");if(p.clean)o.push("Fish cleaning");return o;}
 let PLACES_META=null;
 // What the spot page is showing: a saved spot (#spot-id), a public place (#place-id) or a point (#at-lat,lng)
 function currentTarget(){
   const h=decodeURIComponent((location.hash||"").slice(1));
   if(h.startsWith("spot-"))return spotById(h.slice(5));
   if(h.startsWith("place-")){const pl=(PLACES||[]).find(x=>x.id===h.slice(6));if(!pl)return PLACES?false:null;
-    return {id:"place-"+pl.id,name:pl.n,lat:pl.lat,lng:pl.lng,type:PLACE_KINDS[pl.k].type,share:"place",kind:pl.k,notes:"",fee:pl.fee,access:pl.access};}
+    return {id:"place-"+pl.id,name:pl.n,lat:pl.lat,lng:pl.lng,type:PLACE_KINDS[pl.k].type,share:"place",kind:pl.k,notes:"",fee:pl.fee&&pl.fee!=="Free"&&pl.k!=="ramp"?pl.fee:null,access:pl.access,info:rampInfo(pl),at:pl.at};}
   if(h.startsWith("at-")){const [a,b]=h.slice(3).split(",").map(Number);if(!isFinite(a)||!isFinite(b))return false;
     return {id:"at-"+a.toFixed(4)+","+b.toFixed(4),name:nearName(a,b),lat:a,lng:b,type:"other",share:"point",notes:""};}
   return false;
 }
 // Closest public place to a point, for naming dropped pins and the "near you" list
-function nearPlace(lat,lng,maxMi){const n=Data.nearest(PLACES||[],lat,lng);return n&&n.miles<=(maxMi||3)?{p:n.s,miles:n.miles}:null;}
+// names a dropped pin after the nearest fishing landmark (official-list ramps without a local name don't count)
+function nearPlace(lat,lng,maxMi){const n=Data.nearest((PLACES||[]).filter(p=>p.k!=="ramp"||p.osm||!p.src),lat,lng);return n&&n.miles<=(maxMi||3)?{p:n.s,miles:n.miles}:null;}
 function nearName(lat,lng){const n=nearPlace(lat,lng,5);return n?(n.miles<0.15?n.p.n:"Near "+n.p.n):"Dropped pin";}
 function mapsLink(lat,lng){return /iPhone|iPad|Macintosh/.test(navigator.userAgent)?`https://maps.apple.com/?daddr=${lat},${lng}`:`https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;}
 function showOnMap(lat,lng){try{localStorage.setItem("tb-mapview",JSON.stringify({lat,lng,zoom:15}))}catch(e){}if(MAP)MAP.jumpTo({center:[lng,lat],zoom:15});location.hash="#map";}
@@ -1426,10 +1442,10 @@ function recentCatchesCard(){const ks=(S.catches||[]).slice(0,3);if(!ks.length)r
 // Closest public fishing places to the person (or to where the map was last left)
 function nearYou(n){
   const draw=(lat,lng,where)=>loadPlaces().then(list=>{const el=$("#nearYou");if(!el||!list.length)return;
-    const near=list.map(p=>({p,mi:Data.miles(lat,lng,p.lat,p.lng)})).sort((a,b)=>a.mi-b.mi).slice(0,n).filter(x=>x.mi<60);
+    const near=list.filter(placeShown).map(p=>({p,mi:Data.miles(lat,lng,p.lat,p.lng)})).sort((a,b)=>a.mi-b.mi).slice(0,n).filter(x=>x.mi<60);
     if(!near.length)return;
     el.innerHTML=`<div class="row" style="align-items:baseline;margin-top:6px"><h3 class="grow">Places ${where}</h3><a href="#map" class="x">Map</a></div>
-      <div class="card" style="padding:4px 14px"><ul class="list">${near.map(({p,mi})=>`<li><a class="placerow" href="#place-${esc(p.id)}"><i style="--c:${PLACE_KINDS[p.k].color}"></i><span class="grow"><b>${esc(p.n)}</b><br><span class="muted small">${PLACE_KINDS[p.k].name}${p.fee?" · fee":""}</span></span><span class="muted small">${fmt.n(mi,mi<10?1:0)} mi</span></a></li>`).join("")}</ul></div>`;});
+      <div class="card" style="padding:4px 14px"><ul class="list">${near.map(({p,mi})=>`<li><a class="placerow" href="#place-${esc(p.id)}"><i style="--c:${PLACE_KINDS[p.k].color}"></i><span class="grow"><b>${esc(p.n)}</b><br><span class="muted small">${PLACE_KINDS[p.k].name}${p.fee&&p.fee!=="Free"?" · fee":""}</span></span><span class="muted small">${fmt.n(mi,mi<10?1:0)} mi</span></a></li>`).join("")}</ul></div>`;});
   let v=null;try{v=JSON.parse(localStorage.getItem("tb-here"))}catch(e){}
   if(v&&Date.now()-v.at<30*60e3)return draw(v.lat,v.lng,"near you");
   const mv=homeCenter();if(mv)draw(mv.lat,mv.lng,"near "+(mv.name==="map area"?"the map area":mv.name));
@@ -1455,7 +1471,7 @@ function renderSpot(){
   const c=COND[sp.id]||Data.cached(sp.id);
   el.innerHTML=`<div class="row" style="align-items:center"><a href="${saved?"#today":"#map"}" class="x" style="padding-left:0">‹ ${saved?"Today":"Map"}</a><span class="grow"></span>
       <button class="x" id="spRefresh">Refresh</button>${saved?`<button class="x" id="spEdit">Edit</button>`:""}</div>
-    <div><h2>${esc(sp.name)}</h2><div class="muted small">${sp.share==="place"?esc(PLACE_KINDS[sp.kind].name):typeName(sp.type)} · ${shareChip(sp)}${sp.fee?" · fee":""}${sp.access?" · access: "+esc(sp.access):""}</div>
+    <div><h2>${esc(sp.name)}</h2><div class="muted small">${sp.share==="place"?esc(PLACE_KINDS[sp.kind].name):typeName(sp.type)} · ${shareChip(sp)}${sp.fee?" · fee":""}${sp.access?" · access: "+esc(sp.access):""}</div>${sp.at?`<div class="muted small">${esc(sp.at)}</div>`:""}${sp.info&&sp.info.length?`<div class="gochips" style="margin-top:6px">${sp.info.map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div>`:""}
       ${sp.notes?`<p class="small" style="margin:6px 0 0">${esc(sp.notes)}</p>`:""}
       <div class="row" style="margin-top:10px;flex-wrap:wrap">${saved?"":`<button class="btn" id="spSave">Save to my spots</button>`}
         <button class="btn ghost" id="spCatch">Log a catch here</button><a class="btn ghost" href="${mapsLink(sp.lat,sp.lng)}" target="_blank" rel="noopener">Directions</a><button class="btn ghost" id="spMap">On map</button></div></div>
@@ -1469,7 +1485,7 @@ function renderSpot(){
   if(saved)$("#spEdit").onclick=()=>spotSheet(sp);
   else $("#spSave").onclick=()=>spotSheet(null,{lat:sp.lat,lng:sp.lng,name:sp.share==="place"||sp.name!=="Dropped pin"?sp.name:"",type:sp.type});
   $("#spRefresh").onclick=()=>{toast("Refreshing…");load(true);};
-  const load=force=>Data.load(sp,(n,fromCache,err)=>{if(n){COND[sp.id]=n;fish(n);}const b=$("#spBody");if(b&&page()==="spot"&&(currentTarget()||{}).id===sp.id)b.innerHTML=n?spotBody(sp,n):`<div class="card"><p class="muted" style="margin:0">${err==="offline"?"No signal and nothing saved for this spot yet.":"Couldn't reach the data sources. Pull to refresh or try again."}</p></div>`;if(n&&b&&page()==="spot"&&(currentTarget()||{}).id===sp.id)WaterNow.at(sp,n,0).then(w=>{const el=$("#spWater");if(!el)return;const h=waterHtml(w);if(h)el.innerHTML=`<div class="kicker">The water</div>${h}`;else el.remove();}).catch(()=>{const el=$("#spWater");if(el)el.remove();});},force);
+  const load=force=>Data.load(sp,(n,fromCache,err)=>{if(n){COND[sp.id]=n;fish(n);}const b=$("#spBody");if(b&&page()==="spot"&&(currentTarget()||{}).id===sp.id)b.innerHTML=n?spotBody(sp,n):`<div class="card"><p class="muted" style="margin:0">${err==="offline"?"No signal and nothing saved for this spot yet.":"Couldn't reach the data sources. Pull to refresh or try again."}</p></div>`;if(n&&b&&page()==="spot"&&(currentTarget()||{}).id===sp.id)(craft()?Promise.all([Launch.at(sp,n,0),Launch.ramps(sp.lat,sp.lng)]).then(([L,R])=>{const el=$("#spBoat");if(!el)return;if(L)el.innerHTML=`<div class="kicker">${CRAFT_NAME[L.kind]}: on the water</div>${launchHtml(L,R)}`;else el.remove();}).catch(()=>{const el=$("#spBoat");if(el)el.remove();}):0);WaterNow.at(sp,n,0).then(w=>{const el=$("#spWater");if(!el)return;const h=waterHtml(w);if(h)el.innerHTML=`<div class="kicker">The water</div>${h}`;else el.remove();}).catch(()=>{const el=$("#spWater");if(el)el.remove();});},force);
   load(false);
   clearInterval(spotTimer);spotTimer=setInterval(()=>{if(page()==="spot"&&document.visibilityState==="visible")load(false);else clearInterval(spotTimer);},30*60e3);
 }
@@ -1479,6 +1495,8 @@ function spotCatches(sp){const ks=(S.catches||[]).filter(k=>Data.miles(sp.lat,sp
 function spotBody(sp,c){
   const out=[],now=Date.now();
   if(c.alerts&&c.alerts.length)out.push(`<div class="banner bad"><b>${c.alerts.map(a=>esc(a.event)).join(", ")}</b><br><span class="small">${esc(c.alerts[0].headline||"")}</span><div class="src">National Weather Service · ${Data.age(c.alertsAt)}</div></div>`);
+  // Boat or kayak: safe to launch? (filled in by Launch.at)
+  if(craft())out.push(`<div class="card" id="spBoat"><div class="kicker">${CRAFT_NAME[craft()]}: on the water</div><p class="muted small" style="margin:0">Checking the marine forecast…</p></div>`);
   // Wind
   const w=Data.windNow(c);
   if(w||c.forecast){
@@ -1663,7 +1681,7 @@ async function catchSheet(k,preset){
   // where: preset spot, the person's GPS, a saved spot, a nearby place or the middle of the map
   let here=null;try{here=JSON.parse(localStorage.getItem("tb-here"))}catch(e){}
   const ref=d.lat!=null?{lat:d.lat,lng:d.lng}:here||homeCenter()||TX_CENTER;
-  const nearbyOf=r=>(PLACES||[]).map(p=>({p,mi:Data.miles(r.lat,r.lng,p.lat,p.lng)})).sort((a,b)=>a.mi-b.mi).slice(0,12).filter(x=>x.mi<40)
+  const nearbyOf=r=>(PLACES||[]).filter(placeShown).map(p=>({p,mi:Data.miles(r.lat,r.lng,p.lat,p.lng)})).sort((a,b)=>a.mi-b.mi).slice(0,12).filter(x=>x.mi<40)
     .map(({p,mi})=>({v:"p:"+p.id,label:`${p.n} (${fmt.n(mi,mi<10?1:0)} mi)`,group:"Nearby places",lat:p.lat,lng:p.lng,place:p.n,spot:"place-"+p.id}));
   let whereOpts=[];
   if(d.lat!=null)whereOpts.push({v:"cur",label:d.place||"This spot",lat:d.lat,lng:d.lng,place:d.place||"",spot:d.spot||""});
@@ -2135,8 +2153,11 @@ function renderMap(){
       <div class="mcard" id="mCard" hidden></div>`;
     swipeDown($("#mCard"),closeCard,()=>$("#mCard").classList.add("tall"));
     loadMapLib().then(initMap).catch(e=>{el.querySelector("#map").innerHTML=`<div class="card" style="margin:16px"><p class="muted" style="margin:0">The map needs a connection the first time it opens. ${esc(e.message)}</p></div>`;});
-  }else if(MAP){MAP.resize();drawMarkers();}
+  }else if(MAP){MAP.resize();drawMarkers();if(MAP.getSource("places")&&placesData.k!==String(craft()))placesData();}
 }
+// Places on the map (every public boat ramp shows once you pick Kayak or Boat on the Me tab)
+function placesData(){placesData.k=String(craft());
+  return loadPlaces().then(list=>{const s=MAP&&MAP.getSource("places");if(s)s.setData({type:"FeatureCollection",features:list.filter(placeShown).map(p=>({type:"Feature",geometry:{type:"Point",coordinates:[p.lng,p.lat]},properties:{id:p.id,k:p.k,n:p.n}}))});});}
 function showMe(fly){
   if(!navigator.geolocation){if(fly)toast("Location isn't available");return;}
   // the button pulses while it finds you, then turns solid while the map is centered on you
@@ -2157,7 +2178,7 @@ function initMap(){
   MAP.on("load",()=>{
     Object.keys(PLACE_KINDS).forEach(k=>{if(!MAP.hasImage("pk-"+k))MAP.addImage("pk-"+k,placeIcon(k),{pixelRatio:2});});
     applyLayers();drawMarkers();
-    loadPlaces().then(list=>MAP.getSource("places").setData({type:"FeatureCollection",features:list.map(p=>({type:"Feature",geometry:{type:"Point",coordinates:[p.lng,p.lat]},properties:{id:p.id,k:p.k,n:p.n}}))}));
+    placesData();
     Data.refData().then(R=>MAP.getSource("stations").setData({type:"FeatureCollection",features:
       R.stations.map(s=>({type:"Feature",geometry:{type:"Point",coordinates:[s.lng,s.lat]},properties:{n:s.name,t:"noaa"}})).concat(
       R.lakes.map(l=>({type:"Feature",geometry:{type:"Point",coordinates:[l.lng,l.lat]},properties:{n:l.name+(l.pct!=null?" · "+(+l.pct).toFixed(1)+"% full":""),t:"lake"}})))}));
@@ -2265,6 +2286,7 @@ function spotCard(t){
     <div id="cWarn"></div>
     <div class="cgrid"><div class="cbox" id="cDepth"><div class="kicker">Depth here</div><div class="muted small">Checking…</div></div>
       <div class="cbox" id="cNow"><div class="kicker">Right now</div><div class="muted small">Loading…</div></div></div>
+    <div class="cbox cboat" id="cBoat" hidden></div>
     <div class="cbox cwater" id="cWater" hidden></div>
     <div id="cBite"></div><div id="cFish"><div class="kicker" style="margin-top:12px">What's caught here</div><p class="muted small">Looking…</p></div>`;
   c.scrollTop=0;c.classList.remove("tall");Range.cast(lat,lng);
@@ -2285,6 +2307,7 @@ function spotCard(t){
       ${nt?`<div class="small">${nt.type==="H"?"High":"Low"} tide ${fmt.time(nt.t)}</div>`:cond.lake?`<div class="small">${esc(cond.lake.name)} ${fmt.n(cond.lake.pct,1)}% full</div>`:""}
       ${wt&&(wt.v!=null||wt.sst!=null)?`<div class="small">Water ${fmt.n(wt.v!=null?wt.v:wt.sst)}°F</div>`:""}`;
     $("#cBite").innerHTML=biteHtml(Bite.outlook(cond,lat,lng));
+    if(craft())Launch.at({lat,lng,type:sp?sp.type:pl?PLACE_KINDS[pl.k].type:null},cond,0).then(L=>{const el=$("#cBoat");if(!still()||!el||!L)return;el.hidden=false;el.innerHTML=`<div class="kicker">${CRAFT_NAME[L.kind]}</div>${launchHtml(L,null,true)}`;}).catch(()=>{});
     WaterNow.at({lat,lng,type:sp?sp.type:pl?PLACE_KINDS[pl.k].type:null},cond,0).then(w=>{const el=$("#cWater");if(!still()||!el)return;const h=waterHtml(w,true);el.hidden=!h;el.innerHTML=h?`<div class="kicker">The water</div>${h}`:"";}).catch(()=>{});
     whatsCaught(lat,lng,!!cond.coastal).then(h=>{if(still())$("#cFish").innerHTML=h;});
   });
@@ -2658,7 +2681,7 @@ const Warn={zones:null,list:[],at0:0,
       this.list=a.features.concat(b.features).map(f=>{const p=f.properties;let g=f.geometry;
         if(!g){const polys=(p.affectedZones||[]).map(u=>this.zones[u.split("/").pop()]).filter(Boolean);
           g=polys.length?{type:"MultiPolygon",coordinates:polys.flatMap(x=>x.type==="Polygon"?[x.coordinates]:x.coordinates)}:null;}
-        return g&&{id:p.id,event:p.event,headline:p.headline,desc:p.description,instr:p.instruction,area:p.areaDesc,ends:p.ends?Date.parse(p.ends):null,expires:Date.parse(p.expires),sender:p.senderName,geom:g,bbox:bboxOf(g)};}).filter(Boolean);
+        return g&&{id:p.id,zones:(p.affectedZones||[]).map(u=>u.split("/").pop()),event:p.event,headline:p.headline,desc:p.description,instr:p.instruction,area:p.areaDesc,ends:p.ends?Date.parse(p.ends):null,expires:Date.parse(p.expires),sender:p.senderName,geom:g,bbox:bboxOf(g)};}).filter(Boolean);
       this.at0=Date.now();}catch(e){}
     return this.list;},
   at(lat,lng){return this.list.filter(w=>lng>=w.bbox[0]&&lng<=w.bbox[2]&&lat>=w.bbox[1]&&lat<=w.bbox[3]&&inGeom(w.geom,lng,lat));},
@@ -2788,7 +2811,7 @@ function tileBBox(x,y,z){y=2**z-y-1;const m=(px,py)=>{const r=(2*Math.PI*6378137
 // Weighs what makes a shore trip worth it: wind and gusts, surf height (beach, jetty, pier, wade),
 // rain and storms, active NWS warnings, moving tide, solunar periods and sunrise/sunset, and cold water.
 // Then "What's biting now": your crew's recent catches and what's in season this month.
-const GO={day:0,days:7};
+const GO={day:0,days:7,mode:null,pick:null};
 const WAVY=new Set(["surf","jetty","pier","wade"]);
 function goTideMove(hilo,t){if(!hilo||hilo.length<2)return null;const j=hilo.findIndex(x=>x.t>=t);if(j<1)return null;const a=hilo[j-1],b=hilo[j];
   const ph=(t-a.t)/(b.t-a.t);return {move:Math.sin(Math.PI*ph)*Math.abs(b.v-a.v),rising:b.v>a.v};}
@@ -2842,38 +2865,47 @@ function goSpots(){const sp=(S.spots||[]).map(s=>({id:s.id,name:s.name,lat:s.lat
 function goDayName(i,long){const d=new Date();d.setDate(d.getDate()+i);
   return i===0?"Today":i===1?"Tomorrow":d.toLocaleDateString(undefined,{weekday:long?"long":"short"});}
 const GO_RANK={Go:3,Maybe:2,Skip:1};
+// In kayak or boat mode the rating is "safe to launch?" (Go / Use caution / Stay in shown as Go / Maybe / Skip)
+const goBoat=()=>GO.mode&&GO.mode!=="shore";
+const vOf=r=>!r?null:goBoat()?(r.launch?{go:"Go",caution:"Maybe",stay:"Skip"}[r.launch.v]:null):r.verdict;
+const sOf=r=>!r?-99:goBoat()?(r.launch?({go:20,caution:10,stay:0}[r.launch.v]+(r.score||0)):-50):r.score;
 function renderGo(){
   const el=$("#p-go");const N=GO.days;GO.day=Math.min(GO.day,N-1);
+  GO.mode=!craft()||GO.pick==="shore"?"shore":craft();
   const cell=i=>{const d=new Date();d.setDate(d.getDate()+i);
     return `<button type="button" data-d="${i}" aria-pressed="${GO.day===i}"><span>${i===0?"Today":d.toLocaleDateString(undefined,{weekday:"short"})}</span><b>${d.getDate()}</b><i class="vdot"></i></button>`;};
   el.innerHTML=`<div class="hello row" style="align-items:flex-end;flex-wrap:nowrap"><div class="grow"><div class="kicker">${new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"})}</div><h2>Should I go?</h2></div>
       <button type="button" class="infobtn" id="goHelp" aria-label="What do these mean?"><span aria-hidden="true">?</span>What it means</button></div>
+    ${craft()?`<div class="seg gomode" id="goMode" role="group" aria-label="Rate for">${[["shore","From shore"],[craft(),"By "+craft()]].map(([k,n])=>`<button type="button" data-m="${k}" aria-pressed="${GO.mode===k}">${n}</button>`).join("")}</div>`:""}
     <div class="goweek" id="goDay" role="group" aria-label="Pick a day">${Array.from({length:N},(_,i)=>cell(i)).join("")}</div>
     <div id="goBest"></div><div id="goList" class="golist"><div class="card"><p class="muted" style="margin:0">Checking your spots…</p></div></div>
     <div class="card" id="goBite"><div class="kicker">What's biting now</div><p class="muted small" style="margin:4px 0 0">Loading…</p></div>
     <p class="small muted" style="margin:0 4px">Go means comfortable conditions and a good bite window. It's a guide from forecasts, not a promise. Always check the water and sky yourself.</p>`;
   $("#goHelp").onclick=goHelp;
   Warn.load().catch(()=>{});
-  let spots=[];const res={};
+  let spots=[];const res={},ok={},lk={};
   const pick=i=>{GO.day=i;document.querySelectorAll("#goDay [data-d]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.d===i));draw(true);};
   $("#goDay").onclick=e=>{const b=e.target.closest("[data-d]");if(b)pick(+b.dataset.d);};
+  const gm=$("#goMode");if(gm)gm.onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;GO.mode=GO.pick=b.dataset.m;gm.querySelectorAll("[data-m]").forEach(x=>x.setAttribute("aria-pressed",x===b));draw(true);};
   // each day's dot shows the best rating among your spots that day
   const dots=()=>document.querySelectorAll("#goDay [data-d]").forEach(b=>{const d=+b.dataset.d;let top=null;
-    spots.forEach(s=>{const r=res[s.id]&&res[s.id][d];if(r&&r.verdict&&(!top||GO_RANK[r.verdict]>GO_RANK[top]))top=r.verdict;});
+    spots.forEach(s=>{const r=res[s.id]&&res[s.id][d],v=vOf(r);if(v&&(!top||GO_RANK[v]>GO_RANK[top]))top=v;});
     const i=b.querySelector(".vdot");i.className="vdot"+(top?" v-"+top.toLowerCase():"");b.title=top?top:"";});
   const draw=(fresh)=>{if(!$("#goList"))return;dots();const D=GO.day,dn=goDayName(D,true);
-    const rows=spots.map(s=>({s,r:res[s.id]&&res[s.id][D]})).sort((a,b)=>(b.r?b.r.score:-99)-(a.r?a.r.score:-99));
-    const top=rows.find(x=>x.r&&x.r.verdict&&x.r.verdict!=="Skip"),done=rows.every(x=>x.r);
+    const rows=spots.map(s=>({s,r:res[s.id]&&res[s.id][D]})).sort((a,b)=>sOf(b.r)-sOf(a.r));
+    const top=rows.find(x=>vOf(x.r)&&vOf(x.r)!=="Skip"),done=spots.every(s=>ok[s.id]&&(!goBoat()||lk[s.id]));
     const far=D>=3?`<div class="small muted" style="margin-top:4px">Forecasts this far out can still change. Check again closer to the day.</div>`:"";
-    $("#goBest").innerHTML=top?`<div class="card gobest v-${top.r.verdict.toLowerCase()}"><div class="kicker">Best bet ${D===0?"today":D===1?"tomorrow":"on "+dn}</div><div class="big">${esc(top.s.name)}</div><div>${fmt.time(top.r.start)} to ${fmt.time(top.r.end)}${top.r.why.length?` · ${esc(top.r.why.slice(0,2).join(", "))}`:""}</div>${far}</div>`
-      :done&&rows.some(x=>x.r.verdict)?`<div class="card gobest v-skip"><div class="kicker">${esc(dn)}</div><div class="big">Rough day at your spots</div><div>${esc([...new Set(rows.flatMap(x=>x.r.bad||[]))].slice(0,3).join(", ")||"Conditions don't line up")}. Look at another day.</div>${far}</div>`:"";
+    $("#goBest").innerHTML=top?`<div class="card gobest v-${vOf(top.r).toLowerCase()}"><div class="kicker">${goBoat()?(CRAFT_NAME[GO.mode]+": best launch"):"Best bet"} ${D===0?"today":D===1?"tomorrow":"on "+dn}</div><div class="big">${esc(top.s.name)}</div><div>${fmt.time(top.r.start)} to ${fmt.time(top.r.end)}${top.r.why.length?` · ${esc(top.r.why.slice(0,2).join(", "))}`:""}</div>${far}</div>`
+      :done&&rows.some(x=>vOf(x.r))?`<div class="card gobest v-skip"><div class="kicker">${esc(dn)}</div><div class="big">${goBoat()?"Stay in "+(D===0?"today":D===1?"tomorrow":"on "+dn):"Rough day at your spots"}</div><div>${esc([...new Set(rows.flatMap(x=>goBoat()?(x.r.launch?x.r.launch.warn:[]):(x.r.bad||[])))].slice(0,3).join(", ")||"Conditions don't line up")}. Look at another day.</div>${far}</div>`:"";
     $("#goList").innerHTML=(spots[0].near?`<div class="kicker" style="margin:0 4px">Closest piers and jetties to you</div>`:"")+rows.map(({s,r})=>{
-      const v=r&&r.verdict;
+      const v=vOf(r),L=goBoat()&&r&&r.launch,L0=goBoat()&&lk[s.id]&&r&&!r.launch;
       return `<a class="card gorow" href="${s.href}">
-        <div class="row" style="align-items:center;flex-wrap:nowrap;gap:12px"><span class="verdict ${v?"v-"+v.toLowerCase():""}">${v||(r&&r.nofc?"–":"…")}</span>
-          <div class="grow"><b>${esc(s.name)}</b><div class="small muted">${esc(typeName(s.type))}${v?` · best ${fmt.time(r.start)} to ${fmt.time(r.end)}`:r&&r.nofc?" · forecast isn't out yet for this day":""}</div></div></div>
-        ${v?`<div class="gochips">${r.tide?`<span class="chip tide t-${r.tideK}"><span aria-hidden="true">${goArrow(r.tideK)}</span> ${esc(r.tide)}</span>`:""}${r.water&&r.water.waves?`<span class="chip water w-${r.water.waves.k}">${esc(r.water.waves.label)}${r.water.wavy&&r.water.waves.ft?" · "+esc(r.water.waves.ft):""}</span>`:""}${r.water&&r.water.clarity?`<span class="chip water w-${r.water.clarity.k}">${esc(r.water.clarity.label)} water</span>`:""}${r.facts.filter(f=>!(r.water&&r.water.waves&&r.water.wavy&&/^Surf /.test(f))).map(f=>`<span class="chip">${esc(f)}</span>`).join("")}${r.water&&r.water.rip&&!/^low/i.test(r.water.rip)?`<span class="chip bad">${esc(r.water.rip)} rip risk</span>`:""}${r.why.filter(f=>!/tide/.test(f)).slice(0,3).map(f=>`<span class="chip good">${esc(f)}</span>`).join("")}${r.bad.map(f=>`<span class="chip bad">${esc(f)}</span>`).join("")}${r.warns.map(w=>`<span class="chip bad">${esc(w.event)}</span>`).join("")}</div>
-          <div class="gohours">${r.hours.map(h=>`<i class="${h.s>=6?"g":h.s>=3.5?"m":"s"}${h.t>=r.start&&h.t<r.end?" best":""}" title="${fmt.time(h.t)}"></i>`).join("")}</div>
+        <div class="row" style="align-items:center;flex-wrap:nowrap;gap:12px"><span class="verdict ${v?"v-"+v.toLowerCase():""}">${v||(r&&(r.nofc||L0)?"–":"…")}</span>
+          <div class="grow"><b>${esc(s.name)}</b><div class="small muted">${esc(typeName(s.type))}${v&&L&&L.v==="stay"?" · not safe to launch":v?` · best ${fmt.time(r.start)} to ${fmt.time(r.end)}`:r&&(r.nofc||L0)?" · forecast isn't out yet for this day":""}</div></div></div>
+        ${v&&L?`<div class="gochips">${L.warn.map(f=>`<span class="chip bad">${esc(f)}</span>`).join("")}${L.why.map(f=>`<span class="chip good">${esc(f)}</span>`).join("")}${r.tide?`<span class="chip tide t-${r.tideK}"><span aria-hidden="true">${goArrow(r.tideK)}</span> ${esc(r.tide)}</span>`:""}${r.why.filter(f=>!/tide/.test(f)).slice(0,2).map(f=>`<span class="chip good">${esc(f)}</span>`).join("")}</div>`:""}
+        ${v&&!L?`<div class="gochips">${r.tide?`<span class="chip tide t-${r.tideK}"><span aria-hidden="true">${goArrow(r.tideK)}</span> ${esc(r.tide)}</span>`:""}${r.water&&r.water.waves?`<span class="chip water w-${r.water.waves.k}">${esc(r.water.waves.label)}${r.water.wavy&&r.water.waves.ft?" · "+esc(r.water.waves.ft):""}</span>`:""}${r.water&&r.water.clarity?`<span class="chip water w-${r.water.clarity.k}">${esc(r.water.clarity.label)} water</span>`:""}${r.facts.filter(f=>!(r.water&&r.water.waves&&r.water.wavy&&/^Surf /.test(f))).map(f=>`<span class="chip">${esc(f)}</span>`).join("")}${r.water&&r.water.rip&&!/^low/i.test(r.water.rip)?`<span class="chip bad">${esc(r.water.rip)} rip risk</span>`:""}${r.why.filter(f=>!/tide/.test(f)).slice(0,3).map(f=>`<span class="chip good">${esc(f)}</span>`).join("")}${r.bad.map(f=>`<span class="chip bad">${esc(f)}</span>`).join("")}${r.warns.map(w=>`<span class="chip bad">${esc(w.event)}</span>`).join("")}</div>
+`:""}
+        ${v?`<div class="gohours">${r.hours.map(h=>`<i class="${h.s>=6?"g":h.s>=3.5?"m":"s"}${h.t>=r.start&&h.t<r.end?" best":""}" title="${fmt.time(h.t)}"></i>`).join("")}</div>
           ${r.hours.some(h=>h.tide)?`<div class="gotide" aria-label="Tide by hour">${r.hours.map(h=>`<i class="t-${h.tide?h.tide.k:"none"}">${h.tide?goArrow(h.tide.k):""}</i>`).join("")}</div>`:""}
           <div class="gohourlab small muted"><span>${fmt.time(r.hours[0].t)}</span><span>${fmt.time(r.hours[Math.floor(r.hours.length/2)].t)}</span><span>${fmt.time(r.hours.at(-1).t)}</span></div>`
          :r?"":`<p class="small muted" style="margin:8px 0 0">Loading forecast…</p>`}</a>`;}).join("");
@@ -2881,11 +2913,13 @@ function renderGo(){
   goSpots().then(sp=>{spots=sp;const list=$("#goList");if(!list)return;
     if(!spots.length){list.innerHTML=`<div class="card"><h3>No spots yet</h3><p class="muted" style="margin:0 0 10px">Save your beaches, jetties and piers from the map, and TexBite rates each one here every day.</p><a class="btn" href="#map">Open the map</a></div>`;return;}
     draw();
-    spots.forEach(s=>Data.load({id:s.id,lat:s.lat,lng:s.lng},(cond)=>{if(!cond)return;
+    spots.forEach(s=>Data.load({id:s.id,lat:s.lat,lng:s.lng},(cond)=>{ok[s.id]=1;if(!cond){lk[s.id]=1;draw();return;}
       res[s.id]=Array.from({length:N},(_,d)=>goScore(cond,s,d));draw();
       // then the water in words for each day (and the NWS surf height, which re-scores beach spots)
       Promise.all(Array.from({length:N},(_,d)=>WaterNow.at(s,cond,d).catch(()=>null))).then(ws=>{
-        res[s.id]=ws.map((w,d)=>{const ft=w&&w.wavy&&w.waves&&w.waves.ftR;const r=ft?goScore(cond,s,d,{wave:(ft[0]+ft[1])/2}):res[s.id][d];if(r)r.water=w;return r;});draw();});}));});
+        res[s.id]=ws.map((w,d)=>{const ft=w&&w.wavy&&w.waves&&w.waves.ftR,old=res[s.id][d];const r=ft?goScore(cond,s,d,{wave:(ft[0]+ft[1])/2}):old;if(r){r.water=w;if(old&&old.launch)r.launch=old.launch;}return r;});draw();});
+      // kayak or boat: is it safe to launch each day?
+      if(craft())Promise.all(Array.from({length:N},(_,d)=>Launch.at(s,cond,d,craft()).catch(()=>null))).then(ls=>{ls.forEach((L,d)=>{const r=res[s.id][d];if(r&&L)r.launch=L;});lk[s.id]=1;draw();});}));});
   goBite().then(h=>{const b=$("#goBite");if(b)b.innerHTML=h;});
 }
 function goArrow(k){return /^strong-in/.test(k)?"⇈":/^strong-out/.test(k)?"⇊":k==="in"?"↑":k==="out"?"↓":k==="slack"?"•":"";}
@@ -2915,6 +2949,12 @@ function goHelp(){
     ${item("Water clarity","From NOAA satellites, which measure how fast light fades in the water, twice a day. <b>Clear, blue-green</b> and <b>Green</b> are clean water. <b>Sandy green</b> is a little stained. <b>Murky</b> and <b>Muddy</b> mean fish hunt by smell, so use cut bait or scented lures. Clouds hide the water from the satellite, so when there's no reading in the last few days TexBite says \"Likely\" and estimates from recent waves or wind. Lakes show TPWD's usual clarity for that lake.")}
     ${item("Rain and storms","Thunderstorms always mean Skip: lightning and fishing rods don't mix. Rain likely (60% or more) counts against it.")}
     ${item("Cold water","Gulf water under 58°F makes fish slow and sluggish. TexBite uses today's measured water temperature.")}
+    <div class="kicker">Kayak and boat</div>
+    ${item("Where it comes from","Pick Kayak or Boat on the Me tab. TexBite reads the National Weather Service marine forecast for the nearest bay, or for the Gulf out 20 miles at beach, jetty and pier spots, plus any marine alerts. Lakes and rivers use the wind forecast. Wind is in knots, like on the water (10 knots is about 12 mph).")}
+    ${item(`<span class="verdict v-go">Go</span> Good to launch`,"Kayak: wind under 10 knots, smooth water or a light chop, Gulf seas under 2 ft. Boat: wind under 15 knots, bays no worse than slightly choppy, seas under 4 ft.")}
+    ${item(`<span class="verdict v-maybe">Careful</span> Use caution`,"Kayak: wind 10 to 14 knots, gusts 18 or more, slightly choppy bays, seas 2 ft, dense fog or a chance of storms. Boat: wind 15 to 24 knots, gusts 25 or more, choppy bays, seas 4 to 5 ft, dense fog, or a small craft advisory in the bays.")}
+    ${item(`<span class="verdict v-skip">Stay in</span>`,"Kayak: wind 15 knots or more, gusts 20 or more, choppy bays, seas 3 ft or more, thunderstorms, or any small craft advisory. Boat: wind 25 knots or more, gusts 35 or more, rough bays, seas 6 ft or more, thunderstorms, a gale or special marine warning, or a small craft advisory in the Gulf.")}
+    ${item("Bay chop words","The NWS describes bays from calm to worst as smooth, light chop, slightly choppy (or a moderate chop), choppy, rough and very rough.")}
   </div>`;
   sh.addEventListener("click",e=>{if(e.target===sh)sh.remove();});document.body.appendChild(sh);}
 async function goBite(){const [R,F]=await Promise.all([Refs.regs(),Refs.fish()]);const m=new Date().getMonth()+1;
@@ -3049,6 +3089,103 @@ function waterHtml(w,compact){if(!w||(!w.waves&&!w.clarity))return "";
     ${compact?"":`<div class="small">${esc(x.sub)}${x.feel?` <span class="muted">(${esc(x.feel)})</span>`:""}</div>`}<div class="src">${head}${x.src||x.srcTxt?" · "+(x.src||esc(x.srcTxt)):""}</div></div></div>`;
   return `${w.waves?row("〰",w.wavy?"Surf":"Water",w.waves,w.waves.ft):""}${w.clarity?row("◐","Clarity",w.clarity,""):""}
     ${w.rip&&!/^low/i.test(w.rip)?`<div class="banner bad small" style="margin-top:8px"><b>${esc(w.rip)} rip current risk.</b> Stay out of the water near jetties and piers.</div>`:""}`;}
+
+// ---------- Boat and kayak: is it safe to launch? ----------
+// For people who fish from a kayak or a boat (picked on the Me tab). Uses the NWS Coastal Waters Forecast for
+// the nearest bay or Gulf zone (winds in knots, "bay waters choppy", seas in feet), NWS marine alerts (small
+// craft advisory, gale, special marine warning, dense fog), and for lakes and rivers the hourly wind forecast.
+// Kayak and boat limits differ; both are written out in the Go tab's "What it means" sheet.
+const craft=()=>{const b=S&&S.me&&S.me.boat;return b==="kayak"?"kayak":b?"boat":null;};
+const CRAFT_NAME={kayak:"Kayak",boat:"Boat"};
+const KT=1.15078;
+// marine zones by kind (Texas and the Sabine area)
+const MZ_BAY=new Set(["GMZ130","GMZ132","GMZ135","GMZ231","GMZ232","GMZ236","GMZ237","GMZ330","GMZ335","GMZ430"]);
+const MZ_NEAR=new Set(["GMZ150","GMZ155","GMZ250","GMZ255","GMZ350","GMZ355","GMZ450"]);
+const mzOffice=z=>({1:"BRO",2:"CRP",3:"HGX",4:"LCH"})[z.charAt(3)];
+const Marine={cache:{},
+  async cwf(o){const c=this.cache[o];if(c&&Date.now()-c.at<30*60e3)return c.p;
+    const p=(async()=>{const l=await getJ("https://api.weather.gov/products/types/CWF/locations/"+o,10000);const id=l["@graph"]&&l["@graph"][0]&&l["@graph"][0].id;
+      if(!id)return null;const pr=await getJ("https://api.weather.gov/products/"+id,10000);return parseCwf(pr.productText||"",Date.parse(pr.issuanceTime),o);})().catch(()=>null);
+    this.cache[o]={at:Date.now(),p};return p;},
+  // the bay zone (or, for beach, jetty and pier spots, the Gulf zone out 20 miles) nearest the point, within ~12 miles
+  async zone(lat,lng,gulf){const Z=await Surf.zonesMap();const kx=Math.cos(lat*Math.PI/180);let best=null;
+    for(const [z,g] of Object.entries(Z)){if(!/^GMZ/.test(z)||!(MZ_BAY.has(z)||MZ_NEAR.has(z)))continue;
+      let d=inGeom(g,lng,lat)?0:Infinity;if(d){const walk=c=>{if(typeof c[0]==="number"){const e=Math.hypot((c[0]-lng)*kx,c[1]-lat);if(e<d)d=e;}else c.forEach(walk);};walk(g.coordinates);}
+      const pref=(gulf?MZ_NEAR.has(z):MZ_BAY.has(z))?0:0.06;if(d>0.18)continue;if(!best||d+pref<best.s)best={z,d,s:d+pref};}
+    return best&&best.z;},
+  async at(lat,lng,gulf){const z=await this.zone(lat,lng,gulf);if(!z)return null;const f=await this.cwf(mzOffice(z));const seg=f&&f.zones[z];
+    return {zone:z,gulf:MZ_NEAR.has(z),name:seg?seg.name:"",seg,issued:f&&f.issued,heads:seg?seg.heads:[]};}};
+function parseCwf(txt,issued,office){const out={issued,office,zones:{}};
+  for(const block of txt.split(/\n\$\$/)){const hm=block.match(/^((?:GMZ\d{3}[->]?(?:\n)?|\d{3}[->]?(?:\n)?)+)\d{6}-\s*$/m);if(!hm)continue;
+    const ids=[];let st="GMZ";hm[1].replace(/\n/g,"").split("-").filter(Boolean).forEach(tok=>{tok.split(">").forEach((x,i,arr)=>{const m=x.match(/^(GMZ)?(\d{3})$/);if(!m)return;
+      if(i>0){const a=+arr[i-1].slice(-3),b=+m[2];for(let n=a+1;n<=b;n++)ids.push(st+String(n).padStart(3,"0"));}else ids.push(st+m[2]);});});
+    const rest=block.slice(block.indexOf(hm[0])+hm[0].length).split("\n");let nm="";for(const l of rest){if(/^\d{3,4} [AP]M /.test(l.trim()))break;nm+=" "+l.trim();}
+    const names=nm.split("-").map(x=>x.replace(/\s+/g," ").trim()).filter(Boolean);
+    const heads=(block.match(/^\.\.\.[^\n]+?\.\.\.$/gm)||[]).map(h=>h.replace(/^\.+|\.+$/g,"").trim());
+    const periods=[];const re=/^\.([A-Z][A-Z ]*?)\.\.\.([\s\S]*?)(?=^\.[A-Z][A-Z ]*?\.\.\.|^&&|$(?![\s\S]))/gm;let m;
+    while((m=re.exec(block))){const n=m[1].trim();if(/SYNOPSIS/.test(n))continue;periods.push(Object.assign({name:n,text:m[2].replace(/\s+/g," ").trim()},cwfRead(m[2])));}
+    if(!periods.length)continue;ids.forEach((z,i)=>out.zones[z]={name:names[i]||names[0]||z,periods,heads});}
+  return out;}
+// pull the numbers out of one forecast period: wind (kt), gusts (kt), bay chop words, seas (ft), fog, storms
+const CHOP=[["very rough",5],["rough",4],["slightly choppy",2],["moderate chop",2],["choppy",3],["light chop",1],["smooth",0]];
+function cwfRead(t){t=t.replace(/\s+/g," ");const nums=s=>(s.match(/\d+/g)||[]).map(Number);
+  const ws=[...t.replace(/gusts (?:up )?to \d+ knots/gi,"").matchAll(/(?:around |up to )?(\d+)(?: to (\d+))? knots/gi)].map(m=>[+m[1],m[2]?+m[2]:+m[1]]);
+  const g=[...t.matchAll(/gusts (?:up )?to (\d+) knots/gi)].map(m=>+m[1]),sea=t.match(/Seas ((?:around |less than |)\d+(?: to \d+)?) feet/i);
+  // bay chop: the main wording, and the worst it gets ("slightly choppy to occasionally choppy", "increasing to choppy")
+  const chops=[];const lc=t.toLowerCase();for(const [w,r] of CHOP){let k=-1;while((k=lc.indexOf(w,k+1))>=0){if(!chops.some(c=>k>=c.at&&k<c.at+c.w.length))chops.push({w,r,at:k});}}
+  chops.sort((a,b)=>a.at-b.at);const main=chops[0],worst=chops.reduce((a,c)=>!a||c.r>a.r?c:a,null);
+  const tsLvl=/thunderstorm/i.test(t)&&!/no thunderstorms/i.test(t)?(/(slight chance|chance|isolated)[^.]*thunderstorm/i.test(t)?1:2):0;
+  return {windKt:ws.length?Math.max(...ws.map(x=>x[1])):null,windLo:ws.length?Math.min(...ws.map(x=>x[0])):null,gustKt:g.length?Math.max(...g):null,
+    seas:sea?Math.max(...nums(sea[1])):null,seasTxt:sea?sea[1].replace(/^around /,"about ")+" ft":null,
+    bay:main?main.w+(worst&&worst.r>main.r?", at times "+worst.w:""):null,bayRank:main?Math.max(main.r,worst.r-0.5):null,
+    fog:/dense fog/i.test(t),storms:tsLvl,rain:/showers likely|rain likely/i.test(t)};}
+// The verdict for one day: {v:"go"|"caution"|"stay", label, why[], wind, seas, ...}
+function launchCheck(kind,p,alerts,lake){const why=[],warn=[];let lvl=0;const up=(n,t)=>{if(n>lvl)lvl=n;const a=n>0?warn:why;if(!a.includes(t))a.push(t);};
+  const K=kind==="kayak"?{wc:10,ws:15,gc:18,gs:20,sc:2,ss:3,bc:2,bs:3}:{wc:15,ws:25,gc:25,gs:35,sc:4,ss:6,bc:3,bs:4};
+  if(p.windKt!=null){const w=p.windKt;w>=K.ws?up(2,`wind up to ${w} kt`):w>=K.wc?up(1,`wind up to ${w} kt`):why.push("light wind");}
+  if(p.gustKt!=null){p.gustKt>=K.gs?up(2,`gusts to ${p.gustKt} kt`):p.gustKt>=K.gc?up(1,`gusts to ${p.gustKt} kt`):0;}
+  if(p.seas!=null){p.seas>=K.ss?up(2,`seas ${p.seasTxt}`):p.seas>=K.sc?up(1,`seas ${p.seasTxt}`):why.push(`seas ${p.seasTxt}`);}
+  const br=p.bayRank;if(p.bay){br>=K.bs?up(2,`bay ${p.bay}`):br>=K.bc?up(1,`bay ${p.bay}`):why.push(`bay ${p.bay}`);}
+  if(p.storms)up(p.storms>=2?2:1,p.storms>=2?"thunderstorms":"chance of thunderstorms");if(p.fog)up(1,"dense fog");if(p.rain)up(1,"rain likely");
+  for(const a of alerts||[]){const e=a.event||a;if(/Special Marine|Gale|Storm Warning|Hurricane|Tropical|Hazardous Seas/.test(e))up(2,e);
+    else if(/Small Craft/.test(e))up(kind==="kayak"||(p.gulf)?2:1,e);else if(/Fog/.test(e))up(1,e);}
+  const v=["go","caution","stay"][lvl];
+  return {v,label:v==="go"?"Good to launch":v==="caution"?"Use caution":"Not safe to launch",why,warn,lake};}
+// hourly wind for lakes and rivers (and as a backup when the marine forecast is missing), as knots
+function windDay(c,d){const d0=new Date();d0.setHours(0,0,0,0);d0.setDate(d0.getDate()+d);const a=d0.getTime()+7*3600e3,b=d0.getTime()+19*3600e3;
+  const hs=((c&&c.forecast&&c.forecast.hourly)||[]).filter(x=>x.t>=Math.max(a,d===0?Date.now()-3600e3:a)&&x.t<=b&&x.wind!=null);if(!hs.length)return null;
+  const mx=Math.max(...hs.map(x=>x.wind)),lo=Math.min(...hs.map(x=>x.wind)),gu=Math.max(...hs.map(x=>x.gust||0));
+  return {windKt:Math.round(mx/KT),windLo:Math.round(lo/KT),gustKt:gu?Math.round(gu/KT):null,storms:hs.some(x=>x.code>=95)?2:0,fog:hs.some(x=>x.code===45||x.code===48),rain:hs.filter(x=>x.rain>=60).length>=3};}
+function cwfPeriod(seg,issued,d){if(!seg)return null;const day=new Date();day.setDate(day.getDate()+d);
+  const wd=day.toLocaleDateString("en-US",{weekday:"long",timeZone:"America/Chicago"}).toUpperCase(),ps=seg.periods;
+  if(d===0){const iss=new Date(issued).toLocaleDateString("en-US",{weekday:"long",timeZone:"America/Chicago"}).toUpperCase();
+    return ps.find(p=>/^(TODAY|THIS AFTERNOON|REST OF TODAY|THIS MORNING)$/.test(p.name))||(iss!==wd?ps.find(p=>p.name===wd):null)||ps.find(p=>/TONIGHT/.test(p.name))||null;}
+  return ps.find(p=>p.name===wd)||null;}
+// Everything for a spot and day
+const Launch={
+  async at(target,c,d,kind){kind=kind||craft();if(!kind)return null;d=d||0;
+    const salt=!!(c&&c.coastal),type=target.type||null,gulf=salt&&WAVY.has(type||"")&&type!=="wade";
+    let m=null;if(salt)m=await Marine.at(target.lat,target.lng,gulf).catch(()=>null);
+    const per=m&&cwfPeriod(m.seg,m.issued,d),wd=windDay(c,d);
+    const p=Object.assign({gulf:m&&m.gulf},per||wd||{});if(!per&&!wd)return null;
+    if(!per&&wd&&!salt){const cw=chopWords(wd.windKt*KT);p.bay=null;p.lakeChop=cw;}
+    const alerts=d<=1&&typeof Warn!=="undefined"?Warn.list.filter(w=>(m&&w.zones&&w.zones.includes(m.zone))||(!m&&Warn.at(target.lat,target.lng).includes(w))).filter(w=>/Marine|Small Craft|Gale|Storm|Hurricane|Tropical|Fog|Hazardous Seas|Thunderstorm Warning|Tornado/.test(w.event)):[];
+    const r=launchCheck(kind,p,alerts,!salt);
+    const wt=c&&(c.waterTemp?c.waterTemp.v:c.marine&&c.marine.sst!=null?c.marine.sst:c.river&&c.river.wtemp?c.river.wtemp.v*9/5+32:null);
+    if(d===0&&wt!=null&&wt<60)r.tip=`Water is ${Math.round(wt)}°F. A spill this cold is dangerous: wear your life jacket and dress for the water, not the air.`;
+    else if(kind==="kayak")r.tip="Wear your life jacket, and tell someone where you're launching and when you'll be back.";
+    return Object.assign(r,{kind,p,per,zone:m&&m.zone,zoneName:m&&m.name,issued:m&&m.issued,heads:d===0&&m?m.heads:[],alerts,src:per?`NWS Coastal Waters Forecast, ${m.name}`:"Wind forecast (Open-Meteo)"});},
+  async ramps(lat,lng){const pl=await loadPlaces().catch(()=>[]);return pl.filter(p=>p.k==="ramp").map(p=>({p,d:Data.miles(lat,lng,p.lat,p.lng)})).filter(x=>x.d<25).sort((a,b)=>a.d-b.d).slice(0,3);}};
+function launchHtml(L,ramps,compact){if(!L)return "";const kt=(lo,hi)=>hi==null?"":lo!=null&&lo!==hi?`${lo}–${hi} kt (${Math.round(lo*KT)}–${Math.round(hi*KT)} mph)`:`${hi} kt (${Math.round(hi*KT)} mph)`;
+  const P=L.p,per=L.per;
+  return `<div class="launch l-${L.v}"><div class="row" style="align-items:center;flex-wrap:nowrap;gap:12px"><span class="verdict ${({go:"v-go",caution:"v-maybe",stay:"v-skip"})[L.v]}">${L.v==="go"?"Go":L.v==="caution"?"Careful":"Stay in"}</span>
+      <div class="grow"><b>${esc(L.label)}</b><div class="small muted">${CRAFT_NAME[L.kind]}${P.windKt!=null?" · wind "+kt(P.windLo,P.windKt):""}</div></div></div>
+    <div class="gochips">${L.warn.map(x=>`<span class="chip bad">${esc(x)}</span>`).join("")}${L.why.map(x=>`<span class="chip good">${esc(x)}</span>`).join("")}${P.lakeChop?`<span class="chip water w-${P.lakeChop.k}">${esc(P.lakeChop.label)}</span>`:""}</div>
+    ${L.heads&&L.heads.length?`<div class="banner bad small" style="margin-top:8px"><b>${L.heads.map(h=>esc((h.charAt(0)+h.slice(1).toLowerCase()).replace(/\b(cst|cdt|nws)\b/g,m=>m.toUpperCase()))).join(". ")}</b></div>`:""}
+    ${!compact&&per?`<p class="small" style="margin:8px 0 0"><b>${esc(per.name.charAt(0)+per.name.slice(1).toLowerCase())}:</b> ${esc(per.text)}</p>`:""}
+    <div class="src">${esc(L.src)}${L.issued?" · "+Data.age(L.issued):""}</div>
+    ${!compact&&ramps&&ramps.length?`<div class="subhead" style="margin-top:10px">Nearest boat ramps</div><ul class="list">${ramps.map(({p,d})=>`<li><a class="placerow" href="#place-${esc(p.id)}"><span class="grow"><b>${esc(p.n)}</b><br><span class="muted small">${[fmt.n(d,d<10?1:0)+" mi away"].concat(rampInfo(p).slice(0,3)).map(esc).join(" · ")}</span></span><span class="muted">›</span></a></li>`).join("")}</ul>`:""}
+    ${L.tip?`<p class="small" style="margin:8px 0 0">${esc(L.tip)}</p>`:""}</div>`;}
 
 // Start: show the page, then connect (Firebase when configured, else this device only).
 route();
