@@ -1,0 +1,152 @@
+{
+    "@context": {
+        "@version": "1.1",
+        "@vocab": "https://api.weather.gov/ontology#"
+    },
+    "@graph": [
+        {
+            "@id": "https://api.weather.gov/products/e94b98b7-3f30-444e-8e65-0708bb23e6e7",
+            "id": "e94b98b7-3f30-444e-8e65-0708bb23e6e7",
+            "wmoCollectiveId": "FZUS54",
+            "issuingOffice": "KLCH",
+            "issuanceTime": "2026-12-04T08:09:00+00:00",
+            "productCode": "CWF",
+            "productName": "Coastal Waters Forecast"
+        },
+        {
+            "@id": "https://api.weather.gov/products/b6abe90b-22aa-4947-b063-c40449faf2b0",
+            "id": "b6abe90b-22aa-4947-b063-c40449faf2b0",
+            "wmoCollectiveId": "FZUS54",
+            "issuingOffice": "KLCH",
+            "issuanceTime": "2026-12-04T00:01:00+00:00",
+            "productCode": "CWF",
+            "productName": "Coastal Waters Forecast"
+        },
+        {
+            "@id": "https://api.weather.gov/products/c8dbbf64-4058-4add-a929-da882965d0c7",
+            "id": "c8dbbf64-4058-4add-a929-da882965d0c7",
+            "wmoCollectiveId": "FZUS54",
+            "issuingOffice": "KLCH",
+            "issuanceTime": "2026-12-03T20:09:00+00:00",
+            "productCode": "CWF",
+            "productName": "Coastal Waters Forecast"
+        },
+        {
+            "@id": "https://api.weather.gov/products/70208e64-4975-424c-8ddb-721defe0f357",
+            "id": "70208e64-4975-424c-8ddb-721defe0f357",
+            "wmoCollectiveId": "FZUS54",
+            "issuingOffice": "KLCH",
+            "issuanceTime": "2026-12-03T08:09:00+00:00",
+            "productCode": "CWF",
+            "productName": "Coastal Waters Forecast"
+        },
+        {
+            "@id": "https://api.weather.gov/products/55b726d1-70e1-4d45-9e89-490e37af801d",
+            "id": "55b726d1-70e1-4d45-9e89-490e37af801d",
+            "wmoCollectiveId": "FZUS54",
+            "issuingOffice": "KLCH",
+            "issuanceTime": "2026-12-02T20:09:00+00:00",
+            "productCode": "CWF",
+            "productName": "Coastal Waters Forecast"
+        },
+        {
+            "@id": "https://api.weather.gov/products/26e02ebc-8324-4886-8516-a8ac67e60dfe",
+            "id": "26e02ebc-8324-4886-8516-a8ac67e60dfe",
+            "wmoCollectiveId": "FZUS54",
+            "issuingOffice": "KLCH",
+            "issuanceTime": "2026-12-02T08:09:00+00:00",
+            "productCode": "CWF",
+            "productName": "Coastal Waters Forecast"
+        },
+        {
+            "@id": "https://api.weather.gov/products/d00ee480-f36f-4ee0-8fd2-98eb4eb1a226",
+            "id": "d00ee480-f36f-4ee0-8fd2-98eb4eb1a226",
+            "wmoCollectiveId": "FZUS54",
+            "issuingOffice": "KLCH",
+            "issuanceTime": "2026-12-01T20:09:00+00:00",
+            "productCode": "CWF",
+            "productName": "Coastal Waters Forecast"
+        },
+        {
+            "@id": "https://api.weather.gov/products/1b2f3d6a-3998-425d-ba7c-e5ab1e7b7a1d",
+            "id": "1b2f3d6a-3998-425d-ba7c-e5ab1e7b7a1d",
+            "wmoCollectiveId": "FZUS54",
+            "issuingOffice": "KLCH",
+            "issuanceTime": "2026-12-01T08:09:00+00:00",
+            "productCode": "CWF",
+            "productName": "Coastal Waters Forecast"
+        },
+        {
+            "@id": "https://api.weather.gov/products/f3716dfc-0e3b-4d0e-a35d-4550a1177498",
+            "id": "f3716dfc-0e3b-4d0e-a35d-4550a1177498",
+            "wmoCollectiveId": "FZUS54",
+            "issuingOffice": "KLCH",
+            "issuanceTime": "2026-11-30T20:09:00+00:00",
+            "productCode": "CWF",
+            "productName": "Coastal Waters Forecast"
+        },
+        {
+            "@id": "https://api.weather.gov/products/80995309-016e-45da-85f2-574742525662",
+            "id": "80995309-016e-45da-85f2-574742525662",
+            "wmoCollectiveId": "FZUS54",
+            "issuingOffice": "KLCH",
+            "issuanceTime": "2026-11-30T08:09:00+00:00",
+            "productCode": "CWF",
+            "productName": "Coastal Waters Forecast"
+        },
+        {
+            "@id": "https://api.weather.gov/products/e9b228b3-e243-4295-b8e3-f6523594ca1d",
+            "id": "e9b228b3-e243-4295-b8e3-f6523594ca1d",
+            "wmoCollectiveId": "FZUS54",
+            "issuingOffice": "KLCH",
+            "issuanceTime": "2026-11-29T20:09:00+00:00",
+            "productCode": "CWF",
+            "productName": "Coastal Waters Forecast"
+        },
+        {
+            "@id": "https://api.weather.gov/products/4f7584a8-f977-451d-b6e2-8be37b9fbe52",
+            "id": "4f7584a8-f977-451d-b6e2-8be37b9fbe52",
+            "wmoCollectiveId": "FZUS54",
+            "issuingOffice": "KLCH",
+            "issuanceTime": "2026-11-29T08:09:00+00:00",
+            "productCode": "CWF",
+            "productName": "Coastal Waters Forecast"
+        },
+        {
+            "@id": "https://api.weather.gov/products/c4dd230d-c7ac-43f0-8348-7024aef0c912",
+            "id": "c4dd230d-c7ac-43f0-8348-7024aef0c912",
+            "wmoCollectiveId": "FZUS54",
+            "issuingOffice": "KLCH",
+            "issuanceTime": "2026-11-29T03:58:00+00:00",
+            "productCode": "CWF",
+            "productName": "Coastal Waters Forecast"
+        },
+        {
+            "@id": "https://api.weather.gov/products/f988d99f-8272-472e-a36d-df5b74927e29",
+            "id": "f988d99f-8272-472e-a36d-df5b74927e29",
+            "wmoCollectiveId": "FZUS54",
+            "issuingOffice": "KLCH",
+            "issuanceTime": "2026-11-28T20:09:00+00:00",
+            "productCode": "CWF",
+            "productName": "Coastal Waters Forecast"
+        },
+        {
+            "@id": "https://api.weather.gov/products/b973f36f-465f-43a0-833d-78fd1b2e0f31",
+            "id": "b973f36f-465f-43a0-833d-78fd1b2e0f31",
+            "wmoCollectiveId": "FZUS54",
+            "issuingOffice": "KLCH",
+            "issuanceTime": "2026-11-28T08:09:00+00:00",
+            "productCode": "CWF",
+            "productName": "Coastal Waters Forecast"
+        },
+        {
+            "@id": "https://api.weather.gov/products/a2517e78-956f-4536-b0c8-40389ebbd3c7",
+            "id": "a2517e78-956f-4536-b0c8-40389ebbd3c7",
+            "wmoCollectiveId": "FZUS54",
+            "issuingOffice": "KLCH",
+            "issuanceTime": "2026-11-27T20:09:00+00:00",
+            "productCode": "CWF",
+            "productName": "Coastal Waters Forecast"
+        }
+    ]
+}

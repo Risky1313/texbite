@@ -1,0 +1,245 @@
+{
+    "@context": {
+        "@version": "1.1"
+    },
+    "type": "Feature",
+    "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+            [
+                [
+                    -96.201645,
+                    27.091673
+                ],
+                [
+                    -96.208389,
+                    27.077639
+                ],
+                [
+                    -96.957833,
+                    27.210017
+                ],
+                [
+                    -96.968262,
+                    27.210997
+                ],
+                [
+                    -96.96722,
+                    27.21472
+                ],
+                [
+                    -96.960897,
+                    27.235624
+                ],
+                [
+                    -96.954786,
+                    27.254221
+                ],
+                [
+                    -96.948635,
+                    27.271463
+                ],
+                [
+                    -96.940041,
+                    27.294355
+                ],
+                [
+                    -96.931194,
+                    27.315386
+                ],
+                [
+                    -96.92857,
+                    27.321287
+                ],
+                [
+                    -96.917448,
+                    27.345198
+                ],
+                [
+                    -96.908823,
+                    27.362738
+                ],
+                [
+                    -96.900484,
+                    27.378592
+                ],
+                [
+                    -96.878977,
+                    27.418467
+                ],
+                [
+                    -96.871351,
+                    27.433001
+                ],
+                [
+                    -96.866488,
+                    27.441595
+                ],
+                [
+                    -96.853682,
+                    27.466173
+                ],
+                [
+                    -96.843727,
+                    27.480341
+                ],
+                [
+                    -96.831964,
+                    27.499739
+                ],
+                [
+                    -96.821693,
+                    27.519754
+                ],
+                [
+                    -96.818596,
+                    27.526583
+                ],
+                [
+                    -96.812616,
+                    27.536478
+                ],
+                [
+                    -96.803448,
+                    27.54973
+                ],
+                [
+                    -96.784954,
+                    27.577227
+                ],
+                [
+                    -96.774742,
+                    27.591063
+                ],
+                [
+                    -96.763653,
+                    27.603716
+                ],
+                [
+                    -96.751522,
+                    27.615267
+                ],
+                [
+                    -96.747208,
+                    27.61965
+                ],
+                [
+                    -96.734928,
+                    27.63294
+                ],
+                [
+                    -96.720276,
+                    27.650835
+                ],
+                [
+                    -96.708818,
+                    27.666973
+                ],
+                [
+                    -96.031228,
+                    27.340515
+                ],
+                [
+                    -96.033245,
+                    27.337378
+                ],
+                [
+                    -96.046265,
+                    27.318598
+                ],
+                [
+                    -96.059629,
+                    27.300001
+                ],
+                [
+                    -96.073339,
+                    27.281595
+                ],
+                [
+                    -96.087734,
+                    27.263582
+                ],
+                [
+                    -96.102457,
+                    27.245775
+                ],
+                [
+                    -96.117512,
+                    27.228178
+                ],
+                [
+                    -96.133015,
+                    27.211187
+                ],
+                [
+                    -96.146873,
+                    27.187551
+                ],
+                [
+                    -96.16613,
+                    27.156523
+                ],
+                [
+                    -96.201645,
+                    27.091673
+                ]
+            ]
+        ]
+    },
+    "properties": {
+        "zone": "https://api.weather.gov/zones/forecast/GMZ270",
+        "updated": "2026-12-04T05:20:00-06:00",
+        "periods": [
+            {
+                "number": 1,
+                "name": "Today",
+                "detailedForecast": "South winds 10 to 15 knots with gusts up to 20 knots, becoming southeast late. Seas 3 to 4 feet, occasionally to 5 feet. Wave Detail: South 4 feet at 6 seconds. A slight chance of showers and thunderstorms early, then a slight chance of showers early this morning."
+            },
+            {
+                "number": 2,
+                "name": "Tonight",
+                "detailedForecast": "Southeast winds 10 to 15 knots. Seas 3 to 4 feet, occasionally to 5 feet. Wave Detail: South 4 feet at 6 seconds."
+            },
+            {
+                "number": 3,
+                "name": "Saturday",
+                "detailedForecast": "Southeast winds 15 to 20 knots. Seas 3 to 5 feet, occasionally to 6 feet. Wave Detail: South 4 feet at 6 seconds."
+            },
+            {
+                "number": 4,
+                "name": "Saturday Night",
+                "detailedForecast": "Southeast winds 15 to 20 knots, becoming south 20 to 25 knots after midnight. Seas 4 to 6 feet, occasionally to 8 feet, building to 6 to 7 feet, occasionally to 9 feet after midnight. Wave Detail: Southeast 6 feet at 6 seconds, becoming south 7 feet at 7 seconds. A slight chance of showers."
+            },
+            {
+                "number": 5,
+                "name": "Sunday",
+                "detailedForecast": "Southwest winds 15 to 20 knots, becoming northwest in the afternoon. Seas 4 to 6 feet, occasionally to 8 feet. Wave Detail: Southeast 6 feet at 7 seconds and northwest 2 feet at 3 seconds. Showers with a slight chance of thunderstorms in the morning, then a slight chance of showers in the afternoon."
+            },
+            {
+                "number": 6,
+                "name": "Sunday Night",
+                "detailedForecast": "North winds 15 to 20 knots, increasing to 20 to 25 knots with gusts up to 30 knots after midnight. Seas 5 to 7 feet, occasionally to 9 feet. Wave Detail: North 7 feet at 5 seconds."
+            },
+            {
+                "number": 7,
+                "name": "Monday",
+                "detailedForecast": "North winds 20 to 25 knots, diminishing to 15 to 20 knots in the afternoon. Seas 5 to 8 feet, occasionally to 10 feet."
+            },
+            {
+                "number": 8,
+                "name": "Monday Night",
+                "detailedForecast": "Northeast winds around 15 knots. Seas 3 to 4 feet, occasionally to 5 feet."
+            },
+            {
+                "number": 9,
+                "name": "Tuesday",
+                "detailedForecast": "Northeast winds 10 to 15 knots, increasing to 15 to 20 knots in the afternoon. Seas 3 to 4 feet, occasionally to 5 feet."
+            },
+            {
+                "number": 10,
+                "name": "Tuesday Night",
+                "detailedForecast": "Northeast winds 15 to 20 knots. Seas 4 to 5 feet, occasionally to 6 feet. A chance of showers after midnight. Winds and seas higher in and near thunderstorms."
+            }
+        ]
+    }
+}

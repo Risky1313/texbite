@@ -1,0 +1,107 @@
+{
+ "zone-GMZ231-forecast.json": {
+  "status": 200,
+  "type": "application/geo+json",
+  "cors": "*",
+  "bytes": 631596,
+  "url": "https://api.weather.gov/zones/forecast/GMZ231/forecast"
+ },
+ "zone-GMZ250-forecast.json": {
+  "status": 200,
+  "type": "application/geo+json",
+  "cors": "*",
+  "bytes": 16877,
+  "url": "https://api.weather.gov/zones/forecast/GMZ250/forecast"
+ },
+ "zone-GMZ270-forecast.json": {
+  "status": 200,
+  "type": "application/geo+json",
+  "cors": "*",
+  "bytes": 7781,
+  "url": "https://api.weather.gov/zones/forecast/GMZ270/forecast"
+ },
+ "zone-GMZ335-forecast.json": {
+  "status": 200,
+  "type": "application/geo+json",
+  "cors": "*",
+  "bytes": 893747,
+  "url": "https://api.weather.gov/zones/forecast/GMZ335/forecast"
+ },
+ "zone-GMZ130-forecast.json": {
+  "status": 200,
+  "type": "application/geo+json",
+  "cors": "*",
+  "bytes": 415755,
+  "url": "https://api.weather.gov/zones/forecast/GMZ130/forecast"
+ },
+ "zone-GMZ231.json": {
+  "status": 200,
+  "type": "application/geo+json",
+  "cors": "*",
+  "bytes": 629567,
+  "url": "https://api.weather.gov/zones/forecast/GMZ231"
+ },
+ "zones-marine-tx.json": {
+  "status": 200,
+  "type": "application/geo+json",
+  "cors": "*",
+  "bytes": 106579,
+  "url": "https://api.weather.gov/zones?type=coastal&area=GM&include_geometry=false"
+ },
+ "cwf-CRP-list.json": {
+  "status": 200,
+  "type": "application/ld+json",
+  "cors": "*",
+  "bytes": 6025,
+  "url": "https://api.weather.gov/products/types/CWF/locations/CRP"
+ },
+ "cwf-CRP.json": {
+  "status": 200,
+  "type": "application/ld+json",
+  "cors": "*",
+  "bytes": 11152,
+  "url": "https://api.weather.gov/products/7a4a0cc0-24e6-455a-bc95-db02aacad8a5"
+ },
+ "cwf-HGX-list.json": {
+  "status": 200,
+  "type": "application/ld+json",
+  "cors": "*",
+  "bytes": 11527,
+  "url": "https://api.weather.gov/products/types/CWF/locations/HGX"
+ },
+ "cwf-HGX.json": {
+  "status": 200,
+  "type": "application/ld+json",
+  "cors": "*",
+  "bytes": 8904,
+  "url": "https://api.weather.gov/products/d8460b8b-9334-4e56-b9ee-f45ae8f9b8ff"
+ },
+ "cwf-BRO-list.json": {
+  "status": 200,
+  "type": "application/ld+json",
+  "cors": "*",
+  "bytes": 6025,
+  "url": "https://api.weather.gov/products/types/CWF/locations/BRO"
+ },
+ "cwf-BRO.json": {
+  "status": 200,
+  "type": "application/ld+json",
+  "cors": "*",
+  "bytes": 6745,
+  "url": "https://api.weather.gov/products/45480905-6e8d-4f82-bf80-79b674cf694a"
+ },
+ "cwf-LCH-list.json": {
+  "status": 200,
+  "type": "application/ld+json",
+  "cors": "*",
+  "bytes": 6418,
+  "url": "https://api.weather.gov/products/types/CWF/locations/LCH"
+ },
+ "cwf-LCH.json": {
+  "status": 200,
+  "type": "application/ld+json",
+  "cors": "*",
+  "bytes": 18422,
+  "url": "https://api.weather.gov/products/e94b98b7-3f30-444e-8e65-0708bb23e6e7"
+ }
+}
