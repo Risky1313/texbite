@@ -1,0 +1,617 @@
+{
+ "pfeg-kd490.json": {
+  "status": 200,
+  "type": "application/json;charset=UTF-8",
+  "cors": null,
+  "bytes": 59401,
+  "url": "https://coastwatch.pfeg.noaa.gov/erddap/search/index.json?page=1&itemsPerPage=60&searchFor=kd490"
+ },
+ "pfeg-turbidity.json": {
+  "status": 404,
+  "type": "text/plain;charset=UTF-8",
+  "cors": null,
+  "bytes": 163,
+  "url": "https://coastwatch.pfeg.noaa.gov/erddap/search/index.json?page=1&itemsPerPage=60&searchFor=turbidity"
+ },
+ "cw-kd490.json": {
+  "status": 200,
+  "type": "application/json;charset=UTF-8",
+  "cors": null,
+  "bytes": 92415,
+  "url": "https://coastwatch.noaa.gov/erddap/search/index.json?page=1&itemsPerPage=60&searchFor=kd490"
+ },
+ "cw-chl-gulf.json": {
+  "status": 200,
+  "type": "application/json;charset=UTF-8",
+  "cors": null,
+  "bytes": 90915,
+  "url": "https://coastwatch.noaa.gov/erddap/search/index.json?page=1&itemsPerPage=60&searchFor=kd490%20daily"
+ },
+ "aoml-kd.json": {
+  "status": 200,
+  "type": "application/json;charset=UTF-8",
+  "cors": null,
+  "bytes": 3759,
+  "url": "https://cwcgom.aoml.noaa.gov/erddap/search/index.json?page=1&itemsPerPage=60&searchFor=kd490"
+ },
+ "srf-crp-list.json": {
+  "status": 200,
+  "type": "application/ld+json",
+  "cors": "*",
+  "bytes": 2811,
+  "url": "https://api.weather.gov/products/types/SRF/locations/CRP"
+ },
+ "srf-hgx-list.json": {
+  "status": 200,
+  "type": "application/ld+json",
+  "cors": "*",
+  "bytes": 71,
+  "url": "https://api.weather.gov/products/types/SRF/locations/HGX"
+ },
+ "srf-bro-list.json": {
+  "status": 200,
+  "type": "application/ld+json",
+  "cors": "*",
+  "bytes": 2428,
+  "url": "https://api.weather.gov/products/types/SRF/locations/BRO"
+ },
+ "srf-crp.json": {
+  "status": 200,
+  "type": "application/ld+json",
+  "cors": "*",
+  "bytes": 6268,
+  "url": "https://api.weather.gov/products/1fd2ddd8-9271-41f8-b518-ef908ef2e4ca"
+ },
+ "srf-bro.json": {
+  "status": 200,
+  "type": "application/ld+json",
+  "cors": "*",
+  "bytes": 3132,
+  "url": "https://api.weather.gov/products/6ddcf2c7-7d2f-492b-99c5-5a7e72b156ba"
+ },
+ "pfeg-kd490.json:datasets": [
+  [
+   "noaacwNPPN20S3AkdSCIDINEOF2kmDaily",
+   "Kd490 (Gap-filled DINEOF), NOAA S-NPP NOAA-20 VIIRS and Copernicus S-3A OLCI, Science Quality, Global 2km, 2018-recent, Daily",
+   true
+  ],
+  [
+   "nesdisNPPN20S3AkdSCIDINEOFDaily",
+   "Kd490 (Gap-filled DINEOF), NOAA S-NPP NOAA-20 VIIRS and Copernicus S-3A OLCI, Science Quality, Global 9km, 2018-recent, Daily",
+   true
+  ],
+  [
+   "nesdisVHNkd490Daily",
+   "Kd490, NOAA S-NPP VIIRS, Near Real-Time, Global 4km, Level 3, 2017 to 2026-11-02,  Daily",
+   true
+  ],
+  [
+   "nesdisVHNkd490Daily_Lon0360",
+   "Kd490, NOAA S-NPP VIIRS, Near Real-Time, Global 4km, Level 3, 2017 to 2026-11-02,  Daily, Lon0360",
+   true
+  ],
+  [
+   "nesdisVHNkd490Weekly",
+   "Kd490, NOAA S-NPP VIIRS, Near Real-Time, Global 4km, Level 3, 2017 to 2026-11-02,  Weekly",
+   true
+  ],
+  [
+   "nesdisVHNkd490Weekly_Lon0360",
+   "Kd490, NOAA S-NPP VIIRS, Near Real-Time, Global 4km, Level 3, 2017 to 2026-11-02,  Weekly, Lon0360",
+   true
+  ],
+  [
+   "nesdisVHNSQkd490Daily",
+   "Kd490, NOAA S-NPP VIIRS, Science Quality, Global 4km, Level 3, 2012 to 2026-11-02, Daily",
+   true
+  ],
+  [
+   "nesdisVHNSQkd490Daily_Lon0360",
+   "Kd490, NOAA S-NPP VIIRS, Science Quality, Global 4km, Level 3, 2012 to 2026-11-02, Daily, Lon0360",
+   true
+  ],
+  [
+   "nesdisVHNSQkd490Monthly",
+   "Kd490, NOAA S-NPP VIIRS, Science Quality, Global 4km, Level 3, 2012 to 2026-11-02, Monthly",
+   true
+  ],
+  [
+   "nesdisVHNSQkd490Monthly_Lon0360",
+   "Kd490, NOAA S-NPP VIIRS, Science Quality, Global 4km, Level 3, 2012 to 2026-11-02, Monthly, Lon0360",
+   true
+  ],
+  [
+   "nesdisVHNSQkd490Weekly",
+   "Kd490, NOAA S-NPP VIIRS, Science Quality, Global 4km, Level 3, 2012 to 2026-11-02, Weekly",
+   true
+  ],
+  [
+   "nesdisVHNSQkd490Weekly_Lon0360",
+   "Kd490, NOAA S-NPP VIIRS, Science Quality, Global 4km, Level 3, 2012 to 2026-11-02, Weekly, Lon0360",
+   true
+  ],
+  [
+   "erdMH1kd4901day_R2022NRT",
+   "Diffuse Attenuation K490, Aqua MODIS, NPP, L3SMI, Global, 4km, R2022 NRT, 2003-present (1 Day Composite)",
+   true
+  ],
+  [
+   "erdMH1kd4908day_R2022NRT",
+   "Diffuse Attenuation K490, Aqua MODIS, NPP, L3SMI, Global, 4km, R2022 NRT, 2003-present (8 Day Composite)",
+   true
+  ],
+  [
+   "erdMH1kd490mday_R2022NRT",
+   "Diffuse Attenuation K490, Aqua MODIS, NPP, L3SMI, Global, 4km, R2022 NRT, 2003-present (Monthly Composite)",
+   true
+  ],
+  [
+   "erdMH1kd4901day_R2022SQ",
+   "Diffuse Attenuation K490, Aqua MODIS, NPP, L3SMI, Global, 4km, R2022 SQ, 2003-present (1 Day Composite)",
+   true
+  ],
+  [
+   "erdMH1kd4908day_R2022SQ",
+   "Diffuse Attenuation K490, Aqua MODIS, NPP, L3SMI, Global, 4km, R2022 SQ, 2003-present (8 Day Composite)",
+   true
+  ],
+  [
+   "erdMH1kd490mday_R2022SQ",
+   "Diffuse Attenuation K490, Aqua MODIS, NPP, L3SMI, Global, 4km, R2022 SQ, 2003-present (Monthly Composite)",
+   true
+  ],
+  [
+   "erdMH1kd4901day",
+   "Diffuse Attenuation K490, Aqua MODIS, NPP, L3SMI, Global, 4km, Science Quality, 2003-2022 (1 Day Composite)",
+   true
+  ],
+  [
+   "erdMH1kd4908day",
+   "Diffuse Attenuation K490, Aqua MODIS, NPP, L3SMI, Global, 4km, Science Quality, 2003-2022 (8 Day Composite)",
+   true
+  ],
+  [
+   "erdMH1kd490mday",
+   "Diffuse Attenuation K490, Aqua MODIS, NPP, L3SMI, Global, 4km, Science Quality, 2003-2022 (Monthly Composite)",
+   true
+  ],
+  [
+   "erdMH1kd4901day_Lon0360",
+   "Diffuse Attenuation K490, Aqua MODIS, NPP, L3SMI, Global, 4km, Science Quality, 2003-2022 (1 Day Composite), Lon0360",
+   true
+  ],
+  [
+   "erdMH1kd4908day_Lon0360",
+   "Diffuse Attenuation K490, Aqua MODIS, NPP, L3SMI, Global, 4km, Science Quality, 2003-2022 (8 Day Composite), Lon0360",
+   true
+  ],
+  [
+   "erdMH1kd490mday_Lon0360",
+   "Diffuse Attenuation K490, Aqua MODIS, NPP, L3SMI, Global, 4km, Science Quality, 2003-2022 (Monthly Composite), Lon0360",
+   true
+  ],
+  [
+   "erdVH2018k4908day",
+   "VIIRSN, Suomi-NPP, Level-3 SMI, NASA, Global, 4km, K490, R2018, 2012-present, 8-Day",
+   true
+  ],
+  [
+   "erdVH2018k4901day",
+   "VIIRSN, Suomi-NPP, Level-3 SMI, NASA, Global, 4km, K490, R2018, 2012-present, Daily",
+   true
+  ],
+  [
+   "erdVH2018k490mday",
+   "VIIRSN, Suomi-NPP, Level-3 SMI, NASA, Global, 4km, K490, R2018, 2012-present, Monthly",
+   true
+  ],
+  [
+   "erdVH2018k4901day_Lon0360",
+   "VIIRSN, Suomi-NPP, Level-3 SMI, NASA, Global, 4km, K490, R2018, 2012-present, Daily, Lon0360",
+   true
+  ],
+  [
+   "erdVH2018k4908day_Lon0360",
+   "VIIRSN, Suomi-NPP, Level-3 SMI, NASA, Global, 4km, K490, R2018, 2012-present, 8-Day, Lon0360",
+   true
+  ],
+  [
+   "erdVH2018k490mday_Lon0360",
+   "VIIRSN, Suomi-NPP, Level-3 SMI, NASA, Global, 4km, K490, R2018, 2012-present, Monthly, Lon0360",
+   true
+  ],
+  [
+   "erdVH3k490mday",
+   "VIIRSN, Suomi-NPP, Level-3 SMI, NASA, Global, 4km, K490, v2016, 2012-2017, Monthly, DEPRECATED",
+   true
+  ],
+  [
+   "erdVH3k4908day",
+   "VIIRSN, Suomi-NPP, Level-3 SMI, NASA, Global, 4km, K490, v2016, 2012-2017, 8-Day, DEPRECATED",
+   true
+  ],
+  [
+   "erdVH3k4901day",
+   "VIIRSN, Suomi-NPP, Level-3 SMI, NASA, Global, 4km, K490, v2016, 2012-2017, Daily, DEPRECATED",
+   true
+  ],
+  [
+   "erdVH3k490mday_Lon0360",
+   "VIIRSN, Suomi-NPP, Level-3 SMI, NASA, Global, 4km, K490, v2016, 2012-2017, Monthly, DEPRECATED, Lon0360",
+   true
+  ],
+  [
+   "erdVH3k4908day_Lon0360",
+   "VIIRSN, Suomi-NPP, Level-3 SMI, NASA, Global, 4km, K490, v2016, 2012-2017, 8-Day, DEPRECATED, Lon0360",
+   true
+  ],
+  [
+   "erdVH3k4901day_Lon0360",
+   "VIIRSN, Suomi-NPP, Level-3 SMI, NASA, Global, 4km, K490, v2016, 2012-2017, Daily, DEPRECATED, Lon0360",
+   true
+  ]
+ ],
+ "noaacwNPPN20S3AkdSCIDINEOF2kmDaily-das.txt": {
+  "status": 200,
+  "type": "text/csv;charset=ISO-8859-1",
+  "cors": null,
+  "bytes": 7878,
+  "url": "https://coastwatch.noaa.gov/erddap/griddap/noaacwNPPN20S3AkdSCIDINEOF2kmDaily.das"
+ },
+ "nesdisNPPN20S3AkdSCIDINEOFDaily-das.txt": {
+  "status": 200,
+  "type": "text/csv;charset=ISO-8859-1",
+  "cors": null,
+  "bytes": 7205,
+  "url": "https://coastwatch.pfeg.noaa.gov/erddap/griddap/nesdisNPPN20S3AkdSCIDINEOFDaily.das"
+ },
+ "nesdisVHNkd490Daily-das.txt": {
+  "status": 200,
+  "type": "text/csv;charset=ISO-8859-1",
+  "cors": null,
+  "bytes": 6010,
+  "url": "https://coastwatch.pfeg.noaa.gov/erddap/griddap/nesdisVHNkd490Daily.das"
+ },
+ "cw-kd490.json:datasets": [
+  [
+   "noaacwNPPN20S3AkdSCIDINEOF2kmDaily",
+   "Kd490 (Gap-filled DINEOF), NOAA S-NPP NOAA-20 VIIRS and Copernicus S-3A OLCI, Science Quality, Global 2km, 2018-recent, Daily",
+   true
+  ],
+  [
+   "noaacwNPPN20S3AkdSCIDINEOFDaily",
+   "Kd490 (Gap-filled DINEOF), NOAA S-NPP NOAA-20 VIIRS and Copernicus S-3A OLCI, Science Quality, Global 9km, 2018-recent, Daily",
+   true
+  ],
+  [
+   "noaacwN20VIIRSkd490NSWUSDaily",
+   "Kd490 (NIR-SWIR), NOAA-20 VIIRS, NRT/Science Quality, 750m Sector US00 (United States), 2025-present, Daily",
+   true
+  ],
+  [
+   "noaacwN21VIIRSkd490NSWUSDaily",
+   "Kd490 (NIR-SWIR), NOAA-21 VIIRS, NRT/Science Quality, 750m Sector US00 (United States), 2025-present, Daily",
+   true
+  ],
+  [
+   "noaacwNPPN20VIIRSkd490Daily",
+   "Kd490, NOAA S-NPP NOAA-20 VIIRS, Science Quality, Merged Global 4km, Level 3, 2019 to 2026-11-02, Daily",
+   true
+  ],
+  [
+   "noaacwNPPVIIRSkd490SectorUWDaily",
+   "Kd490, NOAA S-NPP VIIRS, Near Real-Time, 750m Sector UW, Daily (S-NPP end of mission 2026-11-02)",
+   true
+  ],
+  [
+   "noaacwNPPVIIRSkd490SectorUXDaily",
+   "Kd490, NOAA S-NPP VIIRS, Near Real-Time, 750m Sector UX, Daily (S-NPP end of mission 2026-11-02)",
+   true
+  ],
+  [
+   "noaacwNPPVIIRSkd490SectorUYDaily",
+   "Kd490, NOAA S-NPP VIIRS, Near Real-Time, 750m Sector UY, Daily (S-NPP end of mission 2026-11-02)",
+   true
+  ],
+  [
+   "noaacwNPPVIIRSkd490SectorUZDaily",
+   "Kd490, NOAA S-NPP VIIRS, Near Real-Time, 750m Sector UZ, Daily (S-NPP end of mission 2026-11-02)",
+   true
+  ],
+  [
+   "noaacwNPPVIIRSkd490SectorVWDaily",
+   "Kd490, NOAA S-NPP VIIRS, Near Real-Time, 750m Sector VW, Daily (S-NPP end of mission 2026-11-02)",
+   true
+  ],
+  [
+   "noaacwNPPVIIRSkd490SectorVXDaily",
+   "Kd490, NOAA S-NPP VIIRS, Near Real-Time, 750m Sector VX, Daily (S-NPP end of mission 2026-11-02)",
+   true
+  ],
+  [
+   "noaacwNPPVIIRSkd490SectorVYDaily",
+   "Kd490, NOAA S-NPP VIIRS, Near Real-Time, 750m Sector VY, Daily (S-NPP end of mission 2026-11-02)",
+   true
+  ],
+  [
+   "noaacwNPPVIIRSkd490SectorVZDaily",
+   "Kd490, NOAA S-NPP VIIRS, Near Real-Time, 750m Sector VZ, Daily (S-NPP end of mission 2026-11-02)",
+   true
+  ],
+  [
+   "noaacwNPPVIIRSkd490SectorWUDaily",
+   "Kd490, NOAA S-NPP VIIRS, Near Real-Time, 750m Sector WU, Daily (S-NPP end of mission 2026-11-02)",
+   true
+  ],
+  [
+   "noaacwNPPVIIRSkd490SectorWXDaily",
+   "Kd490, NOAA S-NPP VIIRS, Near Real-Time, 750m Sector WX, Daily (S-NPP end of mission 2026-11-02)",
+   true
+  ],
+  [
+   "noaacwNPPVIIRSkd490SectorWYDaily",
+   "Kd490, NOAA S-NPP VIIRS, Near Real-Time, 750m Sector WY, Daily (S-NPP end of mission 2026-11-02)",
+   true
+  ],
+  [
+   "noaacwNPPVIIRSkd490SectorWZDaily",
+   "Kd490, NOAA S-NPP VIIRS, Near Real-Time, 750m Sector WZ, Daily (S-NPP end of mission 2026-11-02)",
+   true
+  ],
+  [
+   "noaacwNPPVIIRSkd490SectorXWDaily",
+   "Kd490, NOAA S-NPP VIIRS, Near Real-Time, 750m Sector XW, Daily (S-NPP end of mission 2026-11-02)",
+   true
+  ],
+  [
+   "noaacwNPPVIIRSkd490SectorXXDaily",
+   "Kd490, NOAA S-NPP VIIRS, Near Real-Time, 750m Sector XX, Daily (S-NPP end of mission 2026-11-02)",
+   true
+  ],
+  [
+   "noaacwNPPVIIRSkd490SectorXYDaily",
+   "Kd490, NOAA S-NPP VIIRS, Near Real-Time, 750m Sector XY, Daily (S-NPP end of mission 2026-11-02)",
+   true
+  ],
+  [
+   "noaacwNPPVIIRSkd490SectorXZDaily",
+   "Kd490, NOAA S-NPP VIIRS, Near Real-Time, 750m Sector XZ, Daily (S-NPP end of mission 2026-11-02)",
+   true
+  ],
+  [
+   "noaacwNPPVIIRSkd490SectorYWDaily",
+   "Kd490, NOAA S-NPP VIIRS, Near Real-Time, 750m Sector YW, Daily (S-NPP end of mission 2026-11-02)",
+   true
+  ],
+  [
+   "noaacwNPPVIIRSkd490SectorYXDaily",
+   "Kd490, NOAA S-NPP VIIRS, Near Real-Time, 750m Sector YX, Daily (S-NPP end of mission 2026-11-02)",
+   true
+  ],
+  [
+   "noaacwNPPVIIRSkd490SectorYYDaily",
+   "Kd490, NOAA S-NPP VIIRS, Near Real-Time, 750m Sector YY, Daily (S-NPP end of mission 2026-11-02)",
+   true
+  ],
+  [
+   "noaacwNPPVIIRSkd490SectorYZDaily",
+   "Kd490, NOAA S-NPP VIIRS, Near Real-Time, 750m Sector YZ, Daily (S-NPP end of mission 2026-11-02)",
+   true
+  ],
+  [
+   "noaacwNPPVIIRSkd490SectorZWDaily",
+   "Kd490, NOAA S-NPP VIIRS, Near Real-Time, 750m Sector ZW, Daily (S-NPP end of mission 2026-11-02)",
+   true
+  ],
+  [
+   "noaacwNPPVIIRSkd490SectorZXDaily",
+   "Kd490, NOAA S-NPP VIIRS, Near Real-Time, 750m Sector ZX, Daily (S-NPP end of mission 2026-11-02)",
+   true
+  ],
+  [
+   "noaacwNPPVIIRSkd490SectorZYDaily",
+   "Kd490, NOAA S-NPP VIIRS, Near Real-Time, 750m Sector ZY, Daily (S-NPP end of mission 2026-11-02)",
+   true
+  ],
+  [
+   "noaacwNPPVIIRSkd490SectorZZDaily",
+   "Kd490, NOAA S-NPP VIIRS, Near Real-Time, 750m Sector ZZ, Daily (S-NPP end of mission 2026-11-02)",
+   true
+  ],
+  [
+   "noaacwNPPVIIRSkd490Daily",
+   "Kd490, NOAA S-NPP VIIRS, Near Real-Time, Global 4km, Level 3, 2017 to 2026-11-02,  Daily",
+   true
+  ],
+  [
+   "noaacwNPPVIIRSkd490Weekly",
+   "Kd490, NOAA S-NPP VIIRS, Near Real-Time, Global 4km, Level 3, 2017 to 2026-11-02,  Weekly",
+   true
+  ],
+  [
+   "noaacwNPPVIIRSSCIkd490SectorUWDaily",
+   "Kd490, NOAA S-NPP VIIRS, Science Quality, 750m Sector UW, Daily (S-NPP end of mission 2026-11-02)",
+   true
+  ],
+  [
+   "noaacwNPPVIIRSSCIkd490SectorUXDaily",
+   "Kd490, NOAA S-NPP VIIRS, Science Quality, 750m Sector UX, Daily (S-NPP end of mission 2026-11-02)",
+   true
+  ],
+  [
+   "noaacwNPPVIIRSSCIkd490SectorUYDaily",
+   "Kd490, NOAA S-NPP VIIRS, Science Quality, 750m Sector UY, Daily (S-NPP end of mission 2026-11-02)",
+   true
+  ],
+  [
+   "noaacwNPPVIIRSSCIkd490SectorUZDaily",
+   "Kd490, NOAA S-NPP VIIRS, Science Quality, 750m Sector UZ, Daily (S-NPP end of mission 2026-11-02)",
+   true
+  ],
+  [
+   "noaacwNPPVIIRSkd490MonthlyVV00",
+   "Kd490, NOAA S-NPP VIIRS, Science Quality, 750m Sector VV00 (Pacific Region), 2012 to 2026-11-02, Monthly",
+   true
+  ],
+  [
+   "noaacwNPPVIIRSSCIkd490SectorVWDaily",
+   "Kd490, NOAA S-NPP VIIRS, Science Quality, 750m Sector VW, Daily (S-NPP end of mission 2026-11-02)",
+   true
+  ],
+  [
+   "noaacwNPPVIIRSSCIkd490SectorVXDaily",
+   "Kd490, NOAA S-NPP VIIRS, Science Quality, 750m Sector VX, Daily (S-NPP end of mission 2026-11-02)",
+   true
+  ],
+  [
+   "noaacwNPPVIIRSSCIkd490SectorVYDaily",
+   "Kd490, NOAA S-NPP VIIRS, Science Quality, 750m Sector VY, Daily (S-NPP end of mission 2026-11-02)",
+   true
+  ],
+  [
+   "noaacwNPPVIIRSSCIkd490SectorVZDaily",
+   "Kd490, NOAA S-NPP VIIRS, Science Quality, 750m Sector VZ, Daily (S-NPP end of mission 2026-11-02)",
+   true
+  ],
+  [
+   "noaacwNPPVIIRSSCIkd490SectorWUDaily",
+   "Kd490, NOAA S-NPP VIIRS, Science Quality, 750m Sector WU, Daily (S-NPP end of mission 2026-11-02)",
+   true
+  ],
+  [
+   "noaacwNPPVIIRSSCIkd490SectorWXDaily",
+   "Kd490, NOAA S-NPP VIIRS, Science Quality, 750m Sector WX, Daily (S-NPP end of mission 2026-11-02)",
+   true
+  ],
+  [
+   "noaacwNPPVIIRSSCIkd490SectorWYDaily",
+   "Kd490, NOAA S-NPP VIIRS, Science Quality, 750m Sector WY, Daily (S-NPP end of mission 2026-11-02)",
+   true
+  ],
+  [
+   "noaacwNPPVIIRSSCIkd490SectorWZDaily",
+   "Kd490, NOAA S-NPP VIIRS, Science Quality, 750m Sector WZ, Daily (S-NPP end of mission 2026-11-02)",
+   true
+  ],
+  [
+   "noaacwNPPVIIRSSCIkd490SectorXWDaily",
+   "Kd490, NOAA S-NPP VIIRS, Science Quality, 750m Sector XW, Daily (S-NPP end of mission 2026-11-02)",
+   true
+  ],
+  [
+   "noaacwNPPVIIRSSCIkd490SectorXXDaily",
+   "Kd490, NOAA S-NPP VIIRS, Science Quality, 750m Sector XX, Daily (S-NPP end of mission 2026-11-02)",
+   true
+  ],
+  [
+   "noaacwNPPVIIRSSCIkd490SectorXYDaily",
+   "Kd490, NOAA S-NPP VIIRS, Science Quality, 750m Sector XY, Daily (S-NPP end of mission 2026-11-02)",
+   true
+  ],
+  [
+   "noaacwNPPVIIRSSCIkd490SectorXZDaily",
+   "Kd490, NOAA S-NPP VIIRS, Science Quality, 750m Sector XZ, Daily (S-NPP end of mission 2026-11-02)",
+   true
+  ],
+  [
+   "noaacwNPPVIIRSSCIkd490SectorYWDaily",
+   "Kd490, NOAA S-NPP VIIRS, Science Quality, 750m Sector YW, Daily (S-NPP end of mission 2026-11-02)",
+   true
+  ],
+  [
+   "noaacwNPPVIIRSSCIkd490SectorYXDaily",
+   "Kd490, NOAA S-NPP VIIRS, Science Quality, 750m Sector YX, Daily (S-NPP end of mission 2026-11-02)",
+   true
+  ],
+  [
+   "noaacwNPPVIIRSSCIkd490SectorYYDaily",
+   "Kd490, NOAA S-NPP VIIRS, Science Quality, 750m Sector YY, Daily (S-NPP end of mission 2026-11-02)",
+   true
+  ],
+  [
+   "noaacwNPPVIIRSSCIkd490SectorYZDaily",
+   "Kd490, NOAA S-NPP VIIRS, Science Quality, 750m Sector YZ, Daily (S-NPP end of mission 2026-11-02)",
+   true
+  ],
+  [
+   "noaacwNPPVIIRSSCIkd490SectorZWDaily",
+   "Kd490, NOAA S-NPP VIIRS, Science Quality, 750m Sector ZW, Daily (S-NPP end of mission 2026-11-02)",
+   true
+  ],
+  [
+   "noaacwNPPVIIRSSCIkd490SectorZXDaily",
+   "Kd490, NOAA S-NPP VIIRS, Science Quality, 750m Sector ZX, Daily (S-NPP end of mission 2026-11-02)",
+   true
+  ],
+  [
+   "noaacwNPPVIIRSSCIkd490SectorZYDaily",
+   "Kd490, NOAA S-NPP VIIRS, Science Quality, 750m Sector ZY, Daily (S-NPP end of mission 2026-11-02)",
+   true
+  ],
+  [
+   "noaacwNPPVIIRSSCIkd490SectorZZDaily",
+   "Kd490, NOAA S-NPP VIIRS, Science Quality, 750m Sector ZZ, Daily (S-NPP end of mission 2026-11-02)",
+   true
+  ],
+  [
+   "noaacwNPPVIIRSSQkd490Daily",
+   "Kd490, NOAA S-NPP VIIRS, Science Quality, Global 4km, Level 3, 2012 to 2026-11-02, Daily",
+   true
+  ],
+  [
+   "noaacwNPPVIIRSSQkd490Monthly",
+   "Kd490, NOAA S-NPP VIIRS, Science Quality, Global 4km, Level 3, 2012 to 2026-11-02, Monthly",
+   true
+  ],
+  [
+   "noaacwNPPVIIRSSQkd490Weekly",
+   "Kd490, NOAA S-NPP VIIRS, Science Quality, Global 4km, Level 3, 2012 to 2026-11-02, Weekly",
+   true
+  ],
+  [
+   "noaacwecnNPPVIIRSSQkd490EastCoastAnnual",
+   "Kd490, NOAA S-NPP VIIRS, Science Quality, U.S. East Coast 750m, Level 3, 2012 to 2026-11-02, Annual",
+   true
+  ]
+ ],
+ "noaacwNPPN20S3AkdSCIDINEOFDaily-das.txt": {
+  "status": 200,
+  "type": "text/csv;charset=ISO-8859-1",
+  "cors": null,
+  "bytes": 7200,
+  "url": "https://coastwatch.noaa.gov/erddap/griddap/noaacwNPPN20S3AkdSCIDINEOFDaily.das"
+ },
+ "noaacwN20VIIRSkd490NSWUSDaily-das.txt": {
+  "status": 200,
+  "type": "text/csv;charset=ISO-8859-1",
+  "cors": null,
+  "bytes": 9970,
+  "url": "https://coastwatch.noaa.gov/erddap/griddap/noaacwN20VIIRSkd490NSWUSDaily.das"
+ },
+ "aoml-kd.json:datasets": [
+  [
+   "noaacwNPPVIIRSkd490SectorVYDaily",
+   "Kd490, NOAA S-NPP VIIRS, Near Real-Time, 750m Sector VY, Daily (S-NPP end of mission 2026-11-02)",
+   true
+  ],
+  [
+   "noaacwNPPVIIRSSCIkd490SectorVYDaily",
+   "Kd490, NOAA S-NPP VIIRS, Science Quality, 750m Sector VY, Daily (S-NPP end of mission 2026-11-02)",
+   true
+  ]
+ ],
+ "noaacwNPPVIIRSkd490SectorVYDaily-das.txt": {
+  "status": 200,
+  "type": "text/plain;charset=ISO-8859-1",
+  "cors": null,
+  "bytes": 7172,
+  "url": "https://cwcgom.aoml.noaa.gov/erddap/griddap/noaacwNPPVIIRSkd490SectorVYDaily.das"
+ },
+ "noaacwNPPVIIRSSCIkd490SectorVYDaily-das.txt": {
+  "status": 200,
+  "type": "text/plain;charset=ISO-8859-1",
+  "cors": null,
+  "bytes": 7180,
+  "url": "https://cwcgom.aoml.noaa.gov/erddap/griddap/noaacwNPPVIIRSSCIkd490SectorVYDaily.das"
+ }
+}
