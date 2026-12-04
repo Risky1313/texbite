@@ -138,7 +138,7 @@ function renderSpot(){
   if(saved)$("#spEdit").onclick=()=>spotSheet(sp);
   else $("#spSave").onclick=()=>spotSheet(null,{lat:sp.lat,lng:sp.lng,name:sp.share==="place"||sp.name!=="Dropped pin"?sp.name:"",type:sp.type});
   $("#spRefresh").onclick=()=>{toast("Refreshing…");load(true);};
-  const load=force=>Data.load(sp,(n,fromCache,err)=>{if(n){COND[sp.id]=n;fish(n);}const b=$("#spBody");if(b&&page()==="spot"&&(currentTarget()||{}).id===sp.id)b.innerHTML=n?spotBody(sp,n):`<div class="card"><p class="muted" style="margin:0">${err==="offline"?"No signal and nothing saved for this spot yet.":"Couldn't reach the data sources. Pull to refresh or try again."}</p></div>`;},force);
+  const load=force=>Data.load(sp,(n,fromCache,err)=>{if(n){COND[sp.id]=n;fish(n);}const b=$("#spBody");if(b&&page()==="spot"&&(currentTarget()||{}).id===sp.id)b.innerHTML=n?spotBody(sp,n):`<div class="card"><p class="muted" style="margin:0">${err==="offline"?"No signal and nothing saved for this spot yet.":"Couldn't reach the data sources. Pull to refresh or try again."}</p></div>`;if(n&&b&&page()==="spot"&&(currentTarget()||{}).id===sp.id)WaterNow.at(sp,n,0).then(w=>{const el=$("#spWater");if(!el)return;const h=waterHtml(w);if(h)el.innerHTML=`<div class="kicker">The water</div>${h}`;else el.remove();}).catch(()=>{const el=$("#spWater");if(el)el.remove();});},force);
   load(false);
   clearInterval(spotTimer);spotTimer=setInterval(()=>{if(page()==="spot"&&document.visibilityState==="visible")load(false);else clearInterval(spotTimer);},30*60e3);
 }
@@ -179,7 +179,9 @@ function spotBody(sp,c){
   if(c.forecast)rows.push(`<div><div class="big">${fmt.n(c.forecast.now.temp)}°F</div><div class="muted small">Air · ${WX[c.forecast.now.code]||""}</div>${srcTag(c.forecast,"forecast")}</div>`);
   if(p)rows.push(`<div><div class="big">${fmt.n(p.v*Data.HPA2IN,2)}<span class="unit">inHg</span></div><div class="muted small">Pressure ${Data.trend(p.change)}${p.change!=null?` (${p.change>0?"+":""}${fmt.n(p.change*Data.HPA2IN,2)} in 3 hr)`:""}</div>${srcTag(p,p.station?"measured":"forecast")}</div>`);
   if(rows.length)out.push(`<div class="card"><div class="kicker">Water and air</div><div class="grid2">${rows.join("")}</div></div>`);
-  // Waves
+  // The water: waves in words, clarity (filled in by fillWater)
+  out.push(`<div class="card" id="spWater"><div class="kicker">The water</div><p class="muted small" style="margin:0">Checking the surf and clarity…</p></div>`);
+  // Waves (model details)
   if(c.marine&&c.marine.wave!=null)out.push(`<div class="card"><div class="kicker">Waves (offshore model)</div>
     <div class="big">${fmt.n(c.marine.wave,1)} ft <span class="muted small">${c.marine.period!=null?"every "+fmt.n(c.marine.period)+" s ":""}${c.marine.dir!=null?"from the "+Data.compass(c.marine.dir):""}</span></div>
     ${srcTag(c.marine,"forecast")}<p class="muted small" style="margin:6px 0 0">Model grid point ${fmt.n(c.marine.gridMiles,1)} mi away. Bays and surf can differ; not for navigation.</p></div>`);

@@ -12,7 +12,7 @@ const srv=http.createServer((q,s)=>{let p=decodeURIComponent(q.url.split("?")[0]
 let fails=0;const ok=(c,m)=>{console.log((c?"ok   ":"FAIL ")+m);if(!c)fails++;};
 (async()=>{
   const b=await chromium.launch({args:["--use-gl=swiftshader","--enable-unsafe-swiftshader"]});
-  const c=await b.newContext({...devices["iPhone 13"],deviceScaleFactor:2,timezoneId:"America/Chicago",geolocation:{latitude:27.84,longitude:-97.07},permissions:["geolocation"]});
+  const c=await b.newContext({...devices["iPhone 13"],deviceScaleFactor:2,timezoneId:"America/Chicago",geolocation:{latitude:27.84,longitude:-97.07},permissions:["geolocation"]});await c.clock.setSystemTime(new Date(Date.parse(JSON.parse(fs.readFileSync(path.join(FIX,"noaa-wind.json"),"utf8")).fetched)+5*60e3));
   const p=await c.newPage();const errs=[];p.on("pageerror",e=>errs.push(e.message));p.on("console",m=>{if(m.type()==="error"&&!/ERR_|net::|Failed to load resource/.test(m.text()))errs.push(m.text());});
   const calls={};
   if(!process.env.FONTS)await p.route(/gstatic|fonts\.googleapis/,r=>r.abort());
@@ -22,7 +22,7 @@ let fails=0;const ok=(c,m)=>{console.log((c?"ok   ":"FAIL ")+m);if(!c)fails++;};
   await p.route(/api\.tidesandcurrents\.noaa\.gov/,r=>{const u=r.request().url();const k=/interval=hilo/.test(u)?"noaa-predictions-hilo":/product=predictions/.test(u)?"noaa-predictions-30":/water_level/.test(u)?"noaa-water-level":/product=wind/.test(u)?"noaa-wind":/water_temperature/.test(u)?"noaa-water-temp":"noaa-pressure";calls[k]=(calls[k]||0)+1;r.fulfill(fx(k));});
   await p.route(/marine-api\.open-meteo\.com/,r=>{calls.marine=1;r.fulfill(fx("openmeteo-marine"));});
   await p.route(/\/\/api\.open-meteo\.com/,r=>{calls.forecast=1;r.fulfill(fx("openmeteo-forecast"));});
-  await p.route(/api\.weather\.gov/,r=>{calls.alerts=1;r.fulfill(fx("nws-alerts"));});
+  await p.route(/api\.weather\.gov/,r=>{const U=r.request().url();if(/SRF\/locations\/CRP/.test(U))return r.fulfill(fx("nws-srf-list"));if(/SRF\/locations/.test(U))return r.fulfill({status:200,contentType:"application/json",headers:{"access-control-allow-origin":"*"},body:"{\"@graph\":[]}"});if(/\/products\//.test(U))return r.fulfill(fx("nws-srf"));calls.alerts=1;r.fulfill(fx("nws-alerts"));});
   await p.route(/api\.waterdata\.usgs\.gov.*latest-continuous/,r=>{calls.usgs=1;r.fulfill(fx("usgs-ogc-latest"));});
   await p.route(/api\.waterdata\.usgs\.gov.*monitoring-locations/,r=>r.fulfill({status:200,contentType:"application/json",body:JSON.stringify({properties:{monitoring_location_name:"Colorado Rv at Lago Vista"}})}));
 
@@ -53,6 +53,9 @@ let fails=0;const ok=(c,m)=>{console.log((c?"ok   ":"FAIL ")+m);if(!c)fails++;};
   ok(await p.locator(".shx").count()===1&&await p.locator(".sheet").count()===0,"closing sheet slides away and is no longer found");await p.waitForTimeout(500);
   ok(await p.locator(".shx").count()===0,"closed sheet is gone after its slide");
   await go("#at-30.42,-97.92");await p.waitForTimeout(2500);await shot("22-lake-spot",true);
+  await go("#go");await p.waitForTimeout(3500);await shot("23-go",true);
+  await p.click("#goHelp");await p.waitForTimeout(700);await shot("24-go-help");await p.evaluate(()=>{const c=document.querySelector(".sheet .card");c.scrollTop=c.scrollHeight;});await shot("25-go-help-end");
+  await p.evaluate(()=>document.querySelectorAll(".sheet").forEach(x=>x.remove()));
   console.log("errors",JSON.stringify(errs));
   const d=await b.newContext({viewport:{width:1280,height:860},colorScheme:"dark",timezoneId:"America/Chicago"});const q=await d.newPage();
   for(const [re,f] of [[/server\.arcgisonline\.com|tile\.openstreetmap\.org|gis\.charttools|basemap|mesonet|tpwd/,r=>r.fulfill({body:PNG,contentType:"image/png"})],[process.env.FONTS?/openfreemap/:/gstatic|fonts\.googleapis|openfreemap/,r=>r.abort()]])await q.route(re,f);

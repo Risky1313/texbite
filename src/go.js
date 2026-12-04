@@ -10,7 +10,7 @@ function goTideMove(hilo,t){if(!hilo||hilo.length<2)return null;const j=hilo.fin
 function goTideState(tm,maxMove){if(!tm)return null;const r=tm.move/maxMove;
   if(r<0.25)return {k:"slack",txt:"Slack tide",r};const strong=r>=0.66;
   return {k:(strong?"strong-":"")+(tm.rising?"in":"out"),txt:(strong?"Strong ":"")+(strong?(tm.rising?"incoming":"outgoing"):(tm.rising?"Incoming":"Outgoing"))+" tide",r};}
-function goScore(cond,sp,day){
+function goScore(cond,sp,day,ov){
   const H=3600e3,d0=new Date();d0.setHours(0,0,0,0);d0.setDate(d0.getDate()+day);
   const sol=Solunar.forDay(d0,sp.lat,sp.lng),salt=!!cond.coastal,wavy=salt&&WAVY.has(sp.type||"other");
   const fh=(cond.forecast&&cond.forecast.hourly)||[],mh=(cond.marine&&cond.marine.hourly)||[],hilo=cond.tide&&cond.tide.hilo;
@@ -19,7 +19,7 @@ function goScore(cond,sp,day){
   const cold=salt&&cond.marine&&cond.marine.sst!=null&&day===0&&cond.marine.sst<58;
   const hours=[];
   for(let h=5;h<=20;h++){const t=d0.getTime()+h*H;if(day===0&&t<Date.now()-H)continue;
-    const w=near(fh,t),m=near(mh,t),tm=salt?goTideMove(hilo,t):null;let s=3;const why=[],bad=[];
+    const w=near(fh,t),tm=salt?goTideMove(hilo,t):null;let m=near(mh,t),s=3;const why=[],bad=[];
     const per=sol.periods.find(p=>+p.start<=t+H/2&&+p.end>=t-H/2);if(per){s+=per.kind==="major"?3:2;why.push(per.kind==="major"?"major solunar":"minor solunar");}
     if([sol.sunrise,sol.sunset].some(x=>x&&Math.abs(+x-t)<=H)){s+=2;why.push(Math.abs(+sol.sunrise-t)<=H?"sunrise":"sunset");}
     const tide=goTideState(tm,maxMove);
@@ -27,6 +27,8 @@ function goScore(cond,sp,day){
     if(w){if(w.wind>20){s-=4;bad.push("too windy");}else if(w.wind>15){s-=2;bad.push("windy");}else if(w.wind<=12)s+=1;
       if(w.gust>30){s-=2;bad.push("strong gusts");}
       if(w.code>=95){s-=6;bad.push("thunderstorms");}else if(w.rain>=60){s-=2;bad.push("rain likely");}}
+    // the NWS surf forecast for the beach wins over the offshore wave model when we have it
+    if(ov&&ov.wave!=null)m=Object.assign({},m,{wave:ov.wave});
     if(wavy&&m&&m.wave!=null){if(m.wave>5){s-=4;bad.push("big surf");}else if(m.wave>3.5){s-=2;bad.push("rough surf");}else if(m.wave<=2)s+=1;}
     if(cold)s-=1;
     hours.push({t,s,why,bad,tide,wind:w&&w.wind,gust:w&&w.gust,dir:w&&w.dir,rain:w&&w.rain,code:w&&w.code,wave:m&&m.wave});}
@@ -84,7 +86,7 @@ function renderGo(){
       return `<a class="card gorow" href="${s.href}">
         <div class="row" style="align-items:center;flex-wrap:nowrap;gap:12px"><span class="verdict ${v?"v-"+v.toLowerCase():""}">${v||(r&&r.nofc?"–":"…")}</span>
           <div class="grow"><b>${esc(s.name)}</b><div class="small muted">${esc(typeName(s.type))}${v?` · best ${fmt.time(r.start)} to ${fmt.time(r.end)}`:r&&r.nofc?" · forecast isn't out yet for this day":""}</div></div></div>
-        ${v?`<div class="gochips">${r.tide?`<span class="chip tide t-${r.tideK}"><span aria-hidden="true">${goArrow(r.tideK)}</span> ${esc(r.tide)}</span>`:""}${r.facts.map(f=>`<span class="chip">${esc(f)}</span>`).join("")}${r.why.filter(f=>!/tide/.test(f)).slice(0,3).map(f=>`<span class="chip good">${esc(f)}</span>`).join("")}${r.bad.map(f=>`<span class="chip bad">${esc(f)}</span>`).join("")}${r.warns.map(w=>`<span class="chip bad">${esc(w.event)}</span>`).join("")}</div>
+        ${v?`<div class="gochips">${r.tide?`<span class="chip tide t-${r.tideK}"><span aria-hidden="true">${goArrow(r.tideK)}</span> ${esc(r.tide)}</span>`:""}${r.water&&r.water.waves?`<span class="chip water w-${r.water.waves.k}">${esc(r.water.waves.label)}${r.water.wavy&&r.water.waves.ft?" · "+esc(r.water.waves.ft):""}</span>`:""}${r.water&&r.water.clarity?`<span class="chip water w-${r.water.clarity.k}">${esc(r.water.clarity.label)} water</span>`:""}${r.facts.filter(f=>!(r.water&&r.water.waves&&r.water.wavy&&/^Surf /.test(f))).map(f=>`<span class="chip">${esc(f)}</span>`).join("")}${r.water&&r.water.rip&&!/^low/i.test(r.water.rip)?`<span class="chip bad">${esc(r.water.rip)} rip risk</span>`:""}${r.why.filter(f=>!/tide/.test(f)).slice(0,3).map(f=>`<span class="chip good">${esc(f)}</span>`).join("")}${r.bad.map(f=>`<span class="chip bad">${esc(f)}</span>`).join("")}${r.warns.map(w=>`<span class="chip bad">${esc(w.event)}</span>`).join("")}</div>
           <div class="gohours">${r.hours.map(h=>`<i class="${h.s>=6?"g":h.s>=3.5?"m":"s"}${h.t>=r.start&&h.t<r.end?" best":""}" title="${fmt.time(h.t)}"></i>`).join("")}</div>
           ${r.hours.some(h=>h.tide)?`<div class="gotide" aria-label="Tide by hour">${r.hours.map(h=>`<i class="t-${h.tide?h.tide.k:"none"}">${h.tide?goArrow(h.tide.k):""}</i>`).join("")}</div>`:""}
           <div class="gohourlab small muted"><span>${fmt.time(r.hours[0].t)}</span><span>${fmt.time(r.hours[Math.floor(r.hours.length/2)].t)}</span><span>${fmt.time(r.hours.at(-1).t)}</span></div>`
@@ -94,7 +96,10 @@ function renderGo(){
     if(!spots.length){list.innerHTML=`<div class="card"><h3>No spots yet</h3><p class="muted" style="margin:0 0 10px">Save your beaches, jetties and piers from the map, and TexBite rates each one here every day.</p><a class="btn" href="#map">Open the map</a></div>`;return;}
     draw();
     spots.forEach(s=>Data.load({id:s.id,lat:s.lat,lng:s.lng},(cond)=>{if(!cond)return;
-      res[s.id]=Array.from({length:N},(_,d)=>goScore(cond,s,d));draw();}));});
+      res[s.id]=Array.from({length:N},(_,d)=>goScore(cond,s,d));draw();
+      // then the water in words for each day (and the NWS surf height, which re-scores beach spots)
+      Promise.all(Array.from({length:N},(_,d)=>WaterNow.at(s,cond,d).catch(()=>null))).then(ws=>{
+        res[s.id]=ws.map((w,d)=>{const ft=w&&w.wavy&&w.waves&&w.waves.ftR;const r=ft?goScore(cond,s,d,{wave:(ft[0]+ft[1])/2}):res[s.id][d];if(r)r.water=w;return r;});draw();});}));});
   goBite().then(h=>{const b=$("#goBite");if(b)b.innerHTML=h;});
 }
 function goArrow(k){return /^strong-in/.test(k)?"⇈":/^strong-out/.test(k)?"⇊":k==="in"?"↑":k==="out"?"↓":k==="slack"?"•":"";}
@@ -118,7 +123,10 @@ function goHelp(){
     <p class="small muted" style="margin:2px 0 0">Texas tides are small, often 1 to 2 feet, and a strong wind can push the water more than the tide does. Tide times come from the nearest NOAA station.</p>
     <div class="kicker">Weather</div>
     ${item("Wind","12 mph or less is easy fishing. Over 15 mph makes casting and feeling bites hard. Over 20 mph is a Skip, and gusts over 30 mph count against it too.")}
-    ${item("Surf","Wave height near the beach, for surf, jetty, pier and wade spots. 2 ft or less is calm, over 3.5 ft is rough, and over 5 ft is a Skip.")}
+    <div class="kicker">The water</div>
+    ${item("Surf words","For beach, jetty, pier and wade spots, from the National Weather Service surf forecast for that beach. <b>Flat</b>: under 1 ft. <b>Easy surf</b>: up to 2 ft, easy wading. <b>Fishable surf</b>: up to 3 ft, wade with care. <b>Rough</b> or <b>Sloppy surf</b>: up to 4 ft, fish from the beach, a pier or jetty. <b>Big surf</b>: up to 6 ft, too rough to wade. <b>Too rough to fish</b>: over 6 ft. \"Choppy\" or \"sloppy\" means short, wind-blown waves close together.")}
+    ${item("Bay and lake chop","From the wind. <b>Glassy</b> under 5 mph, <b>Light ripple</b> 5 to 10, <b>Light chop</b> 10 to 15, <b>Choppy</b> 15 to 20, <b>Rough, whitecaps</b> over 20.")}
+    ${item("Water clarity","From NOAA satellites, which measure how fast light fades in the water, twice a day. <b>Clear, blue-green</b> and <b>Green</b> are clean water. <b>Sandy green</b> is a little stained. <b>Murky</b> and <b>Muddy</b> mean fish hunt by smell, so use cut bait or scented lures. Clouds hide the water from the satellite, so when there's no reading in the last few days TexBite says \"Likely\" and estimates from recent waves or wind. Lakes show TPWD's usual clarity for that lake.")}
     ${item("Rain and storms","Thunderstorms always mean Skip: lightning and fishing rods don't mix. Rain likely (60% or more) counts against it.")}
     ${item("Cold water","Gulf water under 58°F makes fish slow and sluggish. TexBite uses today's measured water temperature.")}
   </div>`;

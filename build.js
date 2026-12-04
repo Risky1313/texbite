@@ -3,7 +3,7 @@
 const fs=require("fs");
 const read=f=>fs.readFileSync(f,"utf8");
 const css=read("src/styles.css"), body=read("src/body.html");
-const js=["src/regions.js","src/vendor-suncalc.js","src/solunar.js","src/data.js","src/app.js","src/spots.js","src/catches.js","src/guide.js","src/map.js","src/depthlines.js","src/fishing.js","src/go.js","src/boot.js"].map(read).join("\n");
+const js=["src/regions.js","src/vendor-suncalc.js","src/solunar.js","src/data.js","src/app.js","src/spots.js","src/catches.js","src/guide.js","src/map.js","src/depthlines.js","src/fishing.js","src/go.js","src/water.js","src/boot.js"].map(read).join("\n");
 const V=(js.match(/const APP_V="([^"]+)"/)||[])[1]||"0";
 
 // Firebase sign-in loads a helper frame from the project's auth domain.

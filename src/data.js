@@ -52,7 +52,7 @@ const Data=(function(){
   async function marine(lat,lng){
     return getJSON(`https://marine-api.open-meteo.com/v1/marine?latitude=${lat.toFixed(4)}&longitude=${lng.toFixed(4)}`+
       `&hourly=wave_height,wave_direction,wave_period,sea_surface_temperature&current=wave_height,wave_direction,wave_period,sea_surface_temperature`+
-      `&length_unit=imperial&timezone=America%2FChicago&forecast_days=7`);
+      `&length_unit=imperial&timezone=America%2FChicago&forecast_days=7&past_days=2`);
   }
   async function alerts(lat,lng){
     const j=await getJSON(`https://api.weather.gov/alerts/active?point=${lat.toFixed(4)},${lng.toFixed(4)}`);
@@ -104,7 +104,7 @@ const Data=(function(){
       if(c.wave_height==null&&c.sea_surface_temperature==null)return;
       out.marine={src:"Open-Meteo marine model",at:localTime(c.time).getTime(),gridMiles:miles(lat,lng,j.latitude,j.longitude),
         wave:c.wave_height,period:c.wave_period,dir:c.wave_direction,sst:c.sea_surface_temperature!=null?C2F(c.sea_surface_temperature):null,
-        hourly:(h.time||[]).map((t,i)=>({t:localTime(t).getTime(),wave:h.wave_height[i]}))};});
+        hourly:(h.time||[]).map((t,i)=>({t:localTime(t).getTime(),wave:h.wave_height[i],period:h.wave_period?h.wave_period[i]:null}))};});
     job("alerts",async()=>{out.alerts=await alerts(lat,lng);out.alertsAt=now;});
     if(!salt)job("river",async()=>{const r=await river(lat,lng);if(r)out.river=Object.assign({src:"USGS stream gauge (measured)"},r);});
     {const n=nearest(R.lakes,lat,lng);if(n&&n.miles<=10)out.lake=Object.assign({src:"Texas Water Development Board",miles:n.miles,at:Date.parse(n.s.date+"T12:00:00")},n.s);}

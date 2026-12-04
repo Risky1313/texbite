@@ -504,8 +504,23 @@ details.more summary{font-weight:600;font-size:.9rem;cursor:pointer}
 .locbtn.busy svg{animation:locpulse 1s ease-in-out infinite}
 @keyframes locpulse{50%{opacity:.35;transform:translate(-1px,1px) scale(.85)}}
 /* map info (credits) opens above everything at the bottom and is readable */
-#p-map:has(.maplibregl-compact-show) .modehint{display:none}
+#p-map:has(.maplibregl-compact-show) :is(.modehint,.maphint){display:none}
 #map .maplibregl-ctrl-attrib.maplibregl-compact-show{background:rgba(4,13,18,.9);color:#dfe8ea;border-radius:14px;padding:6px 34px 6px 10px;max-width:calc(100vw - 24px);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 #map .maplibregl-ctrl-attrib.maplibregl-compact-show a{color:#dfe8ea}
 #map .maplibregl-ctrl-bottom-right,#map .maplibregl-ctrl-bottom-left{z-index:4}
 @media (prefers-reduced-motion:reduce){.locbtn.busy svg{animation:none}}
+/* the water: waves in words + clarity */
+.wrow{display:flex;gap:10px;align-items:flex-start;padding:8px 0}
+.wrow+.wrow{border-top:1px solid var(--hair)}
+.wic{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font-size:1.05rem;background:color-mix(in srgb,var(--sea) 14%,transparent);color:var(--sea)}
+.whead b{font-size:1.02rem}
+.wrow .src{margin-top:3px}
+.w-flat .wic,.w-easy .wic,.w-clear .wic,.w-green .wic{background:color-mix(in srgb,#2C9A57 16%,transparent);color:#2C9A57}
+.w-ok .wic,.w-sandy .wic{background:color-mix(in srgb,#E0A43A 20%,transparent);color:#B07A18}
+.w-rough .wic,.w-big .wic,.w-murky .wic{background:color-mix(in srgb,#D9772E 20%,transparent);color:#C0611E}
+.w-danger .wic,.w-muddy .wic{background:color-mix(in srgb,#C9473A 18%,transparent);color:#C9473A}
+.chip.water{color:var(--sea);border-color:color-mix(in srgb,var(--sea) 50%,transparent)}
+.chip.water.w-rough,.chip.water.w-big,.chip.water.w-murky{color:#C0611E;border-color:color-mix(in srgb,#C0611E 50%,transparent)}
+.chip.water.w-danger,.chip.water.w-muddy{color:#C9473A;border-color:color-mix(in srgb,#C9473A 55%,transparent)}
+.cwater{margin-top:10px}
+.cwater .wrow{padding:5px 0}
