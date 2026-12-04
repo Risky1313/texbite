@@ -1,0 +1,26 @@
+name: Refresh boat ramps
+on:
+  schedule:
+    - cron: "41 10 * * 1"   # Mondays, 4:41 AM Central (after the fishing places refresh)
+  workflow_dispatch:
+  push:
+    paths: ["scripts/ramps.js", ".github/workflows/ramps.yml"]
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/ramps.js
+      - name: Commit if changed
+        run: |
+          git config user.name "texbite-bot"
+          git config user.email "texbite-bot@users.noreply.github.com"
+          [ -f data/ramps.json ] || exit 0
+          git add data/ramps.json
+          git diff --cached --quiet || (git commit -m "Refresh Texas boat ramps" && git pull --rebase && git push)
