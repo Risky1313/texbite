@@ -1,0 +1,26 @@
+name: Water clarity (satellite)
+on:
+  schedule:
+    - cron: "17 21 * * *"   # after the early-afternoon satellite passes are processed
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+  push:
+    paths: ["scripts/clarity.js", ".github/workflows/clarity.yml"]
+permissions:
+  contents: write
+jobs:
+  clarity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/clarity.js
+      - name: Commit if changed
+        run: |
+          git config user.name "texbite-bot"
+          git config user.email "texbite-bot@users.noreply.github.com"
+          git add data/clarity.json || true
+          git diff --cached --quiet || (git commit -m "Refresh satellite water clarity" && git pull --rebase -X theirs && git push)

@@ -4,8 +4,10 @@ const {chromium,devices}=require("playwright");const http=require("http");const 
 const ROOT=path.join(__dirname,".."),FIX=path.join(__dirname,"fixtures"),OUT=path.join(__dirname,"shots","catches");fs.mkdirSync(OUT,{recursive:true});
 // Tide fixtures cover one recorded day: move them so their midday lands 2 hours ago (local time), so the
 // catch logged "2 hours ago" is always inside the curve, whatever time the tests run
+// and run the app at the time the live readings were recorded, so "latest reading" checks don't go stale
+const NOW=Date.parse(JSON.parse(fs.readFileSync(path.join(FIX,"noaa-wind.json"),"utf8")).fetched)+5*60e3||Date.now();
 const shiftDays=body=>{const m=String(body).match(/"t"\s*:\s*"(\d{4}-\d{2}-\d{2})/);if(!m)return body;
-  const loc=new Date(new Date(Date.now()-2*3600e3).toLocaleString("en-US",{timeZone:"America/Chicago"}));
+  const loc=new Date(new Date(NOW-2*3600e3).toLocaleString("en-US",{timeZone:"America/Chicago"}));
   const target=Date.UTC(loc.getFullYear(),loc.getMonth(),loc.getDate(),loc.getHours(),loc.getMinutes()),noon=Date.parse(m[1]+"T12:00Z");
   const k=Math.round((target-noon)/18e5)*18e5;
   return String(body).replace(/"t"\s*:\s*"(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2})/g,(x,d,h)=>'"t":"'+new Date(Date.parse(d+"T"+h+"Z")+k).toISOString().slice(0,16).replace("T"," "));};
@@ -20,6 +22,7 @@ let fails=0;const ok=(c,m)=>{console.log((c?"ok   ":"FAIL ")+m);if(!c)fails++;};
 (async()=>{
   const b=await chromium.launch({args:["--use-gl=swiftshader","--enable-unsafe-swiftshader"]});
   const c=await b.newContext({...devices["iPhone 13"],deviceScaleFactor:2,timezoneId:"America/Chicago",geolocation:{latitude:27.84,longitude:-97.07},permissions:["geolocation"]});
+  await c.clock.setSystemTime(new Date(NOW));
   const p=await c.newPage();const errs=[];p.on("pageerror",e=>errs.push(e.message));p.on("console",m=>{if(m.type()==="error"&&!/ERR_|net::|Failed to load resource/.test(m.text()))errs.push(m.text());});
   const calls={};
   await p.route(/gstatic|fonts\.googleapis/,r=>r.abort());
