@@ -17,7 +17,7 @@
   "status": 200,
   "cors": "*",
   "type": "application/json;charset=UTF-8",
-  "bytes": 2416,
+  "bytes": 1817,
   "error": null
  },
  "noaa-wind": {
@@ -38,14 +38,14 @@
   "status": 200,
   "cors": "*",
   "type": "application/json;charset=UTF-8",
-  "bytes": 1708,
+  "bytes": 1292,
   "error": null
  },
  "openmeteo-forecast": {
   "status": 200,
   "cors": "*",
   "type": "application/json; charset=utf-8",
-  "bytes": 11403,
+  "bytes": 11392,
   "error": null
  },
  "openmeteo-marine": {
@@ -73,7 +73,7 @@
   "status": 200,
   "cors": "*",
   "type": "application/json; charset=utf-8",
-  "bytes": 26240,
+  "bytes": 26278,
   "error": null
  },
  "twdb-travis-csv": {

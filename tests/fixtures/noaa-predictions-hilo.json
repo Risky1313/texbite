@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-04T18:53:40.039Z",
+ "fetched": "2026-12-04T19:42:10.846Z",
  "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=TexBite&units=english&time_zone=lst_ldt&format=json&product=predictions&station=8775237&begin_date=20261204&range=72&datum=MLLW&interval=hilo",
  "status": 200,
  "cors": "*",
