@@ -98,10 +98,10 @@ function applyLayers(){
   vis("stations",p.gauges);vis("stations-label",p.gauges);vis("river",p.river);
   if(MAP.getLayer("depth"))MAP.setPaintProperty("depth","raster-opacity",0.8);
   document.querySelectorAll("#mModes [data-m]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m));
-  const lg=$("#mLegend");if(lg){lg.hidden=!(m==="depth"||(m==="fish"&&p.places));lg.classList.toggle("min",(m!=="depth"||MAP.getZoom()>=12.5)&&lsGet("tb-legend")!=="open");
-    lg.innerHTML=m==="depth"?`<b>Depth (ft)</b>`+DEPTH_BANDS.map(b=>`<span><i class="sq" style="--c:${b[2]}"></i>${b[1]>100?b[0]+"+":b[0]+"–"+b[1]}</span>`).join("")
-      :`<b class="lk">Key</b>`+Object.entries(PLACE_KINDS).map(([k,v])=>`<span><i style="--c:${v.color}"></i>${v.name}</span>`).join("");}
-  const h=$("#mModeHint");if(h)h.textContent=m==="depth"?(MAP.getZoom()<9?"Zoom in on the coast to see depth colors":MAP.getZoom()<12.5?"Zoom in closer to see depth lines in feet":(DL.tide?`Depth in feet right now · tide ${DL.tide.off>=0?"+":"−"}${fmt.n(Math.abs(DL.tide.off),1)} ft (${DL.tide.kind})`:"Depth in feet at average sea level")):"";
+  // Depth mode has no color key: zoomed in, the lines say the depth in feet
+  const lg=$("#mLegend");if(lg){lg.hidden=!(m==="fish"&&p.places);lg.classList.toggle("min",lsGet("tb-legend")!=="open");
+    lg.innerHTML=`<b class="lk">Key</b>`+Object.entries(PLACE_KINDS).map(([k,v])=>`<span><i style="--c:${v.color}"></i>${v.name}</span>`).join("");}
+  const h=$("#mModeHint");if(h)h.textContent=m==="depth"?(MAP.getZoom()<12.5?"":(DL.tide?`Depth in feet right now · tide ${DL.tide.off>=0?"+":"−"}${fmt.n(Math.abs(DL.tide.off),1)} ft (${DL.tide.kind})`:"Depth in feet at average sea level")):"";
 }
 function setMode(m){const p=mapPrefs();p.mode=m;saveMapPrefs(p);applyLayers();updateDepthLines();Range.draw();}
 
@@ -111,7 +111,7 @@ function renderMap(){
   if(!el.querySelector("#map")){
     el.innerHTML=`<div id="map"></div>
       <button type="button" id="mSearch" class="msearch">Search piers, jetties, parks…</button>
-      <div class="mapbtns"><button type="button" id="mMore" class="mbtn" aria-label="More map options">More</button><button type="button" id="mLocate" class="mbtn" aria-label="Show my location">◎</button></div>
+      <div class="mapbtns"><button type="button" id="mMore" class="mbtn" aria-label="More map options">More</button><button type="button" id="mLocate" class="mbtn locbtn" aria-label="Go to my location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 3.4 3.9 10.3c-.8.3-.7 1.4.1 1.6l6.6 1.5 1.5 6.6c.2.8 1.3.9 1.6.1l6.9-16.7c.2-.5-.3-1-.8-.8z"/></svg></button></div>
       <div class="legend" id="mLegend" hidden></div>
       <div id="mWarn" class="warnchip" hidden></div>
       <div class="modes" id="mModes" role="group" aria-label="Map mode">${MODES.map(([k,n,i])=>`<button type="button" data-m="${k}"><span aria-hidden="true">${i}</span>${n}</button>`).join("")}</div>
@@ -124,10 +124,13 @@ function renderMap(){
 }
 function showMe(fly){
   if(!navigator.geolocation){if(fly)toast("Location isn't available");return;}
-  navigator.geolocation.getCurrentPosition(p=>{const ll=[p.coords.longitude,p.coords.latitude];
+  // the button pulses while it finds you, then turns solid while the map is centered on you
+  const b=$("#mLocate"),done=on=>{if(b){b.classList.remove("busy");b.classList.toggle("on",!!on);}};
+  if(b&&fly===true)b.classList.add("busy");
+  navigator.geolocation.getCurrentPosition(p=>{const ll=[p.coords.longitude,p.coords.latitude];if(fly===true)done(true);
     try{localStorage.setItem("tb-here",JSON.stringify({lat:ll[1],lng:ll[0],at:Date.now()}))}catch(e){}
     Range.here(p);Range.watch();
-    if(fly)MAP.flyTo({center:ll,zoom:Math.max(MAP.getZoom(),fly===true?14:11)});},()=>{if(fly===true)toast("Location permission is off");},{enableHighAccuracy:true,timeout:10000});
+    if(fly)MAP.flyTo({center:ll,zoom:Math.max(MAP.getZoom(),fly===true?14:11)});},()=>{done(false);if(fly===true)toast("Location permission is off");},{enableHighAccuracy:true,timeout:10000});
 }
 function initMap(){
   let saved=null;try{saved=JSON.parse(localStorage.getItem("tb-mapview"))}catch(e){}
@@ -156,7 +159,7 @@ function initMap(){
     spotCard({lat:e.lngLat.lat,lng:e.lngLat.lng});});
   ["places-icon","places-dot","catches-dot"].forEach(l=>{MAP.on("mouseenter",l,()=>MAP.getCanvas().style.cursor="pointer");MAP.on("mouseleave",l,()=>MAP.getCanvas().style.cursor="");});
   $("#mModes").onclick=e=>{const b=e.target.closest("[data-m]");if(b){setMode(b.dataset.m);hideHint();}};
-  $("#mMore").onclick=moreSheet;$("#mSearch").onclick=searchSheet;$("#mLocate").onclick=()=>showMe(true);
+  $("#mMore").onclick=moreSheet;$("#mSearch").onclick=searchSheet;$("#mLocate").onclick=()=>showMe(true);MAP.on("dragstart",()=>{const b=$("#mLocate");if(b)b.classList.remove("on");});
   $("#mLegend").onclick=()=>{const l=$("#mLegend");l.classList.toggle("min");try{localStorage.setItem("tb-legend",l.classList.contains("min")?"min":"open")}catch(e){}};
   if(lsGet("tb-legend")!=="open")$("#mLegend").classList.add("min");
   $("#mWarn").onclick=()=>warningsSheet(Warn.inView());

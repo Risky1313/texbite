@@ -34,7 +34,7 @@ const Data=(function(){
   async function tides(st,now){
     const begin=new Date(now);begin.setHours(0,0,0,0);
     const [hl,cv]=await Promise.all([
-      getJSON(`${NOAA}&product=predictions&station=${st.id}&begin_date=${ymd(begin)}&range=72&datum=MLLW&interval=hilo`),
+      getJSON(`${NOAA}&product=predictions&station=${st.id}&begin_date=${ymd(begin)}&range=192&datum=MLLW&interval=hilo`),
       getJSON(`${NOAA}&product=predictions&station=${st.id}&begin_date=${ymd(begin)}&range=48&datum=MLLW&interval=30`)]);
     return {hilo:(hl.predictions||[]).map(p=>({t:localTime(p.t).getTime(),v:num(p.v),type:p.type})),
       curve:(cv.predictions||[]).map(p=>({t:localTime(p.t).getTime(),v:num(p.v)}))};
@@ -47,12 +47,12 @@ const Data=(function(){
     return getJSON(`https://api.open-meteo.com/v1/forecast?latitude=${lat.toFixed(4)}&longitude=${lng.toFixed(4)}`+
       `&hourly=temperature_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m,pressure_msl,precipitation_probability,weather_code`+
       `&current=temperature_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m,pressure_msl,weather_code,precipitation`+
-      `&wind_speed_unit=mph&temperature_unit=fahrenheit&precipitation_unit=inch&timezone=America%2FChicago&forecast_days=3&past_days=1`);
+      `&wind_speed_unit=mph&temperature_unit=fahrenheit&precipitation_unit=inch&timezone=America%2FChicago&forecast_days=7&past_days=1`);
   }
   async function marine(lat,lng){
     return getJSON(`https://marine-api.open-meteo.com/v1/marine?latitude=${lat.toFixed(4)}&longitude=${lng.toFixed(4)}`+
       `&hourly=wave_height,wave_direction,wave_period,sea_surface_temperature&current=wave_height,wave_direction,wave_period,sea_surface_temperature`+
-      `&length_unit=imperial&timezone=America%2FChicago&forecast_days=3`);
+      `&length_unit=imperial&timezone=America%2FChicago&forecast_days=7`);
   }
   async function alerts(lat,lng){
     const j=await getJSON(`https://api.weather.gov/alerts/active?point=${lat.toFixed(4)},${lng.toFixed(4)}`);
