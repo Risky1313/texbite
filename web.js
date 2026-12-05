@@ -9,6 +9,8 @@
   let resolveReady;
   window.TEXBITE_WEB={ready:new Promise(r=>resolveReady=r)};
   const COLORS=["#C8553D","#2E86AB","#3B8B5A","#D9A21B","#8E5BA8","#4F6D7A"];
+  // how you fish: false (shore), "kayak", or true (boat)
+  const craftOf=b=>b==="kayak"?"kayak":!!b;
   const MAX_MEMBERS=12, MAX_CREWS=5;
 
   // Get the newest version: iPhone home-screen apps hold on to old copies
@@ -146,7 +148,7 @@
     function liveBackend(u,prof,crews0,active0){
       const uid=u.uid,uref=fs.doc("users/"+uid),subs=[];
       let st={mode:"live",email:u.email||"",
-        me:{uid,name:prof.name,color:prof.color||COLORS[0],home:prof.home||null,boat:!!prof.boat},
+        me:{uid,name:prof.name,color:prof.color||COLORS[0],home:prof.home||null,boat:craftOf(prof.boat)},
         crewIds:crews0,crewNames:{},crew:null,spots:[],catches:[],status:"connecting",error:""};
       const emit=()=>subs.forEach(f=>f(st));
       const set=p=>{st=Object.assign({},st,p);emit();};
@@ -177,7 +179,7 @@
       }
       function watchNames(ids){nameUnsubs.forEach(f=>f());nameUnsubs=ids.map(id=>fs.doc("crews/"+id).onSnapshot(d=>{if(d.exists)set({crewNames:Object.assign({},st.crewNames,{[id]:d.data().name})});},()=>{}));}
       unsubs.push(uref.onSnapshot(d=>{const p=d.data()||{};
-        set({me:Object.assign({},st.me,{name:p.name||st.me.name,color:p.color||st.me.color,home:p.home||null,boat:!!p.boat}),crewIds:Array.isArray(p.crews)?p.crews:st.crewIds});
+        set({me:Object.assign({},st.me,{name:p.name||st.me.name,color:p.color||st.me.color,home:p.home||null,boat:craftOf(p.boat)}),crewIds:Array.isArray(p.crews)?p.crews:st.crewIds});
         if(p.activeCrew&&(!st.crew||st.crew.id!==p.activeCrew))watchCrew(p.activeCrew);
         watchNames(st.crewIds);},err));
       watchCrew(active0);watchNames(crews0);
@@ -192,7 +194,7 @@
           if(p.name)v.name=String(p.name).slice(0,30);
           if(p.color)v.color=p.color;
           if("home" in p)v.home=p.home||null;
-          if("boat" in p)v.boat=!!p.boat;
+          if("boat" in p)v.boat=craftOf(p.boat);
           uref.set(v,{merge:true}).catch(err);
           if(st.crew&&(v.name||v.color)){const m={};if(v.name)m["members."+uid+".name"]=v.name;if(v.color)m["members."+uid+".color"]=v.color;C().update(m).catch(err);}
         },

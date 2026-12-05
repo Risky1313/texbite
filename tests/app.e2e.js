@@ -63,6 +63,13 @@ let fails=0;const ok=(c,m)=>{console.log((c?"ok   ":"FAIL ")+m);if(!c)fails++;};
     ok(!(await dave.evaluate(()=>S.error)),"no sync errors"+(await dave.evaluate(()=>S.error)||""));
     await ann.evaluate(()=>BE.updateProfile({boat:true}));
     await ann.waitForFunction(()=>S.me.boat===true,null,{timeout:5000});ok(true,"profile saves");
+    // How do you fish: Kayak sticks after the save and after a reload (it used to flip to Boat)
+    await ann.evaluate(()=>{location.hash="#me";});await ann.waitForSelector('#mCraft [data-k="kayak"]');await ann.click('#mCraft [data-k="kayak"]');
+    await ann.waitForFunction(()=>S.me.boat==="kayak",null,{timeout:5000}).catch(()=>{});await ann.waitForTimeout(300);
+    ok(await ann.evaluate(()=>S.me.boat)==="kayak"&&await ann.getAttribute('#mCraft [data-k="kayak"]',"aria-pressed")==="true","Me: Kayak can be picked");
+    await ann.reload();await ann.waitForFunction(()=>typeof S!=="undefined"&&S&&S.crew,null,{timeout:15000});await ann.waitForSelector('#mCraft [data-k="kayak"]');
+    ok(await ann.evaluate(()=>S.me.boat)==="kayak"&&await ann.getAttribute('#mCraft [data-k="kayak"]',"aria-pressed")==="true","Me: Kayak is still picked after reopening the app");
+    await ann.click('#mCraft [data-k=""]');await ann.waitForFunction(()=>S.me.boat===false,null,{timeout:5000}).then(()=>ok(true,"Me: back to From shore")).catch(()=>ok(false,"Me: back to From shore"));
     const annUid=await ann.evaluate(()=>S.me.uid);
     await dave.evaluate(u=>BE.removeMember(u),annUid);
     await ann.waitForFunction(id=>typeof S!=="undefined"&&S&&S.crew&&S.crew.id!==id,c1.id,{timeout:15000});
