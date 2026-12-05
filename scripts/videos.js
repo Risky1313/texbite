@@ -10,7 +10,8 @@ const H={"User-Agent":UA,Accept:"text/html,application/json,*/*","Accept-Languag
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const J=s=>{try{return JSON.parse('"'+s+'"')}catch(e){return s}};
 async function get(u){for(let t=0;t<3;t++){try{const r=await fetch(u,{headers:H});return {s:r.status,t:await r.text()};}catch(e){await sleep(3000);}}return {s:0,t:""};}
-const WATER=/surf|wave|swell|beach|jett(y|ies)|pier|wade|wading|fishing|fished|fish\b|kayak|redfish|bull reds?|trout|shark|tarpon|flounder|drum|sheepshead|pompano|whiting|webcam|\bcam\b|water|tide|sand ?bar|gut/i;
+// the water, not just the town: "beach" alone is mostly travel vlogs, and "surf" must be its own word (not Surfside)
+const WATER=/\bsurf(ing|er|ers)?\b|\bwaves?\b|swell|jett(y|ies)|\bpier\b|wade|wading|fishing|fished|\bfish\b|kayak|redfish|bull reds?|trout|shark|tarpon|flounder|\bdrum\b|sheepshead|pompano|whiting|webcam|\bcam\b|\btides?\b|sand ?bar|\bgut\b|rip current|seaweed|sargassum/i;
 const NOT=/hotel|resort|motel|\binn\b|suites|condo|rental|for sale|for rent|realtor|real estate|listing|\bblvd\b|apartment|house tour|home tour|villa|airbnb|vrbo|history|hurricane of|documentary|audiobook|sleep|meditation|asmr|newscast|\bnews\b|church|sermon|ministr|podcast|\bgta\b|gameplay|minecraft|roblox|drama|reaction|unboxing|mortgage|christmas lights|trail of lights|parade|wedding|haunted|ghost|\bcrash\b|police|arrest|shooting|obituar|funeral|restaurant|menu\b/i;
 // daily reports put together from stock clips (not footage from that day), and TV news
 const NOT_CH={test:by=>/texas sportsman'?s almanac|news|telemundo|univision|\babc ?\d|\bfox ?\d|\bnbc\b|\bcbs\b/i.test(by)||/^[KW][A-Z]{2,3}(\b|\d)/.test(by)};
