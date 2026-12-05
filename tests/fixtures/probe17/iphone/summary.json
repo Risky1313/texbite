@@ -1,0 +1,2624 @@
+{
+ "engine": "iphone",
+ "ua": null,
+ "at": "2026-12-05T08:29:01.248Z",
+ "cams": {
+  "packery": {
+   "id": "packery",
+   "t": "yt",
+   "req": [
+    {
+     "ms": 265,
+     "u": "https://risky1313.github.io/texbite/camtest/packery.html",
+     "s": 200,
+     "ty": "text/html",
+     "rt": "document"
+    },
+    {
+     "ms": 645,
+     "u": "https://www.youtube-nocookie.com/embed/5s6X2045OTs?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1",
+     "s": 200,
+     "ty": "text/html; charset=utf-8",
+     "rt": "document"
+    },
+    {
+     "ms": 787,
+     "u": "https://www.youtube-nocookie.com/s/_/ytembeds/_/ss/k=ytembeds.base.WhcsbGLit04.L.W.O/am=AAAAAEAAADg/d=1/br=1/rs=AGKMywGJMVMxpBlkKzEnHBODnEp8yF6XuA/m=root,base",
+     "s": 200,
+     "ty": "text/css; charset=UTF-8",
+     "rt": "stylesheet"
+    },
+    {
+     "ms": 792,
+     "u": "https://www.youtube-nocookie.com/s/player/05692067/www-player.css",
+     "s": 200,
+     "ty": "text/css",
+     "rt": "stylesheet"
+    },
+    {
+     "ms": 843,
+     "u": "https://www.youtube-nocookie.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.f3e0FUiibJ4.2021.O/am=AAAAAEAAADg/d=1/excm=base,root/br=1/rs=AGKMywFxG-qCN-ymnFwK8eO7EEljCqZPiA/m=root,base",
+     "s": 200,
+     "ty": "text/javascript; charset=UTF-8",
+     "rt": "script"
+    },
+    {
+     "ms": 963,
+     "u": "https://www.youtube-nocookie.com/s/player/05692067/player_embed_es6_tcl.vflset/en_US/base.js",
+     "s": 200,
+     "ty": "text/javascript",
+     "rt": "script"
+    },
+    {
+     "ms": 1102,
+     "u": "https://fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBHMdazQ.woff2",
+     "s": 200,
+     "ty": "font/woff2",
+     "rt": "font"
+    },
+    {
+     "ms": 2180,
+     "u": "https://www.youtube-nocookie.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.f3e0FUiibJ4.2021.O/ck=ytembeds.base.WhcsbGLit04.L.W.O/am=AAAAAEAAADg/d=1/exm=base,root/excm=base,root/ed=1/br=1/rs=AGKMywF5jEvtPhlvysbVxSj-TCuHHP8F",
+     "s": 200,
+     "ty": "text/javascript; charset=UTF-8",
+     "rt": "script"
+    },
+    {
+     "ms": 2263,
+     "u": "https://www.google.com/js/th/OHQtWPqaEBVP0JG0jAGmscEwUog0Or_3e8xwi59PEkQ.js",
+     "s": 200,
+     "ty": "text/javascript",
+     "rt": "script"
+    },
+    {
+     "ms": 2325,
+     "u": "https://www.youtube-nocookie.com/youtubei/v1/player?prettyPrint=false",
+     "s": 200,
+     "ty": "application/json; charset=UTF-8",
+     "rt": "fetch"
+    },
+    {
+     "ms": 2521,
+     "u": "https://i.ytimg.com/vi/5s6X2045OTs/mqdefault.jpg?v=698ad697",
+     "s": 200,
+     "ty": "image/jpeg",
+     "rt": "image"
+    },
+    {
+     "ms": 2552,
+     "u": "https://www.youtube-nocookie.com/api/stats/qoe?cpn=rY95otYq1yWIsZaa&el=embedded&ns=yt&fexp=v1%2C100673025%2C2248%2C-76670629%2C27058999%2C34656%2C124674%2C126941%2C16509%2C23206%2C69795%2C30907%2C15105%2C25059%2C4174%2C3",
+     "s": 204,
+     "ty": "text/html; charset=UTF-8",
+     "rt": "fetch"
+    },
+    {
+     "ms": 2651,
+     "u": "https://www.youtube-nocookie.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.f3e0FUiibJ4.2021.O/ck=ytembeds.base.WhcsbGLit04.L.W.O/am=AAAAAEAAADg/d=1/exm=base,r78Drb,root/excm=base,root/ed=1/br=1/rs=AGKMywF5jEvtPhlvysbVxSj-T",
+     "s": 200,
+     "ty": "text/javascript; charset=UTF-8",
+     "rt": "script"
+    },
+    {
+     "ms": 4223,
+     "u": "https://www.youtube-nocookie.com/youtubei/v1/next?prettyPrint=false",
+     "s": 200,
+     "ty": "application/json; charset=UTF-8",
+     "rt": "fetch"
+    },
+    {
+     "ms": 4312,
+     "u": "https://ssl.gstatic.com/docs/picker/images/youtube_logo_dark.svg",
+     "s": 200,
+     "ty": "image/svg+xml",
+     "rt": "image"
+    },
+    {
+     "ms": 4312,
+     "u": "https://www.youtube-nocookie.com/generate_204?fTd3bw",
+     "s": 204,
+     "ty": "",
+     "rt": "image"
+    },
+    {
+     "ms": 4600,
+     "u": "https://jnn-pa.googleapis.com/$rpc/google.internal.waa.v1.Waa/GenerateIT",
+     "s": 200,
+     "ty": "application/json+protobuf; charset=UTF-8",
+     "rt": "xhr"
+    },
+    {
+     "ms": 4904,
+     "u": "https://www.youtube-nocookie.com/embed/establish_zw",
+     "s": 204,
+     "ty": "text/html; charset=utf-8",
+     "rt": "fetch"
+    },
+    {
+     "ms": 6715,
+     "u": "https://www.youtube-nocookie.com/youtubei/v1/log_event?alt=json",
+     "s": 200,
+     "ty": "application/json; charset=UTF-8",
+     "rt": "xhr"
+    },
+    {
+     "ms": 11951,
+     "u": "https://www.youtube-nocookie.com/api/stats/qoe?cpn=rY95otYq1yWIsZaa&el=embedded&ns=yt&fexp=v1%2C100673025%2C2248%2C-76670629%2C27058999%2C34656%2C124674%2C126941%2C16509%2C23206%2C69795%2C30907%2C15105%2C25059%2C4174%2C3",
+     "s": 204,
+     "ty": "text/html; charset=UTF-8",
+     "rt": "fetch"
+    },
+    {
+     "ms": 34580,
+     "u": "https://www.youtube-nocookie.com/youtubei/v1/log_event?alt=json",
+     "s": 200,
+     "ty": "application/json; charset=UTF-8",
+     "rt": "xhr"
+    }
+   ],
+   "api": [],
+   "console": [
+    "info Successfully preconnected to https://i.ytimg.com/"
+   ],
+   "at10": [
+    {
+     "frame": "https://risky1313.github.io/texbite/camtest/packery.html",
+     "videos": [],
+     "text": ""
+    },
+    {
+     "frame": "https://www.youtube-nocookie.com/embed/5s6X2045OTs?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1",
+     "videos": [
+      {
+       "rs": 0,
+       "ns": 0,
+       "t": 0,
+       "paused": true,
+       "muted": true,
+       "err": null,
+       "w": 0,
+       "src": ""
+      }
+     ],
+     "text": " Sign in to confirm you’re not a bot This helps protect our community Sign in Learn more "
+    }
+   ],
+   "at25": [
+    {
+     "frame": "https://risky1313.github.io/texbite/camtest/packery.html",
+     "videos": [],
+     "text": ""
+    },
+    {
+     "frame": "https://www.youtube-nocookie.com/embed/5s6X2045OTs?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1",
+     "videos": [
+      {
+       "rs": 0,
+       "ns": 0,
+       "t": 0,
+       "paused": true,
+       "muted": true,
+       "err": null,
+       "w": 0,
+       "src": ""
+      }
+     ],
+     "text": " Sign in to confirm you’re not a bot This helps protect our community Sign in Learn more "
+    }
+   ],
+   "afterTap": [
+    {
+     "frame": "https://risky1313.github.io/texbite/camtest/packery.html",
+     "videos": [],
+     "text": ""
+    },
+    {
+     "frame": "https://www.youtube-nocookie.com/embed/5s6X2045OTs?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1",
+     "videos": [
+      {
+       "rs": 0,
+       "ns": 0,
+       "t": 0,
+       "paused": true,
+       "muted": true,
+       "err": null,
+       "w": 0,
+       "src": ""
+      }
+     ],
+     "text": " Sign in to confirm you’re not a bot This helps protect our community Sign in Learn more "
+    }
+   ]
+  },
+  "np-seawall": {
+   "id": "np-seawall",
+   "t": "oz",
+   "req": [
+    {
+     "ms": 217,
+     "u": "https://risky1313.github.io/texbite/camtest/np-seawall.html",
+     "s": 200,
+     "ty": "text/html",
+     "rt": "document"
+    },
+    {
+     "ms": 512,
+     "u": "https://relay.ozolio.com/pub.cgi?cmd=iframe&oid=CID_BHYP000002DB&app_mode=view",
+     "s": 200,
+     "ty": "text/html; charset=utf-8",
+     "rt": "document"
+    },
+    {
+     "ms": 620,
+     "u": "https://relay.ozolio.com/player/ozx_player.js",
+     "s": 200,
+     "ty": "text/javascript",
+     "rt": "script"
+    },
+    {
+     "ms": 1088,
+     "u": "https://relay.ozolio.com/player/skins/classic/config.json",
+     "s": 200,
+     "ty": "application/json",
+     "rt": "xhr"
+    },
+    {
+     "ms": 1158,
+     "u": "https://relay.ozolio.com/player/skins/classic/style.css",
+     "s": 200,
+     "ty": "text/css",
+     "rt": "stylesheet"
+    },
+    {
+     "ms": 2780,
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=CID_BHYP000002DB&ver=5&channel=0&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 404,
+     "ty": "text/html; charset=utf-8",
+     "rt": "xhr"
+    },
+    {
+     "ms": 9475,
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=CID_BHYP000002DB&ver=5&channel=0&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 404,
+     "ty": "text/html; charset=utf-8",
+     "rt": "xhr"
+    },
+    {
+     "ms": 15480,
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=CID_BHYP000002DB&ver=5&channel=0&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 404,
+     "ty": "text/html; charset=utf-8",
+     "rt": "xhr"
+    },
+    {
+     "ms": 21492,
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=CID_BHYP000002DB&ver=5&channel=0&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 404,
+     "ty": "text/html; charset=utf-8",
+     "rt": "xhr"
+    },
+    {
+     "ms": 27504,
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=CID_BHYP000002DB&ver=5&channel=0&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 404,
+     "ty": "text/html; charset=utf-8",
+     "rt": "xhr"
+    },
+    {
+     "ms": 33518,
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=CID_BHYP000002DB&ver=5&channel=0&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 404,
+     "ty": "text/html; charset=utf-8",
+     "rt": "xhr"
+    }
+   ],
+   "api": [
+    {
+     "u": "https://relay.ozolio.com/pub.cgi?cmd=iframe&oid=CID_BHYP000002DB&app_mode=view",
+     "s": 200,
+     "body": "<!DOCTYPE html>\r\n<html lang=\"en\"><head>\r\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\" />\r\n<title>Ellis Beach</title>\r\n<script src=\"https://relay.ozolio.com/player/ozx_player.js\" type=\"text/javascript\"></script>\r\n</head>\r\n<body id=\"iframe_holder_845967_ozx_body\" style=\"text-decoration:none;background:transparent;padding:0;margin:0;\">\r\n<div id=\"iframe_holder_845967\" style=\"left:0px;top:0px;width:100%;height:100vh;\"></div>\r\n<script type=\"text/javascript\">\r\nvar webcam=new jwebcam({page:true, domain:\"https://relay.ozolio.com\",camera_doc:\"CID_BHYP000002DB\",iframe:true,app_mode:\"view\"},\"iframe_holder_845967\",0,0,{allowFullScreen:\"true\", allowScriptAccess: \"always\"});\r\n</script></body></html>"
+    },
+    {
+     "u": "https://relay.ozolio.com/player/skins/classic/config.json",
+     "s": 200,
+     "body": "{\n    \"skin_id\": \"classic\",\n    \"skin_style\": \"style.css\",\n    \"skin_name\": \"Classic\",\n    \"icon_live\": \"icon_live.svg\",\n    \"icon_dvr\": \"icon_dvr.svg\",\n    \"icon_roll\": \"icon_roll.svg\",\n    \"icon_preroll\": \"icon_preroll.svg\",\n    \"icon_email\": \"icon_email.svg\",\n    \"icon_fbook\": \"icon_fbook.svg\",\n    \"icon_twttr\": \"icon_twttr.svg\",\n    \"icon_close\": \"icon_close.svg\",\n    \"button_play\": \"button_play.svg\",\n    \"button_pause\": \"button_pause.svg\",\n    \"button_stop\": \"button_stop.svg\",\n    \"button_skip\": \"button_skip.svg\",\n    \"button_share\": \"button_share.svg\",\n    \"button_snap\": \"button_snap.svg\",\n    \"button_home\": \"button_home.svg\",\n    \"button_info\": \"button_info.svg\",\n    \"button_channel\": \"button_channel.svg\",\n    \"button_presets\": \"button_presets.svg\",\n    \"button_weather\": \"button_weather.svg\",\n    \"button_close\": \"button_close.svg\",\n    \"button_settings\": \"button_settings.svg\",\n    \"button_download\": \"button_download.svg\",\n    \"button_fscreen_on\": \"button_fon.svg\",\n    \"button_fscreen_off\": \"button_foff.svg\",\n    \"button_unmute\": \"button_unmute.svg\",\n    \"button_mute\": \"button_mute.svg\",\n    \"button_ctrl_idle\": \"button_ctrl_i.svg\",\n    \"button_ctrl_wait\": \"button_ctrl_w.svg\",\n    \"button_ctrl_ctrl\": \"button_ctrl_c.svg\",\n    \"button_ctrl_fail\": \"button_ctrl_f.svg\",\n    \"button_ctrl_none\": \"button_ctrl_n.svg\",\n    \"dialog_play\": \"dialog_play.svg\",\n    \"dialog_again\": \"dialog_again.svg\",\n    \"dialog_error\": \"dialog_error.svg\",\n    \"seeker_hook\": \"seeker_hook.svg\",\n    \"slider_hook\": \"slider_hook.svg\",\n    \"pan_hook\": \"pan_hook.svg\",\n    \"tilt_hook\": \"tilt_hook.svg\",\n    \"zoom_hook\": \"zoom_hook.svg\",\n    \"center_cursor\": \"center_cursor.svg\",\n    \"normal_font\": \"14px Helvetica, Arial, sans-serif\",\n    \"small_font\": \"12px Helvetica, Arial, sans-serif\",\n    \"dialog_extent\": \"60\",\n    \"slider_extent\": \"16\",\n    \"header_height\": \"35\",\n    \"footer_height\": \"32\",\n    \"seeker_height\": \"12\",\n    \"sensor_height\": \"40\",\n    \"sensor_width\": \"120\",\n    \"sharer_line\": \"44\",\n    \"sharer_height\": \"124\",\n    \"sharer_width\": \"140\",\n    \"settings_line\": \"44\",\n    \"settings_width\": \"80\",\n    \"channel_width\": \"200\",\n    \"channel_line\": \"58\",\n    \"presets_width\": \"200\",\n    \"presets_line\": \"40\",\n    \"tooltip_height\": \"35\",\n    \"clock_width\": \"75\",\n    \"hint_strings\": {\n        \"button_snap\": \"Snapshot (p)\",\n        \"button_share\": \"Sharing\",\n        \"button_ctrl\": \"Control (c)\",\n        \"button_weather\": \"Weather\",\n        \"button_settings\": \"Settings\",\n        \"button_downlo"
+    },
+    {
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=CID_BHYP000002DB&ver=5&channel=0&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 404,
+     "body": "<html>\n<head>\n<title>Error 404 Not Found</title>\n</head>\n<body>\n<h2>ERROR: 404 Not Found</h2>\n</body>\n</html>\n"
+    },
+    {
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=CID_BHYP000002DB&ver=5&channel=0&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 404,
+     "body": "<html>\n<head>\n<title>Error 404 Not Found</title>\n</head>\n<body>\n<h2>ERROR: 404 Not Found</h2>\n</body>\n</html>\n"
+    },
+    {
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=CID_BHYP000002DB&ver=5&channel=0&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 404,
+     "body": "<html>\n<head>\n<title>Error 404 Not Found</title>\n</head>\n<body>\n<h2>ERROR: 404 Not Found</h2>\n</body>\n</html>\n"
+    },
+    {
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=CID_BHYP000002DB&ver=5&channel=0&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 404,
+     "body": "<html>\n<head>\n<title>Error 404 Not Found</title>\n</head>\n<body>\n<h2>ERROR: 404 Not Found</h2>\n</body>\n</html>\n"
+    },
+    {
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=CID_BHYP000002DB&ver=5&channel=0&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 404,
+     "body": "<html>\n<head>\n<title>Error 404 Not Found</title>\n</head>\n<body>\n<h2>ERROR: 404 Not Found</h2>\n</body>\n</html>\n"
+    },
+    {
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=CID_BHYP000002DB&ver=5&channel=0&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 404,
+     "body": "<html>\n<head>\n<title>Error 404 Not Found</title>\n</head>\n<body>\n<h2>ERROR: 404 Not Found</h2>\n</body>\n</html>\n"
+    }
+   ],
+   "console": [
+    "error Failed to load resource: the server responded with a status of 404 ()",
+    "error Failed to load resource: the server responded with a status of 404 ()",
+    "error Failed to load resource: the server responded with a status of 404 ()",
+    "error Failed to load resource: the server responded with a status of 404 ()",
+    "error Failed to load resource: the server responded with a status of 404 ()",
+    "error Failed to load resource: the server responded with a status of 404 ()"
+   ],
+   "at10": [
+    {
+     "frame": "https://risky1313.github.io/texbite/camtest/np-seawall.html",
+     "videos": [],
+     "text": ""
+    },
+    {
+     "frame": "https://relay.ozolio.com/pub.cgi?cmd=iframe&oid=CID_BHYP000002DB&app_mode=view",
+     "videos": [],
+     "text": ""
+    }
+   ],
+   "at25": [
+    {
+     "frame": "https://risky1313.github.io/texbite/camtest/np-seawall.html",
+     "videos": [],
+     "text": ""
+    },
+    {
+     "frame": "https://relay.ozolio.com/pub.cgi?cmd=iframe&oid=CID_BHYP000002DB&app_mode=view",
+     "videos": [],
+     "text": ""
+    }
+   ],
+   "afterTap": [
+    {
+     "frame": "https://risky1313.github.io/texbite/camtest/np-seawall.html",
+     "videos": [],
+     "text": ""
+    },
+    {
+     "frame": "https://relay.ozolio.com/pub.cgi?cmd=iframe&oid=CID_BHYP000002DB&app_mode=view",
+     "videos": [],
+     "text": ""
+    }
+   ]
+  },
+  "whitecap": {
+   "id": "whitecap",
+   "t": "oz",
+   "req": [
+    {
+     "ms": 202,
+     "u": "https://risky1313.github.io/texbite/camtest/whitecap.html",
+     "s": 200,
+     "ty": "text/html",
+     "rt": "document"
+    },
+    {
+     "ms": 514,
+     "u": "https://relay.ozolio.com/pub.cgi?cmd=iframe&oid=CID_XCLW000002D1&app_mode=view",
+     "s": 200,
+     "ty": "text/html; charset=utf-8",
+     "rt": "document"
+    },
+    {
+     "ms": 601,
+     "u": "https://relay.ozolio.com/player/ozx_player.js",
+     "s": 200,
+     "ty": "text/javascript",
+     "rt": "script"
+    },
+    {
+     "ms": 1084,
+     "u": "https://relay.ozolio.com/player/skins/classic/config.json",
+     "s": 200,
+     "ty": "application/json",
+     "rt": "xhr"
+    },
+    {
+     "ms": 1149,
+     "u": "https://relay.ozolio.com/player/skins/classic/style.css",
+     "s": 200,
+     "ty": "text/css",
+     "rt": "stylesheet"
+    },
+    {
+     "ms": 2123,
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=CID_XCLW000002D1&ver=5&channel=0&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 200,
+     "ty": "application/json",
+     "rt": "xhr"
+    },
+    {
+     "ms": 2206,
+     "u": "https://relay.ozolio.com/pub.api?cmd=poster&oid=CID_XCLW000002D1",
+     "s": 200,
+     "ty": "image/jpeg",
+     "rt": "image"
+    },
+    {
+     "ms": 4247,
+     "u": "https://relay.ozolio.com/ses.api?cmd=open&oid=SID_OBGG00183DF4&output=1&format=M3U8&profile=AUTO",
+     "s": 200,
+     "ty": "application/json",
+     "rt": "xhr"
+    },
+    {
+     "ms": 4651,
+     "u": "https://usw01-smr04-relay.ozolio.com/hls-live/_definst_/relay01.xclwub.fd0.sm1.av2.mt0.at0.as0.dv0.sh2.rt30773.rc0.edge.basic.stream/playlist.m3u8",
+     "s": 200,
+     "ty": "application/vnd.apple.mpegurl",
+     "rt": "xhr"
+    },
+    {
+     "ms": 4712,
+     "u": "https://usw01-smr04-relay.ozolio.com/hls-live/_definst_/relay01.xclwub.fd0.sm1.av2.mt0.at0.as0.dv0.sh2.rt30773.rc0.edge.basic.stream/chunklist_w926635763.m3u8",
+     "s": 200,
+     "ty": "application/vnd.apple.mpegurl",
+     "rt": "xhr"
+    },
+    {
+     "ms": 4844,
+     "u": "https://usw01-smr04-relay.ozolio.com/hls-live/_definst_/relay01.xclwub.fd0.sm1.av2.mt0.at0.as0.dv0.sh2.rt30773.rc0.edge.basic.stream/media_w926635763_4115.ts",
+     "s": 200,
+     "ty": "video/MP2T",
+     "rt": "xhr"
+    },
+    {
+     "ms": 6618,
+     "u": "blob:https://relay.ozolio.com/a0445320-75e5-43c7-a178-a459d49fedfc",
+     "s": 200,
+     "ty": "text/javascript",
+     "rt": "xhr"
+    },
+    {
+     "ms": 6991,
+     "u": "https://usw01-smr04-relay.ozolio.com/hls-live/_definst_/relay01.xclwub.fd0.sm1.av2.mt0.at0.as0.dv0.sh2.rt30773.rc0.edge.basic.stream/media_w926635763_4116.ts",
+     "s": 200,
+     "ty": "video/MP2T",
+     "rt": "xhr"
+    },
+    {
+     "ms": 8716,
+     "u": "https://usw01-smr04-relay.ozolio.com/hls-live/_definst_/relay01.xclwub.fd0.sm1.av2.mt0.at0.as0.dv0.sh2.rt30773.rc0.edge.basic.stream/chunklist_w926635763.m3u8",
+     "s": 200,
+     "ty": "application/vnd.apple.mpegurl",
+     "rt": "xhr"
+    },
+    {
+     "ms": 8985,
+     "u": "https://usw01-smr04-relay.ozolio.com/hls-live/_definst_/relay01.xclwub.fd0.sm1.av2.mt0.at0.as0.dv0.sh2.rt30773.rc0.edge.basic.stream/media_w926635763_4117.ts",
+     "s": 200,
+     "ty": "video/MP2T",
+     "rt": "xhr"
+    },
+    {
+     "ms": 10809,
+     "u": "https://usw01-smr04-relay.ozolio.com/hls-live/_definst_/relay01.xclwub.fd0.sm1.av2.mt0.at0.as0.dv0.sh2.rt30773.rc0.edge.basic.stream/media_w926635763_4118.ts",
+     "s": 200,
+     "ty": "video/MP2T",
+     "rt": "xhr"
+    },
+    {
+     "ms": 12723,
+     "u": "https://usw01-smr04-relay.ozolio.com/hls-live/_definst_/relay01.xclwub.fd0.sm1.av2.mt0.at0.as0.dv0.sh2.rt30773.rc0.edge.basic.stream/chunklist_w926635763.m3u8",
+     "s": 200,
+     "ty": "application/vnd.apple.mpegurl",
+     "rt": "xhr"
+    },
+    {
+     "ms": 12815,
+     "u": "https://usw01-smr04-relay.ozolio.com/hls-live/_definst_/relay01.xclwub.fd0.sm1.av2.mt0.at0.as0.dv0.sh2.rt30773.rc0.edge.basic.stream/media_w926635763_4119.ts",
+     "s": 200,
+     "ty": "video/MP2T",
+     "rt": "xhr"
+    },
+    {
+     "ms": 14327,
+     "u": "https://relay.ozolio.com/ses.api?cmd=info&oid=SID_OBGG00183DF4",
+     "s": 200,
+     "ty": "application/json",
+     "rt": "xhr"
+    },
+    {
+     "ms": 16725,
+     "u": "https://usw01-smr04-relay.ozolio.com/hls-live/_definst_/relay01.xclwub.fd0.sm1.av2.mt0.at0.as0.dv0.sh2.rt30773.rc0.edge.basic.stream/chunklist_w926635763.m3u8",
+     "s": 200,
+     "ty": "application/vnd.apple.mpegurl",
+     "rt": "xhr"
+    },
+    {
+     "ms": 16755,
+     "u": "https://usw01-smr04-relay.ozolio.com/hls-live/_definst_/relay01.xclwub.fd0.sm1.av2.mt0.at0.as0.dv0.sh2.rt30773.rc0.edge.basic.stream/media_w926635763_4120.ts",
+     "fail": "cancelled"
+    },
+    {
+     "ms": 17156,
+     "u": "https://usw01-smr04-relay.ozolio.com/hls-live/_definst_/relay01.xclwub.fd0.sm1.av2.mt0.at0.as0.dv0.sh2.rt30773.rc0.edge.basic.stream/media_w926635763_4120.ts",
+     "s": 200,
+     "ty": "video/MP2T",
+     "rt": "xhr"
+    },
+    {
+     "ms": 20726,
+     "u": "https://usw01-smr04-relay.ozolio.com/hls-live/_definst_/relay01.xclwub.fd0.sm1.av2.mt0.at0.as0.dv0.sh2.rt30773.rc0.edge.basic.stream/chunklist_w926635763.m3u8",
+     "s": 200,
+     "ty": "application/vnd.apple.mpegurl",
+     "rt": "xhr"
+    },
+    {
+     "ms": 20838,
+     "u": "https://usw01-smr04-relay.ozolio.com/hls-live/_definst_/relay01.xclwub.fd0.sm1.av2.mt0.at0.as0.dv0.sh2.rt30773.rc0.edge.basic.stream/media_w926635763_4121.ts",
+     "s": 200,
+     "ty": "video/MP2T",
+     "rt": "xhr"
+    },
+    {
+     "ms": 24310,
+     "u": "https://relay.ozolio.com/ses.api?cmd=info&oid=SID_OBGG00183DF4",
+     "s": 200,
+     "ty": "application/json",
+     "rt": "xhr"
+    },
+    {
+     "ms": 24728,
+     "u": "https://usw01-smr04-relay.ozolio.com/hls-live/_definst_/relay01.xclwub.fd0.sm1.av2.mt0.at0.as0.dv0.sh2.rt30773.rc0.edge.basic.stream/chunklist_w926635763.m3u8",
+     "s": 200,
+     "ty": "application/vnd.apple.mpegurl",
+     "rt": "xhr"
+    },
+    {
+     "ms": 24818,
+     "u": "https://usw01-smr04-relay.ozolio.com/hls-live/_definst_/relay01.xclwub.fd0.sm1.av2.mt0.at0.as0.dv0.sh2.rt30773.rc0.edge.basic.stream/media_w926635763_4122.ts",
+     "s": 200,
+     "ty": "video/MP2T",
+     "rt": "xhr"
+    },
+    {
+     "ms": 28723,
+     "u": "https://usw01-smr04-relay.ozolio.com/hls-live/_definst_/relay01.xclwub.fd0.sm1.av2.mt0.at0.as0.dv0.sh2.rt30773.rc0.edge.basic.stream/chunklist_w926635763.m3u8",
+     "s": 200,
+     "ty": "application/vnd.apple.mpegurl",
+     "rt": "xhr"
+    },
+    {
+     "ms": 28808,
+     "u": "https://usw01-smr04-relay.ozolio.com/hls-live/_definst_/relay01.xclwub.fd0.sm1.av2.mt0.at0.as0.dv0.sh2.rt30773.rc0.edge.basic.stream/media_w926635763_4123.ts",
+     "s": 200,
+     "ty": "video/MP2T",
+     "rt": "xhr"
+    },
+    {
+     "ms": 32808,
+     "u": "https://usw01-smr04-relay.ozolio.com/hls-live/_definst_/relay01.xclwub.fd0.sm1.av2.mt0.at0.as0.dv0.sh2.rt30773.rc0.edge.basic.stream/chunklist_w926635763.m3u8",
+     "s": 200,
+     "ty": "application/vnd.apple.mpegurl",
+     "rt": "xhr"
+    },
+    {
+     "ms": 32900,
+     "u": "https://usw01-smr04-relay.ozolio.com/hls-live/_definst_/relay01.xclwub.fd0.sm1.av2.mt0.at0.as0.dv0.sh2.rt30773.rc0.edge.basic.stream/media_w926635763_4124.ts",
+     "s": 200,
+     "ty": "video/MP2T",
+     "rt": "xhr"
+    },
+    {
+     "ms": 34307,
+     "u": "https://relay.ozolio.com/ses.api?cmd=info&oid=SID_OBGG00183DF4",
+     "s": 200,
+     "ty": "application/json",
+     "rt": "xhr"
+    },
+    {
+     "ms": 36725,
+     "u": "https://usw01-smr04-relay.ozolio.com/hls-live/_definst_/relay01.xclwub.fd0.sm1.av2.mt0.at0.as0.dv0.sh2.rt30773.rc0.edge.basic.stream/chunklist_w926635763.m3u8",
+     "s": 200,
+     "ty": "application/vnd.apple.mpegurl",
+     "rt": "xhr"
+    },
+    {
+     "ms": 36832,
+     "u": "https://usw01-smr04-relay.ozolio.com/hls-live/_definst_/relay01.xclwub.fd0.sm1.av2.mt0.at0.as0.dv0.sh2.rt30773.rc0.edge.basic.stream/media_w926635763_4125.ts",
+     "s": 200,
+     "ty": "video/MP2T",
+     "rt": "xhr"
+    }
+   ],
+   "api": [
+    {
+     "u": "https://relay.ozolio.com/pub.cgi?cmd=iframe&oid=CID_XCLW000002D1&app_mode=view",
+     "s": 200,
+     "body": "<!DOCTYPE html>\r\n<html lang=\"en\"><head>\r\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\" />\r\n<title>Whitecap Beach Access</title>\r\n<script src=\"https://relay.ozolio.com/player/ozx_player.js\" type=\"text/javascript\"></script>\r\n</head>\r\n<body id=\"iframe_holder_845966_ozx_body\" style=\"text-decoration:none;background:transparent;padding:0;margin:0;\">\r\n<div id=\"iframe_holder_845966\" style=\"left:0px;top:0px;width:100%;height:100vh;\"></div>\r\n<script type=\"text/javascript\">\r\nvar webcam=new jwebcam({page:true, domain:\"https://relay.ozolio.com\",camera_doc:\"CID_XCLW000002D1\",iframe:true,app_mode:\"view\"},\"iframe_holder_845966\",0,0,{allowFullScreen:\"true\", allowScriptAccess: \"always\"});\r\n</script></body></html>"
+    },
+    {
+     "u": "https://relay.ozolio.com/player/skins/classic/config.json",
+     "s": 200,
+     "body": "{\n    \"skin_id\": \"classic\",\n    \"skin_style\": \"style.css\",\n    \"skin_name\": \"Classic\",\n    \"icon_live\": \"icon_live.svg\",\n    \"icon_dvr\": \"icon_dvr.svg\",\n    \"icon_roll\": \"icon_roll.svg\",\n    \"icon_preroll\": \"icon_preroll.svg\",\n    \"icon_email\": \"icon_email.svg\",\n    \"icon_fbook\": \"icon_fbook.svg\",\n    \"icon_twttr\": \"icon_twttr.svg\",\n    \"icon_close\": \"icon_close.svg\",\n    \"button_play\": \"button_play.svg\",\n    \"button_pause\": \"button_pause.svg\",\n    \"button_stop\": \"button_stop.svg\",\n    \"button_skip\": \"button_skip.svg\",\n    \"button_share\": \"button_share.svg\",\n    \"button_snap\": \"button_snap.svg\",\n    \"button_home\": \"button_home.svg\",\n    \"button_info\": \"button_info.svg\",\n    \"button_channel\": \"button_channel.svg\",\n    \"button_presets\": \"button_presets.svg\",\n    \"button_weather\": \"button_weather.svg\",\n    \"button_close\": \"button_close.svg\",\n    \"button_settings\": \"button_settings.svg\",\n    \"button_download\": \"button_download.svg\",\n    \"button_fscreen_on\": \"button_fon.svg\",\n    \"button_fscreen_off\": \"button_foff.svg\",\n    \"button_unmute\": \"button_unmute.svg\",\n    \"button_mute\": \"button_mute.svg\",\n    \"button_ctrl_idle\": \"button_ctrl_i.svg\",\n    \"button_ctrl_wait\": \"button_ctrl_w.svg\",\n    \"button_ctrl_ctrl\": \"button_ctrl_c.svg\",\n    \"button_ctrl_fail\": \"button_ctrl_f.svg\",\n    \"button_ctrl_none\": \"button_ctrl_n.svg\",\n    \"dialog_play\": \"dialog_play.svg\",\n    \"dialog_again\": \"dialog_again.svg\",\n    \"dialog_error\": \"dialog_error.svg\",\n    \"seeker_hook\": \"seeker_hook.svg\",\n    \"slider_hook\": \"slider_hook.svg\",\n    \"pan_hook\": \"pan_hook.svg\",\n    \"tilt_hook\": \"tilt_hook.svg\",\n    \"zoom_hook\": \"zoom_hook.svg\",\n    \"center_cursor\": \"center_cursor.svg\",\n    \"normal_font\": \"14px Helvetica, Arial, sans-serif\",\n    \"small_font\": \"12px Helvetica, Arial, sans-serif\",\n    \"dialog_extent\": \"60\",\n    \"slider_extent\": \"16\",\n    \"header_height\": \"35\",\n    \"footer_height\": \"32\",\n    \"seeker_height\": \"12\",\n    \"sensor_height\": \"40\",\n    \"sensor_width\": \"120\",\n    \"sharer_line\": \"44\",\n    \"sharer_height\": \"124\",\n    \"sharer_width\": \"140\",\n    \"settings_line\": \"44\",\n    \"settings_width\": \"80\",\n    \"channel_width\": \"200\",\n    \"channel_line\": \"58\",\n    \"presets_width\": \"200\",\n    \"presets_line\": \"40\",\n    \"tooltip_height\": \"35\",\n    \"clock_width\": \"75\",\n    \"hint_strings\": {\n        \"button_snap\": \"Snapshot (p)\",\n        \"button_share\": \"Sharing\",\n        \"button_ctrl\": \"Control (c)\",\n        \"button_weather\": \"Weather\",\n        \"button_settings\": \"Settings\",\n        \"button_downlo"
+    },
+    {
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=CID_XCLW000002D1&ver=5&channel=0&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 200,
+     "body": "{\n  \"session\":   {\n    \"id\": \"SID_OBGG00183DF4\",\n    \"server\": \"https://relay.ozolio.com\",\n    \"home\": \"https://www.ozolio.com/explore/XCLW000002D1\"\n  },\n  \"outputs\": [  {\n    \"id\": \"1\",\n    \"name\": \"Whitecap Beach Access\",\n    \"type\": \"general\",\n    \"media\": \"LIVE\",\n    \"origin\": \"camera\",\n    \"has_dvr\": \"0\",\n    \"idle\": \"0\",\n    \"prime\": \"1\",\n    \"formats\": \"MJPEG;IMAGE;M3U8;\",\n    \"poster\":     {\n      \"source\": \"https://relay.ozolio.com/pub.api?cmd=poster&oid=CID_XCLW000002D1\",\n      \"width\": \"2240\",\n      \"height\": \"864\",\n      \"aspect\": \"1\"\n    }\n  }],\n  \"channel\": []\n}"
+    },
+    {
+     "u": "https://relay.ozolio.com/ses.api?cmd=open&oid=SID_OBGG00183DF4&output=1&format=M3U8&profile=AUTO",
+     "s": 200,
+     "body": "{\n  \"output\":   {\n    \"id\": \"1\",\n    \"name\": \"Whitecap Beach Access\",\n    \"desc\": \"Webcam Streaming by Ozolio!\",\n    \"info\": \"\",\n    \"source\": \"https://usw01-smr04-relay.ozolio.com:443/hls-live/_definst_/relay01.xclwub.fd0.sm1.av2.mt0.at0.as0.dv0.sh2.rt30773.rc0.edge.basic.stream/playlist.m3u8\",\n    \"state\": \"Active\",\n    \"type\": \"general\",\n    \"media\": \"LIVE\",\n    \"origin\": \"camera\",\n    \"format\": \"M3U8\",\n    \"width\": \"2240\",\n    \"height\": \"864\",\n    \"aspect\": \"1\",\n    \"snap\": \"1\",\n    \"time\": \"300\",\n    \"skip\": \"-1\",\n    \"click\": \"\",\n    \"has_dvr\": \"0\",\n    \"plays_dvr\": \"0\",\n    \"dvr_delay\": \"0\",\n    \"download\": \"0\",\n    \"idle\": \"0\",\n    \"prime\": \"1\",\n    \"object\": \"CID_XCLW000002D1\",\n    \"latency\": \"AUTO\",\n    \"adaptive\": \"0\",\n    \"profile\": \"AUTO\"\n  },\n  \"control\": {\"state\": \"Disabled\"},\n  \"location\":   {\n    \"name\": \"Padre Balli Park\",\n    \"address\": \"15820 Park Rd 22\",\n    \"city\": \"Corpus Christi\",\n    \"province\": \"TX\",\n    \"country\": \"United States Of America\",\n    \"post_code\": \"78418\",\n    \"latitude\": \"27.58484067812\",\n    \"longitude\": \"-97.21916532904\",\n    \"home_url\": \"\",\n    \"allow_weather\": \"1\",\n    \"weather_unit\": \"F\",\n    \"weather_days\": \"7\"\n  },\n  \"viewers\":   {\n    \"count\": \"2\",\n    \"total\": \"3416477\"\n  }\n}"
+    },
+    {
+     "u": "https://usw01-smr04-relay.ozolio.com/hls-live/_definst_/relay01.xclwub.fd0.sm1.av2.mt0.at0.as0.dv0.sh2.rt30773.rc0.edge.basic.stream/playlist.m3u8",
+     "s": 200,
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-STREAM-INF:BANDWIDTH=6040070,CODECS=\"avc1.4d0033,mp4a.40.2\",RESOLUTION=3840x1536\nhttps://usw01-smr04-relay.ozolio.com/hls-live/_definst_/relay01.xclwub.fd0.sm1.av2.mt0.at0.as0.dv0.sh2.rt30773.rc0.edge.basic.stream/chunklist_w926635763.m3u8\n"
+    },
+    {
+     "u": "https://usw01-smr04-relay.ozolio.com/hls-live/_definst_/relay01.xclwub.fd0.sm1.av2.mt0.at0.as0.dv0.sh2.rt30773.rc0.edge.basic.stream/chunklist_w926635763.m3u8",
+     "s": 200,
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-TARGETDURATION:5\n#EXT-X-MEDIA-SEQUENCE:4115\n#EXTINF:4.0,\nhttps://usw01-smr04-relay.ozolio.com/hls-live/_definst_/relay01.xclwub.fd0.sm1.av2.mt0.at0.as0.dv0.sh2.rt30773.rc0.edge.basic.stream/media_w926635763_4115.ts\n#EXTINF:4.0,\nhttps://usw01-smr04-relay.ozolio.com/hls-live/_definst_/relay01.xclwub.fd0.sm1.av2.mt0.at0.as0.dv0.sh2.rt30773.rc0.edge.basic.stream/media_w926635763_4116.ts\n#EXTINF:4.0,\nhttps://usw01-smr04-relay.ozolio.com/hls-live/_definst_/relay01.xclwub.fd0.sm1.av2.mt0.at0.as0.dv0.sh2.rt30773.rc0.edge.basic.stream/media_w926635763_4117.ts\n"
+    },
+    {
+     "u": "blob:https://relay.ozolio.com/a0445320-75e5-43c7-a178-a459d49fedfc",
+     "s": 200,
+     "body": "var exports={};var module={exports:exports};function define(f){f()};define.amd=true;(function e(t){var r,i;r=this,i=function(){\"use strict\";function r(e,t){(null==t||t>e.length)&&(t=e.length);for(var r=0,i=Array(t);r<t;r++)i[r]=e[r];return i}function i(e,t,r,i,n,a,s){try{var o=e[a](s),l=o.value}catch(e){return void r(e)}o.done?t(l):Promise.resolve(l).then(i,n)}function n(e,t){for(var r=0;r<t.length;r++){var i=t[r];i.enumerable=i.enumerable||!1,i.configurable=!0,\"value\"in i&&(i.writable=!0),Object.defineProperty(e,y(i.key),i)}}function a(e,t,r){return t&&n(e.prototype,t),r&&n(e,r),Object.defineProperty(e,\"prototype\",{writable:!1}),e}function s(e,t){var i=\"undefined\"!=typeof Symbol&&e[Symbol.iterator]||e[\"@@iterator\"];if(i)return(i=i.call(e)).next.bind(i);if(Array.isArray(e)||(i=function(e,t){if(e){if(\"string\"==typeof e)return r(e,t);var i={}.toString.call(e).slice(8,-1);return\"Object\"===i&&e.constructor&&(i=e.constructor.name),\"Map\"===i||\"Set\"===i?Array.from(e):\"Arguments\"===i||/^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(i)?r(e,t):void 0}}(e))||t){i&&(e=i);var n=0;return function(){return n>=e.length?{done:!0}:{done:!1,value:e[n++]}}}throw new TypeError(\"Invalid attempt to iterate non-iterable instance.\\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.\")}function o(e,t,r){return(t=y(t))in e?Object.defineProperty(e,t,{value:r,enumerable:!0,configurable:!0,writable:!0}):e[t]=r,e}function l(){return l=Object.assign?Object.assign.bind():function(e){for(var t=1;t<arguments.length;t++){var r=arguments[t];for(var i in r)({}).hasOwnProperty.call(r,i)&&(e[i]=r[i])}return e},l.apply(null,arguments)}function u(e){return u=Object.setPrototypeOf?Object.getPrototypeOf.bind():function(e){return e.__proto__||Object.getPrototypeOf(e)},u(e)}function d(e,t){e.prototype=Object.create(t.prototype),e.prototype.constructor=e,p(e,t)}function h(){try{var e=!Boolean.prototype.valueOf.call(Reflect.construct(Boolean,[],(function(){})))}catch(e){}return(h=function(){return!!e})()}function f(e,t){var r=Object.keys(e);if(Object.getOwnPropertySymbols){var i=Object.getOwnPropertySymbols(e);t&&(i=i.filter((function(t){return Object.getOwnPropertyDescriptor(e,t).enumerable}))),r.push.apply(r,i)}return r}function c(e){for(var t=1;t<arguments.length;t++){var r=null!=arguments[t]?arguments[t]:{};t%2?f(Object(r),!0).forEach((function(t){o(e,t,r[t])})):Object.getOwnPropertyDescriptors?Object.defineProperties(e,Object.getOwnPropertyDescriptors(r)):f(Object(r))"
+    },
+    {
+     "u": "https://usw01-smr04-relay.ozolio.com/hls-live/_definst_/relay01.xclwub.fd0.sm1.av2.mt0.at0.as0.dv0.sh2.rt30773.rc0.edge.basic.stream/chunklist_w926635763.m3u8",
+     "s": 200,
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-TARGETDURATION:5\n#EXT-X-MEDIA-SEQUENCE:4116\n#EXTINF:4.0,\nhttps://usw01-smr04-relay.ozolio.com/hls-live/_definst_/relay01.xclwub.fd0.sm1.av2.mt0.at0.as0.dv0.sh2.rt30773.rc0.edge.basic.stream/media_w926635763_4116.ts\n#EXTINF:4.0,\nhttps://usw01-smr04-relay.ozolio.com/hls-live/_definst_/relay01.xclwub.fd0.sm1.av2.mt0.at0.as0.dv0.sh2.rt30773.rc0.edge.basic.stream/media_w926635763_4117.ts\n#EXTINF:4.0,\nhttps://usw01-smr04-relay.ozolio.com/hls-live/_definst_/relay01.xclwub.fd0.sm1.av2.mt0.at0.as0.dv0.sh2.rt30773.rc0.edge.basic.stream/media_w926635763_4118.ts\n"
+    },
+    {
+     "u": "https://usw01-smr04-relay.ozolio.com/hls-live/_definst_/relay01.xclwub.fd0.sm1.av2.mt0.at0.as0.dv0.sh2.rt30773.rc0.edge.basic.stream/chunklist_w926635763.m3u8",
+     "s": 200,
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-TARGETDURATION:5\n#EXT-X-MEDIA-SEQUENCE:4117\n#EXTINF:4.0,\nhttps://usw01-smr04-relay.ozolio.com/hls-live/_definst_/relay01.xclwub.fd0.sm1.av2.mt0.at0.as0.dv0.sh2.rt30773.rc0.edge.basic.stream/media_w926635763_4117.ts\n#EXTINF:4.0,\nhttps://usw01-smr04-relay.ozolio.com/hls-live/_definst_/relay01.xclwub.fd0.sm1.av2.mt0.at0.as0.dv0.sh2.rt30773.rc0.edge.basic.stream/media_w926635763_4118.ts\n#EXTINF:4.001,\nhttps://usw01-smr04-relay.ozolio.com/hls-live/_definst_/relay01.xclwub.fd0.sm1.av2.mt0.at0.as0.dv0.sh2.rt30773.rc0.edge.basic.stream/media_w926635763_4119.ts\n"
+    },
+    {
+     "u": "https://relay.ozolio.com/ses.api?cmd=info&oid=SID_OBGG00183DF4",
+     "s": 200,
+     "body": "{\n  \"session\": {\"state\": \"Active\"},\n  \"output\":   {\n    \"id\": \"1\",\n    \"state\": \"Active\",\n    \"time\": \"290\"\n  },\n  \"control\": {\"state\": \"Disabled\"},\n  \"viewers\":   {\n    \"count\": \"2\",\n    \"total\": \"3416477\"\n  }\n}"
+    },
+    {
+     "u": "https://usw01-smr04-relay.ozolio.com/hls-live/_definst_/relay01.xclwub.fd0.sm1.av2.mt0.at0.as0.dv0.sh2.rt30773.rc0.edge.basic.stream/chunklist_w926635763.m3u8",
+     "s": 200,
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-TARGETDURATION:5\n#EXT-X-MEDIA-SEQUENCE:4118\n#EXTINF:4.0,\nhttps://usw01-smr04-relay.ozolio.com/hls-live/_definst_/relay01.xclwub.fd0.sm1.av2.mt0.at0.as0.dv0.sh2.rt30773.rc0.edge.basic.stream/media_w926635763_4118.ts\n#EXTINF:4.001,\nhttps://usw01-smr04-relay.ozolio.com/hls-live/_definst_/relay01.xclwub.fd0.sm1.av2.mt0.at0.as0.dv0.sh2.rt30773.rc0.edge.basic.stream/media_w926635763_4119.ts\n#EXTINF:3.999,\nhttps://usw01-smr04-relay.ozolio.com/hls-live/_definst_/relay01.xclwub.fd0.sm1.av2.mt0.at0.as0.dv0.sh2.rt30773.rc0.edge.basic.stream/media_w926635763_4120.ts\n"
+    },
+    {
+     "u": "https://usw01-smr04-relay.ozolio.com/hls-live/_definst_/relay01.xclwub.fd0.sm1.av2.mt0.at0.as0.dv0.sh2.rt30773.rc0.edge.basic.stream/chunklist_w926635763.m3u8",
+     "s": 200,
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-TARGETDURATION:5\n#EXT-X-MEDIA-SEQUENCE:4119\n#EXTINF:4.001,\nhttps://usw01-smr04-relay.ozolio.com/hls-live/_definst_/relay01.xclwub.fd0.sm1.av2.mt0.at0.as0.dv0.sh2.rt30773.rc0.edge.basic.stream/media_w926635763_4119.ts\n#EXTINF:3.999,\nhttps://usw01-smr04-relay.ozolio.com/hls-live/_definst_/relay01.xclwub.fd0.sm1.av2.mt0.at0.as0.dv0.sh2.rt30773.rc0.edge.basic.stream/media_w926635763_4120.ts\n#EXTINF:4.0,\nhttps://usw01-smr04-relay.ozolio.com/hls-live/_definst_/relay01.xclwub.fd0.sm1.av2.mt0.at0.as0.dv0.sh2.rt30773.rc0.edge.basic.stream/media_w926635763_4121.ts\n"
+    },
+    {
+     "u": "https://relay.ozolio.com/ses.api?cmd=info&oid=SID_OBGG00183DF4",
+     "s": 200,
+     "body": "{\n  \"session\": {\"state\": \"Active\"},\n  \"output\":   {\n    \"id\": \"1\",\n    \"state\": \"Active\",\n    \"time\": \"280\"\n  },\n  \"control\": {\"state\": \"Disabled\"},\n  \"viewers\":   {\n    \"count\": \"2\",\n    \"total\": \"3416477\"\n  }\n}"
+    },
+    {
+     "u": "https://usw01-smr04-relay.ozolio.com/hls-live/_definst_/relay01.xclwub.fd0.sm1.av2.mt0.at0.as0.dv0.sh2.rt30773.rc0.edge.basic.stream/chunklist_w926635763.m3u8",
+     "s": 200,
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-TARGETDURATION:5\n#EXT-X-MEDIA-SEQUENCE:4120\n#EXTINF:3.999,\nhttps://usw01-smr04-relay.ozolio.com/hls-live/_definst_/relay01.xclwub.fd0.sm1.av2.mt0.at0.as0.dv0.sh2.rt30773.rc0.edge.basic.stream/media_w926635763_4120.ts\n#EXTINF:4.0,\nhttps://usw01-smr04-relay.ozolio.com/hls-live/_definst_/relay01.xclwub.fd0.sm1.av2.mt0.at0.as0.dv0.sh2.rt30773.rc0.edge.basic.stream/media_w926635763_4121.ts\n#EXTINF:4.0,\nhttps://usw01-smr04-relay.ozolio.com/hls-live/_definst_/relay01.xclwub.fd0.sm1.av2.mt0.at0.as0.dv0.sh2.rt30773.rc0.edge.basic.stream/media_w926635763_4122.ts\n"
+    },
+    {
+     "u": "https://usw01-smr04-relay.ozolio.com/hls-live/_definst_/relay01.xclwub.fd0.sm1.av2.mt0.at0.as0.dv0.sh2.rt30773.rc0.edge.basic.stream/chunklist_w926635763.m3u8",
+     "s": 200,
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-TARGETDURATION:5\n#EXT-X-MEDIA-SEQUENCE:4121\n#EXTINF:4.0,\nhttps://usw01-smr04-relay.ozolio.com/hls-live/_definst_/relay01.xclwub.fd0.sm1.av2.mt0.at0.as0.dv0.sh2.rt30773.rc0.edge.basic.stream/media_w926635763_4121.ts\n#EXTINF:4.0,\nhttps://usw01-smr04-relay.ozolio.com/hls-live/_definst_/relay01.xclwub.fd0.sm1.av2.mt0.at0.as0.dv0.sh2.rt30773.rc0.edge.basic.stream/media_w926635763_4122.ts\n#EXTINF:4.0,\nhttps://usw01-smr04-relay.ozolio.com/hls-live/_definst_/relay01.xclwub.fd0.sm1.av2.mt0.at0.as0.dv0.sh2.rt30773.rc0.edge.basic.stream/media_w926635763_4123.ts\n"
+    },
+    {
+     "u": "https://usw01-smr04-relay.ozolio.com/hls-live/_definst_/relay01.xclwub.fd0.sm1.av2.mt0.at0.as0.dv0.sh2.rt30773.rc0.edge.basic.stream/chunklist_w926635763.m3u8",
+     "s": 200,
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-TARGETDURATION:5\n#EXT-X-MEDIA-SEQUENCE:4122\n#EXTINF:4.0,\nhttps://usw01-smr04-relay.ozolio.com/hls-live/_definst_/relay01.xclwub.fd0.sm1.av2.mt0.at0.as0.dv0.sh2.rt30773.rc0.edge.basic.stream/media_w926635763_4122.ts\n#EXTINF:4.0,\nhttps://usw01-smr04-relay.ozolio.com/hls-live/_definst_/relay01.xclwub.fd0.sm1.av2.mt0.at0.as0.dv0.sh2.rt30773.rc0.edge.basic.stream/media_w926635763_4123.ts\n#EXTINF:4.0,\nhttps://usw01-smr04-relay.ozolio.com/hls-live/_definst_/relay01.xclwub.fd0.sm1.av2.mt0.at0.as0.dv0.sh2.rt30773.rc0.edge.basic.stream/media_w926635763_4124.ts\n"
+    },
+    {
+     "u": "https://relay.ozolio.com/ses.api?cmd=info&oid=SID_OBGG00183DF4",
+     "s": 200,
+     "body": "{\n  \"session\": {\"state\": \"Active\"},\n  \"output\":   {\n    \"id\": \"1\",\n    \"state\": \"Active\",\n    \"time\": \"270\"\n  },\n  \"control\": {\"state\": \"Disabled\"},\n  \"viewers\":   {\n    \"count\": \"2\",\n    \"total\": \"3416477\"\n  }\n}"
+    },
+    {
+     "u": "https://usw01-smr04-relay.ozolio.com/hls-live/_definst_/relay01.xclwub.fd0.sm1.av2.mt0.at0.as0.dv0.sh2.rt30773.rc0.edge.basic.stream/chunklist_w926635763.m3u8",
+     "s": 200,
+     "body": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-TARGETDURATION:5\n#EXT-X-MEDIA-SEQUENCE:4123\n#EXTINF:4.0,\nhttps://usw01-smr04-relay.ozolio.com/hls-live/_definst_/relay01.xclwub.fd0.sm1.av2.mt0.at0.as0.dv0.sh2.rt30773.rc0.edge.basic.stream/media_w926635763_4123.ts\n#EXTINF:4.0,\nhttps://usw01-smr04-relay.ozolio.com/hls-live/_definst_/relay01.xclwub.fd0.sm1.av2.mt0.at0.as0.dv0.sh2.rt30773.rc0.edge.basic.stream/media_w926635763_4124.ts\n#EXTINF:4.001,\nhttps://usw01-smr04-relay.ozolio.com/hls-live/_definst_/relay01.xclwub.fd0.sm1.av2.mt0.at0.as0.dv0.sh2.rt30773.rc0.edge.basic.stream/media_w926635763_4125.ts\n"
+    }
+   ],
+   "console": [
+    "error Button failed to load, iconName = airplay-placard, layoutTraits = [MacOSLayoutTraits Inline], src = data:image/png;base64,",
+    "error Button failed to load, iconName = pip-placard, layoutTraits = [MacOSLayoutTraits Inline], src = data:image/png;base64,",
+    "error Button failed to load, iconName = invalid-placard, layoutTraits = [MacOSLayoutTraits Inline], src = data:image/png;base64,"
+   ],
+   "at10": [
+    {
+     "frame": "https://risky1313.github.io/texbite/camtest/whitecap.html",
+     "videos": [],
+     "text": ""
+    },
+    {
+     "frame": "https://relay.ozolio.com/pub.cgi?cmd=iframe&oid=CID_XCLW000002D1&app_mode=view",
+     "videos": [
+      {
+       "rs": 4,
+       "ns": 2,
+       "t": 2.82,
+       "paused": false,
+       "muted": false,
+       "err": null,
+       "w": 3840,
+       "src": "blob:https://relay.ozolio.com/f4648568-5bc2-4cbb-a382-9c6152653187"
+      }
+     ],
+     "text": " LIVE "
+    }
+   ],
+   "at25": [
+    {
+     "frame": "https://risky1313.github.io/texbite/camtest/whitecap.html",
+     "videos": [],
+     "text": ""
+    },
+    {
+     "frame": "https://relay.ozolio.com/pub.cgi?cmd=iframe&oid=CID_XCLW000002D1&app_mode=view",
+     "videos": [
+      {
+       "rs": 4,
+       "ns": 2,
+       "t": 20.14,
+       "paused": false,
+       "muted": false,
+       "err": null,
+       "w": 3840,
+       "src": "blob:https://relay.ozolio.com/f4648568-5bc2-4cbb-a382-9c6152653187"
+      }
+     ],
+     "text": " "
+    }
+   ],
+   "afterTap": [
+    {
+     "frame": "https://risky1313.github.io/texbite/camtest/whitecap.html",
+     "videos": [],
+     "text": ""
+    },
+    {
+     "frame": "https://relay.ozolio.com/pub.cgi?cmd=iframe&oid=CID_XCLW000002D1&app_mode=view",
+     "videos": [
+      {
+       "rs": 4,
+       "ns": 2,
+       "t": 32.65,
+       "paused": false,
+       "muted": false,
+       "err": null,
+       "w": 3840,
+       "src": "blob:https://relay.ozolio.com/f4648568-5bc2-4cbb-a382-9c6152653187"
+      }
+     ],
+     "text": " "
+    }
+   ]
+  },
+  "malaquite": {
+   "id": "malaquite",
+   "t": "img",
+   "req": [
+    {
+     "ms": 215,
+     "u": "https://risky1313.github.io/texbite/camtest/malaquite.html",
+     "s": 200,
+     "ty": "text/html",
+     "rt": "document"
+    },
+    {
+     "ms": 517,
+     "u": "https://www.nps.gov/webcams-pais/camera.jpg",
+     "s": 200,
+     "ty": "image/jpeg",
+     "rt": "image"
+    }
+   ],
+   "api": [],
+   "console": [],
+   "at10": [
+    {
+     "frame": "https://risky1313.github.io/texbite/camtest/malaquite.html",
+     "videos": [],
+     "text": ""
+    }
+   ],
+   "at25": [
+    {
+     "frame": "https://risky1313.github.io/texbite/camtest/malaquite.html",
+     "videos": [],
+     "text": ""
+    }
+   ],
+   "afterTap": [
+    {
+     "frame": "https://risky1313.github.io/texbite/camtest/malaquite.html",
+     "videos": [],
+     "text": ""
+    }
+   ]
+  },
+  "spi-courtyard": {
+   "id": "spi-courtyard",
+   "t": "yt",
+   "req": [
+    {
+     "ms": 118,
+     "u": "https://risky1313.github.io/texbite/camtest/spi-courtyard.html",
+     "s": 200,
+     "ty": "text/html",
+     "rt": "document"
+    },
+    {
+     "ms": 463,
+     "u": "https://www.youtube-nocookie.com/embed/dzylsC0KcOE?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1",
+     "s": 200,
+     "ty": "text/html; charset=utf-8",
+     "rt": "document"
+    },
+    {
+     "ms": 574,
+     "u": "https://www.youtube-nocookie.com/s/player/05692067/www-player.css",
+     "s": 200,
+     "ty": "text/css",
+     "rt": "stylesheet"
+    },
+    {
+     "ms": 599,
+     "u": "https://www.youtube-nocookie.com/s/_/ytembeds/_/ss/k=ytembeds.base.WhcsbGLit04.L.W.O/am=AAAAAEAAADg/d=1/br=1/rs=AGKMywGJMVMxpBlkKzEnHBODnEp8yF6XuA/m=root,base",
+     "s": 200,
+     "ty": "text/css; charset=UTF-8",
+     "rt": "stylesheet"
+    },
+    {
+     "ms": 628,
+     "u": "https://www.youtube-nocookie.com/s/player/05692067/player_embed_es6_tcl.vflset/en_US/base.js",
+     "s": 200,
+     "ty": "text/javascript",
+     "rt": "script"
+    },
+    {
+     "ms": 773,
+     "u": "https://www.youtube-nocookie.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.f3e0FUiibJ4.2021.O/am=AAAAAEAAADg/d=1/excm=base,root/br=1/rs=AGKMywFxG-qCN-ymnFwK8eO7EEljCqZPiA/m=root,base",
+     "s": 200,
+     "ty": "text/javascript; charset=UTF-8",
+     "rt": "script"
+    },
+    {
+     "ms": 866,
+     "u": "https://fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBHMdazQ.woff2",
+     "s": 200,
+     "ty": "font/woff2",
+     "rt": "font"
+    },
+    {
+     "ms": 1435,
+     "u": "https://www.youtube-nocookie.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.f3e0FUiibJ4.2021.O/ck=ytembeds.base.WhcsbGLit04.L.W.O/am=AAAAAEAAADg/d=1/exm=base,root/excm=base,root/ed=1/br=1/rs=AGKMywF5jEvtPhlvysbVxSj-TCuHHP8F",
+     "s": 200,
+     "ty": "text/javascript; charset=UTF-8",
+     "rt": "script"
+    },
+    {
+     "ms": 2418,
+     "u": "https://www.youtube-nocookie.com/youtubei/v1/player?prettyPrint=false",
+     "s": 200,
+     "ty": "application/json; charset=UTF-8",
+     "rt": "fetch"
+    },
+    {
+     "ms": 2452,
+     "u": "https://www.google.com/js/th/OHQtWPqaEBVP0JG0jAGmscEwUog0Or_3e8xwi59PEkQ.js",
+     "s": 200,
+     "ty": "text/javascript",
+     "rt": "script"
+    },
+    {
+     "ms": 2916,
+     "u": "https://i.ytimg.com/vi/dzylsC0KcOE/mqdefault.jpg?v=3b198",
+     "s": 200,
+     "ty": "image/jpeg",
+     "rt": "image"
+    },
+    {
+     "ms": 2918,
+     "u": "https://www.youtube-nocookie.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.f3e0FUiibJ4.2021.O/ck=ytembeds.base.WhcsbGLit04.L.W.O/am=AAAAAEAAADg/d=1/exm=base,r78Drb,root/excm=base,root/ed=1/br=1/rs=AGKMywF5jEvtPhlvysbVxSj-T",
+     "s": 200,
+     "ty": "text/javascript; charset=UTF-8",
+     "rt": "script"
+    },
+    {
+     "ms": 2918,
+     "u": "https://www.youtube-nocookie.com/api/stats/qoe?cpn=n-3OcA7qQbP2TrXG&el=embedded&ns=yt&fexp=v1%2C100673025%2C2248%2C-76670629%2C27058999%2C34656%2C124674%2C126941%2C16509%2C6257%2C16949%2C35404%2C65298%2C15105%2C25059%2C4",
+     "s": 204,
+     "ty": "text/html; charset=UTF-8",
+     "rt": "fetch"
+    },
+    {
+     "ms": 2918,
+     "u": "https://www.youtube-nocookie.com/generate_204?gwRHDg",
+     "s": 204,
+     "ty": "",
+     "rt": "image"
+    },
+    {
+     "ms": 4648,
+     "u": "https://jnn-pa.googleapis.com/$rpc/google.internal.waa.v1.Waa/GenerateIT",
+     "s": 200,
+     "ty": "application/json+protobuf; charset=UTF-8",
+     "rt": "xhr"
+    },
+    {
+     "ms": 4737,
+     "u": "https://www.youtube-nocookie.com/youtubei/v1/next?prettyPrint=false",
+     "s": 200,
+     "ty": "application/json; charset=UTF-8",
+     "rt": "fetch"
+    },
+    {
+     "ms": 4811,
+     "u": "https://ssl.gstatic.com/docs/picker/images/youtube_logo_dark.svg",
+     "s": 200,
+     "ty": "image/svg+xml",
+     "rt": "image"
+    },
+    {
+     "ms": 5201,
+     "u": "https://www.youtube-nocookie.com/embed/establish_zw",
+     "s": 204,
+     "ty": "text/html; charset=utf-8",
+     "rt": "fetch"
+    },
+    {
+     "ms": 6820,
+     "u": "https://www.youtube-nocookie.com/youtubei/v1/log_event?alt=json",
+     "s": 200,
+     "ty": "application/json; charset=UTF-8",
+     "rt": "xhr"
+    },
+    {
+     "ms": 33764,
+     "u": "https://www.youtube-nocookie.com/youtubei/v1/log_event?alt=json",
+     "s": 200,
+     "ty": "application/json; charset=UTF-8",
+     "rt": "xhr"
+    }
+   ],
+   "api": [],
+   "console": [
+    "info Successfully preconnected to https://i.ytimg.com/"
+   ],
+   "at10": [
+    {
+     "frame": "https://risky1313.github.io/texbite/camtest/spi-courtyard.html",
+     "videos": [],
+     "text": ""
+    },
+    {
+     "frame": "https://www.youtube-nocookie.com/embed/dzylsC0KcOE?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1",
+     "videos": [
+      {
+       "rs": 0,
+       "ns": 0,
+       "t": 0,
+       "paused": true,
+       "muted": true,
+       "err": null,
+       "w": 0,
+       "src": ""
+      }
+     ],
+     "text": " Sign in to confirm you’re not a bot This helps protect our community Sign in Learn more "
+    }
+   ],
+   "at25": [
+    {
+     "frame": "https://risky1313.github.io/texbite/camtest/spi-courtyard.html",
+     "videos": [],
+     "text": ""
+    },
+    {
+     "frame": "https://www.youtube-nocookie.com/embed/dzylsC0KcOE?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1",
+     "videos": [
+      {
+       "rs": 0,
+       "ns": 0,
+       "t": 0,
+       "paused": true,
+       "muted": true,
+       "err": null,
+       "w": 0,
+       "src": ""
+      }
+     ],
+     "text": " Sign in to confirm you’re not a bot This helps protect our community Sign in Learn more "
+    }
+   ],
+   "afterTap": [
+    {
+     "frame": "https://risky1313.github.io/texbite/camtest/spi-courtyard.html",
+     "videos": [],
+     "text": ""
+    },
+    {
+     "frame": "https://www.youtube-nocookie.com/embed/dzylsC0KcOE?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1",
+     "videos": [
+      {
+       "rs": 0,
+       "ns": 0,
+       "t": 0,
+       "paused": true,
+       "muted": true,
+       "err": null,
+       "w": 0,
+       "src": ""
+      }
+     ],
+     "text": " Sign in to confirm you’re not a bot This helps protect our community Sign in Learn more "
+    }
+   ]
+  },
+  "spi-lacopa": {
+   "id": "spi-lacopa",
+   "t": "yt",
+   "req": [
+    {
+     "ms": 109,
+     "u": "https://risky1313.github.io/texbite/camtest/spi-lacopa.html",
+     "s": 200,
+     "ty": "text/html",
+     "rt": "document"
+    },
+    {
+     "ms": 526,
+     "u": "https://www.youtube-nocookie.com/embed/0Y9Du5nVWWA?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1",
+     "s": 200,
+     "ty": "text/html; charset=utf-8",
+     "rt": "document"
+    },
+    {
+     "ms": 610,
+     "u": "https://www.youtube-nocookie.com/s/_/ytembeds/_/ss/k=ytembeds.base.WhcsbGLit04.L.W.O/am=AAAAAEAAADg/d=1/br=1/rs=AGKMywGJMVMxpBlkKzEnHBODnEp8yF6XuA/m=root,base",
+     "s": 200,
+     "ty": "text/css; charset=UTF-8",
+     "rt": "stylesheet"
+    },
+    {
+     "ms": 611,
+     "u": "https://www.youtube-nocookie.com/s/player/05692067/www-player.css",
+     "s": 200,
+     "ty": "text/css",
+     "rt": "stylesheet"
+    },
+    {
+     "ms": 804,
+     "u": "https://www.youtube-nocookie.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.f3e0FUiibJ4.2021.O/am=AAAAAEAAADg/d=1/excm=base,root/br=1/rs=AGKMywFxG-qCN-ymnFwK8eO7EEljCqZPiA/m=root,base",
+     "s": 200,
+     "ty": "text/javascript; charset=UTF-8",
+     "rt": "script"
+    },
+    {
+     "ms": 805,
+     "u": "https://www.youtube-nocookie.com/s/player/05692067/player_embed_es6.vflset/en_US/base.js",
+     "s": 200,
+     "ty": "text/javascript",
+     "rt": "script"
+    },
+    {
+     "ms": 1199,
+     "u": "https://fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBHMdazQ.woff2",
+     "s": 200,
+     "ty": "font/woff2",
+     "rt": "font"
+    },
+    {
+     "ms": 1972,
+     "u": "https://www.youtube-nocookie.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.f3e0FUiibJ4.2021.O/ck=ytembeds.base.WhcsbGLit04.L.W.O/am=AAAAAEAAADg/d=1/exm=base,root/excm=base,root/ed=1/br=1/rs=AGKMywF5jEvtPhlvysbVxSj-TCuHHP8F",
+     "s": 200,
+     "ty": "text/javascript; charset=UTF-8",
+     "rt": "script"
+    },
+    {
+     "ms": 1973,
+     "u": "https://www.google.com/js/th/OHQtWPqaEBVP0JG0jAGmscEwUog0Or_3e8xwi59PEkQ.js",
+     "s": 200,
+     "ty": "text/javascript",
+     "rt": "script"
+    },
+    {
+     "ms": 2462,
+     "u": "https://www.youtube-nocookie.com/youtubei/v1/player?prettyPrint=false",
+     "s": 200,
+     "ty": "application/json; charset=UTF-8",
+     "rt": "fetch"
+    },
+    {
+     "ms": 2971,
+     "u": "https://i.ytimg.com/vi/0Y9Du5nVWWA/mqdefault.jpg?v=2a3f5",
+     "s": 200,
+     "ty": "image/jpeg",
+     "rt": "image"
+    },
+    {
+     "ms": 2971,
+     "u": "https://www.youtube-nocookie.com/api/stats/qoe?cpn=exChbMqlq3-Z3_f6&el=embedded&ns=yt&fexp=v1%2C100673025%2C2248%2C-76670629%2C27058999%2C34656%2C124674%2C126941%2C16509%2C23206%2C35403%2C65299%2C15105%2C25059%2C4174%2C3",
+     "s": 204,
+     "ty": "text/html; charset=UTF-8",
+     "rt": "fetch"
+    },
+    {
+     "ms": 2973,
+     "u": "https://www.youtube-nocookie.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.f3e0FUiibJ4.2021.O/ck=ytembeds.base.WhcsbGLit04.L.W.O/am=AAAAAEAAADg/d=1/exm=base,r78Drb,root/excm=base,root/ed=1/br=1/rs=AGKMywF5jEvtPhlvysbVxSj-T",
+     "s": 200,
+     "ty": "text/javascript; charset=UTF-8",
+     "rt": "script"
+    },
+    {
+     "ms": 2973,
+     "u": "https://www.youtube-nocookie.com/generate_204?ffy2Mg",
+     "s": 204,
+     "ty": "",
+     "rt": "image"
+    },
+    {
+     "ms": 4768,
+     "u": "https://www.youtube-nocookie.com/youtubei/v1/next?prettyPrint=false",
+     "s": 200,
+     "ty": "application/json; charset=UTF-8",
+     "rt": "fetch"
+    },
+    {
+     "ms": 4834,
+     "u": "https://ssl.gstatic.com/docs/picker/images/youtube_logo_dark.svg",
+     "s": 200,
+     "ty": "image/svg+xml",
+     "rt": "image"
+    },
+    {
+     "ms": 4842,
+     "u": "https://jnn-pa.googleapis.com/$rpc/google.internal.waa.v1.Waa/GenerateIT",
+     "s": 200,
+     "ty": "application/json+protobuf; charset=UTF-8",
+     "rt": "xhr"
+    },
+    {
+     "ms": 5245,
+     "u": "https://www.youtube-nocookie.com/embed/establish_zw",
+     "s": 204,
+     "ty": "text/html; charset=utf-8",
+     "rt": "fetch"
+    },
+    {
+     "ms": 6941,
+     "u": "https://www.youtube-nocookie.com/youtubei/v1/log_event?alt=json",
+     "s": 200,
+     "ty": "application/json; charset=UTF-8",
+     "rt": "xhr"
+    },
+    {
+     "ms": 33796,
+     "u": "https://www.youtube-nocookie.com/youtubei/v1/log_event?alt=json",
+     "s": 200,
+     "ty": "application/json; charset=UTF-8",
+     "rt": "xhr"
+    }
+   ],
+   "api": [],
+   "console": [
+    "info Successfully preconnected to https://i.ytimg.com/"
+   ],
+   "at10": [
+    {
+     "frame": "https://risky1313.github.io/texbite/camtest/spi-lacopa.html",
+     "videos": [],
+     "text": ""
+    },
+    {
+     "frame": "https://www.youtube-nocookie.com/embed/0Y9Du5nVWWA?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1",
+     "videos": [
+      {
+       "rs": 0,
+       "ns": 0,
+       "t": 0,
+       "paused": true,
+       "muted": true,
+       "err": null,
+       "w": 0,
+       "src": ""
+      }
+     ],
+     "text": " Sign in to confirm you’re not a bot This helps protect our community Sign in Learn more "
+    }
+   ],
+   "at25": [
+    {
+     "frame": "https://risky1313.github.io/texbite/camtest/spi-lacopa.html",
+     "videos": [],
+     "text": ""
+    },
+    {
+     "frame": "https://www.youtube-nocookie.com/embed/0Y9Du5nVWWA?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1",
+     "videos": [
+      {
+       "rs": 0,
+       "ns": 0,
+       "t": 0,
+       "paused": true,
+       "muted": true,
+       "err": null,
+       "w": 0,
+       "src": ""
+      }
+     ],
+     "text": " Sign in to confirm you’re not a bot This helps protect our community Sign in Learn more "
+    }
+   ],
+   "afterTap": [
+    {
+     "frame": "https://risky1313.github.io/texbite/camtest/spi-lacopa.html",
+     "videos": [],
+     "text": ""
+    },
+    {
+     "frame": "https://www.youtube-nocookie.com/embed/0Y9Du5nVWWA?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1",
+     "videos": [
+      {
+       "rs": 0,
+       "ns": 0,
+       "t": 0,
+       "paused": true,
+       "muted": true,
+       "err": null,
+       "w": 0,
+       "src": ""
+      }
+     ],
+     "text": " Sign in to confirm you’re not a bot This helps protect our community Sign in Learn more "
+    }
+   ]
+  },
+  "isla-blanca": {
+   "id": "isla-blanca",
+   "t": "yt",
+   "req": [
+    {
+     "ms": 118,
+     "u": "https://risky1313.github.io/texbite/camtest/isla-blanca.html",
+     "s": 200,
+     "ty": "text/html",
+     "rt": "document"
+    },
+    {
+     "ms": 491,
+     "u": "https://www.youtube-nocookie.com/embed/0FaRaPPTS8M?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1",
+     "s": 200,
+     "ty": "text/html; charset=utf-8",
+     "rt": "document"
+    },
+    {
+     "ms": 577,
+     "u": "https://www.youtube-nocookie.com/s/_/ytembeds/_/ss/k=ytembeds.base.WhcsbGLit04.L.W.O/am=AAAAAEAAADg/d=1/br=1/rs=AGKMywGJMVMxpBlkKzEnHBODnEp8yF6XuA/m=root,base",
+     "s": 200,
+     "ty": "text/css; charset=UTF-8",
+     "rt": "stylesheet"
+    },
+    {
+     "ms": 579,
+     "u": "https://www.youtube-nocookie.com/s/player/05692067/www-player.css",
+     "s": 200,
+     "ty": "text/css",
+     "rt": "stylesheet"
+    },
+    {
+     "ms": 773,
+     "u": "https://www.youtube-nocookie.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.f3e0FUiibJ4.2021.O/am=AAAAAEAAADg/d=1/excm=base,root/br=1/rs=AGKMywFxG-qCN-ymnFwK8eO7EEljCqZPiA/m=root,base",
+     "s": 200,
+     "ty": "text/javascript; charset=UTF-8",
+     "rt": "script"
+    },
+    {
+     "ms": 774,
+     "u": "https://www.youtube-nocookie.com/s/player/05692067/player_embed_es6.vflset/en_US/base.js",
+     "s": 200,
+     "ty": "text/javascript",
+     "rt": "script"
+    },
+    {
+     "ms": 850,
+     "u": "https://fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBHMdazQ.woff2",
+     "s": 200,
+     "ty": "font/woff2",
+     "rt": "font"
+    },
+    {
+     "ms": 1943,
+     "u": "https://www.youtube-nocookie.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.f3e0FUiibJ4.2021.O/ck=ytembeds.base.WhcsbGLit04.L.W.O/am=AAAAAEAAADg/d=1/exm=base,root/excm=base,root/ed=1/br=1/rs=AGKMywF5jEvtPhlvysbVxSj-TCuHHP8F",
+     "s": 200,
+     "ty": "text/javascript; charset=UTF-8",
+     "rt": "script"
+    },
+    {
+     "ms": 1944,
+     "u": "https://www.google.com/js/th/OHQtWPqaEBVP0JG0jAGmscEwUog0Or_3e8xwi59PEkQ.js",
+     "s": 200,
+     "ty": "text/javascript",
+     "rt": "script"
+    },
+    {
+     "ms": 2418,
+     "u": "https://www.youtube-nocookie.com/youtubei/v1/player?prettyPrint=false",
+     "s": 200,
+     "ty": "application/json; charset=UTF-8",
+     "rt": "fetch"
+    },
+    {
+     "ms": 2453,
+     "u": "https://i.ytimg.com/vi/0FaRaPPTS8M/mqdefault.jpg?v=657499fb",
+     "s": 200,
+     "ty": "image/jpeg",
+     "rt": "image"
+    },
+    {
+     "ms": 2501,
+     "u": "https://www.youtube-nocookie.com/youtubei/v1/next?prettyPrint=false",
+     "s": 200,
+     "ty": "application/json; charset=UTF-8",
+     "rt": "fetch"
+    },
+    {
+     "ms": 2919,
+     "u": "https://www.youtube-nocookie.com/generate_204?CETNqw",
+     "s": 204,
+     "ty": "",
+     "rt": "image"
+    },
+    {
+     "ms": 2939,
+     "u": "https://www.youtube-nocookie.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.f3e0FUiibJ4.2021.O/ck=ytembeds.base.WhcsbGLit04.L.W.O/am=AAAAAEAAADg/d=1/exm=base,r78Drb,root/excm=base,root/ed=1/br=1/rs=AGKMywF5jEvtPhlvysbVxSj-T",
+     "s": 200,
+     "ty": "text/javascript; charset=UTF-8",
+     "rt": "script"
+    },
+    {
+     "ms": 2940,
+     "u": "https://www.youtube-nocookie.com/api/stats/qoe?cpn=JKYku4Vsbs1XMIVt&el=embedded&ns=yt&fexp=v1%2C100673025%2C2248%2C-76670629%2C27058999%2C34656%2C124674%2C126941%2C16509%2C23206%2C100702%2C15105%2C25059%2C4174%2C30447%2C",
+     "s": 204,
+     "ty": "text/html; charset=UTF-8",
+     "rt": "fetch"
+    },
+    {
+     "ms": 4744,
+     "u": "https://jnn-pa.googleapis.com/$rpc/google.internal.waa.v1.Waa/GenerateIT",
+     "s": 200,
+     "ty": "application/json+protobuf; charset=UTF-8",
+     "rt": "xhr"
+    },
+    {
+     "ms": 4784,
+     "u": "https://ssl.gstatic.com/docs/picker/images/youtube_logo_dark.svg",
+     "s": 200,
+     "ty": "image/svg+xml",
+     "rt": "image"
+    },
+    {
+     "ms": 5157,
+     "u": "https://www.youtube-nocookie.com/embed/establish_zw",
+     "s": 204,
+     "ty": "text/html; charset=utf-8",
+     "rt": "fetch"
+    },
+    {
+     "ms": 6807,
+     "u": "https://www.youtube-nocookie.com/youtubei/v1/log_event?alt=json",
+     "s": 200,
+     "ty": "application/json; charset=UTF-8",
+     "rt": "xhr"
+    },
+    {
+     "ms": 33765,
+     "u": "https://www.youtube-nocookie.com/youtubei/v1/log_event?alt=json",
+     "s": 200,
+     "ty": "application/json; charset=UTF-8",
+     "rt": "xhr"
+    }
+   ],
+   "api": [],
+   "console": [
+    "info Successfully preconnected to https://i.ytimg.com/"
+   ],
+   "at10": [
+    {
+     "frame": "https://risky1313.github.io/texbite/camtest/isla-blanca.html",
+     "videos": [],
+     "text": ""
+    },
+    {
+     "frame": "https://www.youtube-nocookie.com/embed/0FaRaPPTS8M?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1",
+     "videos": [
+      {
+       "rs": 0,
+       "ns": 0,
+       "t": 0,
+       "paused": true,
+       "muted": true,
+       "err": null,
+       "w": 0,
+       "src": ""
+      }
+     ],
+     "text": " Sign in to confirm you’re not a bot This helps protect our community Sign in Learn more "
+    }
+   ],
+   "at25": [
+    {
+     "frame": "https://risky1313.github.io/texbite/camtest/isla-blanca.html",
+     "videos": [],
+     "text": ""
+    },
+    {
+     "frame": "https://www.youtube-nocookie.com/embed/0FaRaPPTS8M?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1",
+     "videos": [
+      {
+       "rs": 0,
+       "ns": 0,
+       "t": 0,
+       "paused": true,
+       "muted": true,
+       "err": null,
+       "w": 0,
+       "src": ""
+      }
+     ],
+     "text": " Sign in to confirm you’re not a bot This helps protect our community Sign in Learn more "
+    }
+   ],
+   "afterTap": [
+    {
+     "frame": "https://risky1313.github.io/texbite/camtest/isla-blanca.html",
+     "videos": [],
+     "text": ""
+    },
+    {
+     "frame": "https://www.youtube-nocookie.com/embed/0FaRaPPTS8M?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1",
+     "videos": [
+      {
+       "rs": 0,
+       "ns": 0,
+       "t": 0,
+       "paused": true,
+       "muted": true,
+       "err": null,
+       "w": 0,
+       "src": ""
+      }
+     ],
+     "text": " Sign in to confirm you’re not a bot This helps protect our community Sign in Learn more "
+    }
+   ]
+  },
+  "galv-east": {
+   "id": "galv-east",
+   "t": "oz",
+   "req": [
+    {
+     "ms": 37,
+     "u": "https://risky1313.github.io/texbite/camtest/galv-east.html",
+     "s": 200,
+     "ty": "text/html",
+     "rt": "document"
+    },
+    {
+     "ms": 309,
+     "u": "https://relay.ozolio.com/pub.api?cmd=embed&oid=EMB_HFUJ00000359",
+     "s": 200,
+     "ty": "text/html; charset=utf-8",
+     "rt": "document"
+    },
+    {
+     "ms": 393,
+     "u": "https://relay.ozolio.com/player/ozx_player.js",
+     "s": 200,
+     "ty": "text/javascript",
+     "rt": "script"
+    },
+    {
+     "ms": 1062,
+     "u": "https://relay.ozolio.com/player/skins/classic/config.json",
+     "s": 200,
+     "ty": "application/json",
+     "rt": "xhr"
+    },
+    {
+     "ms": 1128,
+     "u": "https://relay.ozolio.com/player/skins/classic/style.css",
+     "s": 200,
+     "ty": "text/css",
+     "rt": "stylesheet"
+    },
+    {
+     "ms": 3796,
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=EMB_HFUJ00000359&ver=5&channel=0&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 403,
+     "ty": "text/html; charset=utf-8",
+     "rt": "xhr"
+    },
+    {
+     "ms": 9962,
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=EMB_HFUJ00000359&ver=5&channel=0&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 403,
+     "ty": "text/html; charset=utf-8",
+     "rt": "xhr"
+    },
+    {
+     "ms": 15945,
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=EMB_HFUJ00000359&ver=5&channel=0&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 403,
+     "ty": "text/html; charset=utf-8",
+     "rt": "xhr"
+    },
+    {
+     "ms": 21997,
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=EMB_HFUJ00000359&ver=5&channel=0&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 403,
+     "ty": "text/html; charset=utf-8",
+     "rt": "xhr"
+    },
+    {
+     "ms": 28015,
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=EMB_HFUJ00000359&ver=5&channel=0&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 403,
+     "ty": "text/html; charset=utf-8",
+     "rt": "xhr"
+    },
+    {
+     "ms": 33993,
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=EMB_HFUJ00000359&ver=5&channel=0&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 403,
+     "ty": "text/html; charset=utf-8",
+     "rt": "xhr"
+    }
+   ],
+   "api": [
+    {
+     "u": "https://relay.ozolio.com/pub.api?cmd=embed&oid=EMB_HFUJ00000359",
+     "s": 200,
+     "body": "<!DOCTYPE html>\r\n<html lang=\"en\"><head>\r\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\" />\r\n<title>East Beach</title>\r\n<script src=\"https://relay.ozolio.com/player/ozx_player.js\" type=\"text/javascript\"></script>\r\n</head>\r\n<body id=\"embed_holder_846025_ozx_body\" style=\"text-decoration:none;background:transparent;padding:0;margin:0;\">\r\n<div id=\"embed_holder_846025\" style=\"left:0px;top:0px;width:100%;height:100vh;\"></div>\r\n<script type=\"text/javascript\">\r\nvar player=new ozx_player({\n  \"name_link\": \"saltwater-recon.com\",\n  \"desc_link\": \"saltwater-recon.com\",\n  \"disp_name\": \"\",\n  \"disp_desc\": \"\",\n  \"allow_seek\": \"false\",\n  \"allow_audio\": \"false\",\n  \"allow_dvr\": \"false\",\n  \"allow_control\": \"false\",\n  \"weather\":   {\n    \"widget\": \"true\",\n    \"y_offset\": \"180\"\n  },\n  \"overlays\":   [\n        {\n      \"source\": \"ozsd:///2051/images/c1-697971fe49d57659615275.png\",\n      \"link\": \"https://www.saltwater-recon.com/memberships/\",\n      \"x_anchor\": \"center\",\n      \"y_offset\": \"5%\",\n      \"width\": \"45%\",\n      \"enabled\": \"true\",\n      \"height\": \"auto\"\n    },\n    {},\n    {},\n    {},\n    {}\n  ]\n},{}, {object:\"EMB_HFUJ00000359\", server:\"https://relay.ozolio.com\", holder:\"embed_holder_846025\", iframe:\"true\"});</script></body></html>"
+    },
+    {
+     "u": "https://relay.ozolio.com/player/skins/classic/config.json",
+     "s": 200,
+     "body": "{\n    \"skin_id\": \"classic\",\n    \"skin_style\": \"style.css\",\n    \"skin_name\": \"Classic\",\n    \"icon_live\": \"icon_live.svg\",\n    \"icon_dvr\": \"icon_dvr.svg\",\n    \"icon_roll\": \"icon_roll.svg\",\n    \"icon_preroll\": \"icon_preroll.svg\",\n    \"icon_email\": \"icon_email.svg\",\n    \"icon_fbook\": \"icon_fbook.svg\",\n    \"icon_twttr\": \"icon_twttr.svg\",\n    \"icon_close\": \"icon_close.svg\",\n    \"button_play\": \"button_play.svg\",\n    \"button_pause\": \"button_pause.svg\",\n    \"button_stop\": \"button_stop.svg\",\n    \"button_skip\": \"button_skip.svg\",\n    \"button_share\": \"button_share.svg\",\n    \"button_snap\": \"button_snap.svg\",\n    \"button_home\": \"button_home.svg\",\n    \"button_info\": \"button_info.svg\",\n    \"button_channel\": \"button_channel.svg\",\n    \"button_presets\": \"button_presets.svg\",\n    \"button_weather\": \"button_weather.svg\",\n    \"button_close\": \"button_close.svg\",\n    \"button_settings\": \"button_settings.svg\",\n    \"button_download\": \"button_download.svg\",\n    \"button_fscreen_on\": \"button_fon.svg\",\n    \"button_fscreen_off\": \"button_foff.svg\",\n    \"button_unmute\": \"button_unmute.svg\",\n    \"button_mute\": \"button_mute.svg\",\n    \"button_ctrl_idle\": \"button_ctrl_i.svg\",\n    \"button_ctrl_wait\": \"button_ctrl_w.svg\",\n    \"button_ctrl_ctrl\": \"button_ctrl_c.svg\",\n    \"button_ctrl_fail\": \"button_ctrl_f.svg\",\n    \"button_ctrl_none\": \"button_ctrl_n.svg\",\n    \"dialog_play\": \"dialog_play.svg\",\n    \"dialog_again\": \"dialog_again.svg\",\n    \"dialog_error\": \"dialog_error.svg\",\n    \"seeker_hook\": \"seeker_hook.svg\",\n    \"slider_hook\": \"slider_hook.svg\",\n    \"pan_hook\": \"pan_hook.svg\",\n    \"tilt_hook\": \"tilt_hook.svg\",\n    \"zoom_hook\": \"zoom_hook.svg\",\n    \"center_cursor\": \"center_cursor.svg\",\n    \"normal_font\": \"14px Helvetica, Arial, sans-serif\",\n    \"small_font\": \"12px Helvetica, Arial, sans-serif\",\n    \"dialog_extent\": \"60\",\n    \"slider_extent\": \"16\",\n    \"header_height\": \"35\",\n    \"footer_height\": \"32\",\n    \"seeker_height\": \"12\",\n    \"sensor_height\": \"40\",\n    \"sensor_width\": \"120\",\n    \"sharer_line\": \"44\",\n    \"sharer_height\": \"124\",\n    \"sharer_width\": \"140\",\n    \"settings_line\": \"44\",\n    \"settings_width\": \"80\",\n    \"channel_width\": \"200\",\n    \"channel_line\": \"58\",\n    \"presets_width\": \"200\",\n    \"presets_line\": \"40\",\n    \"tooltip_height\": \"35\",\n    \"clock_width\": \"75\",\n    \"hint_strings\": {\n        \"button_snap\": \"Snapshot (p)\",\n        \"button_share\": \"Sharing\",\n        \"button_ctrl\": \"Control (c)\",\n        \"button_weather\": \"Weather\",\n        \"button_settings\": \"Settings\",\n        \"button_downlo"
+    },
+    {
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=EMB_HFUJ00000359&ver=5&channel=0&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 403,
+     "body": "<html>\n<head>\n<title>Error 403 Forbidden</title>\n</head>\n<body>\n<h2>ERROR: 403 Forbidden</h2>\n</body>\n</html>\n"
+    },
+    {
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=EMB_HFUJ00000359&ver=5&channel=0&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 403,
+     "body": "<html>\n<head>\n<title>Error 403 Forbidden</title>\n</head>\n<body>\n<h2>ERROR: 403 Forbidden</h2>\n</body>\n</html>\n"
+    },
+    {
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=EMB_HFUJ00000359&ver=5&channel=0&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 403,
+     "body": "<html>\n<head>\n<title>Error 403 Forbidden</title>\n</head>\n<body>\n<h2>ERROR: 403 Forbidden</h2>\n</body>\n</html>\n"
+    },
+    {
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=EMB_HFUJ00000359&ver=5&channel=0&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 403,
+     "body": "<html>\n<head>\n<title>Error 403 Forbidden</title>\n</head>\n<body>\n<h2>ERROR: 403 Forbidden</h2>\n</body>\n</html>\n"
+    },
+    {
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=EMB_HFUJ00000359&ver=5&channel=0&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 403,
+     "body": "<html>\n<head>\n<title>Error 403 Forbidden</title>\n</head>\n<body>\n<h2>ERROR: 403 Forbidden</h2>\n</body>\n</html>\n"
+    },
+    {
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=EMB_HFUJ00000359&ver=5&channel=0&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 403,
+     "body": "<html>\n<head>\n<title>Error 403 Forbidden</title>\n</head>\n<body>\n<h2>ERROR: 403 Forbidden</h2>\n</body>\n</html>\n"
+    }
+   ],
+   "console": [
+    "error Failed to load resource: the server responded with a status of 403 ()",
+    "error Failed to load resource: the server responded with a status of 403 ()",
+    "error Failed to load resource: the server responded with a status of 403 ()",
+    "error Failed to load resource: the server responded with a status of 403 ()",
+    "error Failed to load resource: the server responded with a status of 403 ()",
+    "error Failed to load resource: the server responded with a status of 403 ()"
+   ],
+   "at10": [
+    {
+     "frame": "https://risky1313.github.io/texbite/camtest/galv-east.html",
+     "videos": [],
+     "text": ""
+    },
+    {
+     "frame": "https://relay.ozolio.com/pub.api?cmd=embed&oid=EMB_HFUJ00000359",
+     "videos": [],
+     "text": ""
+    }
+   ],
+   "at25": [
+    {
+     "frame": "https://risky1313.github.io/texbite/camtest/galv-east.html",
+     "videos": [],
+     "text": ""
+    },
+    {
+     "frame": "https://relay.ozolio.com/pub.api?cmd=embed&oid=EMB_HFUJ00000359",
+     "videos": [],
+     "text": ""
+    }
+   ],
+   "afterTap": [
+    {
+     "frame": "https://risky1313.github.io/texbite/camtest/galv-east.html",
+     "videos": [],
+     "text": ""
+    },
+    {
+     "frame": "https://relay.ozolio.com/pub.api?cmd=embed&oid=EMB_HFUJ00000359",
+     "videos": [],
+     "text": ""
+    }
+   ]
+  },
+  "galv-murdochs": {
+   "id": "galv-murdochs",
+   "t": "yt",
+   "req": [
+    {
+     "ms": 132,
+     "u": "https://risky1313.github.io/texbite/camtest/galv-murdochs.html",
+     "s": 200,
+     "ty": "text/html",
+     "rt": "document"
+    },
+    {
+     "ms": 533,
+     "u": "https://www.youtube-nocookie.com/embed/aZ0tx7eeLYU?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1",
+     "s": 200,
+     "ty": "text/html; charset=utf-8",
+     "rt": "document"
+    },
+    {
+     "ms": 655,
+     "u": "https://www.youtube-nocookie.com/s/player/4650dcd7/www-player.css",
+     "s": 200,
+     "ty": "text/css",
+     "rt": "stylesheet"
+    },
+    {
+     "ms": 684,
+     "u": "https://www.youtube-nocookie.com/s/_/ytembeds/_/ss/k=ytembeds.base.WhcsbGLit04.L.W.O/am=AAAAAEAAADg/d=1/br=1/rs=AGKMywGJMVMxpBlkKzEnHBODnEp8yF6XuA/m=root,base",
+     "s": 200,
+     "ty": "text/css; charset=UTF-8",
+     "rt": "stylesheet"
+    },
+    {
+     "ms": 1023,
+     "u": "https://www.youtube-nocookie.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.f3e0FUiibJ4.2021.O/am=AAAAAEAAADg/d=1/excm=base,root/br=1/rs=AGKMywFxG-qCN-ymnFwK8eO7EEljCqZPiA/m=root,base",
+     "s": 200,
+     "ty": "text/javascript; charset=UTF-8",
+     "rt": "script"
+    },
+    {
+     "ms": 1042,
+     "u": "https://www.youtube-nocookie.com/s/player/4650dcd7/player_embed_es6_tcl.vflset/en_US/base.js",
+     "s": 200,
+     "ty": "text/javascript",
+     "rt": "script"
+    },
+    {
+     "ms": 1534,
+     "u": "https://fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBHMdazQ.woff2",
+     "s": 200,
+     "ty": "font/woff2",
+     "rt": "font"
+    },
+    {
+     "ms": 1597,
+     "u": "https://www.youtube-nocookie.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.f3e0FUiibJ4.2021.O/ck=ytembeds.base.WhcsbGLit04.L.W.O/am=AAAAAEAAADg/d=1/exm=base,root/excm=base,root/ed=1/br=1/rs=AGKMywF5jEvtPhlvysbVxSj-TCuHHP8F",
+     "s": 200,
+     "ty": "text/javascript; charset=UTF-8",
+     "rt": "script"
+    },
+    {
+     "ms": 1735,
+     "u": "https://www.google.com/js/th/OHQtWPqaEBVP0JG0jAGmscEwUog0Or_3e8xwi59PEkQ.js",
+     "s": 200,
+     "ty": "text/javascript",
+     "rt": "script"
+    },
+    {
+     "ms": 1735,
+     "u": "https://www.youtube-nocookie.com/youtubei/v1/player?prettyPrint=false",
+     "s": 200,
+     "ty": "application/json; charset=UTF-8",
+     "rt": "fetch"
+    },
+    {
+     "ms": 2237,
+     "u": "https://i.ytimg.com/vi/aZ0tx7eeLYU/mqdefault.jpg?v=20bd8",
+     "s": 200,
+     "ty": "image/jpeg",
+     "rt": "image"
+    },
+    {
+     "ms": 2238,
+     "u": "https://www.youtube-nocookie.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.f3e0FUiibJ4.2021.O/ck=ytembeds.base.WhcsbGLit04.L.W.O/am=AAAAAEAAADg/d=1/exm=base,r78Drb,root/excm=base,root/ed=1/br=1/rs=AGKMywF5jEvtPhlvysbVxSj-T",
+     "s": 200,
+     "ty": "text/javascript; charset=UTF-8",
+     "rt": "script"
+    },
+    {
+     "ms": 2238,
+     "u": "https://www.youtube-nocookie.com/api/stats/qoe?cpn=7sPwiHyrW5yh8CH8&el=embedded&ns=yt&fexp=v1%2C100673025%2C2248%2C-76670629%2C27058999%2C34656%2C124674%2C126941%2C16509%2C23206%2C35402%2C65300%2C15105%2C25059%2C4174%2C3",
+     "s": 204,
+     "ty": "text/html; charset=UTF-8",
+     "rt": "fetch"
+    },
+    {
+     "ms": 5338,
+     "u": "https://www.youtube-nocookie.com/youtubei/v1/next?prettyPrint=false",
+     "s": 200,
+     "ty": "application/json; charset=UTF-8",
+     "rt": "fetch"
+    },
+    {
+     "ms": 5347,
+     "u": "https://www.youtube-nocookie.com/generate_204?R0ZqIg",
+     "s": 204,
+     "ty": "",
+     "rt": "image"
+    },
+    {
+     "ms": 5549,
+     "u": "https://ssl.gstatic.com/docs/picker/images/youtube_logo_dark.svg",
+     "s": 200,
+     "ty": "image/svg+xml",
+     "rt": "image"
+    },
+    {
+     "ms": 5551,
+     "u": "https://www.youtube-nocookie.com/youtubei/v1/log_event?alt=json",
+     "s": 200,
+     "ty": "application/json; charset=UTF-8",
+     "rt": "xhr"
+    },
+    {
+     "ms": 5638,
+     "u": "https://jnn-pa.googleapis.com/$rpc/google.internal.waa.v1.Waa/GenerateIT",
+     "s": 200,
+     "ty": "application/json+protobuf; charset=UTF-8",
+     "rt": "xhr"
+    },
+    {
+     "ms": 5867,
+     "u": "https://www.youtube-nocookie.com/embed/establish_zw",
+     "s": 204,
+     "ty": "text/html; charset=utf-8",
+     "rt": "fetch"
+    },
+    {
+     "ms": 7780,
+     "u": "https://www.youtube-nocookie.com/youtubei/v1/log_event?alt=json",
+     "s": 200,
+     "ty": "application/json; charset=UTF-8",
+     "rt": "xhr"
+    }
+   ],
+   "api": [],
+   "console": [
+    "info Successfully preconnected to https://i.ytimg.com/"
+   ],
+   "at10": [
+    {
+     "frame": "https://risky1313.github.io/texbite/camtest/galv-murdochs.html",
+     "videos": [],
+     "text": ""
+    },
+    {
+     "frame": "https://www.youtube-nocookie.com/embed/aZ0tx7eeLYU?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1",
+     "videos": [
+      {
+       "rs": 0,
+       "ns": 0,
+       "t": 0,
+       "paused": true,
+       "muted": true,
+       "err": null,
+       "w": 0,
+       "src": ""
+      }
+     ],
+     "text": " Sign in to confirm you’re not a bot This helps protect our community Sign in Learn more "
+    }
+   ],
+   "at25": [
+    {
+     "frame": "https://risky1313.github.io/texbite/camtest/galv-murdochs.html",
+     "videos": [],
+     "text": ""
+    },
+    {
+     "frame": "https://www.youtube-nocookie.com/embed/aZ0tx7eeLYU?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1",
+     "videos": [
+      {
+       "rs": 0,
+       "ns": 0,
+       "t": 0,
+       "paused": true,
+       "muted": true,
+       "err": null,
+       "w": 0,
+       "src": ""
+      }
+     ],
+     "text": " Sign in to confirm you’re not a bot This helps protect our community Sign in Learn more "
+    }
+   ],
+   "afterTap": [
+    {
+     "frame": "https://risky1313.github.io/texbite/camtest/galv-murdochs.html",
+     "videos": [],
+     "text": ""
+    },
+    {
+     "frame": "https://www.youtube-nocookie.com/embed/aZ0tx7eeLYU?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1",
+     "videos": [
+      {
+       "rs": 0,
+       "ns": 0,
+       "t": 0,
+       "paused": true,
+       "muted": true,
+       "err": null,
+       "w": 0,
+       "src": ""
+      }
+     ],
+     "text": " Sign in to confirm you’re not a bot This helps protect our community Sign in Learn more "
+    }
+   ]
+  },
+  "galv-28": {
+   "id": "galv-28",
+   "t": "oz",
+   "req": [
+    {
+     "ms": 130,
+     "u": "https://risky1313.github.io/texbite/camtest/galv-28.html",
+     "s": 200,
+     "ty": "text/html",
+     "rt": "document"
+    },
+    {
+     "ms": 438,
+     "u": "https://relay.ozolio.com/pub.api?cmd=embed&oid=EMB_EXSX00000340",
+     "s": 200,
+     "ty": "text/html; charset=utf-8",
+     "rt": "document"
+    },
+    {
+     "ms": 601,
+     "u": "https://relay.ozolio.com/player/ozx_player.js",
+     "s": 200,
+     "ty": "text/javascript",
+     "rt": "script"
+    },
+    {
+     "ms": 1243,
+     "u": "https://relay.ozolio.com/player/skins/classic/config.json",
+     "s": 200,
+     "ty": "application/json",
+     "rt": "xhr"
+    },
+    {
+     "ms": 1281,
+     "u": "https://relay.ozolio.com/player/skins/classic/style.css",
+     "s": 200,
+     "ty": "text/css",
+     "rt": "stylesheet"
+    },
+    {
+     "ms": 3432,
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=EMB_EXSX00000340&ver=5&channel=-1&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 403,
+     "ty": "text/html; charset=utf-8",
+     "rt": "xhr"
+    },
+    {
+     "ms": 10415,
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=EMB_EXSX00000340&ver=5&channel=-1&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 403,
+     "ty": "text/html; charset=utf-8",
+     "rt": "xhr"
+    },
+    {
+     "ms": 16431,
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=EMB_EXSX00000340&ver=5&channel=-1&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 403,
+     "ty": "text/html; charset=utf-8",
+     "rt": "xhr"
+    },
+    {
+     "ms": 22444,
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=EMB_EXSX00000340&ver=5&channel=-1&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 403,
+     "ty": "text/html; charset=utf-8",
+     "rt": "xhr"
+    },
+    {
+     "ms": 28456,
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=EMB_EXSX00000340&ver=5&channel=-1&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 403,
+     "ty": "text/html; charset=utf-8",
+     "rt": "xhr"
+    },
+    {
+     "ms": 34471,
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=EMB_EXSX00000340&ver=5&channel=-1&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 403,
+     "ty": "text/html; charset=utf-8",
+     "rt": "xhr"
+    }
+   ],
+   "api": [
+    {
+     "u": "https://relay.ozolio.com/pub.api?cmd=embed&oid=EMB_EXSX00000340",
+     "s": 200,
+     "body": "<!DOCTYPE html>\r\n<html lang=\"en\"><head>\r\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\" />\r\n<title>28th St. Beach</title>\r\n<script src=\"https://relay.ozolio.com/player/ozx_player.js\" type=\"text/javascript\"></script>\r\n</head>\r\n<body id=\"embed_holder_846107_ozx_body\" style=\"text-decoration:none;background:transparent;padding:0;margin:0;\">\r\n<div id=\"embed_holder_846107\" style=\"left:0px;top:0px;width:100%;height:100vh;\"></div>\r\n<script type=\"text/javascript\">\r\nvar player=new ozx_player({\n  \"name_link\": \"saltwater-recon.com\",\n  \"desc_link\": \"saltwater-recon.com\",\n  \"disp_name\": \"\",\n  \"disp_desc\": \"\",\n  \"auto_hide\": \"5\",\n  \"allow_seek\": \"false\",\n  \"allow_audio\": \"false\",\n  \"home_link\": \"saltwater-recon.com\",\n  \"allow_dvr\": \"false\",\n  \"channel\": \"none\",\n  \"allow_control\": \"false\",\n  \"weather\":   {\n    \"widget\": \"true\",\n    \"y_offset\": \"180\"\n  },\n  \"overlays\":   [\n        {\n      \"source\": \"ozsd:///2051/images/c1-697971fe49d57659615275.png\",\n      \"link\": \"https://www.saltwater-recon.com/memberships/\",\n      \"x_anchor\": \"center\",\n      \"y_offset\": \"5%\",\n      \"width\": \"45%\",\n      \"enabled\": \"true\",\n      \"height\": \"auto\"\n    },\n    {},\n    {},\n    {},\n    {}\n  ]\n},{\"repeat\": \"true\"}, {object:\"EMB_EXSX00000340\", server:\"https://relay.ozolio.com\", holder:\"embed_holder_846107\", iframe:\"true\"});</script></body></html>"
+    },
+    {
+     "u": "https://relay.ozolio.com/player/skins/classic/config.json",
+     "s": 200,
+     "body": "{\n    \"skin_id\": \"classic\",\n    \"skin_style\": \"style.css\",\n    \"skin_name\": \"Classic\",\n    \"icon_live\": \"icon_live.svg\",\n    \"icon_dvr\": \"icon_dvr.svg\",\n    \"icon_roll\": \"icon_roll.svg\",\n    \"icon_preroll\": \"icon_preroll.svg\",\n    \"icon_email\": \"icon_email.svg\",\n    \"icon_fbook\": \"icon_fbook.svg\",\n    \"icon_twttr\": \"icon_twttr.svg\",\n    \"icon_close\": \"icon_close.svg\",\n    \"button_play\": \"button_play.svg\",\n    \"button_pause\": \"button_pause.svg\",\n    \"button_stop\": \"button_stop.svg\",\n    \"button_skip\": \"button_skip.svg\",\n    \"button_share\": \"button_share.svg\",\n    \"button_snap\": \"button_snap.svg\",\n    \"button_home\": \"button_home.svg\",\n    \"button_info\": \"button_info.svg\",\n    \"button_channel\": \"button_channel.svg\",\n    \"button_presets\": \"button_presets.svg\",\n    \"button_weather\": \"button_weather.svg\",\n    \"button_close\": \"button_close.svg\",\n    \"button_settings\": \"button_settings.svg\",\n    \"button_download\": \"button_download.svg\",\n    \"button_fscreen_on\": \"button_fon.svg\",\n    \"button_fscreen_off\": \"button_foff.svg\",\n    \"button_unmute\": \"button_unmute.svg\",\n    \"button_mute\": \"button_mute.svg\",\n    \"button_ctrl_idle\": \"button_ctrl_i.svg\",\n    \"button_ctrl_wait\": \"button_ctrl_w.svg\",\n    \"button_ctrl_ctrl\": \"button_ctrl_c.svg\",\n    \"button_ctrl_fail\": \"button_ctrl_f.svg\",\n    \"button_ctrl_none\": \"button_ctrl_n.svg\",\n    \"dialog_play\": \"dialog_play.svg\",\n    \"dialog_again\": \"dialog_again.svg\",\n    \"dialog_error\": \"dialog_error.svg\",\n    \"seeker_hook\": \"seeker_hook.svg\",\n    \"slider_hook\": \"slider_hook.svg\",\n    \"pan_hook\": \"pan_hook.svg\",\n    \"tilt_hook\": \"tilt_hook.svg\",\n    \"zoom_hook\": \"zoom_hook.svg\",\n    \"center_cursor\": \"center_cursor.svg\",\n    \"normal_font\": \"14px Helvetica, Arial, sans-serif\",\n    \"small_font\": \"12px Helvetica, Arial, sans-serif\",\n    \"dialog_extent\": \"60\",\n    \"slider_extent\": \"16\",\n    \"header_height\": \"35\",\n    \"footer_height\": \"32\",\n    \"seeker_height\": \"12\",\n    \"sensor_height\": \"40\",\n    \"sensor_width\": \"120\",\n    \"sharer_line\": \"44\",\n    \"sharer_height\": \"124\",\n    \"sharer_width\": \"140\",\n    \"settings_line\": \"44\",\n    \"settings_width\": \"80\",\n    \"channel_width\": \"200\",\n    \"channel_line\": \"58\",\n    \"presets_width\": \"200\",\n    \"presets_line\": \"40\",\n    \"tooltip_height\": \"35\",\n    \"clock_width\": \"75\",\n    \"hint_strings\": {\n        \"button_snap\": \"Snapshot (p)\",\n        \"button_share\": \"Sharing\",\n        \"button_ctrl\": \"Control (c)\",\n        \"button_weather\": \"Weather\",\n        \"button_settings\": \"Settings\",\n        \"button_downlo"
+    },
+    {
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=EMB_EXSX00000340&ver=5&channel=-1&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 403,
+     "body": "<html>\n<head>\n<title>Error 403 Forbidden</title>\n</head>\n<body>\n<h2>ERROR: 403 Forbidden</h2>\n</body>\n</html>\n"
+    },
+    {
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=EMB_EXSX00000340&ver=5&channel=-1&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 403,
+     "body": "<html>\n<head>\n<title>Error 403 Forbidden</title>\n</head>\n<body>\n<h2>ERROR: 403 Forbidden</h2>\n</body>\n</html>\n"
+    },
+    {
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=EMB_EXSX00000340&ver=5&channel=-1&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 403,
+     "body": "<html>\n<head>\n<title>Error 403 Forbidden</title>\n</head>\n<body>\n<h2>ERROR: 403 Forbidden</h2>\n</body>\n</html>\n"
+    },
+    {
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=EMB_EXSX00000340&ver=5&channel=-1&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 403,
+     "body": "<html>\n<head>\n<title>Error 403 Forbidden</title>\n</head>\n<body>\n<h2>ERROR: 403 Forbidden</h2>\n</body>\n</html>\n"
+    },
+    {
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=EMB_EXSX00000340&ver=5&channel=-1&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 403,
+     "body": "<html>\n<head>\n<title>Error 403 Forbidden</title>\n</head>\n<body>\n<h2>ERROR: 403 Forbidden</h2>\n</body>\n</html>\n"
+    },
+    {
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=EMB_EXSX00000340&ver=5&channel=-1&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 403,
+     "body": "<html>\n<head>\n<title>Error 403 Forbidden</title>\n</head>\n<body>\n<h2>ERROR: 403 Forbidden</h2>\n</body>\n</html>\n"
+    }
+   ],
+   "console": [
+    "error Failed to load resource: the server responded with a status of 403 ()",
+    "error Failed to load resource: the server responded with a status of 403 ()",
+    "error Failed to load resource: the server responded with a status of 403 ()",
+    "error Failed to load resource: the server responded with a status of 403 ()",
+    "error Failed to load resource: the server responded with a status of 403 ()",
+    "error Failed to load resource: the server responded with a status of 403 ()"
+   ],
+   "at10": [
+    {
+     "frame": "https://risky1313.github.io/texbite/camtest/galv-28.html",
+     "videos": [],
+     "text": ""
+    },
+    {
+     "frame": "https://relay.ozolio.com/pub.api?cmd=embed&oid=EMB_EXSX00000340",
+     "videos": [],
+     "text": ""
+    }
+   ],
+   "at25": [
+    {
+     "frame": "https://risky1313.github.io/texbite/camtest/galv-28.html",
+     "videos": [],
+     "text": ""
+    },
+    {
+     "frame": "https://relay.ozolio.com/pub.api?cmd=embed&oid=EMB_EXSX00000340",
+     "videos": [],
+     "text": ""
+    }
+   ],
+   "afterTap": [
+    {
+     "frame": "https://risky1313.github.io/texbite/camtest/galv-28.html",
+     "videos": [],
+     "text": ""
+    },
+    {
+     "frame": "https://relay.ozolio.com/pub.api?cmd=embed&oid=EMB_EXSX00000340",
+     "videos": [],
+     "text": ""
+    }
+   ]
+  },
+  "galv-43": {
+   "id": "galv-43",
+   "t": "yt",
+   "req": [
+    {
+     "ms": 115,
+     "u": "https://risky1313.github.io/texbite/camtest/galv-43.html",
+     "s": 200,
+     "ty": "text/html",
+     "rt": "document"
+    },
+    {
+     "ms": 517,
+     "u": "https://www.youtube-nocookie.com/embed/r9PwbZwEFas?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1",
+     "s": 200,
+     "ty": "text/html; charset=utf-8",
+     "rt": "document"
+    },
+    {
+     "ms": 666,
+     "u": "https://www.youtube-nocookie.com/s/player/05692067/www-player.css",
+     "s": 200,
+     "ty": "text/css",
+     "rt": "stylesheet"
+    },
+    {
+     "ms": 966,
+     "u": "https://www.youtube-nocookie.com/s/_/ytembeds/_/ss/k=ytembeds.base.WhcsbGLit04.L.W.O/am=AAAAAEAAADg/d=1/br=1/rs=AGKMywGJMVMxpBlkKzEnHBODnEp8yF6XuA/m=root,base",
+     "s": 200,
+     "ty": "text/css; charset=UTF-8",
+     "rt": "stylesheet"
+    },
+    {
+     "ms": 967,
+     "u": "https://www.youtube-nocookie.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.f3e0FUiibJ4.2021.O/am=AAAAAEAAADg/d=1/excm=base,root/br=1/rs=AGKMywFxG-qCN-ymnFwK8eO7EEljCqZPiA/m=root,base",
+     "s": 200,
+     "ty": "text/javascript; charset=UTF-8",
+     "rt": "script"
+    },
+    {
+     "ms": 1025,
+     "u": "https://www.youtube-nocookie.com/s/player/05692067/player_embed_es6.vflset/en_US/base.js",
+     "s": 200,
+     "ty": "text/javascript",
+     "rt": "script"
+    },
+    {
+     "ms": 1451,
+     "u": "https://fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBHMdazQ.woff2",
+     "s": 200,
+     "ty": "font/woff2",
+     "rt": "font"
+    },
+    {
+     "ms": 1579,
+     "u": "https://www.youtube-nocookie.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.f3e0FUiibJ4.2021.O/ck=ytembeds.base.WhcsbGLit04.L.W.O/am=AAAAAEAAADg/d=1/exm=base,root/excm=base,root/ed=1/br=1/rs=AGKMywF5jEvtPhlvysbVxSj-TCuHHP8F",
+     "s": 200,
+     "ty": "text/javascript; charset=UTF-8",
+     "rt": "script"
+    },
+    {
+     "ms": 1666,
+     "u": "https://www.google.com/js/th/OHQtWPqaEBVP0JG0jAGmscEwUog0Or_3e8xwi59PEkQ.js",
+     "s": 200,
+     "ty": "text/javascript",
+     "rt": "script"
+    },
+    {
+     "ms": 1842,
+     "u": "https://www.youtube-nocookie.com/youtubei/v1/player?prettyPrint=false",
+     "s": 200,
+     "ty": "application/json; charset=UTF-8",
+     "rt": "fetch"
+    },
+    {
+     "ms": 2220,
+     "u": "https://i.ytimg.com/vi/r9PwbZwEFas/mqdefault.jpg?v=fd66",
+     "s": 200,
+     "ty": "image/jpeg",
+     "rt": "image"
+    },
+    {
+     "ms": 2221,
+     "u": "https://www.youtube-nocookie.com/api/stats/qoe?cpn=g3gqxqjdJnuImou4&el=embedded&ns=yt&fexp=v1%2C100673025%2C2248%2C-76670629%2C494888%2C26564111%2C34656%2C124674%2C126941%2C16509%2C23206%2C100702%2C15105%2C25059%2C4174%2",
+     "s": 204,
+     "ty": "text/html; charset=UTF-8",
+     "rt": "fetch"
+    },
+    {
+     "ms": 2296,
+     "u": "https://www.youtube-nocookie.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.f3e0FUiibJ4.2021.O/ck=ytembeds.base.WhcsbGLit04.L.W.O/am=AAAAAEAAADg/d=1/exm=base,r78Drb,root/excm=base,root/ed=1/br=1/rs=AGKMywF5jEvtPhlvysbVxSj-T",
+     "s": 200,
+     "ty": "text/javascript; charset=UTF-8",
+     "rt": "script"
+    },
+    {
+     "ms": 5315,
+     "u": "https://www.youtube-nocookie.com/generate_204?AWNSsA",
+     "s": 204,
+     "ty": "",
+     "rt": "image"
+    },
+    {
+     "ms": 5320,
+     "u": "https://www.youtube-nocookie.com/youtubei/v1/next?prettyPrint=false",
+     "s": 200,
+     "ty": "application/json; charset=UTF-8",
+     "rt": "fetch"
+    },
+    {
+     "ms": 5532,
+     "u": "https://ssl.gstatic.com/docs/picker/images/youtube_logo_dark.svg",
+     "s": 200,
+     "ty": "image/svg+xml",
+     "rt": "image"
+    },
+    {
+     "ms": 5551,
+     "u": "https://www.youtube-nocookie.com/youtubei/v1/log_event?alt=json",
+     "s": 200,
+     "ty": "application/json; charset=UTF-8",
+     "rt": "xhr"
+    },
+    {
+     "ms": 5635,
+     "u": "https://jnn-pa.googleapis.com/$rpc/google.internal.waa.v1.Waa/GenerateIT",
+     "s": 200,
+     "ty": "application/json+protobuf; charset=UTF-8",
+     "rt": "xhr"
+    },
+    {
+     "ms": 5747,
+     "u": "https://www.youtube-nocookie.com/embed/establish_zw",
+     "s": 204,
+     "ty": "text/html; charset=utf-8",
+     "rt": "fetch"
+    },
+    {
+     "ms": 7763,
+     "u": "https://www.youtube-nocookie.com/youtubei/v1/log_event?alt=json",
+     "s": 200,
+     "ty": "application/json; charset=UTF-8",
+     "rt": "xhr"
+    }
+   ],
+   "api": [],
+   "console": [
+    "info Successfully preconnected to https://i.ytimg.com/"
+   ],
+   "at10": [
+    {
+     "frame": "https://risky1313.github.io/texbite/camtest/galv-43.html",
+     "videos": [],
+     "text": ""
+    },
+    {
+     "frame": "https://www.youtube-nocookie.com/embed/r9PwbZwEFas?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1",
+     "videos": [
+      {
+       "rs": 0,
+       "ns": 0,
+       "t": 0,
+       "paused": true,
+       "muted": true,
+       "err": null,
+       "w": 0,
+       "src": ""
+      }
+     ],
+     "text": " Sign in to confirm you’re not a bot This helps protect our community Sign in Learn more "
+    }
+   ],
+   "at25": [
+    {
+     "frame": "https://risky1313.github.io/texbite/camtest/galv-43.html",
+     "videos": [],
+     "text": ""
+    },
+    {
+     "frame": "https://www.youtube-nocookie.com/embed/r9PwbZwEFas?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1",
+     "videos": [
+      {
+       "rs": 0,
+       "ns": 0,
+       "t": 0,
+       "paused": true,
+       "muted": true,
+       "err": null,
+       "w": 0,
+       "src": ""
+      }
+     ],
+     "text": " Sign in to confirm you’re not a bot This helps protect our community Sign in Learn more "
+    }
+   ],
+   "afterTap": [
+    {
+     "frame": "https://risky1313.github.io/texbite/camtest/galv-43.html",
+     "videos": [],
+     "text": ""
+    },
+    {
+     "frame": "https://www.youtube-nocookie.com/embed/r9PwbZwEFas?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1",
+     "videos": [
+      {
+       "rs": 0,
+       "ns": 0,
+       "t": 0,
+       "paused": true,
+       "muted": true,
+       "err": null,
+       "w": 0,
+       "src": ""
+      }
+     ],
+     "text": " Sign in to confirm you’re not a bot This helps protect our community Sign in Learn more "
+    }
+   ]
+  },
+  "galv-61": {
+   "id": "galv-61",
+   "t": "oz",
+   "req": [
+    {
+     "ms": 113,
+     "u": "https://risky1313.github.io/texbite/camtest/galv-61.html",
+     "s": 200,
+     "ty": "text/html",
+     "rt": "document"
+    },
+    {
+     "ms": 372,
+     "u": "https://relay.ozolio.com/pub.api?cmd=embed&oid=EMB_HJLT000010A6",
+     "s": 200,
+     "ty": "text/html; charset=utf-8",
+     "rt": "document"
+    },
+    {
+     "ms": 583,
+     "u": "https://relay.ozolio.com/player/ozx_player.js",
+     "s": 200,
+     "ty": "text/javascript",
+     "rt": "script"
+    },
+    {
+     "ms": 1203,
+     "u": "https://relay.ozolio.com/player/skins/classic/config.json",
+     "s": 200,
+     "ty": "application/json",
+     "rt": "xhr"
+    },
+    {
+     "ms": 1303,
+     "u": "https://relay.ozolio.com/player/skins/classic/style.css",
+     "s": 200,
+     "ty": "text/css",
+     "rt": "stylesheet"
+    },
+    {
+     "ms": 2239,
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=EMB_HJLT000010A6&ver=5&channel=-1&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 403,
+     "ty": "text/html; charset=utf-8",
+     "rt": "xhr"
+    },
+    {
+     "ms": 10195,
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=EMB_HJLT000010A6&ver=5&channel=-1&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 403,
+     "ty": "text/html; charset=utf-8",
+     "rt": "xhr"
+    },
+    {
+     "ms": 16242,
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=EMB_HJLT000010A6&ver=5&channel=-1&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 403,
+     "ty": "text/html; charset=utf-8",
+     "rt": "xhr"
+    },
+    {
+     "ms": 22226,
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=EMB_HJLT000010A6&ver=5&channel=-1&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 403,
+     "ty": "text/html; charset=utf-8",
+     "rt": "xhr"
+    },
+    {
+     "ms": 28257,
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=EMB_HJLT000010A6&ver=5&channel=-1&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 403,
+     "ty": "text/html; charset=utf-8",
+     "rt": "xhr"
+    },
+    {
+     "ms": 34246,
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=EMB_HJLT000010A6&ver=5&channel=-1&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 403,
+     "ty": "text/html; charset=utf-8",
+     "rt": "xhr"
+    }
+   ],
+   "api": [
+    {
+     "u": "https://relay.ozolio.com/pub.api?cmd=embed&oid=EMB_HJLT000010A6",
+     "s": 200,
+     "body": "<!DOCTYPE html>\r\n<html lang=\"en\"><head>\r\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\" />\r\n<title>61st &amp; Seawall</title>\r\n<script src=\"https://relay.ozolio.com/player/ozx_player.js\" type=\"text/javascript\"></script>\r\n</head>\r\n<body id=\"embed_holder_846108_ozx_body\" style=\"text-decoration:none;background:transparent;padding:0;margin:0;\">\r\n<div id=\"embed_holder_846108\" style=\"left:0px;top:0px;width:100%;height:100vh;\"></div>\r\n<script type=\"text/javascript\">\r\nvar player=new ozx_player({\n  \"disp_name\": \"\",\n  \"disp_desc\": \"\",\n  \"allow_seek\": \"false\",\n  \"allow_audio\": \"false\",\n  \"allow_dvr\": \"false\",\n  \"channel\": \"none\",\n  \"allow_control\": \"false\",\n  \"weather\":   {\n    \"widget\": \"true\",\n    \"y_offset\": \"180\"\n  },\n  \"overlays\":   [\n        {\n      \"source\": \"ozsd:///2051/images/c1-697971fe49d57659615275.png\",\n      \"link\": \"https://www.saltwater-recon.com/memberships/\",\n      \"x_anchor\": \"center\",\n      \"y_offset\": \"5%\",\n      \"width\": \"45%\",\n      \"enabled\": \"true\",\n      \"height\": \"auto\"\n    },\n    {},\n    {},\n    {},\n    {}\n  ]\n},{}, {object:\"EMB_HJLT000010A6\", server:\"https://relay.ozolio.com\", holder:\"embed_holder_846108\", iframe:\"true\"});</script></body></html>"
+    },
+    {
+     "u": "https://relay.ozolio.com/player/skins/classic/config.json",
+     "s": 200,
+     "body": "{\n    \"skin_id\": \"classic\",\n    \"skin_style\": \"style.css\",\n    \"skin_name\": \"Classic\",\n    \"icon_live\": \"icon_live.svg\",\n    \"icon_dvr\": \"icon_dvr.svg\",\n    \"icon_roll\": \"icon_roll.svg\",\n    \"icon_preroll\": \"icon_preroll.svg\",\n    \"icon_email\": \"icon_email.svg\",\n    \"icon_fbook\": \"icon_fbook.svg\",\n    \"icon_twttr\": \"icon_twttr.svg\",\n    \"icon_close\": \"icon_close.svg\",\n    \"button_play\": \"button_play.svg\",\n    \"button_pause\": \"button_pause.svg\",\n    \"button_stop\": \"button_stop.svg\",\n    \"button_skip\": \"button_skip.svg\",\n    \"button_share\": \"button_share.svg\",\n    \"button_snap\": \"button_snap.svg\",\n    \"button_home\": \"button_home.svg\",\n    \"button_info\": \"button_info.svg\",\n    \"button_channel\": \"button_channel.svg\",\n    \"button_presets\": \"button_presets.svg\",\n    \"button_weather\": \"button_weather.svg\",\n    \"button_close\": \"button_close.svg\",\n    \"button_settings\": \"button_settings.svg\",\n    \"button_download\": \"button_download.svg\",\n    \"button_fscreen_on\": \"button_fon.svg\",\n    \"button_fscreen_off\": \"button_foff.svg\",\n    \"button_unmute\": \"button_unmute.svg\",\n    \"button_mute\": \"button_mute.svg\",\n    \"button_ctrl_idle\": \"button_ctrl_i.svg\",\n    \"button_ctrl_wait\": \"button_ctrl_w.svg\",\n    \"button_ctrl_ctrl\": \"button_ctrl_c.svg\",\n    \"button_ctrl_fail\": \"button_ctrl_f.svg\",\n    \"button_ctrl_none\": \"button_ctrl_n.svg\",\n    \"dialog_play\": \"dialog_play.svg\",\n    \"dialog_again\": \"dialog_again.svg\",\n    \"dialog_error\": \"dialog_error.svg\",\n    \"seeker_hook\": \"seeker_hook.svg\",\n    \"slider_hook\": \"slider_hook.svg\",\n    \"pan_hook\": \"pan_hook.svg\",\n    \"tilt_hook\": \"tilt_hook.svg\",\n    \"zoom_hook\": \"zoom_hook.svg\",\n    \"center_cursor\": \"center_cursor.svg\",\n    \"normal_font\": \"14px Helvetica, Arial, sans-serif\",\n    \"small_font\": \"12px Helvetica, Arial, sans-serif\",\n    \"dialog_extent\": \"60\",\n    \"slider_extent\": \"16\",\n    \"header_height\": \"35\",\n    \"footer_height\": \"32\",\n    \"seeker_height\": \"12\",\n    \"sensor_height\": \"40\",\n    \"sensor_width\": \"120\",\n    \"sharer_line\": \"44\",\n    \"sharer_height\": \"124\",\n    \"sharer_width\": \"140\",\n    \"settings_line\": \"44\",\n    \"settings_width\": \"80\",\n    \"channel_width\": \"200\",\n    \"channel_line\": \"58\",\n    \"presets_width\": \"200\",\n    \"presets_line\": \"40\",\n    \"tooltip_height\": \"35\",\n    \"clock_width\": \"75\",\n    \"hint_strings\": {\n        \"button_snap\": \"Snapshot (p)\",\n        \"button_share\": \"Sharing\",\n        \"button_ctrl\": \"Control (c)\",\n        \"button_weather\": \"Weather\",\n        \"button_settings\": \"Settings\",\n        \"button_downlo"
+    },
+    {
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=EMB_HJLT000010A6&ver=5&channel=-1&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 403,
+     "body": "<html>\n<head>\n<title>Error 403 Forbidden</title>\n</head>\n<body>\n<h2>ERROR: 403 Forbidden</h2>\n</body>\n</html>\n"
+    },
+    {
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=EMB_HJLT000010A6&ver=5&channel=-1&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 403,
+     "body": "<html>\n<head>\n<title>Error 403 Forbidden</title>\n</head>\n<body>\n<h2>ERROR: 403 Forbidden</h2>\n</body>\n</html>\n"
+    },
+    {
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=EMB_HJLT000010A6&ver=5&channel=-1&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 403,
+     "body": "<html>\n<head>\n<title>Error 403 Forbidden</title>\n</head>\n<body>\n<h2>ERROR: 403 Forbidden</h2>\n</body>\n</html>\n"
+    },
+    {
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=EMB_HJLT000010A6&ver=5&channel=-1&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 403,
+     "body": "<html>\n<head>\n<title>Error 403 Forbidden</title>\n</head>\n<body>\n<h2>ERROR: 403 Forbidden</h2>\n</body>\n</html>\n"
+    },
+    {
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=EMB_HJLT000010A6&ver=5&channel=-1&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 403,
+     "body": "<html>\n<head>\n<title>Error 403 Forbidden</title>\n</head>\n<body>\n<h2>ERROR: 403 Forbidden</h2>\n</body>\n</html>\n"
+    },
+    {
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=EMB_HJLT000010A6&ver=5&channel=-1&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 403,
+     "body": "<html>\n<head>\n<title>Error 403 Forbidden</title>\n</head>\n<body>\n<h2>ERROR: 403 Forbidden</h2>\n</body>\n</html>\n"
+    }
+   ],
+   "console": [
+    "error Failed to load resource: the server responded with a status of 403 ()",
+    "error Failed to load resource: the server responded with a status of 403 ()",
+    "error Failed to load resource: the server responded with a status of 403 ()",
+    "error Failed to load resource: the server responded with a status of 403 ()",
+    "error Failed to load resource: the server responded with a status of 403 ()",
+    "error Failed to load resource: the server responded with a status of 403 ()"
+   ],
+   "at10": [
+    {
+     "frame": "https://risky1313.github.io/texbite/camtest/galv-61.html",
+     "videos": [],
+     "text": ""
+    },
+    {
+     "frame": "https://relay.ozolio.com/pub.api?cmd=embed&oid=EMB_HJLT000010A6",
+     "videos": [],
+     "text": ""
+    }
+   ],
+   "at25": [
+    {
+     "frame": "https://risky1313.github.io/texbite/camtest/galv-61.html",
+     "videos": [],
+     "text": ""
+    },
+    {
+     "frame": "https://relay.ozolio.com/pub.api?cmd=embed&oid=EMB_HJLT000010A6",
+     "videos": [],
+     "text": ""
+    }
+   ],
+   "afterTap": [
+    {
+     "frame": "https://risky1313.github.io/texbite/camtest/galv-61.html",
+     "videos": [],
+     "text": ""
+    },
+    {
+     "frame": "https://relay.ozolio.com/pub.api?cmd=embed&oid=EMB_HJLT000010A6",
+     "videos": [],
+     "text": ""
+    }
+   ]
+  },
+  "galv-73": {
+   "id": "galv-73",
+   "t": "oz",
+   "req": [
+    {
+     "ms": 12,
+     "u": "https://risky1313.github.io/texbite/camtest/galv-73.html",
+     "s": 200,
+     "ty": "text/html",
+     "rt": "document"
+    },
+    {
+     "ms": 251,
+     "u": "https://relay.ozolio.com/pub.api?cmd=embed&oid=EMB_JITC0000062E",
+     "s": 200,
+     "ty": "text/html; charset=utf-8",
+     "rt": "document"
+    },
+    {
+     "ms": 311,
+     "u": "https://relay.ozolio.com/player/ozx_player.js",
+     "s": 200,
+     "ty": "text/javascript",
+     "rt": "script"
+    },
+    {
+     "ms": 669,
+     "u": "https://relay.ozolio.com/player/skins/classic/config.json",
+     "s": 200,
+     "ty": "application/json",
+     "rt": "xhr"
+    },
+    {
+     "ms": 726,
+     "u": "https://relay.ozolio.com/player/skins/classic/style.css",
+     "s": 200,
+     "ty": "text/css",
+     "rt": "stylesheet"
+    },
+    {
+     "ms": 1693,
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=EMB_JITC0000062E&ver=5&channel=-1&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 403,
+     "ty": "text/html; charset=utf-8",
+     "rt": "xhr"
+    },
+    {
+     "ms": 7720,
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=EMB_JITC0000062E&ver=5&channel=-1&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 403,
+     "ty": "text/html; charset=utf-8",
+     "rt": "xhr"
+    },
+    {
+     "ms": 13751,
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=EMB_JITC0000062E&ver=5&channel=-1&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 403,
+     "ty": "text/html; charset=utf-8",
+     "rt": "xhr"
+    },
+    {
+     "ms": 19795,
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=EMB_JITC0000062E&ver=5&channel=-1&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 403,
+     "ty": "text/html; charset=utf-8",
+     "rt": "xhr"
+    },
+    {
+     "ms": 25799,
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=EMB_JITC0000062E&ver=5&channel=-1&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 403,
+     "ty": "text/html; charset=utf-8",
+     "rt": "xhr"
+    },
+    {
+     "ms": 31811,
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=EMB_JITC0000062E&ver=5&channel=-1&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 403,
+     "ty": "text/html; charset=utf-8",
+     "rt": "xhr"
+    }
+   ],
+   "api": [
+    {
+     "u": "https://relay.ozolio.com/pub.api?cmd=embed&oid=EMB_JITC0000062E",
+     "s": 200,
+     "body": "<!DOCTYPE html>\r\n<html lang=\"en\"><head>\r\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\" />\r\n<title>73rd St. Beach</title>\r\n<script src=\"https://relay.ozolio.com/player/ozx_player.js\" type=\"text/javascript\"></script>\r\n</head>\r\n<body id=\"embed_holder_846206_ozx_body\" style=\"text-decoration:none;background:transparent;padding:0;margin:0;\">\r\n<div id=\"embed_holder_846206\" style=\"left:0px;top:0px;width:100%;height:100vh;\"></div>\r\n<script type=\"text/javascript\">\r\nvar player=new ozx_player({\n  \"disp_name\": \"\",\n  \"disp_desc\": \"\",\n  \"allow_seek\": \"false\",\n  \"allow_audio\": \"false\",\n  \"home_link\": \"https://www.saltwater-recon.com/memberships/\",\n  \"allow_dvr\": \"false\",\n  \"channel\": \"none\",\n  \"allow_control\": \"false\",\n  \"weather\":   {\n    \"widget\": \"true\",\n    \"y_offset\": \"30%\"\n  },\n  \"overlays\":   [\n        {\n      \"source\": \"ozsd:///2051/images/c1-697971fe49d57659615275.png\",\n      \"link\": \"https://www.saltwater-recon.com/memberships/\",\n      \"x_anchor\": \"center\",\n      \"y_offset\": \"5%\",\n      \"width\": \"45%\",\n      \"enabled\": \"true\",\n      \"height\": \"auto\"\n    },\n        {\n      \"source\": \"ozsd:///2051/images/c1-69274393b954d565138021.png\",\n      \"x_anchor\": \"right\",\n      \"width\": \"10%\",\n      \"height\": \"auto\"\n    },\n        {\n      \"source\": \"ozsd:///2051/images/c1-6975a429e28f3952309988.png\",\n      \"link\": \"https://www.saltwater-recon.com/\",\n      \"x_anchor\": \"center\",\n      \"y_offset\": \"20\",\n      \"width\": \"700\",\n      \"height\": \"auto\"\n    },\n    {},\n    {}\n  ]\n},{}, {object:\"EMB_JITC0000062E\", server:\"https://relay.ozolio.com\", holder:\"embed_holder_846206\", iframe:\"true\"});</script></body></html>"
+    },
+    {
+     "u": "https://relay.ozolio.com/player/skins/classic/config.json",
+     "s": 200,
+     "body": "{\n    \"skin_id\": \"classic\",\n    \"skin_style\": \"style.css\",\n    \"skin_name\": \"Classic\",\n    \"icon_live\": \"icon_live.svg\",\n    \"icon_dvr\": \"icon_dvr.svg\",\n    \"icon_roll\": \"icon_roll.svg\",\n    \"icon_preroll\": \"icon_preroll.svg\",\n    \"icon_email\": \"icon_email.svg\",\n    \"icon_fbook\": \"icon_fbook.svg\",\n    \"icon_twttr\": \"icon_twttr.svg\",\n    \"icon_close\": \"icon_close.svg\",\n    \"button_play\": \"button_play.svg\",\n    \"button_pause\": \"button_pause.svg\",\n    \"button_stop\": \"button_stop.svg\",\n    \"button_skip\": \"button_skip.svg\",\n    \"button_share\": \"button_share.svg\",\n    \"button_snap\": \"button_snap.svg\",\n    \"button_home\": \"button_home.svg\",\n    \"button_info\": \"button_info.svg\",\n    \"button_channel\": \"button_channel.svg\",\n    \"button_presets\": \"button_presets.svg\",\n    \"button_weather\": \"button_weather.svg\",\n    \"button_close\": \"button_close.svg\",\n    \"button_settings\": \"button_settings.svg\",\n    \"button_download\": \"button_download.svg\",\n    \"button_fscreen_on\": \"button_fon.svg\",\n    \"button_fscreen_off\": \"button_foff.svg\",\n    \"button_unmute\": \"button_unmute.svg\",\n    \"button_mute\": \"button_mute.svg\",\n    \"button_ctrl_idle\": \"button_ctrl_i.svg\",\n    \"button_ctrl_wait\": \"button_ctrl_w.svg\",\n    \"button_ctrl_ctrl\": \"button_ctrl_c.svg\",\n    \"button_ctrl_fail\": \"button_ctrl_f.svg\",\n    \"button_ctrl_none\": \"button_ctrl_n.svg\",\n    \"dialog_play\": \"dialog_play.svg\",\n    \"dialog_again\": \"dialog_again.svg\",\n    \"dialog_error\": \"dialog_error.svg\",\n    \"seeker_hook\": \"seeker_hook.svg\",\n    \"slider_hook\": \"slider_hook.svg\",\n    \"pan_hook\": \"pan_hook.svg\",\n    \"tilt_hook\": \"tilt_hook.svg\",\n    \"zoom_hook\": \"zoom_hook.svg\",\n    \"center_cursor\": \"center_cursor.svg\",\n    \"normal_font\": \"14px Helvetica, Arial, sans-serif\",\n    \"small_font\": \"12px Helvetica, Arial, sans-serif\",\n    \"dialog_extent\": \"60\",\n    \"slider_extent\": \"16\",\n    \"header_height\": \"35\",\n    \"footer_height\": \"32\",\n    \"seeker_height\": \"12\",\n    \"sensor_height\": \"40\",\n    \"sensor_width\": \"120\",\n    \"sharer_line\": \"44\",\n    \"sharer_height\": \"124\",\n    \"sharer_width\": \"140\",\n    \"settings_line\": \"44\",\n    \"settings_width\": \"80\",\n    \"channel_width\": \"200\",\n    \"channel_line\": \"58\",\n    \"presets_width\": \"200\",\n    \"presets_line\": \"40\",\n    \"tooltip_height\": \"35\",\n    \"clock_width\": \"75\",\n    \"hint_strings\": {\n        \"button_snap\": \"Snapshot (p)\",\n        \"button_share\": \"Sharing\",\n        \"button_ctrl\": \"Control (c)\",\n        \"button_weather\": \"Weather\",\n        \"button_settings\": \"Settings\",\n        \"button_downlo"
+    },
+    {
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=EMB_JITC0000062E&ver=5&channel=-1&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 403,
+     "body": "<html>\n<head>\n<title>Error 403 Forbidden</title>\n</head>\n<body>\n<h2>ERROR: 403 Forbidden</h2>\n</body>\n</html>\n"
+    },
+    {
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=EMB_JITC0000062E&ver=5&channel=-1&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 403,
+     "body": "<html>\n<head>\n<title>Error 403 Forbidden</title>\n</head>\n<body>\n<h2>ERROR: 403 Forbidden</h2>\n</body>\n</html>\n"
+    },
+    {
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=EMB_JITC0000062E&ver=5&channel=-1&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 403,
+     "body": "<html>\n<head>\n<title>Error 403 Forbidden</title>\n</head>\n<body>\n<h2>ERROR: 403 Forbidden</h2>\n</body>\n</html>\n"
+    },
+    {
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=EMB_JITC0000062E&ver=5&channel=-1&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 403,
+     "body": "<html>\n<head>\n<title>Error 403 Forbidden</title>\n</head>\n<body>\n<h2>ERROR: 403 Forbidden</h2>\n</body>\n</html>\n"
+    },
+    {
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=EMB_JITC0000062E&ver=5&channel=-1&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 403,
+     "body": "<html>\n<head>\n<title>Error 403 Forbidden</title>\n</head>\n<body>\n<h2>ERROR: 403 Forbidden</h2>\n</body>\n</html>\n"
+    },
+    {
+     "u": "https://relay.ozolio.com/ses.api?cmd=init&oid=EMB_JITC0000062E&ver=5&channel=-1&control=0&document=https%3A%2F%2Frisky1313.github.io%2F",
+     "s": 403,
+     "body": "<html>\n<head>\n<title>Error 403 Forbidden</title>\n</head>\n<body>\n<h2>ERROR: 403 Forbidden</h2>\n</body>\n</html>\n"
+    }
+   ],
+   "console": [
+    "error Failed to load resource: the server responded with a status of 403 ()",
+    "error Failed to load resource: the server responded with a status of 403 ()",
+    "error Failed to load resource: the server responded with a status of 403 ()",
+    "error Failed to load resource: the server responded with a status of 403 ()",
+    "error Failed to load resource: the server responded with a status of 403 ()",
+    "error Failed to load resource: the server responded with a status of 403 ()"
+   ],
+   "at10": [
+    {
+     "frame": "https://risky1313.github.io/texbite/camtest/galv-73.html",
+     "videos": [],
+     "text": ""
+    },
+    {
+     "frame": "https://relay.ozolio.com/pub.api?cmd=embed&oid=EMB_JITC0000062E",
+     "videos": [],
+     "text": ""
+    }
+   ],
+   "at25": [
+    {
+     "frame": "https://risky1313.github.io/texbite/camtest/galv-73.html",
+     "videos": [],
+     "text": ""
+    },
+    {
+     "frame": "https://relay.ozolio.com/pub.api?cmd=embed&oid=EMB_JITC0000062E",
+     "videos": [],
+     "text": ""
+    }
+   ],
+   "afterTap": [
+    {
+     "frame": "https://risky1313.github.io/texbite/camtest/galv-73.html",
+     "videos": [],
+     "text": ""
+    },
+    {
+     "frame": "https://relay.ozolio.com/pub.api?cmd=embed&oid=EMB_JITC0000062E",
+     "videos": [],
+     "text": ""
+    }
+   ]
+  }
+ }
+}
