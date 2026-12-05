@@ -26,21 +26,33 @@ function camPlayer(c){
   if(c.t==="oz"&&c.live)return `<iframe src="${c.emb?`https://relay.ozolio.com/pub.api?cmd=embed&oid=${encodeURIComponent(c.emb)}`:`https://relay.ozolio.com/pub.cgi?cmd=iframe&oid=${encodeURIComponent(c.oid)}&app_mode=view`}" title="${esc(c.n)} live camera" allow="autoplay; fullscreen" allowfullscreen style="background-image:url('${camPoster(c)}')"></iframe>`;
   if(c.t==="img"&&c.live)return `<img class="camimg" src="${esc(c.img)}?t=${Math.floor(Date.now()/60000)}" alt="${esc(c.n)} camera picture">`;
   const p=camPoster(c);
-  return `<div class="camoff">${p?`<img src="${esc(p)}" alt="" onerror="this.remove()">`:""}<div><b>Offline right now</b><span>TexBite checks this camera every 2 hours${c.since?`. Last live ${esc(camAge(c))}`:""}.</span></div></div>`;}
+  const why=c.down?"The camera isn't sending video right now. This is its last picture.":`TexBite checks this camera every 2 hours${c.since?`. Last live ${esc(camAge(c))}`:""}.`;
+  return `<div class="camoff">${p?`<img src="${esc(p)}" alt="" onerror="this.remove()">`:""}<div><b>Offline right now</b><span>${why}</span></div></div>`;}
+// Ozolio cams: ask the camera first, with the same call its player starts with. A camera that isn't streaming
+// then says so right away, where its player would spin forever. true = streaming, false = not, null = couldn't tell.
+function ozCheck(c){const oid=c.emb||c.oid,ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),8000);
+  return fetch(`https://relay.ozolio.com/ses.api?cmd=init&oid=${encodeURIComponent(oid)}&ver=5&channel=${/^EMB/.test(oid)?-1:0}&control=0&document=${encodeURIComponent(location.origin+"/")}`,{signal:ctl.signal,cache:"no-store"})
+    .then(r=>r.status===403||r.status===404?false:r.ok?r.json().then(j=>(j.outputs||[]).some(x=>x.idle!=="1"&&/M3U8/.test(x.formats||""))):null)
+    .catch(()=>null).finally(()=>clearTimeout(t));}
 function camPill(c){return c.live?`<span class="livepill">${c.t==="img"?"Photo":"Live"}</span>`:`<span class="livepill off">Offline</span>`;}
 function camSheet(id){const c=typeof id==="string"?camById(id):id;if(!c)return;
   const sh=document.createElement("div");sh.className="sheet";
+  // name and close button above the video: a finger on the video plays with the video, so this bar is where you drag the sheet down
   sh.innerHTML=`<div class="card campage" role="dialog" aria-label="${esc(c.n)} camera">
-    <div class="camframe">${camPlayer(c)}</div>
-    <div class="row" style="align-items:center;flex-wrap:nowrap;gap:10px;margin-top:12px"><div class="grow"><h3 style="margin:0">${esc(c.n)}</h3>
-      <div class="muted small">${esc([c.area,c.faces].filter(Boolean).join(" · "))}</div></div>${camPill(c)}</div>
-    ${c.t==="img"&&c.live?`<p class="small muted" style="margin:6px 0 0">A new picture every few minutes${c.every?` (about every ${esc(c.every)})`:""}. TexBite reloads it while this is open.</p>`:c.live?`<p class="small muted" style="margin:6px 0 0">Tap the video for sound or full screen.</p>`:""}
+    <div class="camhead"><div class="grow"><h3>${esc(c.n)}</h3>
+      <div class="muted small">${esc([c.area,c.faces].filter(Boolean).join(" · "))}</div></div>${camPill(c)}<button type="button" class="camclose" aria-label="Close camera">✕</button></div>
+    <div class="camframe">${c.t==="oz"&&c.live?`<div class="camwait" style="background-image:url('${esc(camPoster(c))}')"><span>Connecting to the camera…</span></div>`:camPlayer(c)}</div>
+    ${c.t==="img"&&c.live?`<p class="small muted" style="margin:6px 0 0">A new picture every few minutes${c.every?` (about every ${esc(c.every)})`:""}. TexBite reloads it while this is open.</p>`:c.live?`<p class="small muted" style="margin:6px 0 0">Tap the video for sound.${isPhone()?" Turn your phone sideways to fill the screen.":" Tap it again for full screen."}</p>`:""}
     <div class="src">Camera: ${esc(c.by)}</div>
     <div class="row" style="margin-top:12px"><button class="btn ghost grow" id="camHere">Tide, wind and water here</button></div></div>`;
   document.body.appendChild(sh);
+  if(c.t==="oz"&&c.live)ozCheck(c).then(ok=>{const f=sh.querySelector(".camframe");if(!f||!sh.isConnected)return;
+    if(ok===false){const d=Object.assign({},c,{live:false,down:true});f.innerHTML=camPlayer(d);const pl=sh.querySelector(".camhead .livepill");if(pl)pl.outerHTML=camPill(d);
+      const h=sh.querySelector(".campage>p");if(h)h.remove();}
+    else f.innerHTML=camPlayer(c);});
   let tick=null;if(c.t==="img"&&c.live)tick=setInterval(()=>{if(!sh.isConnected)return clearInterval(tick);const im=sh.querySelector(".camimg");if(im)im.src=c.img+"?t="+Date.now();},60000);
   const close=()=>{clearInterval(tick);const f=sh.querySelector("iframe");if(f)f.src="about:blank";sh.remove();};
-  sh.addEventListener("click",e=>{if(e.target===sh)close();});
+  sh.addEventListener("click",e=>{if(e.target===sh||e.target.closest(".camclose"))close();});
   sh.querySelector("#camHere").onclick=()=>{close();location.hash="#at-"+c.lat.toFixed(5)+","+c.lng.toFixed(5);};}
 // "Watch live" row for the map card and the spot page: the nearest cam within 2 miles
 function camRow(lat,lng){const n=camsNear(lat,lng)[0];if(!n)return "";const c=n.c;

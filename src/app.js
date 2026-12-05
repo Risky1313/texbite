@@ -1,5 +1,5 @@
 // ---------- Version (bump with every change so home-screen phones reload) ----------
-const APP_V="0.11.0";
+const APP_V="0.11.1";
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -130,8 +130,14 @@ $("#crewChip").onclick=()=>{
 const REDUCED=matchMedia("(prefers-reduced-motion: reduce)");
 (()=>{const rm=Element.prototype.remove;Element.prototype.remove=function(){
   if(this.classList&&this.classList.contains("sheet")&&this.isConnected&&!REDUCED.matches){const el=this;
-    el.classList.replace("sheet","shx");const f=document.activeElement;if(f&&el.contains(f))f.blur();setTimeout(()=>rm.call(el),260);return;}
+    el.classList.replace("sheet","shx");const f=document.activeElement;if(f&&el.contains(f))f.blur();sheetLock();sideways();setTimeout(()=>rm.call(el),260);return;}
   return rm.call(this);};})();
+// While a sheet is open the page behind it stays put. Phones otherwise scroll the page behind
+// when you drag on the sheet (or on a video inside it), so the page is pinned where it was and let go after.
+let lockY=null;
+function sheetLock(){const open=!!document.querySelector(".sheet"),b=document.body.style;
+  if(open&&lockY==null){lockY=scrollY;Object.assign(b,{position:"fixed",top:-lockY+"px",left:"0",right:"0"});}
+  else if(!open&&lockY!=null){const y=lockY;lockY=null;Object.assign(b,{position:"",top:"",left:"",right:""});scrollTo(0,y);}}
 // Drag a sheet (or the map's spot card) down to close it. Pinch and double-tap zoom are off,
 // so the app doesn't zoom by accident; the map still pinch-zooms on its own.
 function swipeDown(panel,onClose,onUp){
@@ -150,7 +156,25 @@ function swipeDown(panel,onClose,onUp){
     else{panel.style.transform="";if(!drag&&dy<-40&&onUp)onUp();}drag=false;};
   panel.addEventListener("touchend",end);panel.addEventListener("touchcancel",end);
 }
-new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1&&n.classList.contains("sheet")){const c=n.querySelector(".card,form");
+new MutationObserver(ms=>{ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1&&n.classList.contains("sheet")){const c=n.querySelector(".card,form");
   // closing the same way as tapping outside the sheet, so each sheet's own close logic runs
-  if(c)swipeDown(c,()=>n.dispatchEvent(new MouseEvent("click",{bubbles:true})));}}))).observe(document.body,{childList:true});
+  if(c)swipeDown(c,()=>n.dispatchEvent(new MouseEvent("click",{bubbles:true})));}}));sheetLock();sideways();}).observe(document.body,{childList:true});
+// ---------- Phones stay upright ----------
+// TexBite is made for holding the phone upright. Turned sideways it asks you to turn it back, with one exception:
+// a camera that's open fills the screen sideways (and a camera in full screen turns with the phone).
+// Installed on Android the app is held upright by the manifest; full-screen video lets go of that and takes it back after.
+// iPhones can't hold a web app upright, so there the message does the job.
+const isPhone=()=>(matchMedia("(pointer:coarse)").matches||navigator.maxTouchPoints>0)&&Math.min(screen.width,screen.height)<560;
+function turned(){const o=screen.orientation&&screen.orientation.type;return o?/landscape/.test(o):Math.abs(window.orientation||0)===90||innerWidth>innerHeight*1.2;}
+function sideways(){const fs=!!(document.fullscreenElement||document.webkitFullscreenElement),cam=!!document.querySelector(".sheet .campage");
+  const land=isPhone()&&turned(),h=document.documentElement.classList;
+  h.toggle("sideways",land&&!fs&&!cam);h.toggle("camwide",land&&cam&&!fs);}
+document.body.insertAdjacentHTML("beforeend",`<div class="rotmsg" role="alert"><svg viewBox="0 0 48 48" width="56" height="56" aria-hidden="true"><rect x="15" y="5" width="18" height="34" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M8 30a16 16 0 0 0 16 13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M5 26l3 5 5-3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <b>Turn your phone upright</b><span>TexBite only goes sideways for a camera.</span></div>`);
+// phones report the turn and the new size in either order, so look again a moment later
+const turnedNow=()=>{sideways();setTimeout(sideways,300);};
+["resize","orientationchange"].forEach(e=>addEventListener(e,turnedNow));if(screen.orientation)screen.orientation.addEventListener("change",turnedNow);
+["fullscreenchange","webkitfullscreenchange"].forEach(e=>document.addEventListener(e,()=>{const o=screen.orientation;sideways();
+  if(!o||!o.lock)return;if(document.fullscreenElement)o.lock("any").catch(()=>{});else try{o.unlock();}catch(e){}}));
+sideways();
 document.addEventListener("gesturestart",e=>{if(!e.target.closest||!e.target.closest("#map"))e.preventDefault();});

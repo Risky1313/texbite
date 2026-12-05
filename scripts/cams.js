@@ -7,6 +7,7 @@ const fs=require("fs"),crypto=require("crypto");
 const UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36";
 const H={"User-Agent":UA,Accept:"text/html,application/json,*/*","Accept-Language":"en-US,en;q=0.9",Cookie:"CONSENT=YES+1; SOCS=CAI"};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const SITE="https://risky1313.github.io/";
 const J=s=>{try{return JSON.parse('"'+s+'"')}catch(e){return s}};
 async function get(u,bin){for(let t=0;t<3;t++){try{const r=await fetch(u,{headers:H});const b=Buffer.from(await r.arrayBuffer());
   return {s:r.status,type:r.headers.get("content-type")||"",lm:r.headers.get("last-modified"),b,t:bin?"":b.toString("utf8")};}catch(e){await sleep(3000);}}return {s:0,b:Buffer.alloc(0),t:""};}
@@ -35,8 +36,14 @@ const md5=b=>crypto.createHash("md5").update(b).digest("hex").slice(0,12);
       if(!searchOk&&o.t)r=Object.assign({},o,{t:"yt"});}  // YouTube search failed this time: keep what we knew
     else if(c.oz){const s=await get(`https://relay.ozolio.com/pub.cgi?cmd=snap&oid=${c.oz}`,true);const ok=s.s===200&&/image/.test(s.type)&&s.b.length>5000;
       const h=ok?md5(s.b):null;
+      // the player starts with this call: 200 = it will play on our site, 404 = the camera isn't streaming,
+      // 403 = the owner only lets it play on their own website (those cams are left out)
+      const ses=await get(`https://relay.ozolio.com/ses.api?cmd=init&oid=${c.oz}&ver=5&channel=${c.oz.startsWith("EMB")?-1:0}&control=0&document=${encodeURIComponent(SITE)}`);
+      let streams=false;try{streams=ses.s===200&&(JSON.parse(ses.t).outputs||[]).some(x=>x.idle!=="1"&&/M3U8/.test(x.formats||""));}catch(e){}
+      if(ses.s===403){log.push(c.id+": owner only lets it play on their own site, left out");continue;}
       // a camera that's down keeps serving the same picture; a working one never repeats two hours apart
-      r={t:"oz",oid:c.oz,emb:c.emb||undefined,live:ok&&!(o.hash&&o.hash===h&&o.hashAt&&Date.now()-Date.parse(o.hashAt)>60*60e3),hash:h,hashAt:o.hash===h?o.hashAt||now:now};}
+      r={t:"oz",oid:c.oz,emb:c.emb||undefined,live:ok&&(streams||ses.s===0)&&!(o.hash&&o.hash===h&&o.hashAt&&Date.now()-Date.parse(o.hashAt)>60*60e3),hash:h,hashAt:o.hash===h?o.hashAt||now:now};
+      if(!streams&&ses.s)r.note="not streaming ("+ses.s+")";}
     else if(c.img){const s=await get(c.img,true);const ok=s.s===200&&/image/.test(s.type)&&s.b.length>5000;const age=s.lm?Date.now()-Date.parse(s.lm):null;
       r={t:"img",img:c.img,live:ok&&(age==null||age<3*3600e3),every:c.every||undefined};}
     }catch(e){r=Object.assign({},o);log.push(c.id+" error "+e);}

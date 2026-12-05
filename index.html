@@ -8,13 +8,13 @@
 <meta name="apple-mobile-web-app-title" content="TexBite">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#061117">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com https://www.google.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://www.gstatic.com wss://*.firebaseio.com https://api.tidesandcurrents.noaa.gov https://tidesandcurrents.noaa.gov https://api.open-meteo.com https://marine-api.open-meteo.com https://api.weather.gov https://api.waterdata.usgs.gov https://waterservices.usgs.gov https://waterdatafortexas.org https://server.arcgisonline.com https://tile.openstreetmap.org https://gis.charttools.noaa.gov https://tiles.openfreemap.org https://basemap.nationalmap.gov https://mesonet.agron.iastate.edu https://tpwd.texas.gov https://gis.ngdc.noaa.gov https://api.inaturalist.org https://inaturalist-open-data.s3.amazonaws.com https://static.inaturalist.org; frame-src https://texbite.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com https://www.youtube-nocookie.com https://relay.ozolio.com; img-src 'self' data: blob: https://*.googleusercontent.com https://www.gstatic.com https://i.ytimg.com https://relay.ozolio.com https://www.nps.gov https://server.arcgisonline.com https://tile.openstreetmap.org https://gis.charttools.noaa.gov https://tiles.openfreemap.org https://basemap.nationalmap.gov https://mesonet.agron.iastate.edu https://tpwd.texas.gov https://gis.ngdc.noaa.gov https://api.inaturalist.org https://inaturalist-open-data.s3.amazonaws.com https://static.inaturalist.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com https://www.google.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://www.gstatic.com wss://*.firebaseio.com https://api.tidesandcurrents.noaa.gov https://tidesandcurrents.noaa.gov https://api.open-meteo.com https://marine-api.open-meteo.com https://api.weather.gov https://api.waterdata.usgs.gov https://waterservices.usgs.gov https://waterdatafortexas.org https://relay.ozolio.com https://server.arcgisonline.com https://tile.openstreetmap.org https://gis.charttools.noaa.gov https://tiles.openfreemap.org https://basemap.nationalmap.gov https://mesonet.agron.iastate.edu https://tpwd.texas.gov https://gis.ngdc.noaa.gov https://api.inaturalist.org https://inaturalist-open-data.s3.amazonaws.com https://static.inaturalist.org; frame-src https://texbite.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com https://www.youtube-nocookie.com https://relay.ozolio.com; img-src 'self' data: blob: https://*.googleusercontent.com https://www.gstatic.com https://i.ytimg.com https://relay.ozolio.com https://www.nps.gov https://server.arcgisonline.com https://tile.openstreetmap.org https://gis.charttools.noaa.gov https://tiles.openfreemap.org https://basemap.nationalmap.gov https://mesonet.agron.iastate.edu https://tpwd.texas.gov https://gis.ngdc.noaa.gov https://api.inaturalist.org https://inaturalist-open-data.s3.amazonaws.com https://static.inaturalist.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/svg+xml" href="img/logo/icon.svg"><link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Barlow+Condensed:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&display=swap">
-<script>window.APP_BUILD="0.11.0";</script>
+<script>window.APP_BUILD="0.11.1";</script>
 <script src="firebase-config.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -569,13 +569,35 @@ details.more summary{font-weight:600;font-size:.9rem;cursor:pointer}
 .livepill.off::before{background:var(--muted);animation:none}
 @keyframes livepulse{50%{opacity:.25}}
 @media (prefers-reduced-motion:reduce){.livepill::before{animation:none}}
-.campage .camframe{position:relative;margin:-4px -4px 0;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}
+.campage .camhead{display:flex;align-items:center;gap:10px;margin:-4px 0 10px;min-height:44px}
+.campage .camhead h3{margin:0;font-size:1.05rem;line-height:1.25}
+.camclose{flex:0 0 auto;width:38px;height:38px;border:0;border-radius:50%;background:var(--bg2);color:var(--ink);font:700 1rem/1 var(--f-body);cursor:pointer;margin-right:-6px}
+.camclose:active{transform:scale(.94)}
+.campage .camframe{position:relative;margin:0 -4px;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}
 .campage .camframe iframe,.campage .camframe .camimg{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000 center/cover no-repeat}
 .campage .camframe .camimg{object-fit:contain}
+.camwait{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#000 center/cover no-repeat}
+.camwait span{padding:8px 14px;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font-size:.85rem;font-weight:600}
 .camoff{position:absolute;inset:0;display:flex;align-items:flex-end}
 .camoff img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.7) brightness(.55)}
 .camoff div{position:relative;padding:12px 14px;color:#fff;display:flex;flex-direction:column;gap:2px;font-size:.9rem}
 .camoff span{opacity:.85;font-size:.8rem}
+
+/* ---------- Phones stay upright ---------- */
+.rotmsg{display:none}
+html.sideways .rotmsg{display:flex;position:fixed;inset:0;z-index:1001;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:24px;
+  background:var(--bg);color:var(--ink);text-align:center}
+html.sideways .rotmsg svg{color:var(--accent);margin-bottom:6px;animation:rotnudge 2.4s ease-in-out infinite}
+html.sideways .rotmsg b{font:700 1.2rem/1.2 var(--f-head,var(--f-body))}
+html.sideways .rotmsg span{color:var(--muted);font-size:.92rem}
+@keyframes rotnudge{0%,60%,100%{transform:rotate(-90deg)}30%{transform:rotate(0)}}
+@media (prefers-reduced-motion:reduce){html.sideways .rotmsg svg{animation:none}}
+/* an open camera turned sideways: the video fills the screen; turn back upright to get the sheet again */
+html.camwide .sheet{background:#000;-webkit-backdrop-filter:none;backdrop-filter:none}
+html.camwide .sheet .campage{position:fixed;inset:0;width:auto;max-width:none;max-height:none;border-radius:0;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left);
+  background:#000;transform:none!important;animation:none!important;overflow:hidden;display:flex;align-items:center;justify-content:center}
+html.camwide .sheet .campage::before,html.camwide .campage>:not(.camframe){display:none}
+html.camwide .campage .camframe{margin:0;border-radius:0;width:100%;height:100%;aspect-ratio:auto}
 </style>
 </head><body>
 <header class="top">
@@ -1203,7 +1225,7 @@ const Data=(function(){
 if(typeof module!=="undefined")module.exports=Data;
 
 // ---------- Version (bump with every change so home-screen phones reload) ----------
-const APP_V="0.11.0";
+const APP_V="0.11.1";
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -1334,8 +1356,14 @@ $("#crewChip").onclick=()=>{
 const REDUCED=matchMedia("(prefers-reduced-motion: reduce)");
 (()=>{const rm=Element.prototype.remove;Element.prototype.remove=function(){
   if(this.classList&&this.classList.contains("sheet")&&this.isConnected&&!REDUCED.matches){const el=this;
-    el.classList.replace("sheet","shx");const f=document.activeElement;if(f&&el.contains(f))f.blur();setTimeout(()=>rm.call(el),260);return;}
+    el.classList.replace("sheet","shx");const f=document.activeElement;if(f&&el.contains(f))f.blur();sheetLock();sideways();setTimeout(()=>rm.call(el),260);return;}
   return rm.call(this);};})();
+// While a sheet is open the page behind it stays put. Phones otherwise scroll the page behind
+// when you drag on the sheet (or on a video inside it), so the page is pinned where it was and let go after.
+let lockY=null;
+function sheetLock(){const open=!!document.querySelector(".sheet"),b=document.body.style;
+  if(open&&lockY==null){lockY=scrollY;Object.assign(b,{position:"fixed",top:-lockY+"px",left:"0",right:"0"});}
+  else if(!open&&lockY!=null){const y=lockY;lockY=null;Object.assign(b,{position:"",top:"",left:"",right:""});scrollTo(0,y);}}
 // Drag a sheet (or the map's spot card) down to close it. Pinch and double-tap zoom are off,
 // so the app doesn't zoom by accident; the map still pinch-zooms on its own.
 function swipeDown(panel,onClose,onUp){
@@ -1354,9 +1382,27 @@ function swipeDown(panel,onClose,onUp){
     else{panel.style.transform="";if(!drag&&dy<-40&&onUp)onUp();}drag=false;};
   panel.addEventListener("touchend",end);panel.addEventListener("touchcancel",end);
 }
-new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1&&n.classList.contains("sheet")){const c=n.querySelector(".card,form");
+new MutationObserver(ms=>{ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1&&n.classList.contains("sheet")){const c=n.querySelector(".card,form");
   // closing the same way as tapping outside the sheet, so each sheet's own close logic runs
-  if(c)swipeDown(c,()=>n.dispatchEvent(new MouseEvent("click",{bubbles:true})));}}))).observe(document.body,{childList:true});
+  if(c)swipeDown(c,()=>n.dispatchEvent(new MouseEvent("click",{bubbles:true})));}}));sheetLock();sideways();}).observe(document.body,{childList:true});
+// ---------- Phones stay upright ----------
+// TexBite is made for holding the phone upright. Turned sideways it asks you to turn it back, with one exception:
+// a camera that's open fills the screen sideways (and a camera in full screen turns with the phone).
+// Installed on Android the app is held upright by the manifest; full-screen video lets go of that and takes it back after.
+// iPhones can't hold a web app upright, so there the message does the job.
+const isPhone=()=>(matchMedia("(pointer:coarse)").matches||navigator.maxTouchPoints>0)&&Math.min(screen.width,screen.height)<560;
+function turned(){const o=screen.orientation&&screen.orientation.type;return o?/landscape/.test(o):Math.abs(window.orientation||0)===90||innerWidth>innerHeight*1.2;}
+function sideways(){const fs=!!(document.fullscreenElement||document.webkitFullscreenElement),cam=!!document.querySelector(".sheet .campage");
+  const land=isPhone()&&turned(),h=document.documentElement.classList;
+  h.toggle("sideways",land&&!fs&&!cam);h.toggle("camwide",land&&cam&&!fs);}
+document.body.insertAdjacentHTML("beforeend",`<div class="rotmsg" role="alert"><svg viewBox="0 0 48 48" width="56" height="56" aria-hidden="true"><rect x="15" y="5" width="18" height="34" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M8 30a16 16 0 0 0 16 13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M5 26l3 5 5-3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <b>Turn your phone upright</b><span>TexBite only goes sideways for a camera.</span></div>`);
+// phones report the turn and the new size in either order, so look again a moment later
+const turnedNow=()=>{sideways();setTimeout(sideways,300);};
+["resize","orientationchange"].forEach(e=>addEventListener(e,turnedNow));if(screen.orientation)screen.orientation.addEventListener("change",turnedNow);
+["fullscreenchange","webkitfullscreenchange"].forEach(e=>document.addEventListener(e,()=>{const o=screen.orientation;sideways();
+  if(!o||!o.lock)return;if(document.fullscreenElement)o.lock("any").catch(()=>{});else try{o.unlock();}catch(e){}}));
+sideways();
 document.addEventListener("gesturestart",e=>{if(!e.target.closest||!e.target.closest("#map"))e.preventDefault();});
 
 // ---------- Spots: Today list, map, spot forecast page, add/edit sheet ----------
@@ -3258,21 +3304,33 @@ function camPlayer(c){
   if(c.t==="oz"&&c.live)return `<iframe src="${c.emb?`https://relay.ozolio.com/pub.api?cmd=embed&oid=${encodeURIComponent(c.emb)}`:`https://relay.ozolio.com/pub.cgi?cmd=iframe&oid=${encodeURIComponent(c.oid)}&app_mode=view`}" title="${esc(c.n)} live camera" allow="autoplay; fullscreen" allowfullscreen style="background-image:url('${camPoster(c)}')"></iframe>`;
   if(c.t==="img"&&c.live)return `<img class="camimg" src="${esc(c.img)}?t=${Math.floor(Date.now()/60000)}" alt="${esc(c.n)} camera picture">`;
   const p=camPoster(c);
-  return `<div class="camoff">${p?`<img src="${esc(p)}" alt="" onerror="this.remove()">`:""}<div><b>Offline right now</b><span>TexBite checks this camera every 2 hours${c.since?`. Last live ${esc(camAge(c))}`:""}.</span></div></div>`;}
+  const why=c.down?"The camera isn't sending video right now. This is its last picture.":`TexBite checks this camera every 2 hours${c.since?`. Last live ${esc(camAge(c))}`:""}.`;
+  return `<div class="camoff">${p?`<img src="${esc(p)}" alt="" onerror="this.remove()">`:""}<div><b>Offline right now</b><span>${why}</span></div></div>`;}
+// Ozolio cams: ask the camera first, with the same call its player starts with. A camera that isn't streaming
+// then says so right away, where its player would spin forever. true = streaming, false = not, null = couldn't tell.
+function ozCheck(c){const oid=c.emb||c.oid,ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),8000);
+  return fetch(`https://relay.ozolio.com/ses.api?cmd=init&oid=${encodeURIComponent(oid)}&ver=5&channel=${/^EMB/.test(oid)?-1:0}&control=0&document=${encodeURIComponent(location.origin+"/")}`,{signal:ctl.signal,cache:"no-store"})
+    .then(r=>r.status===403||r.status===404?false:r.ok?r.json().then(j=>(j.outputs||[]).some(x=>x.idle!=="1"&&/M3U8/.test(x.formats||""))):null)
+    .catch(()=>null).finally(()=>clearTimeout(t));}
 function camPill(c){return c.live?`<span class="livepill">${c.t==="img"?"Photo":"Live"}</span>`:`<span class="livepill off">Offline</span>`;}
 function camSheet(id){const c=typeof id==="string"?camById(id):id;if(!c)return;
   const sh=document.createElement("div");sh.className="sheet";
+  // name and close button above the video: a finger on the video plays with the video, so this bar is where you drag the sheet down
   sh.innerHTML=`<div class="card campage" role="dialog" aria-label="${esc(c.n)} camera">
-    <div class="camframe">${camPlayer(c)}</div>
-    <div class="row" style="align-items:center;flex-wrap:nowrap;gap:10px;margin-top:12px"><div class="grow"><h3 style="margin:0">${esc(c.n)}</h3>
-      <div class="muted small">${esc([c.area,c.faces].filter(Boolean).join(" · "))}</div></div>${camPill(c)}</div>
-    ${c.t==="img"&&c.live?`<p class="small muted" style="margin:6px 0 0">A new picture every few minutes${c.every?` (about every ${esc(c.every)})`:""}. TexBite reloads it while this is open.</p>`:c.live?`<p class="small muted" style="margin:6px 0 0">Tap the video for sound or full screen.</p>`:""}
+    <div class="camhead"><div class="grow"><h3>${esc(c.n)}</h3>
+      <div class="muted small">${esc([c.area,c.faces].filter(Boolean).join(" · "))}</div></div>${camPill(c)}<button type="button" class="camclose" aria-label="Close camera">✕</button></div>
+    <div class="camframe">${c.t==="oz"&&c.live?`<div class="camwait" style="background-image:url('${esc(camPoster(c))}')"><span>Connecting to the camera…</span></div>`:camPlayer(c)}</div>
+    ${c.t==="img"&&c.live?`<p class="small muted" style="margin:6px 0 0">A new picture every few minutes${c.every?` (about every ${esc(c.every)})`:""}. TexBite reloads it while this is open.</p>`:c.live?`<p class="small muted" style="margin:6px 0 0">Tap the video for sound.${isPhone()?" Turn your phone sideways to fill the screen.":" Tap it again for full screen."}</p>`:""}
     <div class="src">Camera: ${esc(c.by)}</div>
     <div class="row" style="margin-top:12px"><button class="btn ghost grow" id="camHere">Tide, wind and water here</button></div></div>`;
   document.body.appendChild(sh);
+  if(c.t==="oz"&&c.live)ozCheck(c).then(ok=>{const f=sh.querySelector(".camframe");if(!f||!sh.isConnected)return;
+    if(ok===false){const d=Object.assign({},c,{live:false,down:true});f.innerHTML=camPlayer(d);const pl=sh.querySelector(".camhead .livepill");if(pl)pl.outerHTML=camPill(d);
+      const h=sh.querySelector(".campage>p");if(h)h.remove();}
+    else f.innerHTML=camPlayer(c);});
   let tick=null;if(c.t==="img"&&c.live)tick=setInterval(()=>{if(!sh.isConnected)return clearInterval(tick);const im=sh.querySelector(".camimg");if(im)im.src=c.img+"?t="+Date.now();},60000);
   const close=()=>{clearInterval(tick);const f=sh.querySelector("iframe");if(f)f.src="about:blank";sh.remove();};
-  sh.addEventListener("click",e=>{if(e.target===sh)close();});
+  sh.addEventListener("click",e=>{if(e.target===sh||e.target.closest(".camclose"))close();});
   sh.querySelector("#camHere").onclick=()=>{close();location.hash="#at-"+c.lat.toFixed(5)+","+c.lng.toFixed(5);};}
 // "Watch live" row for the map card and the spot page: the nearest cam within 2 miles
 function camRow(lat,lng){const n=camsNear(lat,lng)[0];if(!n)return "";const c=n.c;

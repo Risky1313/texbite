@@ -12,7 +12,8 @@ const authDomain=(cfg.match(/authDomain:\s*"([^"]+)"/)||[])[1];
 const FB="https://www.gstatic.com/firebasejs/10.14.1/";
 // Live data hosts (Phase 1) are allowed up front so the forecast code needs no CSP change.
 const DATA=["https://api.tidesandcurrents.noaa.gov","https://tidesandcurrents.noaa.gov","https://api.open-meteo.com","https://marine-api.open-meteo.com",
-  "https://api.weather.gov","https://api.waterdata.usgs.gov","https://waterservices.usgs.gov","https://waterdatafortexas.org"];
+  "https://api.weather.gov","https://api.waterdata.usgs.gov","https://waterservices.usgs.gov","https://waterdatafortexas.org",
+  "https://relay.ozolio.com"];  // live cams: asks an Ozolio camera if it's streaming before its player opens
 // Map tiles: MapLibre fetches them from its worker, so they need connect-src as well as img-src.
 const TILES=["https://server.arcgisonline.com","https://tile.openstreetmap.org","https://gis.charttools.noaa.gov","https://tiles.openfreemap.org",
   "https://basemap.nationalmap.gov","https://mesonet.agron.iastate.edu","https://tpwd.texas.gov",

@@ -34,6 +34,10 @@ let fails=0;const ok=(c,m)=>{console.log((c?"ok   ":"FAIL ")+m);if(!c)fails++;};
   // live cams: the players and pictures (YouTube, Ozolio, Park Service) stand in as blank pages and pictures
   await p.route(/youtube-nocookie\.com|relay\.ozolio\.com\/pub\.(api|cgi)\?cmd=(embed|iframe)/,r=>{calls.camframe=(calls.camframe||0)+1;r.fulfill({status:200,contentType:"text/html",body:"<html><body style='margin:0;background:#123'></body></html>"});});
   await p.route(/i\.ytimg\.com|relay\.ozolio\.com\/pub\.cgi\?cmd=snap|nps\.gov\/webcams/,r=>r.fulfill({body:PNG,contentType:"image/png"}));
+  // Ozolio's "is this camera streaming?" call: Whitecap is, the others aren't (like Ellis Beach on 2026-12-05)
+  await p.route(/relay\.ozolio\.com\/ses\.api/,r=>{calls.ozses=(calls.ozses||0)+1;r.fulfill(/CID_XCLW/.test(r.request().url())
+    ?{status:200,contentType:"application/json",headers:{"access-control-allow-origin":"*"},body:JSON.stringify({session:{id:"SID_TEST"},outputs:[{id:"1",media:"LIVE",idle:"0",formats:"MJPEG;IMAGE;M3U8;"}]})}
+    :{status:404,contentType:"text/html",headers:{"access-control-allow-origin":"*"},body:"<h2>ERROR: 404 Not Found</h2>"});});
   await p.route(/api\.tidesandcurrents\.noaa\.gov/,r=>{const u=r.request().url();const k=/interval=hilo/.test(u)?"noaa-predictions-hilo":/product=predictions/.test(u)?"noaa-predictions-30":/water_level/.test(u)?"noaa-water-level":/product=wind/.test(u)?"noaa-wind":/water_temperature/.test(u)?"noaa-water-temp":"noaa-pressure";calls[k]=(calls[k]||0)+1;r.fulfill(fx(k));});
   await p.route(/marine-api\.open-meteo\.com/,r=>{calls.marine=1;r.fulfill(fx("openmeteo-marine"));});
   await p.route(/\/\/api\.open-meteo\.com/,r=>{calls.forecast=1;r.fulfill(fx("openmeteo-forecast"));});
@@ -193,8 +197,8 @@ let fails=0;const ok=(c,m)=>{console.log((c?"ok   ":"FAIL ")+m);if(!c)fails++;};
   const cm=await p.evaluate(()=>({n:MAP.getSource("cams")._data.features.length,merged:MAP.getSource("cams")._data.features.filter(f=>f.properties.merged).map(f=>f.properties.id),
     badged:MAP.getSource("places")._data.features.filter(f=>f.properties.cam).map(f=>f.properties.n),vis:MAP.getLayoutProperty("cams-icon","visibility"),badge:MAP.getLayoutProperty("places-cam","visibility")}));
   console.log("cams",JSON.stringify(cm));
-  ok(cm.n>=10&&cm.vis!=="none","live cams show on the map ("+cm.n+")");
-  ok(cm.badged.some(n=>/61st Street/.test(n))&&cm.badged.some(n=>/Pleasure Pier/.test(n))&&cm.merged.length===cm.badged.length&&cm.badge!=="none","piers and jetties with a camera get the camera badge");
+  ok(cm.n>=8&&cm.vis!=="none","live cams show on the map ("+cm.n+")");
+  ok(cm.badged.some(n=>/Packery/.test(n))&&cm.badged.some(n=>/Pleasure Pier/.test(n))&&cm.merged.length===cm.badged.length&&cm.badge!=="none","piers and jetties with a camera get the camera badge");
   await p.evaluate(()=>MAP.jumpTo({center:[-97.207,27.607],zoom:13}));await p.waitForTimeout(1200);
   ok(await p.evaluate(()=>MAP.queryRenderedFeatures({layers:["cams-icon"]}).length)>=2&&await p.evaluate(()=>MAP.queryRenderedFeatures({layers:["places-cam"]}).length)>=1,"camera symbols and the badge are drawn on the map");
   await p.screenshot({path:OUT+"/cam-map.png"});
@@ -207,9 +211,26 @@ let fails=0;const ok=(c,m)=>{console.log((c?"ok   ":"FAIL ")+m);if(!c)fails++;};
   await p.screenshot({path:OUT+"/cam-live.png"});
   await p.evaluate(()=>document.querySelector(".sheet").dispatchEvent(new MouseEvent("click",{bubbles:true})));await p.waitForTimeout(500);
   ok(await p.locator(".campage").count()===0,"the camera closes like any other sheet");
-  await p.evaluate(()=>camSheet("galv-61"));await p.waitForSelector(".campage iframe");
-  ok(/relay\.ozolio\.com\/pub\.api\?cmd=embed&oid=EMB_/.test(await p.getAttribute(".campage iframe","src")),"Visit Galveston cameras use their public Ozolio player");
-  await p.evaluate(()=>document.querySelector(".sheet").remove());await p.waitForTimeout(400);
+  ok(await p.evaluate(()=>!camById("galv-61")),"cameras whose owner only lets them play on their own site are left out");
+  // Ozolio cameras are asked first, so one that isn't streaming says so instead of spinning forever
+  await p.evaluate(()=>camSheet(Object.assign({},camById("np-seawall"),{live:true})));await p.waitForSelector(".campage .camoff",{timeout:5000}).catch(()=>{});
+  ok(/Offline right now/.test(await p.textContent(".campage"))&&/isn't sending video/.test(await p.textContent(".campage"))&&await p.locator(".campage iframe").count()===0&&/Offline/.test(await p.textContent(".campage .livepill")),"an Ozolio camera that isn't streaming says so instead of spinning");
+  await p.waitForTimeout(500);await p.screenshot({path:OUT+"/cam-down.png"});
+  await p.click(".campage .camclose");await p.waitForTimeout(500);
+  ok(await p.locator(".campage").count()===0,"the X closes the camera");
+  await p.evaluate(()=>camSheet(Object.assign({},camById("whitecap"),{live:true})));await p.waitForSelector(".campage iframe",{timeout:5000}).catch(()=>{});
+  ok(/relay\.ozolio\.com\/pub\.cgi\?cmd=iframe&oid=CID_XCLW000002D1/.test(await p.getAttribute(".campage iframe","src").catch(()=>""))&&calls.ozses>=2,"an Ozolio camera that's streaming plays");
+  // turned sideways, an open camera fills the screen; everything else asks to be turned upright
+  const V=devices["iPhone 13"].viewport;await p.setViewportSize({width:V.height+180,height:V.width});await p.waitForTimeout(500);
+  const wide=await p.evaluate(()=>{const r=document.querySelector(".campage .camframe").getBoundingClientRect();return {cls:document.documentElement.className,w:r.width,h:r.height,iw:innerWidth,ih:innerHeight,msg:getComputedStyle(document.querySelector(".rotmsg")).display,o:screen.orientation&&screen.orientation.type};});
+  console.log("sideways",JSON.stringify(wide));
+  ok(/camwide/.test(wide.cls)&&wide.w>=wide.iw-2&&wide.h>=wide.ih-2&&wide.msg==="none","turned sideways, an open camera fills the screen");
+  await p.screenshot({path:OUT+"/cam-sideways.png"});
+  await p.evaluate(()=>document.querySelector(".sheet").dispatchEvent(new MouseEvent("click",{bubbles:true})));await p.waitForTimeout(500);
+  ok(await p.evaluate(()=>getComputedStyle(document.querySelector(".rotmsg")).display)==="flex","the rest of the app asks to be turned upright");
+  await p.screenshot({path:OUT+"/sideways.png"});
+  await p.setViewportSize(V);await p.waitForTimeout(500);
+  ok(await p.evaluate(()=>getComputedStyle(document.querySelector(".rotmsg")).display==="none"&&!/sideways|camwide/.test(document.documentElement.className)),"upright again, the app is back");
   await p.evaluate(()=>camSheet("malaquite"));await p.waitForSelector(".campage .camimg");
   ok(/nps\.gov\/webcams-pais\/camera\.jpg\?t=/.test(await p.getAttribute(".campage .camimg","src"))&&/Photo/.test(await p.textContent(".campage .livepill")),"the Park Service camera shows its latest picture");
   await p.evaluate(()=>document.querySelector(".sheet").remove());await p.waitForTimeout(400);
@@ -219,6 +240,12 @@ let fails=0;const ok=(c,m)=>{console.log((c?"ok   ":"FAIL ")+m);if(!c)fails++;};
   await p.evaluate(()=>document.querySelector(".sheet").remove());await p.waitForTimeout(400);
   await p.goto("http://127.0.0.1:8767/#at-27.61460,-97.20040");await p.waitForTimeout(1500);
   ok(/Watch live/.test(await p.textContent("#spCam")),"the spot page shows the camera too");
+  // the page behind an open camera stays put, and is where it was after
+  await p.evaluate(()=>scrollTo(0,300));await p.waitForTimeout(200);const y0=await p.evaluate(()=>scrollY);
+  await p.click("#spCam .camrow");await p.waitForSelector(".campage");await p.mouse.wheel(0,600);await p.waitForTimeout(400);
+  const held=await p.evaluate(()=>({pos:document.body.style.position,top:Math.round(document.body.getBoundingClientRect().top)}));
+  await p.click(".campage .camclose");await p.waitForTimeout(500);const y1=await p.evaluate(()=>scrollY);
+  ok(y0>100&&held.pos==="fixed"&&held.top===-y0&&Math.abs(y1-y0)<2,"the page behind an open camera doesn't scroll ("+y0+" "+JSON.stringify(held)+" "+y1+")");
   await p.goto("http://127.0.0.1:8767/#map");await p.waitForTimeout(800);await p.evaluate(()=>{closeCard();MAP.jumpTo({center:[-97.06,27.83],zoom:11});});
   // Should I go? tab replaces Crew
   ok(await p.locator('.tabs a[data-p="go"]').count()===1&&await p.locator('.tabs a[data-p="crew"]').count()===0,"Go tab replaces the Crew tab");
