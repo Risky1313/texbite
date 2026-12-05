@@ -160,8 +160,9 @@ async function spots(old,cache){const S=[];const keep=k=>old.filter(s=>s.k===k);
   if(pa)for(const f of pa){const a=f.attributes,p=pt(f)||(isFinite(a.LATDD)?{lat:r5(a.LATDD),lng:r5(a.LONGDD)}:null);if(!p)continue;
     const lab=clean(a.Label),full=clean(a.PaddlingTrailName);if(!/access/i.test(lab)||/emergency/i.test(lab))continue;
     const m=full.match(/^(.*?Paddling Trail)\b[:\s-]*(.*)$/i)||[null,full,""];
-    const site=m[2].replace(/^([A-Za-z' .]+Section\s+)?(Initial |Intial |Alternate )?(Acc?ee?ss|Access)?\s*(Take[- ]?Out)?\s*(Point)?\s*/i,"").trim();
-    S.push(Object.assign({id:"pt"+a.OBJECTID,k:"access",n:site||m[1]+" access",w:clean(a.Water_Body),trail:m[1].replace(/^[^:]*:\s*/,"").trim()},p));}
+    const site=m[2].replace(/^([A-Za-z' .]+Section\s+)?(Initial |Intial |Alternate )?(Acc?ee?ss|Access)?\s*(Take[- ]?Out)?\s*(Point)?\s*/i,"").replace(/\s*(Initial |Intial |Alternate )?Access( Point)?$/i,"").trim();
+    const trail=m[1].replace(/^[^:]*:\s*/,"").trim();
+    S.push(Object.assign({id:"pt"+a.OBJECTID,k:"access",n:site||trail+" access",w:clean(a.Water_Body),trail},p));}
   else S.push(...keep("access").filter(s=>s.trail));
   // state park fishing piers (not ones OpenStreetMap already has)
   const osmPiers=(()=>{try{return JSON.parse(fs.readFileSync("data/places.json","utf8")).places.filter(p=>p.k==="pier");}catch(e){return [];}})();
@@ -174,7 +175,7 @@ async function spots(old,cache){const S=[];const keep=k=>old.filter(s=>s.k===k);
   const trout=[];if(tr)for(const row of (tr.match(/<tbody[\s\S]*?<\/tbody>/i)||[""])[0].split(/<tr/i).slice(1)){const c=[...row.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi)].map(m=>m[1]);if(c.length<5)continue;
     const name=clean(c[0]),city=clean(c[1]);if(!name||/total/i.test(name))continue;
     const how=(c[0].match(/data-title='([^']*)'/)||[])[1];
-    trout.push({name,city,total:+clean(c[2]).replace(/[^\d]/g,"")||null,dates:clean(c[3]).split(/\s*,\s*/).filter(x=>/\d+\/\d+\/\d{4}/.test(x)).map(x=>{const [m,d,y]=x.split("/").map(Number);return `${y}-${String(m).padStart(2,"0")}-${String(d).padStart(2,"0")}`;}),nf:/highlight1/.test(row),how:how?clean(how.replace(/^[^:]*:\s*/,"")).slice(0,300):null});}
+    trout.push({name,city,total:+clean(c[2]).replace(/[^\d]/g,"")||null,dates:clean(c[3]).split(/\s*,\s*/).filter(x=>/\d+\/\d+\/\d{4}/.test(x)).map(x=>{const [m,d,y]=x.split("/").map(Number);return `${y}-${String(m).padStart(2,"0")}-${String(d).padStart(2,"0")}`;}),how:how?clean(how.replace(/^[^:]*:\s*/,"")).slice(0,300):null});}
   console.log("trout stocking sites:",trout.length);
   const nfh=await txt("https://tpwd.texas.gov/fishboat/fish/programs/neighborhood-fishin/");const nf=[];
   if(nfh)for(const m of nfh.matchAll(/href="(https:\/\/www\.google\.com\/maps\/place\/[^"]+)"\s+title="Directions to ([^"]+)"/gi)){const u=decodeURIComponent(m[1]);
@@ -182,7 +183,7 @@ async function spots(old,cache){const S=[];const keep=k=>old.filter(s=>s.k===k);
   console.log("Neighborhood Fishin' lakes:",nf.length);
   let placed=0;
   for(const t of trout){const ll=await geocodePlace(t.name,t.city,cache);if(!ll){console.log("  trout site not found:",t.name,"|",t.city);continue;}placed++;
-    S.push({id:"ts"+norm(t.name+t.city).slice(0,24),k:"stocked",n:t.name.replace(/\s*\([^)]*\)/,""),city:t.city,lat:ll[0],lng:ll[1],trout:{n:t.total,dates:t.dates},nf:t.nf?1:undefined,how:t.how||undefined});}
+    S.push({id:"ts"+norm(t.name+t.city).slice(0,24),k:"stocked",n:t.name.replace(/\s*\([^)]*\)/,""),city:t.city,lat:ll[0],lng:ll[1],trout:{n:t.total,dates:t.dates},how:t.how||undefined});}
   for(const x of nf){let ll=x.ll;if(!ll){const k="nf|"+x.q.toLowerCase();if(!cache[k]){const r=(await nominatim(x.q)).find(r=>/Texas/.test(r.display_name||""));if(r)cache[k]=[r5(+r.lat),r5(+r.lon)];}ll=cache[k];}
     if(!ll)continue;const same=S.find(s=>s.k==="stocked"&&miles(s.lat,s.lng,ll[0],ll[1])<0.6);
     if(same){same.nf=1;same.lat=ll[0];same.lng=ll[1];same.n=x.name;}else S.push({id:"nf"+norm(x.name).slice(0,24),k:"stocked",n:x.name,lat:ll[0],lng:ll[1],nf:1});}
