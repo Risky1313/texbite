@@ -144,7 +144,7 @@ function renderSpot(){
     <div class="card" id="spFish" hidden></div>`;
   let fishDone=false;const fish=n=>{if(fishDone||!n)return;fishDone=true;whatsCaught(sp.lat,sp.lng,!!n.coastal).then(h=>{const f=$("#spFish");if(f&&(currentTarget()||{}).id===sp.id){f.innerHTML=h.replace('style="margin-top:12px"','style="margin:0"');f.hidden=false;}});};
   fish(c);
-  loadCams().then(()=>{const el=$("#spCam");if(el&&(currentTarget()||{}).id===sp.id)el.innerHTML=camRow(sp.lat,sp.lng);});
+  Promise.all([loadCams(),loadVids()]).then(()=>{const el=$("#spCam");if(el&&(currentTarget()||{}).id===sp.id)el.innerHTML=nearRows(sp.lat,sp.lng);});
   $("#spMap").onclick=()=>showOnMap(sp.lat,sp.lng);
   $("#spCatch").onclick=()=>catchSheet(null,{lat:sp.lat,lng:sp.lng,place:sp.name==="Dropped pin"?"":sp.name,spot:sp.share==="point"?"":sp.id.startsWith("place-")?sp.id:"spot-"+sp.id});
   if(saved)$("#spEdit").onclick=()=>spotSheet(sp);

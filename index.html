@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Barlow+Condensed:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&display=swap">
-<script>window.APP_BUILD="0.11.1";</script>
+<script>window.APP_BUILD="0.12.0";</script>
 <script src="firebase-config.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -576,6 +576,18 @@ details.more summary{font-weight:600;font-size:.9rem;cursor:pointer}
 .campage .camframe{position:relative;margin:0 -4px;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}
 .campage .camframe iframe,.campage .camframe .camimg{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000 center/cover no-repeat}
 .campage .camframe .camimg{object-fit:contain}
+/* today's videos */
+.livepill.vid{background:var(--sea);color:#fff}
+.livepill.vid::before{display:none}
+.vidrow .camthumb{background:var(--sea)}
+.vidpage .vidtitle{margin:12px 0 2px;font-weight:700;line-height:1.3}
+.vidlist{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.vidpick{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:6px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.vidpick.on{border-color:var(--sea);box-shadow:0 0 0 1px var(--sea) inset}
+.vidpick .camthumb{position:relative;flex:0 0 auto;width:64px;height:36px;border-radius:8px;overflow:hidden;background:var(--sea)}
+.vidpick .camthumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vidpick b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.88rem;line-height:1.25}
+.vidpick .muted{display:block;margin-top:2px}
 .camwait{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#000 center/cover no-repeat}
 .camwait span{padding:8px 14px;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font-size:.85rem;font-weight:600}
 .camoff{position:absolute;inset:0;display:flex;align-items:flex-end}
@@ -1225,7 +1237,7 @@ const Data=(function(){
 if(typeof module!=="undefined")module.exports=Data;
 
 // ---------- Version (bump with every change so home-screen phones reload) ----------
-const APP_V="0.11.1";
+const APP_V="0.12.0";
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -1551,7 +1563,7 @@ function renderSpot(){
     <div class="card" id="spFish" hidden></div>`;
   let fishDone=false;const fish=n=>{if(fishDone||!n)return;fishDone=true;whatsCaught(sp.lat,sp.lng,!!n.coastal).then(h=>{const f=$("#spFish");if(f&&(currentTarget()||{}).id===sp.id){f.innerHTML=h.replace('style="margin-top:12px"','style="margin:0"');f.hidden=false;}});};
   fish(c);
-  loadCams().then(()=>{const el=$("#spCam");if(el&&(currentTarget()||{}).id===sp.id)el.innerHTML=camRow(sp.lat,sp.lng);});
+  Promise.all([loadCams(),loadVids()]).then(()=>{const el=$("#spCam");if(el&&(currentTarget()||{}).id===sp.id)el.innerHTML=nearRows(sp.lat,sp.lng);});
   $("#spMap").onclick=()=>showOnMap(sp.lat,sp.lng);
   $("#spCatch").onclick=()=>catchSheet(null,{lat:sp.lat,lng:sp.lng,place:sp.name==="Dropped pin"?"":sp.name,spot:sp.share==="point"?"":sp.id.startsWith("place-")?sp.id:"spot-"+sp.id});
   if(saved)$("#spEdit").onclick=()=>spotSheet(sp);
@@ -2146,7 +2158,7 @@ function mapStyleSpec(){
     chart:{type:"raster",tiles:[`https://gis.charttools.noaa.gov/arcgis/rest/services/MCS/NOAAChartDisplay/MapServer/exts/MaritimeChartService/MapServer/export?bbox={bbox-epsg-3857}&bboxSR=3857&imageSR=3857&size=512,512&format=png&transparent=true&f=image&display_params=${ENC_PARAMS}`],tileSize:512,minzoom:12,maxzoom:18,attribution:"Soundings: NOAA charts (not for navigation)"},
     radar:{type:"raster",tiles:[RADAR()],tileSize:256,maxzoom:10,attribution:"Radar: NWS via Iowa Environmental Mesonet"},
     river:{type:"raster",tiles:["https://tpwd.texas.gov/arcgis/rest/services/Inland/River_Access_and_Conservation_Areas/MapServer/export?bbox={bbox-epsg-3857}&bboxSR=3857&imageSR=3857&size=512,512&format=png32&transparent=true&f=image"],tileSize:512,minzoom:7,attribution:"River access: TPWD"},
-    warnings:{type:"geojson",data:EMPTY},places:{type:"geojson",data:EMPTY},cams:{type:"geojson",data:EMPTY},stations:{type:"geojson",data:EMPTY},catches:{type:"geojson",data:EMPTY},tap:{type:"geojson",data:EMPTY},range:{type:"geojson",data:EMPTY},rangelabels:{type:"geojson",data:EMPTY},lakedepth:{type:"geojson",data:EMPTY},lakelabels:{type:"geojson",data:EMPTY},depthlines:{type:"geojson",data:EMPTY,tolerance:0.2},depthlabels:{type:"geojson",data:EMPTY,tolerance:0.2},channels:{type:"geojson",data:EMPTY,tolerance:0.2},channellabels:{type:"geojson",data:EMPTY,tolerance:0.2}},
+    warnings:{type:"geojson",data:EMPTY},places:{type:"geojson",data:EMPTY},cams:{type:"geojson",data:EMPTY},vids:{type:"geojson",data:EMPTY},stations:{type:"geojson",data:EMPTY},catches:{type:"geojson",data:EMPTY},tap:{type:"geojson",data:EMPTY},range:{type:"geojson",data:EMPTY},rangelabels:{type:"geojson",data:EMPTY},lakedepth:{type:"geojson",data:EMPTY},lakelabels:{type:"geojson",data:EMPTY},depthlines:{type:"geojson",data:EMPTY,tolerance:0.2},depthlabels:{type:"geojson",data:EMPTY,tolerance:0.2},channels:{type:"geojson",data:EMPTY,tolerance:0.2},channellabels:{type:"geojson",data:EMPTY,tolerance:0.2}},
   layers:[
     {id:"sat",type:"raster",source:"sat"},{id:"satoff",type:"raster",source:"satoff",layout:{visibility:"none"}},{id:"osm",type:"raster",source:"osm"},{id:"topo",type:"raster",source:"topo"},
     {id:"depth",type:"raster",source:"depth",paint:{"raster-opacity":0.8}},
@@ -2170,6 +2182,7 @@ function mapStyleSpec(){
     {id:"places-icon",type:"symbol",source:"places",minzoom:9,layout:{"icon-image":["concat","pk-",["get","k"]],"icon-size":["interpolate",["linear"],["zoom"],9,0.6,13,0.9],"icon-allow-overlap":true,"symbol-sort-key":["match",["get","k"],"pier",0,"jetty",1,"fishing",2,"park",3,4]}},
     {id:"places-label",type:"symbol",source:"places",minzoom:11,layout:{"text-field":["get","n"],"text-font":["Noto Sans Regular"],"text-size":12,"text-offset":[0,1.4],"text-anchor":"top","text-max-width":9,"text-optional":true},paint:{"text-color":"#fff","text-halo-color":"rgba(0,0,0,.85)","text-halo-width":1.6}},
     {id:"places-cam",type:"symbol",source:"places",minzoom:9,filter:["==",["get","cam"],1],layout:{"icon-image":"cambadge","icon-size":["interpolate",["linear"],["zoom"],9,0.6,13,0.9],"icon-offset":[16,-16],"icon-allow-overlap":true,"icon-ignore-placement":true}},
+    {id:"vids-icon",type:"symbol",source:"vids",layout:{"icon-image":"vid","icon-size":["interpolate",["linear"],["zoom"],5,0.5,9,0.65,13,0.9],"icon-allow-overlap":true}},
     {id:"cams-icon",type:"symbol",source:"cams",layout:{"icon-image":["case",["get","live"],"cam","cam-off"],"icon-size":["interpolate",["linear"],["zoom"],5,0.5,9,0.65,13,0.9],"icon-allow-overlap":true,"symbol-sort-key":["case",["get","live"],0,1]}},
     {id:"range-ring",type:"line",source:"range",filter:["==",["get","t"],"ring"],paint:{"line-color":"rgba(255,255,255,.85)","line-width":1.3,"line-dasharray":[3,3]}},
     {id:"range-cast",type:"line",source:"range",filter:["==",["get","t"],"cast"],layout:{"line-cap":"round"},paint:{"line-color":"#F0A443","line-width":3}},
@@ -2202,7 +2215,7 @@ function applyLayers(){
   vis("warn-fill",p.warnings);vis("warn-line",p.warnings);
   ["places-dot","places-icon","places-label"].forEach(l=>vis(l,p.places));
   // live cams: a camera next to a pier or jetty shows as a badge on that place's icon (when places are on)
-  vis("cams-icon",p.cams);vis("places-cam",p.cams&&p.places);
+  vis("cams-icon",p.cams);vis("places-cam",p.cams&&p.places);vis("vids-icon",p.cams);
   if(MAP.getLayer("cams-icon"))MAP.setFilter("cams-icon",p.places?["!=",["get","merged"],1]:null);
   vis("catches-dot",p.catches);vis("catches-label",p.catches);
   vis("stations",p.gauges);vis("stations-label",p.gauges);vis("river",p.river);
@@ -2243,6 +2256,9 @@ function placesData(){placesData.k=String(craft());
     Object.entries(pick).forEach(([pid,x])=>{merged.add(x.c.id);withCam.add(pid);});
     const s=MAP&&MAP.getSource("places");if(s)s.setData({type:"FeatureCollection",features:shown.map(p=>({type:"Feature",geometry:{type:"Point",coordinates:[p.lng,p.lat]},properties:{id:p.id,k:p.k,n:p.n,cam:withCam.has(p.id)?1:0}}))});
     const cs=MAP&&MAP.getSource("cams");if(cs)cs.setData({type:"FeatureCollection",features:cams.map(c=>({type:"Feature",geometry:{type:"Point",coordinates:[c.lng,c.lat]},properties:{id:c.id,n:c.n,live:!!c.live,merged:merged.has(c.id)?1:0}}))});});}
+// Today's videos: a marker for each stretch of coast with a video posted today
+function vidsData(){return loadVids().then(()=>{const s=MAP&&MAP.getSource("vids");
+  if(s)s.setData({type:"FeatureCollection",features:vidAreas().map(a=>({type:"Feature",geometry:{type:"Point",coordinates:[a.lng,a.lat]},properties:{id:a.id,n:a.n}}))});});}
 function showMe(fly){
   if(!navigator.geolocation){if(fly)toast("Location isn't available");return;}
   // the button pulses while it finds you, then turns solid while the map is centered on you
@@ -2262,9 +2278,9 @@ function initMap(){
   MAP.on("moveend",()=>{const c=MAP.getCenter();try{localStorage.setItem("tb-mapview",JSON.stringify({lat:c.lat,lng:c.lng,zoom:MAP.getZoom()}))}catch(e){}applyLayers();loadLakeDepth();warnChip();updateDepthLines();Range.draw();});
   MAP.on("load",()=>{
     Object.keys(PLACE_KINDS).forEach(k=>{if(!MAP.hasImage("pk-"+k))MAP.addImage("pk-"+k,placeIcon(k),{pixelRatio:2});});
-    if(!MAP.hasImage("cam")){MAP.addImage("cam",camIcon(false),{pixelRatio:2});MAP.addImage("cam-off",camIcon(true),{pixelRatio:2});MAP.addImage("cambadge",camBadge(),{pixelRatio:2});}
+    if(!MAP.hasImage("cam")){MAP.addImage("cam",camIcon(false),{pixelRatio:2});MAP.addImage("cam-off",camIcon(true),{pixelRatio:2});MAP.addImage("cambadge",camBadge(),{pixelRatio:2});MAP.addImage("vid",vidIcon(),{pixelRatio:2});}
     applyLayers();drawMarkers();
-    placesData();
+    placesData();vidsData();
     Data.refData().then(R=>MAP.getSource("stations").setData({type:"FeatureCollection",features:
       R.stations.map(s=>({type:"Feature",geometry:{type:"Point",coordinates:[s.lng,s.lat]},properties:{n:s.name,t:"noaa"}})).concat(
       R.lakes.map(l=>({type:"Feature",geometry:{type:"Point",coordinates:[l.lng,l.lat]},properties:{n:l.name+(l.pct!=null?" · "+(+l.pct).toFixed(1)+"% full":""),t:"lake"}})))}));
@@ -2274,13 +2290,14 @@ function initMap(){
   addEventListener("online",applyLayers);addEventListener("offline",applyLayers);
   // Tap: a catch opens it; anything else (a place or open water) opens the spot card
   MAP.on("click",e=>{
-    const f=MAP.queryRenderedFeatures(e.point,{layers:["cams-icon","catches-dot","places-icon","places-dot"].filter(l=>MAP.getLayer(l)&&MAP.getLayoutProperty(l,"visibility")!=="none")});
+    const f=MAP.queryRenderedFeatures(e.point,{layers:["cams-icon","vids-icon","catches-dot","places-icon","places-dot"].filter(l=>MAP.getLayer(l)&&MAP.getLayoutProperty(l,"visibility")!=="none")});
     const cm=f.find(x=>x.layer.id==="cams-icon");if(cm){camSheet(cm.properties.id);return;}
+    const vd=f.find(x=>x.layer.id==="vids-icon");if(vd){vidSheet(vd.properties.id);return;}
     const k=f.find(x=>x.layer.id==="catches-dot");if(k){location.hash="#catch-"+k.properties.id;return;}
     const pl=f.find(x=>x.layer.id.startsWith("places"));
     if(pl){const p=(PLACES||[]).find(x=>x.id===pl.properties.id);if(p)return spotCard({lat:p.lat,lng:p.lng,place:p});}
     spotCard({lat:e.lngLat.lat,lng:e.lngLat.lng});});
-  ["cams-icon","places-icon","places-dot","catches-dot"].forEach(l=>{MAP.on("mouseenter",l,()=>MAP.getCanvas().style.cursor="pointer");MAP.on("mouseleave",l,()=>MAP.getCanvas().style.cursor="");});
+  ["cams-icon","vids-icon","places-icon","places-dot","catches-dot"].forEach(l=>{MAP.on("mouseenter",l,()=>MAP.getCanvas().style.cursor="pointer");MAP.on("mouseleave",l,()=>MAP.getCanvas().style.cursor="");});
   $("#mModes").onclick=e=>{const b=e.target.closest("[data-m]");if(b){setMode(b.dataset.m);hideHint();}};
   $("#mMore").onclick=moreSheet;$("#mSearch").onclick=searchSheet;$("#mLocate").onclick=()=>showMe(true);MAP.on("dragstart",()=>{const b=$("#mLocate");if(b)b.classList.remove("on");});
   $("#mLegend").onclick=()=>{const l=$("#mLegend");l.classList.toggle("min");try{localStorage.setItem("tb-legend",l.classList.contains("min")?"min":"open")}catch(e){}};
@@ -2325,7 +2342,7 @@ function moreSheet(){
   const tg=(k,n,h)=>`<label class="toggle"><input type="checkbox" data-k="${k}" ${p[k]?"checked":""}><span>${n}<br><span class="muted small">${h}</span></span></label>`;
   sh.innerHTML=`<div class="card" role="dialog" aria-label="More map options"><div class="row" style="align-items:center"><h3 class="grow" style="margin:0">Map options</h3><button class="x" data-close>Done</button></div>
     <p class="muted small" style="margin:4px 0 8px">Pick Fishing, Depth, Weather or Street at the bottom of the map. These add extra things on top.</p>
-    ${tg("places","Fishing places","Piers, jetties, ramps, parks")}${tg("cams","Live cams","Beach, pier and jetty cameras you can watch")}${tg("catches","Catches","Where you and your crew caught fish")}
+    ${tg("places","Fishing places","Piers, jetties, ramps, parks")}${tg("cams","Live cams and today's videos","Beach cameras, and videos posted today from the coast")}${tg("catches","Catches","Where you and your crew caught fish")}
     ${tg("warnings","Weather warnings","NWS warnings and small craft advisories")}${tg("radar","Rain radar","Live NWS radar")}${tg("chart","NOAA chart","Buoys, channels and chart soundings in Depth mode")}${tg("gauges","Tide and lake gauges","Where the measured readings come from")}
     ${tg("river","River access (TPWD)","Paddling and bank access on rivers")}${tg("topo","Topographic map","USGS map with creeks and contour lines instead of the photo")}
     <div class="kicker" style="margin-top:16px">Offline maps</div>
@@ -2378,7 +2395,7 @@ function spotCard(t){
     <div class="cbox cwater" id="cWater" hidden></div>
     <div id="cBite"></div><div id="cFish"><div class="kicker" style="margin-top:12px">What's caught here</div><p class="muted small">Looking…</p></div>`;
   c.scrollTop=0;c.classList.remove("tall");Range.cast(lat,lng);
-  loadCams().then(()=>{const el=$("#cCam");if(el&&CARD&&CARD.id===target.id)el.innerHTML=camRow(lat,lng);});
+  Promise.all([loadCams(),loadVids()]).then(()=>{const el=$("#cCam");if(el&&CARD&&CARD.id===target.id)el.innerHTML=nearRows(lat,lng);});
   c.querySelector(".grab").onclick=()=>c.classList.toggle("tall");
   const sv=$("#cSave");if(sv)sv.onclick=()=>spotSheet(null,{lat,lng,name:pl?pl.n:"",type:pl?PLACE_KINDS[pl.k].type:undefined});
   $("#cLog").onclick=()=>catchSheet(null,{lat,lng,place:sp?sp.name:pl?pl.n:title.replace(/^Dropped pin$/,"").replace(/^On /,""),spot:sp?"spot-"+sp.id:pl?"place-"+pl.id:""});
@@ -3281,6 +3298,7 @@ function launchHtml(L,ramps,compact){if(!L)return "";const kt=(lo,hi)=>hi==null?
 // Each cam plays inside the app: YouTube live streams, Ozolio players, or a still picture that refreshes.
 let CAMS=null,camsP=null,CAMS_AT=null;
 function loadCams(){if(CAMS)return Promise.resolve(CAMS);
+  loadVids();
   if(!camsP)camsP=fetch("data/cams.json").then(r=>r.ok?r.json():{cams:[]}).catch(()=>({cams:[]})).then(j=>{CAMS=(j.cams||[]).filter(c=>c.t&&c.lat!=null);CAMS_AT=j.updated||null;return CAMS;});
   return camsP;}
 const CAM_NEAR=2;      // miles: a spot "has" a cam this close
@@ -3321,22 +3339,64 @@ function camSheet(id){const c=typeof id==="string"?camById(id):id;if(!c)return;
       <div class="muted small">${esc([c.area,c.faces].filter(Boolean).join(" · "))}</div></div>${camPill(c)}<button type="button" class="camclose" aria-label="Close camera">✕</button></div>
     <div class="camframe">${c.t==="oz"&&c.live?`<div class="camwait" style="background-image:url('${esc(camPoster(c))}')"><span>Connecting to the camera…</span></div>`:camPlayer(c)}</div>
     ${c.t==="img"&&c.live?`<p class="small muted" style="margin:6px 0 0">A new picture every few minutes${c.every?` (about every ${esc(c.every)})`:""}. TexBite reloads it while this is open.</p>`:c.live?`<p class="small muted" style="margin:6px 0 0">Tap the video for sound.${isPhone()?" Turn your phone sideways to fill the screen.":" Tap it again for full screen."}</p>`:""}
+    <div class="camalt">${c.live?"":vidRow(c.lat,c.lng)}</div>
     <div class="src">Camera: ${esc(c.by)}</div>
     <div class="row" style="margin-top:12px"><button class="btn ghost grow" id="camHere">Tide, wind and water here</button></div></div>`;
   document.body.appendChild(sh);
   if(c.t==="oz"&&c.live)ozCheck(c).then(ok=>{const f=sh.querySelector(".camframe");if(!f||!sh.isConnected)return;
     if(ok===false){const d=Object.assign({},c,{live:false,down:true});f.innerHTML=camPlayer(d);const pl=sh.querySelector(".camhead .livepill");if(pl)pl.outerHTML=camPill(d);
-      const h=sh.querySelector(".campage>p");if(h)h.remove();}
+      const h=sh.querySelector(".campage>p");if(h)h.remove();const alt=sh.querySelector(".camalt");if(alt)alt.innerHTML=vidRow(c.lat,c.lng);}
     else f.innerHTML=camPlayer(c);});
   let tick=null;if(c.t==="img"&&c.live)tick=setInterval(()=>{if(!sh.isConnected)return clearInterval(tick);const im=sh.querySelector(".camimg");if(im)im.src=c.img+"?t="+Date.now();},60000);
   const close=()=>{clearInterval(tick);const f=sh.querySelector("iframe");if(f)f.src="about:blank";sh.remove();};
   sh.addEventListener("click",e=>{if(e.target===sh||e.target.closest(".camclose"))close();});
   sh.querySelector("#camHere").onclick=()=>{close();location.hash="#at-"+c.lat.toFixed(5)+","+c.lng.toFixed(5);};}
-// "Watch live" row for the map card and the spot page: the nearest cam within 2 miles
+// The rows on the map card and the spot page: the nearest cam within 2 miles, then today's video from this stretch of coast
+const nearRows=(lat,lng)=>camRow(lat,lng)+vidRow(lat,lng);
+// "Watch live" row: the nearest cam within 2 miles
 function camRow(lat,lng){const n=camsNear(lat,lng)[0];if(!n)return "";const c=n.c;
   return `<button type="button" class="camrow${c.live?"":" off"}" data-cam="${esc(c.id)}"><span class="camthumb" aria-hidden="true">${camPoster(c)&&c.live?`<img src="${esc(camPoster(c))}" alt="" loading="lazy" onerror="this.remove()">`:""}<i></i></span>
     <span class="grow"><b>${c.live?(c.t==="img"?"See the camera":"Watch live"):"Camera nearby"}</b><br><span class="muted small">${esc(c.n)} · ${n.d<0.1?"right here":fmt.n(n.d,n.d<10?1:0)+" mi"}</span></span>${camPill(c)}</button>`;}
-document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-cam]");if(b){e.preventDefault();e.stopPropagation();camSheet(b.dataset.cam);}});
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-cam],[data-vid]");if(!b)return;e.preventDefault();e.stopPropagation();
+  const open=document.querySelector(".sheet .campage");if(open)open.parentNode.dispatchEvent(new MouseEvent("click",{bubbles:true}));  // one video at a time
+  if(b.dataset.cam)camSheet(b.dataset.cam);else vidSheet(b.dataset.vid);});
+
+// ---------- Today's videos ----------
+// The newest video someone posted today from a stretch of coast (Port Aransas, Surfside, Bolivar...). data/videos.json
+// comes from scripts/videos.js every 2 hours; a video only shows on the day it was posted (Central time), newest first.
+let VIDS=null,vidsP=null;
+const centralDay=t=>new Date(t).toLocaleDateString("en-CA",{timeZone:"America/Chicago"});
+function loadVids(){if(!vidsP)vidsP=fetch("data/videos.json").then(r=>r.ok?r.json():{areas:[]}).catch(()=>({areas:[]})).then(j=>{VIDS=j.areas||[];return VIDS;});return vidsP;}
+function vidAreas(){const d=centralDay(Date.now());
+  return (VIDS||[]).map(a=>Object.assign({},a,{videos:(a.videos||[]).filter(v=>v.v&&centralDay(v.at)===d).sort((x,y)=>Date.parse(y.at)-Date.parse(x.at))})).filter(a=>a.videos.length);}
+const vidById=id=>vidAreas().find(a=>a.id===id)||null;
+function vidNear(lat,lng){return vidAreas().map(a=>({a,d:Data.miles(lat,lng,a.lat,a.lng)})).filter(x=>x.d<=x.a.r).sort((x,y)=>x.d-y.d)[0]||null;}
+const vidAge=v=>Data.age(Date.parse(v.at));
+const vidThumb=v=>`https://i.ytimg.com/vi/${encodeURIComponent(v.v)}/mqdefault.jpg`;
+// map icon: a teal circle with a white play triangle
+function vidIcon(){const r=2,S2=40*r,c=document.createElement("canvas");c.width=c.height=S2;const g=c.getContext("2d");g.scale(r,r);
+  g.beginPath();g.arc(20,20,17,0,7);g.fillStyle="#137A78";g.fill();g.lineWidth=3;g.strokeStyle="#fff";g.stroke();
+  g.fillStyle="#fff";g.beginPath();g.moveTo(15.5,12.5);g.lineTo(28,20);g.lineTo(15.5,27.5);g.closePath();g.fill();return {width:S2,height:S2,data:g.getImageData(0,0,S2,S2).data};}
+function vidRow(lat,lng){const n=vidNear(lat,lng);if(!n)return "";const a=n.a,v=a.videos[0];
+  return `<button type="button" class="camrow vidrow" data-vid="${esc(a.id)}"><span class="camthumb" aria-hidden="true"><img src="${esc(vidThumb(v))}" alt="" loading="lazy" onerror="this.remove()"><i></i></span>
+    <span class="grow"><b>Today's video</b><br><span class="muted small">${esc(a.n)} · ${esc(vidAge(v))}</span></span><span class="livepill vid">Today</span></button>`;}
+function vidFrame(v){return `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.v)}?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1" title="${esc(v.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;}
+function vidSheet(id,k){const a=typeof id==="string"?vidById(id):id;if(!a)return;k=k||0;
+  const sh=document.createElement("div");sh.className="sheet";
+  const info=v=>`<p class="vidtitle">${esc(v.title)}</p><div class="muted small">Posted ${esc(vidAge(v))} by ${esc(v.by||"someone")} on YouTube</div>`;
+  sh.innerHTML=`<div class="card campage vidpage" role="dialog" aria-label="Today's video from ${esc(a.n)}">
+    <div class="camhead"><div class="grow"><h3>Today's video</h3><div class="muted small">${esc(a.n)}</div></div><span class="livepill vid">Today</span><button type="button" class="camclose" aria-label="Close video">✕</button></div>
+    <div class="camframe">${vidFrame(a.videos[k])}</div>
+    <div class="vidinfo">${info(a.videos[k])}</div>
+    ${a.videos.length>1?`<div class="kicker" style="margin-top:14px">More from today</div><div class="vidlist">${a.videos.map((v,i)=>`<button type="button" class="vidpick${i===k?" on":""}" data-k="${i}"><span class="camthumb" aria-hidden="true"><img src="${esc(vidThumb(v))}" alt="" loading="lazy" onerror="this.remove()"><i></i></span><span class="grow"><b>${esc(v.title)}</b><span class="muted small">${esc(vidAge(v))} · ${esc(v.by||"")}</span></span></button>`).join("")}</div>`:""}
+    <p class="small muted" style="margin:10px 0 0">Tap the video for sound.${isPhone()?" Turn your phone sideways to fill the screen.":""}</p>
+    <div class="row" style="margin-top:12px"><button class="btn ghost grow" id="camHere">Tide, wind and water here</button></div></div>`;
+  document.body.appendChild(sh);
+  const close=()=>{const f=sh.querySelector("iframe");if(f)f.src="about:blank";sh.remove();};
+  sh.addEventListener("click",e=>{if(e.target===sh||e.target.closest(".camclose"))return close();
+    const pk=e.target.closest(".vidpick");if(pk){const v=a.videos[+pk.dataset.k];sh.querySelector(".camframe").innerHTML=vidFrame(v);sh.querySelector(".vidinfo").innerHTML=info(v);
+      sh.querySelectorAll(".vidpick").forEach(b=>b.classList.toggle("on",b===pk));}});
+  sh.querySelector("#camHere").onclick=()=>{close();location.hash="#at-"+a.lat.toFixed(5)+","+a.lng.toFixed(5);};}
 
 // Start: show the page, then connect (Firebase when configured, else this device only).
 route();

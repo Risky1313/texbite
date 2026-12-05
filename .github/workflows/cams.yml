@@ -1,10 +1,10 @@
-name: Check live cams
+name: Check live cams and today's videos
 on:
   schedule:
     - cron: "17 */2 * * *"   # every 2 hours
   workflow_dispatch:
   push:
-    paths: ["scripts/cams.js", "data/cam-list.json", ".github/workflows/cams.yml"]
+    paths: ["scripts/cams.js", "data/cam-list.json", "scripts/videos.js", "data/video-areas.json", ".github/workflows/cams.yml"]
 permissions:
   contents: write
 concurrency: cams
@@ -18,10 +18,11 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/cams.js
+      - run: node scripts/videos.js
+        continue-on-error: true
       - name: Commit if changed
         run: |
           git config user.name "texbite-bot"
           git config user.email "texbite-bot@users.noreply.github.com"
-          [ -f data/cams.json ] || exit 0
-          git add data/cams.json
-          git diff --cached --quiet || (git commit -m "Live cams check" && git pull --rebase && git push)
+          git add data/cams.json data/videos.json 2>/dev/null || git add data/cams.json
+          git diff --cached --quiet || (git commit -m "Live cams and today's videos check" && git pull --rebase && git push)

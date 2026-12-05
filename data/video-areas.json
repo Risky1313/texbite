@@ -1,0 +1,14 @@
+{"note":"Stretches of the Texas coast that get a 'Today's video' when someone posts one. scripts/videos.js searches YouTube (uploaded today) every 2 hours and keeps videos whose title names the place (re) and the water (surf, beach, jetty, pier, fishing...). lat/lng is where the map marker goes; r (miles) is how far from it a spot shows the video. Areas are checked in order: the first whose re matches a title gets the video.",
+"areas":[
+ {"id":"south-padre","n":"South Padre Island","lat":26.1090,"lng":-97.1660,"r":14,"re":"south padre|\\bspi\\b|isla blanca|port isabel|boca chica|brazos santiago","q":["south padre fishing","south padre beach","south padre surf"]},
+ {"id":"port-mansfield","n":"Port Mansfield and Baffin Bay","lat":26.5560,"lng":-97.4250,"r":20,"re":"port mansfield|baffin bay|riviera beach","q":["baffin bay fishing","port mansfield fishing"]},
+ {"id":"north-padre","n":"North Padre and Packery Channel","lat":27.6150,"lng":-97.2010,"r":14,"re":"packery|bob hall|north padre|padre island|malaquite|whitecap beach|j\\.? ?p\\.? luby","q":["packery channel","bob hall pier","padre island beach","corpus christi surf"]},
+ {"id":"port-aransas","n":"Port Aransas","lat":27.8350,"lng":-97.0470,"r":12,"re":"port aransas|\\bport a\\b|mustang island|caldwell pier","q":["port aransas fishing","port aransas beach","port aransas surf"]},
+ {"id":"rockport","n":"Rockport and Aransas Pass","lat":28.0300,"lng":-97.0500,"r":12,"re":"rockport|fulton|aransas pass|copano","q":["rockport fishing","aransas pass fishing"]},
+ {"id":"port-oconnor","n":"Port O'Connor","lat":28.4460,"lng":-96.3950,"r":14,"re":"port o.?connor|matagorda island|seadrift","q":["port o'connor fishing"]},
+ {"id":"matagorda","n":"Matagorda and Sargent","lat":28.5960,"lng":-95.9780,"r":15,"re":"matagorda|sargent","q":["matagorda fishing","sargent beach texas"]},
+ {"id":"surfside","n":"Surfside and Freeport","lat":28.9470,"lng":-95.2840,"r":12,"re":"surfside|freeport|quintana|bryan beach","q":["surfside beach texas","surfside jetty","freeport fishing"]},
+ {"id":"galveston","n":"Galveston","lat":29.2830,"lng":-94.7900,"r":14,"re":"galveston|texas city dike|pleasure pier|61st (st|street) pier|san luis pass","q":["galveston fishing","galveston beach","galveston surf"]},
+ {"id":"bolivar","n":"Bolivar and Crystal Beach","lat":29.4570,"lng":-94.6360,"r":16,"re":"bolivar|crystal beach|rollover pass|high island|gilchrist","q":["bolivar fishing","crystal beach texas","bolivar beach"]},
+ {"id":"sabine","n":"Sabine Pass and McFaddin","lat":29.6600,"lng":-93.8400,"r":16,"re":"sabine|port arthur|mcfaddin|sea rim","q":["sabine pass fishing"]}
+]}

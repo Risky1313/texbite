@@ -5,6 +5,7 @@ const ROOT=path.join(__dirname,".."),FIX=path.join(__dirname,"fixtures"),OUT=pat
 const fx=n=>{const f=JSON.parse(fs.readFileSync(path.join(FIX,n+".json"),"utf8"));return {status:f.status,body:f.body,contentType:"application/json",headers:{"access-control-allow-origin":"*"}};};
 const PNG=Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==","base64");
 const srv=http.createServer((q,s)=>{let p=decodeURIComponent(q.url.split("?")[0]);if(p==="/")p="/index.html";
+  if(p==="/data/videos.json"&&global.VIDS){s.setHeader("content-type","application/json");return s.end(JSON.stringify(global.VIDS));}
   if(p==="/version.json"&&global.VJ){s.setHeader("content-type","application/json");return s.end(JSON.stringify({v:global.VJ}));}
   if(p==="/firebase-config.js"){s.setHeader("content-type","text/javascript");return s.end("window.FIREBASE_CONFIG=null;");}
   let f=path.join(ROOT,p);if(p==="/data/places.json")f=path.join(FIX,"places-sample.json");
@@ -25,6 +26,12 @@ let fails=0;const ok=(c,m)=>{console.log((c?"ok   ":"FAIL ")+m);if(!c)fails++;};
   // run the app at the moment the fixtures were recorded, so "latest reading" checks don't go stale between refreshes
   const FIXT=Date.parse(JSON.parse(fs.readFileSync(path.join(FIX,"noaa-wind.json"),"utf8")).fetched)+5*60e3;
   if(FIXT)await c.clock.setSystemTime(new Date(FIXT));
+  // today's videos: two from Surfside and one from Port Aransas posted today, and one from Bolivar posted yesterday
+  const vat=m=>new Date((FIXT||Date.now())-m*60e3).toISOString();
+  global.VIDS={updated:vat(5),areas:[
+    {id:"surfside",n:"Surfside and Freeport",lat:28.947,lng:-95.284,r:12,videos:[{v:"AAAAAAAAAA2",title:"Surfside jetty reds this morning",by:"Jetty Rat",at:vat(90),len:"8:43"},{v:"AAAAAAAAAA1",title:"Shark fishing Surfside's rough beach",by:"Test Angler",at:vat(30),len:"11:19"}]},
+    {id:"port-aransas",n:"Port Aransas",lat:27.835,lng:-97.047,r:12,videos:[{v:"AAAAAAAAAA3",title:"Port A surf today",by:"Port A Surf",at:vat(20),len:"4:10"}]},
+    {id:"bolivar",n:"Bolivar and Crystal Beach",lat:29.457,lng:-94.636,r:16,videos:[{v:"AAAAAAAAAA4",title:"Bolivar beach fishing",by:"Old News",at:vat(36*60),len:"5:00"}]}]};
   const p=await c.newPage();const errs=[];p.on("pageerror",e=>errs.push(e.message));p.on("console",m=>{if(m.type()==="error"&&!/ERR_|net::|Failed to load resource/.test(m.text()))errs.push(m.text());});
   const calls={},nceiUrls=[];
   await p.route(/gstatic|fonts\.googleapis/,r=>r.abort());
@@ -246,6 +253,30 @@ let fails=0;const ok=(c,m)=>{console.log((c?"ok   ":"FAIL ")+m);if(!c)fails++;};
   const held=await p.evaluate(()=>({pos:document.body.style.position,top:Math.round(document.body.getBoundingClientRect().top)}));
   await p.click(".campage .camclose");await p.waitForTimeout(500);const y1=await p.evaluate(()=>scrollY);
   ok(y0>100&&held.pos==="fixed"&&held.top===-y0&&Math.abs(y1-y0)<2,"the page behind an open camera doesn't scroll ("+y0+" "+JSON.stringify(held)+" "+y1+")");
+  // Today's videos: the newest video posted today from a stretch of coast, on the map and at spots there
+  await p.goto("http://127.0.0.1:8767/#map");await p.waitForTimeout(1200);
+  const vf=await p.evaluate(()=>MAP.getSource("vids")._data.features.map(f=>f.properties.id));
+  ok(vf.includes("surfside")&&vf.includes("port-aransas")&&!vf.includes("bolivar"),"today's videos show on the map, yesterday's don't ("+vf.join(",")+")");
+  await p.evaluate(()=>{closeCard();MAP.jumpTo({center:[-95.29,28.94],zoom:12});});await p.waitForTimeout(1200);
+  ok(await p.evaluate(()=>MAP.queryRenderedFeatures({layers:["vids-icon"]}).length)===1,"the video marker is drawn");
+  await p.screenshot({path:OUT+"/vid-map.png"});
+  await p.evaluate(()=>spotCard({lat:28.93397,lng:-95.29191}));await p.waitForTimeout(1500);
+  ok(/Today's video/.test(await p.textContent("#cCam"))&&/Surfside and Freeport · 3\d min ago/.test(await p.textContent("#cCam")),"a spot near Surfside shows today's newest video");
+  await p.screenshot({path:OUT+"/vid-card.png"});
+  await p.click("#cCam .vidrow");await p.waitForSelector(".vidpage iframe");await p.waitForTimeout(600);
+  ok(/youtube-nocookie\.com\/embed\/AAAAAAAAAA1\?autoplay=1&mute=1&playsinline=1/.test(await p.getAttribute(".vidpage iframe","src"))&&/Posted 3\d min ago by Test Angler on YouTube/.test(await p.textContent(".vidpage")),"it plays inside the app and says when it was posted");
+  await p.screenshot({path:OUT+"/vid-sheet.png"});
+  await p.click('.vidpick[data-k="1"]');await p.waitForTimeout(300);
+  ok(/AAAAAAAAAA2/.test(await p.getAttribute(".vidpage iframe","src"))&&/Jetty Rat/.test(await p.textContent(".vidinfo")),"more from today plays the next one");
+  await p.click(".vidpage .camclose");await p.waitForTimeout(500);
+  await p.evaluate(()=>{closeCard();spotCard({lat:29.46,lng:-94.64});});await p.waitForTimeout(1500);
+  ok(!/Today's video/.test(await p.textContent("#cCam")),"yesterday's video doesn't show");
+  // a camera that's down offers today's video from that stretch of coast
+  await p.evaluate(()=>{closeCard();camSheet({id:"t",t:"yt",n:"Test cam",area:"Port Aransas",lat:27.83,lng:-97.05,by:"Test",live:false});});await p.waitForTimeout(600);
+  ok(/Today's video/.test(await p.textContent(".campage .camalt")),"an offline camera offers today's video nearby");
+  await p.click(".campage .camalt .vidrow");await p.waitForTimeout(700);
+  ok(await p.locator(".sheet .campage").count()===1&&/AAAAAAAAAA3/.test(await p.getAttribute(".vidpage iframe","src")),"and plays it in place of the camera");
+  await p.click(".vidpage .camclose");await p.waitForTimeout(500);
   await p.goto("http://127.0.0.1:8767/#map");await p.waitForTimeout(800);await p.evaluate(()=>{closeCard();MAP.jumpTo({center:[-97.06,27.83],zoom:11});});
   // Should I go? tab replaces Crew
   ok(await p.locator('.tabs a[data-p="go"]').count()===1&&await p.locator('.tabs a[data-p="crew"]').count()===0,"Go tab replaces the Crew tab");
