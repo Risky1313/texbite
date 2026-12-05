@@ -13,7 +13,8 @@ const UA={"User-Agent":"TexBite family fishing app (github.com/Risky1313/texbite
 const OSM={"User-Agent":"TexBite (github.com/Risky1313/texbite)","Accept-Language":"en"};
 const OUT="data/fw";
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-async function txt(u,h){for(let i=0;i<3;i++){try{const r=await fetch(u,{headers:h||UA});if(r.ok)return await r.text();if(r.status===404)return null;}catch(e){}await sleep(2500*(i+1));}return null;}
+// every request gives up after 40 seconds (a stuck connection would otherwise hang the job)
+async function txt(u,h){for(let i=0;i<3;i++){try{const r=await fetch(u,{headers:h||UA,signal:AbortSignal.timeout(40000)});if(r.ok)return await r.text();if(r.status===404)return null;}catch(e){}await sleep(2500*(i+1));}return null;}
 async function getJSON(u,h){const t=await txt(u,h);try{return t?JSON.parse(t):null;}catch(e){return null;}}
 const ent=s=>String(s||"").replace(/&nbsp;/g," ").replace(/&quot;/g,'"').replace(/&#0?39;|&apos;|&rsquo;|&lsquo;/g,"'").replace(/&ldquo;|&rdquo;/g,'"').replace(/&ndash;|&mdash;/g,"-").replace(/&deg;/g,"°").replace(/&amp;/g,"&");
 const clean=s=>ent(String(s||"").replace(/<!--[\s\S]*?-->/g," ").replace(/<br\s*\/?>/gi," ").replace(/<[^>]+>/g," ")).replace(/\s+/g," ").replace(/\s+([.,;:!?])/g,"$1").trim();
@@ -229,21 +230,23 @@ async function main(){
   const ramps=(()=>{try{return JSON.parse(fs.readFileSync("data/ramps.json","utf8")).ramps;}catch(e){return [];}})();
   const twdb=(()=>{try{return JSON.parse(fs.readFileSync("data/lakes.json","utf8")).lakes;}catch(e){return [];}})();
   const hq=await agolAll("Texas_State_Parks_Headquarters__Access_Points/FeatureServer/0","1=1","Name,DDX,DDY")||[];
-  const lakes=[];let failed=0;
-  for(const [slug,listName] of Object.entries(slugs)){
+  const lakes=[];let failed=0;const t0=Date.now();
+  const readLake=async([slug,listName])=>{
     const h=await txt(BASE+slug+"/");await sleep(250);
-    if(!h||!/Lake Characteristics|name="howgood"/i.test(h)){const o=oldLake(slug);if(o){lakes.push(o);failed++;}console.log("  no page:",slug);continue;}
+    if(!h||!/Lake Characteristics|name="howgood"/i.test(h)){const o=oldLake(slug);if(o){lakes.push(o);failed++;}console.log("  no page:",slug);return;}
     const L=parseLake(h,slug,listName);L.url=BASE+slug+"/";
     const pages=[];const seen=new Set();const todo=[...L.accessPages];
     while(todo.length&&seen.size<4){const p=todo.shift();if(seen.has(p))continue;seen.add(p);const a=await txt(BASE+slug+"/"+p);await sleep(250);if(!a)continue;pages.push(a);
       for(const m of a.matchAll(/href="((?:\.\/)?access\d*\.phtml)/gi)){const q=m[1].replace(/^\.\//,"");if(!seen.has(q))todo.push(q);}}
     delete L.accessPages;L.access=parseAccess(pages);
-    if(L.wb){const [rg,st,rc]=[await txt(ACT+"fishregs2.php?water="+L.wb),await txt(ACT+"stock_bywater.php?WB_code="+L.wb),await txt(ACT+"waterecords.php?WB_code="+L.wb)];await sleep(250);
+    if(L.wb){const [rg,st,rc]=await Promise.all([txt(ACT+"fishregs2.php?water="+L.wb),txt(ACT+"stock_bywater.php?WB_code="+L.wb),txt(ACT+"waterecords.php?WB_code="+L.wb)]);await sleep(250);
       const o=oldLake(slug)||{};
       L.regs=rg?parseRegs(rg):(o.regs||[]);if(!L.regs.length&&o.regs)L.regs=o.regs;
       L.stock=st?parseStock(st).filter(x=>x.y>=new Date().getFullYear()-3):(o.stock||[]);
       const rec=rc?parseRecords(rc):{w:o.records||[],cr:o.cr||[]};L.records=rec.w;L.cr=rec.cr;}
-    lakes.push(L);if(lakes.length%20===0)console.log(" ",lakes.length,"lakes read");}
+    lakes.push(L);if(lakes.length%20===0)console.log(" ",lakes.length,"lakes read,",Math.round((Date.now()-t0)/1000),"s");};
+  const queue=Object.entries(slugs);await Promise.all([0,1,2].map(async()=>{while(queue.length)await readLake(queue.shift());}));
+  lakes.sort((a,b)=>a.id.localeCompare(b.id));
   // statewide = what most lakes say for a fish group; a lake that says something else has a special limit
   const groups={};for(const L of lakes)for(const r of L.regs||[]){const g=groups[r.g]||(groups[r.g]={});g[r.t]=(g[r.t]||0)+1;}
   const statewide={};for(const [g,c] of Object.entries(groups)){const top=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];if(top&&top[1]>=lakes.length*0.4)statewide[g]=top[0];}
@@ -278,6 +281,7 @@ async function main(){
     if(L.facts&&L.facts.acres)row.a=L.facts.acres;if(L.tw)row.tw=L.tw;if(L.wb)row.wb=L.wb;if((L.regs||[]).some(r=>r.x))row.x=1;if(L.noPage)row.np=1;
     idx.push(row);fs.writeFileSync(`${OUT}/lake/${L.id}.json`,JSON.stringify(L)+"\n");}
   const S=await spots(oldSpots,cache).catch(e=>{console.log("spots failed:",e);return oldSpots;});
+  console.log("spots done",Math.round((Date.now()-t0)/1000),"s");
   await streams().catch(e=>console.log("streams failed:",e));
   await flowNormals().catch(e=>console.log("flow normals failed:",e));
   fs.writeFileSync(OUT+"/geocache.json",JSON.stringify(cache)+"\n");
