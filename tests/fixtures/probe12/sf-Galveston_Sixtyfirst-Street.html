@@ -1,0 +1,1050 @@
+<!DOCTYPE html><html lang="en" style=""><head><link href="https://cmp.quantcast.com/" rel="preconnect" /><link href="https://cmp.quantcast.com/" rel="dns-prefetch" /><meta charset="utf-8" /><meta content="IE=edge" http-equiv="X-UA-Compatible" /><meta content="width=device-width, initial-scale=1.0" name="viewport" /><meta content="app-id=6450721636" name="apple-itunes-app" /><meta name="action-cable-url" content="wss://www.surf-forecast.com/cable" /><title>Galveston-61st Street Pier Webcam and Surf Cam</title><link rel="stylesheet" href="/assets/application-f0a6fcf2bae87d2730e860131cfbe12f4dae8c554078473a2f6f5a33744efd5f.css" media="all" /><link rel="stylesheet" href="/packs/css/application-ea8e664e.css" media="all" /><!-- InMobi Choice. Consent Manager Tag v3.0 (for TCF 2.2) -->
+<script type="text/javascript" async=true>
+  (function() {
+  var host = 'surf-forecast.com';
+    var element = document.createElement('script');
+    var firstScript = document.getElementsByTagName('script')[0];
+    var url = 'https://cmp.inmobi.com'
+      .concat('/choice/', 'ZUS0dMZYEZF3f', '/', host, '/choice.js?tag_version=V3');
+    var uspTries = 0;
+    var uspTriesLimit = 3;
+    element.async = true;
+    element.type = 'text/javascript';
+    element.src = url;
+
+    firstScript.parentNode.insertBefore(element, firstScript);
+
+    function makeStub() {
+      var TCF_LOCATOR_NAME = '__tcfapiLocator';
+      var queue = [];
+      var win = window;
+      var cmpFrame;
+
+      function addFrame() {
+        var doc = win.document;
+        var otherCMP = !!(win.frames[TCF_LOCATOR_NAME]);
+
+        if (!otherCMP) {
+          if (doc.body) {
+            var iframe = doc.createElement('iframe');
+
+            iframe.style.cssText = 'display:none';
+            iframe.name = TCF_LOCATOR_NAME;
+            doc.body.appendChild(iframe);
+          } else {
+            setTimeout(addFrame, 5);
+          }
+        }
+        return !otherCMP;
+      }
+
+      function tcfAPIHandler() {
+        var gdprApplies;
+        var args = arguments;
+
+        if (!args.length) {
+          return queue;
+        } else if (args[0] === 'setGdprApplies') {
+          if (
+            args.length > 3 &&
+            args[2] === 2 &&
+            typeof args[3] === 'boolean'
+          ) {
+            gdprApplies = args[3];
+            if (typeof args[2] === 'function') {
+              args[2]('set', true);
+            }
+          }
+        } else if (args[0] === 'ping') {
+          var retr = {
+            gdprApplies: gdprApplies,
+            cmpLoaded: false,
+            cmpStatus: 'stub'
+          };
+
+          if (typeof args[2] === 'function') {
+            args[2](retr);
+          }
+        } else {
+          if(args[0] === 'init' && typeof args[3] === 'object') {
+            args[3] = Object.assign(args[3], { tag_version: 'V3' });
+          }
+          queue.push(args);
+        }
+      }
+
+      function postMessageEventHandler(event) {
+        var msgIsString = typeof event.data === 'string';
+        var json = {};
+
+        try {
+          if (msgIsString) {
+            json = JSON.parse(event.data);
+          } else {
+            json = event.data;
+          }
+        } catch (ignore) {}
+
+        var payload = json.__tcfapiCall;
+
+        if (payload) {
+          window.__tcfapi(
+            payload.command,
+            payload.version,
+            function(retValue, success) {
+              var returnMsg = {
+                __tcfapiReturn: {
+                  returnValue: retValue,
+                  success: success,
+                  callId: payload.callId
+                }
+              };
+              if (msgIsString) {
+                returnMsg = JSON.stringify(returnMsg);
+              }
+              if (event && event.source && event.source.postMessage) {
+                event.source.postMessage(returnMsg, '*');
+              }
+            },
+            payload.parameter
+          );
+        }
+      }
+
+      while (win) {
+        try {
+          if (win.frames[TCF_LOCATOR_NAME]) {
+            cmpFrame = win;
+            break;
+          }
+        } catch (ignore) {}
+
+        if (win === window.top) {
+          break;
+        }
+        win = win.parent;
+      }
+      if (!cmpFrame) {
+        addFrame();
+        win.__tcfapi = tcfAPIHandler;
+        win.addEventListener('message', postMessageEventHandler, false);
+      }
+    };
+
+    makeStub();
+
+    function makeGppStub() {
+      const CMP_ID = 10;
+      const SUPPORTED_APIS = [
+        '2:tcfeuv2',
+        '6:uspv1',
+        '7:usnatv1',
+        '8:usca',
+        '9:usvav1',
+        '10:uscov1',
+        '11:usutv1',
+        '12:usctv1'
+      ];
+
+      window.__gpp_addFrame = function (n) {
+        if (!window.frames[n]) {
+          if (document.body) {
+            var i = document.createElement("iframe");
+            i.style.cssText = "display:none";
+            i.name = n;
+            document.body.appendChild(i);
+          } else {
+            window.setTimeout(window.__gpp_addFrame, 10, n);
+          }
+        }
+      };
+      window.__gpp_stub = function () {
+        var b = arguments;
+        __gpp.queue = __gpp.queue || [];
+        __gpp.events = __gpp.events || [];
+
+        if (!b.length || (b.length == 1 && b[0] == "queue")) {
+          return __gpp.queue;
+        }
+
+        if (b.length == 1 && b[0] == "events") {
+          return __gpp.events;
+        }
+
+        var cmd = b[0];
+        var clb = b.length > 1 ? b[1] : null;
+        var par = b.length > 2 ? b[2] : null;
+        if (cmd === "ping") {
+          clb(
+            {
+              gppVersion: "1.1", // must be “Version.Subversion”, current: “1.1”
+              cmpStatus: "stub", // possible values: stub, loading, loaded, error
+              cmpDisplayStatus: "hidden", // possible values: hidden, visible, disabled
+              signalStatus: "not ready", // possible values: not ready, ready
+              supportedAPIs: SUPPORTED_APIS, // list of supported APIs
+              cmpId: CMP_ID, // IAB assigned CMP ID, may be 0 during stub/loading
+              sectionList: [],
+              applicableSections: [-1],
+              gppString: "",
+              parsedSections: {},
+            },
+            true
+          );
+        } else if (cmd === "addEventListener") {
+          if (!("lastId" in __gpp)) {
+            __gpp.lastId = 0;
+          }
+          __gpp.lastId++;
+          var lnr = __gpp.lastId;
+          __gpp.events.push({
+            id: lnr,
+            callback: clb,
+            parameter: par,
+          });
+          clb(
+            {
+              eventName: "listenerRegistered",
+              listenerId: lnr, // Registered ID of the listener
+              data: true, // positive signal
+              pingData: {
+                gppVersion: "1.1", // must be “Version.Subversion”, current: “1.1”
+                cmpStatus: "stub", // possible values: stub, loading, loaded, error
+                cmpDisplayStatus: "hidden", // possible values: hidden, visible, disabled
+                signalStatus: "not ready", // possible values: not ready, ready
+                supportedAPIs: SUPPORTED_APIS, // list of supported APIs
+                cmpId: CMP_ID, // list of supported APIs
+                sectionList: [],
+                applicableSections: [-1],
+                gppString: "",
+                parsedSections: {},
+              },
+            },
+            true
+          );
+        } else if (cmd === "removeEventListener") {
+          var success = false;
+          for (var i = 0; i < __gpp.events.length; i++) {
+            if (__gpp.events[i].id == par) {
+              __gpp.events.splice(i, 1);
+              success = true;
+              break;
+            }
+          }
+          clb(
+            {
+              eventName: "listenerRemoved",
+              listenerId: par, // Registered ID of the listener
+              data: success, // status info
+              pingData: {
+                gppVersion: "1.1", // must be “Version.Subversion”, current: “1.1”
+                cmpStatus: "stub", // possible values: stub, loading, loaded, error
+                cmpDisplayStatus: "hidden", // possible values: hidden, visible, disabled
+                signalStatus: "not ready", // possible values: not ready, ready
+                supportedAPIs: SUPPORTED_APIS, // list of supported APIs
+                cmpId: CMP_ID, // CMP ID
+                sectionList: [],
+                applicableSections: [-1],
+                gppString: "",
+                parsedSections: {},
+              },
+            },
+            true
+          );
+        } else if (cmd === "hasSection") {
+          clb(false, true);
+        } else if (cmd === "getSection" || cmd === "getField") {
+          clb(null, true);
+        }
+        //queue all other commands
+        else {
+          __gpp.queue.push([].slice.apply(b));
+        }
+      };
+      window.__gpp_msghandler = function (event) {
+        var msgIsString = typeof event.data === "string";
+        try {
+          var json = msgIsString ? JSON.parse(event.data) : event.data;
+        } catch (e) {
+          var json = null;
+        }
+        if (typeof json === "object" && json !== null && "__gppCall" in json) {
+          var i = json.__gppCall;
+          window.__gpp(
+            i.command,
+            function (retValue, success) {
+              var returnMsg = {
+                __gppReturn: {
+                  returnValue: retValue,
+                  success: success,
+                  callId: i.callId,
+                },
+              };
+              event.source.postMessage(msgIsString ? JSON.stringify(returnMsg) : returnMsg, "*");
+            },
+            "parameter" in i ? i.parameter : null,
+            "version" in i ? i.version : "1.1"
+          );
+        }
+      };
+      if (!("__gpp" in window) || typeof window.__gpp !== "function") {
+        window.__gpp = window.__gpp_stub;
+        window.addEventListener("message", window.__gpp_msghandler, false);
+        window.__gpp_addFrame("__gppLocator");
+      }
+    };
+
+    makeGppStub();
+
+    var uspStubFunction = function() {
+      var arg = arguments;
+      if (typeof window.__uspapi !== uspStubFunction) {
+        setTimeout(function() {
+          if (typeof window.__uspapi !== 'undefined') {
+            window.__uspapi.apply(window.__uspapi, arg);
+          }
+        }, 500);
+      }
+    };
+
+    var checkIfUspIsReady = function() {
+      uspTries++;
+      if (window.__uspapi === uspStubFunction && uspTries < uspTriesLimit) {
+        console.warn('USP is not accessible');
+      } else {
+        clearInterval(uspInterval);
+      }
+    };
+
+    if (typeof window.__uspapi === 'undefined') {
+      window.__uspapi = uspStubFunction;
+      var uspInterval = setInterval(checkIfUspIsReady, 6000);
+    }
+  })();
+</script>
+<!-- End InMobi Choice. Consent Manager Tag v3.0 (for TCF 2.2) -->
+
+<script>
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({"page_type":"webcams","userType":"Visitor","userSignUp":null,"userOrigin":null,"premiumVia":null,"userSource":null,"userMedium":null,"userCategory":null,"aLayout":"Meteo"});
+</script>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-NK9JD6C');</script>
+<meta name="description" content="Galveston-61st Street Pier webcam - check out the wave conditions at  Galveston-61st Street Pier with our local surf cam images" /><meta name="keywords" content="Galveston-61st Street Pier webcam,Galveston-61st Street Pier surf cam,Galveston-61st Street Pier surfcam,Galveston-61st Street Pier surf webcam,Galveston-61st Street Pier cam,surf cam,surf webcam,webcam,beach camera,cam" /><meta name="csrf-param" content="authenticity_token" />
+<meta name="csrf-token" content="Llrk41_AjzFgaYurdRkzTAIuvj5_V4Z5_2IXeMYndMhcNqzcDDbFT_peRmwSrc7DYb8TqxBL1D5DvDSl-F_gUA" /><meta content="598b11c408b04ed6abd362564e0ed7bb-dab8c7ef6e664722-0" name="sentry-trace" /><meta content="1.0" name="sentry-replay-paywall-rate" /><script>window.sentryOnLoad = function() {
+  var options = {"dsn":"https://b30ac5ee37b84445cdcc055414c3a7a4@improve.snow-forecast.com/10","environment":"production","enableLogs":true,"traceLifecycle":"static","dataCollection":{"userInfo":false,"cookies":false,"httpBodies":[],"httpHeaders":{"request":{"deny":["forwarded","-ip","remote-","via","-user"]},"response":{"deny":["forwarded","-ip","remote-","via","-user"]}},"urlQueryParams":{"deny":["forwarded","-ip","remote-","via","-user"]},"genAI":{"inputs":false,"outputs":false},"databaseQueryData":false,"graphQL":{"document":false,"variables":false}},"ignoreErrors":["Script error.","The I/O read operation failed.","Failed to fetch (pagead2.googlesyndication.com)","Failed to fetch (securepubads.g.doubleclick.net)","Failed to fetch (prebid.a-mo.net)","isPlacementXdom","googletag.setConfig"],"denyUrls":["googlesyndication.com","doubleclick.net","adsbygoogle","prebid","a-mo.net","amazon-adsystem.com","rubiconproject.com","mediatradecraft.com","/tcfv2/","cmp2.js","privacy-mgmt.com","cookielaw.org","smart-tag","widget.en.js"],"tunnel":"/fe-log","replaysSessionSampleRate":0.02,"replaysOnErrorSampleRate":0.0};
+  var replayOptions = {"maskAllText":false,"maskAllInputs":false,"blockAllMedia":false,"maskAttributes":[]};
+  var triggersRecord = true;
+  // Override the backend decision propagated in the trace meta tags with
+  // the independently configured browser sampling rate.
+  options.tracesSampler = function() {
+    return 0.0;
+  };
+  options.integrations = [];
+  // Installed explicitly: left to the loader, the integration (and with it
+  // the propagation headers) would exist only while the loader settings in
+  // the Sentry UI keep a truthy tracesSampleRate in the merged config.
+  if (window.Sentry.browserTracingIntegration) {
+    options.integrations.push(window.Sentry.browserTracingIntegration());
+  }
+  if (window.Sentry.replayIntegration && (options.replaysSessionSampleRate > 0 || options.replaysOnErrorSampleRate > 0 || triggersRecord)) {
+    options.integrations.push(window.Sentry.replayIntegration(replayOptions));
+  }
+  // Always here: a sentryOnLoad that returns without an init leaves the loader to
+  // initialise the SDK itself, with the fallback config from the Sentry UI (no
+  // tunnel, environment production).
+  window.Sentry.init(options);
+  document.dispatchEvent(new Event("sentry:initialized"));
+};</script><script crossorigin="anonymous" src="/fe-log/loader/b30ac5ee37b84445cdcc055414c3a7a4.js"></script><meta content="363396253724177" property="fb:app_id" /><script>var uj_funcs = [];</script><script>(function() {
+  window.FCLAYOUT = {};
+  var fclayout = (window.FCLAYOUT || (window.FCLAYOUT = {}));
+  if (window.matchMedia) {
+    fclayout.small = !window.matchMedia('(min-width: 768px)').matches;
+    fclayout.large = window.matchMedia('(min-width: 1024px)').matches;
+  } else {
+    fclayout.small = (window.innerWidth < 768);
+    fclayout.large = (window.innerWidth >= 1024);
+  }
+}).call(this);</script><!--[if lte IE 7]><style>.print_link {
+  display: none;
+}</style><![endif]--><link rel="stylesheet" href="/assets/printable-0574eff7c86749b6753d762dd91adc6f1c5670ae1df0bdab79bd41f4b25f9932.css" media="print" /><link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180" /><link href="/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png" /><link href="/favicon-16x16.png" rel="icon" sizes="16x16" type="image/png" /><link href="/site.webmanifest" rel="manifest" /><link color="#4458a5" href="/safari-pinned-tab.svg" rel="mask-icon" /><meta content="#4458a5" name="msapplication-TileColor" /><meta content="#cacedd" name="theme-color" /><link href="/favicon.ico" rel="shortcut icon" /><link rel="alternate" hreflang="en" href="https://www.surf-forecast.com/breaks/Galveston_Sixtyfirst-Street/webcams/latest" />
+<link rel="alternate" hreflang="es" href="https://es.surf-forecast.com/breaks/Galveston_Sixtyfirst-Street/webcams/latest" />
+<link rel="alternate" hreflang="pt" href="https://pt.surf-forecast.com/breaks/Galveston_Sixtyfirst-Street/webcams/latest" />
+<link rel="alternate" hreflang="fr" href="https://fr.surf-forecast.com/breaks/Galveston_Sixtyfirst-Street/webcams/latest" />
+<link rel="alternate" hreflang="it" href="https://it.surf-forecast.com/breaks/Galveston_Sixtyfirst-Street/webcams/latest" />
+<link rel="alternate" hreflang="nl" href="https://nl.surf-forecast.com/breaks/Galveston_Sixtyfirst-Street/webcams/latest" />
+  <script>
+      window.AdBridg = window.AdBridg || { cmd: [] };
+      window.googletag = window.googletag || { cmd: [] };
+      window.AdBridg.cmd.push({
+          action: "spa_pv_initialize",
+          config: {
+              ad_unit_section: "other_pages",
+              contextual_data: {"iab_categories":[505,498,653,660],"keywords":["surfing","Galveston-61st Street Pier","Texas"]},
+              sticky_footer: true,
+              targeting: {"pageType":"surf_webcams","breakFile":"Galveston_Sixtyfirst-Street","resortCountry":"United_States"}
+          }
+      });
+  </script>
+
+    <script async="" type="text/javascript" src="https://prod.adspsp.com/adb.4578379.min.js"></script>
+    <script async="" type="text/javascript" src="https://securepubads.g.doubleclick.net/tag/js/gpt.js"></script>
+
+    <script async="" type="text/javascript" src="https://c.amazon-adsystem.com/aax2/apstag.js"></script>
+
+    <style type="text/css">
+      @media only screen and (min-width: 0px) and (min-height: 0px) {
+          .bn-placeholder-0, .bn-placeholder-0.bn-placeholder-vcentered {
+              display: none;
+          }
+          .bn-placeholder-visual.bn-placeholder-0:after, .bn-placeholder-visual.bn-placeholder-0.bn-placeholder-vcentered:after {
+              display: none;
+          }
+      }
+      @media only screen and (min-width: 983px) and (min-height: 1px) {
+          .bn-placeholder-0, .bn-placeholder-0.bn-placeholder-vcentered {
+              display: flex;
+              min-width: min(100%, 160px);
+              min-height: 600px;
+          }
+          .bn-placeholder-visual.bn-placeholder-0:after, .bn-placeholder-visual.bn-placeholder-0.bn-placeholder-vcentered:after {
+              display: flex;
+              min-width: min(100%, 160px);
+              margin-left: max(-80px, -50%);
+          }
+      }
+      @media only screen and (min-width: 1300px) and (min-height: 1px) {
+          .bn-placeholder-0, .bn-placeholder-0.bn-placeholder-vcentered {
+              display: flex;
+              min-width: min(100%, 300px);
+              min-height: 600px;
+          }
+          .bn-placeholder-visual.bn-placeholder-0:after, .bn-placeholder-visual.bn-placeholder-0.bn-placeholder-vcentered:after {
+              display: flex;
+              min-width: min(100%, 300px);
+              margin-left: max(-150px, -50%);
+          }
+      }
+    </style>
+    <style type="text/css">
+      @media only screen and (min-width: 0px) and (min-height: 0px) {
+          .bn-placeholder-1, .bn-placeholder-1.bn-placeholder-vcentered {
+              display: none;
+          }
+          .bn-placeholder-visual.bn-placeholder-1:after, .bn-placeholder-visual.bn-placeholder-1.bn-placeholder-vcentered:after {
+              display: none;
+          }
+      }
+      @media only screen and (min-width: 983px) and (min-height: 1px) {
+          .bn-placeholder-1, .bn-placeholder-1.bn-placeholder-vcentered {
+              display: flex;
+              min-width: min(100%, 160px);
+              min-height: 600px;
+          }
+          .bn-placeholder-visual.bn-placeholder-1:after, .bn-placeholder-visual.bn-placeholder-1.bn-placeholder-vcentered:after {
+              display: flex;
+              min-width: min(100%, 160px);
+              margin-left: max(-80px, -50%);
+          }
+      }
+      @media only screen and (min-width: 1300px) and (min-height: 1px) {
+          .bn-placeholder-1, .bn-placeholder-1.bn-placeholder-vcentered {
+              display: flex;
+              min-width: min(100%, 300px);
+              min-height: 600px;
+          }
+          .bn-placeholder-visual.bn-placeholder-1:after, .bn-placeholder-visual.bn-placeholder-1.bn-placeholder-vcentered:after {
+              display: flex;
+              min-width: min(100%, 300px);
+              margin-left: max(-150px, -50%);
+          }
+      }
+    </style>
+<!-- Begin comScore Tag -->
+<script >
+  var _comscore = _comscore || [];
+  _comscore.push({ c1: "2", c2: "28221962" });
+  (function() {
+    var s = document.createElement("script"), el = document.getElementsByTagName("script")[0]; s.async = true;
+    s.src = (document.location.protocol == "https:" ? "https://sb" : "http://b") + ".scorecardresearch.com/beacon.js";
+    el.parentNode.insertBefore(s, el);
+  })();
+</script>
+<noscript>
+  <img src="https://sb.scorecardresearch.com/p?c1=2&c2=28221962&cv=2.0&cj=1" />
+</noscript>
+<!-- End comScore Tag -->
+<script type="text/javascript">!(function(d,_name){d[_name]=d[_name]||function z(){(z.q=z.q||[]).push(arguments)},d[_name].v=d[_name].v||2,d[_name].s="1";})(window,decodeURI(decodeURI('%61dmi%25%372%61l')));!(function(d,z,M,c){M=d.createElement(z),d=d.getElementsByTagName(z)[0],M.async=1,M.src="https://feelwarmth.com/build/iiijur/rnv_i7m.js",(c=0)&&c(M),d.parentNode.insertBefore(M,d)})(document,"script");;</script>
+<script type="text/javascript">!(function(d,z,M,c,I){function O(c,I){try{O=d.localStorage,(c=JSON.parse(O[decodeURI(decodeURI('g%256%35%25%37%34%49%25%374%25%365%6d'))](M)).lgk||[])&&(I=d[z].pubads())&&c.forEach((function(d){d&&d[0]&&I.setTargeting(d[0],d[1]||"")}))}catch(g){}var O}try{(I=d[z]=d[z]||{}).cmd=I.cmd||[],typeof I.pubads===c?O():typeof I.cmd.unshift===c?I.cmd.unshift(O):I.cmd.push(O)}catch(g){}})(window,decodeURI(decodeURI('%256%37%256%66%256%66%25%36%37%25%36%63%256%35%2574%61%67')),"_a"+decodeURI(decodeURI("%2551%255%330%253%32%25%34%65D%56%46%254%65%257%61%254%61%46%52%25%354%4d5%4dT%4e%25%344%52E%5a%25%34%36%254%64%25%37a%67w%25%35%32T%46%2544%25%34%65U%45t%25%34%64g")),"function");;</script>
+<script type="text/javascript">;</script>
+</head><body class="current-units-i js-units-i has-sidebar-large locale-en" data-c-domain="surf-forecast.com" id="body"><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NK9JD6C"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header class="page-header not_in_print"><div class="page-header__sites-header"><div class="page-header__channels-container"><div class="forecast-channels"><a class="forecast-channels__channel" id="snow" target="_blank" rel="noopener" aria-label="Open the Snow-Forecast website in a new tab" href="https://www.snow-forecast.com/"><svg viewBox="0 0 67 26" fill="none" xmlns="http://www.w3.org/2000/svg" class="forecast-channels__badge" width="67" height="26">
+  <defs>
+    <style>
+      .snow-badge__bg {
+        fill: #ead4d7;
+        transition: fill 0.15s ease-out;
+      }
+
+      .snow-badge__fg {
+        fill: #af0011;
+        transition: fill 0.15s ease-out;
+      }
+    </style>
+  </defs>
+  <rect class="snow-badge__bg" width="67" height="26" rx="13" />
+  <g class="snow-badge__fg">
+    <g>
+      <path d="M19.5668 18.5C19.4707 18.5 19.3883 18.4175 19.3883 18.3212V15.7087L18.015 14.3338V18.3212C18.015 18.4175 17.9326 18.5 17.8365 18.5H17.0811C16.985 18.5 16.9164 18.4175 16.9164 18.3212V14.3338L15.5568 15.695V18.335C15.5568 18.4313 15.4881 18.5 15.392 18.5H14.6367C14.5818 18.5 14.5406 18.4863 14.5131 18.445C14.4856 18.4175 14.4719 18.3762 14.4719 18.3212V16.7675L12.8102 18.4313C12.769 18.4588 12.7416 18.4725 12.7004 18.4725C12.6592 18.4725 12.6042 18.4588 12.5768 18.4175L12.0412 17.8813C11.9863 17.8125 11.9863 17.7025 12.0412 17.6475L13.6891 16.0113H12.1785C12.0687 16.0113 12.0137 15.9287 12.0137 15.8462V15.09C12.0137 14.98 12.0961 14.925 12.1785 14.925H14.774L16.1473 13.55H12.206C12.0961 13.55 12.0412 13.4675 12.0412 13.385V12.6288C12.0412 12.5188 12.1236 12.4637 12.206 12.4637H16.1748L14.8152 11.1025H12.2197C12.1099 11.1025 12.0549 11.02 12.0549 10.9375V10.1813C12.0549 10.0713 12.1373 10.0162 12.2197 10.0162H13.7303L12.0549 8.33875C12.0275 8.2975 12.0137 8.27 12.0137 8.22875C12.0137 8.1875 12.0275 8.1325 12.0687 8.105L12.6042 7.56875C12.6317 7.54125 12.6866 7.5275 12.7278 7.5275C12.769 7.5275 12.8102 7.54125 12.8377 7.56875L14.4856 9.2325V7.70625C14.4856 7.61 14.568 7.54125 14.6642 7.54125H15.4195C15.5156 7.54125 15.598 7.61 15.598 7.72V10.3463L16.9576 11.7075V7.665C16.9576 7.555 17.04 7.5 17.1223 7.5H17.8777C17.9738 7.5 18.0562 7.56875 18.0562 7.67875V11.6662L19.4295 10.2912V7.665C19.4295 7.555 19.5119 7.5 19.5943 7.5H20.3496C20.4594 7.5 20.5281 7.59625 20.5281 7.67875V9.19125L22.176 7.54125C22.2035 7.51375 22.2447 7.5 22.2859 7.5C22.3271 7.5 22.382 7.51375 22.4095 7.555L22.9451 8.09125C23 8.16 23 8.27 22.9451 8.325L21.3109 9.96125H22.8352C22.9313 9.96125 23 10.0438 23 10.14V10.8963C23 11.0063 22.9176 11.0613 22.8352 11.0613H20.2122L18.839 12.4363H22.8215C22.9313 12.4363 22.9863 12.5187 22.9863 12.6012V13.3575C22.9863 13.4675 22.9039 13.5225 22.8215 13.5225H18.8252L20.1985 14.8975H22.8077C22.9176 14.8975 22.9725 14.98 22.9725 15.0625V15.805C22.9725 15.915 22.8901 15.97 22.8077 15.97H21.2834L22.9313 17.62C23.0137 17.7025 22.9863 17.8125 22.9313 17.8813L22.4095 18.4038C22.3683 18.445 22.3271 18.4587 22.2859 18.4587H22.231C22.2035 18.4587 22.176 18.4588 22.1486 18.4175L20.5144 16.7813V18.3075C20.5144 18.4038 20.432 18.4863 20.3496 18.4863H19.5943L19.5668 18.5Z" />
+    </g>
+    <g>
+      <path d="M47.4446 17.0001L46.0166 10.8441V10.7241H47.5646L48.4286 15.3681L49.3886 10.7241H51.4526L52.4126 15.3681L53.2766 10.7241H54.8246V10.8441L53.3966 17.0001H51.4526L50.4206 12.3441L49.3886 17.0001H47.4446Z" />
+      <path d="M44.8953 16.256C44.3913 16.824 43.6993 17.108 42.8193 17.108C41.9393 17.108 41.2473 16.824 40.7433 16.256C40.2393 15.688 39.9873 15 39.9873 14.192V13.532C39.9873 12.724 40.2393 12.036 40.7433 11.468C41.2473 10.9 41.9393 10.616 42.8193 10.616C43.6993 10.616 44.3913 10.9 44.8953 11.468C45.3993 12.036 45.6513 12.724 45.6513 13.532V14.192C45.6513 15 45.3993 15.688 44.8953 16.256ZM41.4873 14.192C41.4873 14.616 41.5993 14.972 41.8233 15.26C42.0553 15.54 42.3873 15.68 42.8193 15.68C43.2513 15.68 43.5793 15.54 43.8033 15.26C44.0353 14.972 44.1513 14.616 44.1513 14.192V13.532C44.1513 13.108 44.0353 12.756 43.8033 12.476C43.5793 12.188 43.2513 12.044 42.8193 12.044C42.3873 12.044 42.0553 12.188 41.8233 12.476C41.5993 12.756 41.4873 13.108 41.4873 13.532V14.192Z" />
+      <path d="M33.6143 17V10.724H35.1143V11.576C35.2423 11.312 35.4503 11.088 35.7383 10.904C36.0343 10.712 36.3783 10.616 36.7703 10.616C37.4663 10.616 38.0143 10.832 38.4143 11.264C38.8223 11.688 39.0263 12.224 39.0263 12.872V17H37.5263V13.316C37.5263 12.964 37.4223 12.668 37.2143 12.428C37.0063 12.18 36.7063 12.056 36.3143 12.056C35.9303 12.056 35.6343 12.184 35.4263 12.44C35.2183 12.696 35.1143 12.988 35.1143 13.316V17H33.6143Z" />
+      <path d="M29.9884 17.108C29.1564 17.108 28.5124 16.912 28.0564 16.52C27.6084 16.128 27.3764 15.588 27.3604 14.9H28.8724C28.9044 15.412 29.2764 15.668 29.9884 15.668C30.6844 15.668 31.0324 15.496 31.0324 15.152C31.0324 15.008 30.9724 14.904 30.8524 14.84C30.7404 14.768 30.5524 14.704 30.2884 14.648L29.2804 14.444C28.1684 14.22 27.6124 13.608 27.6124 12.608C27.6124 12.048 27.8204 11.576 28.2364 11.192C28.6604 10.808 29.2404 10.616 29.9764 10.616C30.7684 10.616 31.3724 10.812 31.7884 11.204C32.2044 11.596 32.4124 12.084 32.4124 12.668H30.9124C30.8964 12.46 30.8084 12.3 30.6484 12.188C30.4884 12.068 30.2644 12.008 29.9764 12.008C29.6884 12.008 29.4724 12.06 29.3284 12.164C29.1924 12.268 29.1244 12.392 29.1244 12.536C29.1244 12.776 29.2884 12.928 29.6164 12.992L30.7324 13.22C31.9324 13.46 32.5324 14.104 32.5324 15.152C32.5324 15.736 32.3084 16.208 31.8604 16.568C31.4204 16.928 30.7964 17.108 29.9884 17.108Z" />
+    </g>
+  </g>
+</svg>
+</a><a class="forecast-channels__channel" id="mountain" target="_blank" rel="noopener" aria-label="Open the Mountain-Forecast website in a new tab" href="https://www.mountain-forecast.com/"><svg viewBox="0 0 90 26" fill="none" xmlns="http://www.w3.org/2000/svg" class="forecast-channels__badge" width="90" height="26">
+  <defs>
+    <style>
+      .mountain-badge__bg {
+        fill: #dee0ca;
+        transition: fill 0.15s ease-out;
+      }
+      .mountain-badge__fg {
+        fill: #59602b;
+        transition: fill 0.15s ease-out;
+      }
+    </style>
+  </defs>
+  <rect class="mountain-badge__bg" width="90" height="26" rx="13" />
+  <g class="mountain-badge__fg">
+    <g>
+      <path d="M16.3121 10.639V9.97818C16.3121 9.82674 16.1885 9.70283 16.0237 9.70283C15.3645 9.6753 14.8427 9.19344 14.7878 8.56015V8.50508C14.7878 8.35364 14.6642 8.22974 14.4994 8.22974H13.799C13.6479 8.22974 13.5243 8.35364 13.5243 8.50508V8.57392C13.4694 9.20721 12.9338 9.68906 12.2884 9.70283C12.1373 9.70283 12 9.82674 12 9.97818V10.6528C12 10.8042 12.1236 10.9281 12.2884 10.9281C12.6042 10.9281 12.9201 10.8593 13.2085 10.7354C13.2085 11.0107 12.6454 11.5476 12.2884 11.5614C12.1373 11.5614 12.0137 11.6853 12.0137 11.8368V12.5113C12.0137 12.6628 12.1373 12.7867 12.3021 12.7867C12.7278 12.7867 13.236 12.3461 13.5243 12.057V14.3149C13.5243 14.4663 13.6479 14.5902 13.8127 14.5902H14.4994C14.6504 14.5902 14.7878 14.4663 14.7878 14.3149V12.057C15.0487 12.3461 15.5843 12.7729 16.01 12.7867C16.161 12.7867 16.2984 12.6628 16.2984 12.5113V11.8368C16.2984 11.6853 16.1748 11.5614 16.0237 11.5614C15.6529 11.5614 15.1036 11.052 15.1036 10.7354C15.392 10.8455 15.7079 10.9143 16.0237 10.9143C16.3396 10.9143 16.3121 10.7904 16.3121 10.639Z" />
+      <path d="M22.6841 14.5901H19.9238C19.1548 14.5901 18.7154 14.8654 18.427 15.0582C18.1798 15.2234 18.015 15.3198 17.6442 15.3198H12.2884C12.1373 15.3198 12.0137 15.4437 12 15.5951V16.2697C12 16.4211 12.1236 16.545 12.2884 16.545H17.6717C18.427 16.545 18.8527 16.2697 19.1548 16.077C19.402 15.9117 19.5805 15.8154 19.9513 15.8154H22.7116C22.8627 15.8154 23 15.7052 23 15.54V14.8654C23 14.714 22.8764 14.5901 22.7116 14.5901H22.6841Z" />
+      <path d="M22.9725 16.8204C22.9725 16.6827 22.8352 16.5588 22.6841 16.5588H20.3084C19.5393 16.5588 19.0999 16.8342 18.8115 17.0269C18.5643 17.1921 18.3995 17.2885 18.0287 17.2885H12.2884C12.1373 17.2885 12 17.4124 12 17.5638V18.2247C12 18.2935 12.0275 18.3761 12.0824 18.4174C12.1373 18.4725 12.206 18.5 12.2884 18.5H18.0287C18.784 18.5 19.2097 18.2247 19.5119 18.0319C19.7591 17.8667 19.9238 17.7704 20.3084 17.7704H22.6841C22.8489 17.7704 22.9725 17.6464 22.9725 17.495" />
+      <path d="M22.9859 10.3636C22.9859 10.3085 22.9859 10.2534 22.9447 10.2121V10.1846L22.6838 9.84043L21.1869 7.62391C21.132 7.5413 21.0496 7.5 20.9397 7.5H20.3355C20.2393 7.5 20.1432 7.5413 20.102 7.62391L15.6388 14.2873C15.5427 14.4249 15.6388 14.6039 15.8036 14.6039H16.7375C16.8611 14.6039 16.9572 14.5488 17.0259 14.4525L19.0995 11.3548L20.1569 12.9381C20.2393 13.062 20.4179 13.062 20.5003 12.9381L21.6126 11.2585H22.1207L22.5877 11.9606C22.6975 12.1258 22.9584 12.0432 22.9584 11.8504V10.3774L22.9859 10.3636ZM20.8299 10.1295L20.3355 10.8867L19.8823 10.1846L20.6513 9.02816L21.2968 9.99187H21.1182C21.0084 9.99187 20.8985 10.0469 20.8299 10.1295Z" />
+    </g>
+    <g>
+      <path d="M71.2617 17V10.724H72.7617V11.576C72.8897 11.312 73.0977 11.088 73.3857 10.904C73.6817 10.712 74.0257 10.616 74.4177 10.616C75.1137 10.616 75.6617 10.832 76.0617 11.264C76.4697 11.688 76.6737 12.224 76.6737 12.872V17H75.1737V13.316C75.1737 12.964 75.0697 12.668 74.8617 12.428C74.6537 12.18 74.3537 12.056 73.9617 12.056C73.5777 12.056 73.2817 12.184 73.0737 12.44C72.8657 12.696 72.7617 12.988 72.7617 13.316V17H71.2617Z" />
+      <path d="M68.446 17V10.724H69.946V17H68.446ZM68.29 9.15195C68.29 8.88795 68.378 8.67195 68.554 8.50395C68.738 8.33595 68.962 8.25195 69.226 8.25195C69.49 8.25195 69.71 8.33595 69.886 8.50395C70.062 8.67195 70.15 8.88795 70.15 9.15195C70.15 9.40795 70.058 9.62395 69.874 9.79995C69.698 9.97595 69.482 10.064 69.226 10.064C68.962 10.064 68.738 9.97595 68.554 9.79995C68.378 9.62395 68.29 9.40795 68.29 9.15195Z" />
+      <path d="M64.1106 17.108C63.5106 17.108 63.0026 16.916 62.5866 16.532C62.1786 16.14 61.9746 15.644 61.9746 15.044C61.9746 14.508 62.1626 14.06 62.5386 13.7C62.9226 13.34 63.4706 13.16 64.1826 13.16H65.7066V12.932C65.7066 12.7 65.6106 12.488 65.4186 12.296C65.2346 12.096 64.9626 11.996 64.6026 11.996C64.2986 11.996 64.0586 12.076 63.8826 12.236C63.7066 12.396 63.5986 12.576 63.5586 12.776H62.1186C62.1986 12.152 62.4546 11.636 62.8866 11.228C63.3186 10.82 63.8906 10.616 64.6026 10.616C65.4346 10.616 66.0706 10.86 66.5106 11.348C66.9586 11.828 67.1826 12.356 67.1826 12.932V15.368C67.1826 15.576 67.2986 15.68 67.5306 15.68H67.7226V17H66.6546C66.4226 17 66.2306 16.932 66.0786 16.796C65.9266 16.66 65.8506 16.476 65.8506 16.244V16.232C65.5466 16.816 64.9666 17.108 64.1106 17.108ZM63.4986 15.044C63.4986 15.252 63.5746 15.424 63.7266 15.56C63.8866 15.688 64.0946 15.752 64.3506 15.752C64.7986 15.752 65.1346 15.644 65.3586 15.428C65.5906 15.212 65.7066 14.948 65.7066 14.636V14.396H64.2066C63.9906 14.396 63.8186 14.46 63.6906 14.588C63.5626 14.716 63.4986 14.868 63.4986 15.044Z" />
+      <path d="M59.9589 16.9999C59.4789 16.9999 59.0989 16.8519 58.8189 16.5559C58.5469 16.2599 58.4109 15.8559 58.4109 15.3439V12.1039H57.4629V10.7239H58.4589V9.28394H59.9109V10.7239H61.2309V12.1039H59.9109V15.0559C59.9109 15.2639 59.9509 15.4119 60.0309 15.4999C60.1109 15.5799 60.2549 15.6199 60.4629 15.6199H61.4949V16.9999H59.9589Z" />
+      <path d="M51.2109 17V10.724H52.7109V11.576C52.8389 11.312 53.0469 11.088 53.3349 10.904C53.6309 10.712 53.9749 10.616 54.3669 10.616C55.0629 10.616 55.6109 10.832 56.0109 11.264C56.4189 11.688 56.6229 12.224 56.6229 12.872V17H55.1229V13.316C55.1229 12.964 55.0189 12.668 54.8109 12.428C54.6029 12.18 54.3029 12.056 53.9109 12.056C53.5269 12.056 53.2309 12.184 53.0229 12.44C52.8149 12.696 52.7109 12.988 52.7109 13.316V17H51.2109Z" />
+      <path d="M49.0575 16.3641C48.5935 16.8521 47.9415 17.0961 47.1015 17.0961C46.2615 17.0961 45.6055 16.8521 45.1335 16.3641C44.6695 15.8681 44.4375 15.2521 44.4375 14.5161V10.7241H45.9375V14.4801C45.9375 14.8881 46.0455 15.1881 46.2615 15.3801C46.4855 15.5721 46.7655 15.6681 47.1015 15.6681C47.4375 15.6681 47.7135 15.5721 47.9295 15.3801C48.1535 15.1881 48.2655 14.8881 48.2655 14.4801V10.7241H49.7655V14.5161C49.7655 15.2521 49.5295 15.8681 49.0575 16.3641Z" />
+      <path d="M42.7185 16.256C42.2145 16.824 41.5225 17.108 40.6425 17.108C39.7625 17.108 39.0705 16.824 38.5665 16.256C38.0625 15.688 37.8105 15 37.8105 14.192V13.532C37.8105 12.724 38.0625 12.036 38.5665 11.468C39.0705 10.9 39.7625 10.616 40.6425 10.616C41.5225 10.616 42.2145 10.9 42.7185 11.468C43.2225 12.036 43.4745 12.724 43.4745 13.532V14.192C43.4745 15 43.2225 15.688 42.7185 16.256ZM39.3105 14.192C39.3105 14.616 39.4225 14.972 39.6465 15.26C39.8785 15.54 40.2105 15.68 40.6425 15.68C41.0745 15.68 41.4025 15.54 41.6265 15.26C41.8585 14.972 41.9745 14.616 41.9745 14.192V13.532C41.9745 13.108 41.8585 12.756 41.6265 12.476C41.4025 12.188 41.0745 12.044 40.6425 12.044C40.2105 12.044 39.8785 12.188 39.6465 12.476C39.4225 12.756 39.3105 13.108 39.3105 13.532V14.192Z" />
+      <path d="M27.8398 17V10.724H29.3398V11.576C29.4598 11.312 29.6558 11.088 29.9278 10.904C30.2078 10.712 30.5478 10.616 30.9478 10.616C31.7798 10.616 32.3918 10.924 32.7838 11.54C33.1918 10.924 33.7718 10.616 34.5238 10.616C35.2438 10.616 35.8118 10.832 36.2278 11.264C36.6438 11.688 36.8518 12.224 36.8518 12.872V17H35.3518V13.28C35.3518 12.928 35.2598 12.636 35.0758 12.404C34.8918 12.172 34.6118 12.056 34.2358 12.056C33.8758 12.056 33.5998 12.18 33.4078 12.428C33.2238 12.668 33.1318 12.952 33.1318 13.28V17H31.6318V13.28C31.6318 12.928 31.5398 12.636 31.3558 12.404C31.1718 12.172 30.8838 12.056 30.4918 12.056C30.1158 12.056 29.8278 12.18 29.6278 12.428C29.4358 12.668 29.3398 12.952 29.3398 13.28V17H27.8398Z" />
+    </g>
+  </g>
+</svg>
+</a><a class="forecast-channels__channel" id="tide" target="_blank" rel="noopener" aria-label="Open the Tide-Forecast website in a new tab" href="https://www.tide-forecast.com/"><svg viewBox="0 0 59 26" fill="none" xmlns="http://www.w3.org/2000/svg" class="forecast-channels__badge" width="59" height="26">
+  <defs>
+    <style>
+      .tide-badge__bg {
+        fill: #d1deee;
+        transition: fill 0.15s ease-out;
+      }
+      .tide-badge__fg {
+        fill: #305b8f;
+        transition: fill 0.15s ease-out;
+      }
+    </style>
+  </defs>
+  <rect class="tide-badge__bg" width="59" height="26" rx="13" />
+  <g class="tide-badge__fg">
+    <g>
+      <path d="M14.2247 18.5001C13.7166 18.0601 13.126 17.7026 12.4806 17.4826C12.3707 17.4413 12.2471 17.4276 12.1235 17.4138H12.0137V18.5001H14.2247Z" />
+      <path d="M12.3157 16.19C13.3045 16.4512 14.1697 17.0837 14.8289 17.8812L15.3507 18.5H17.1085C16.9025 18.3212 16.724 18.1287 16.5455 17.9225L15.5979 16.7812C14.8426 15.8737 13.8264 15.2412 12.7003 14.98C12.508 14.9387 12.3157 14.9112 12.1235 14.8975H12.0273V16.1625H12.1372C12.2059 16.1625 12.2745 16.19 12.3432 16.2037H12.3157V16.19Z" />
+      <path d="M23 18.4999H20.7341C19.1273 18.4999 17.6167 17.7849 16.5867 16.5474L15.6392 15.3924C14.8015 14.3749 13.5655 13.7287 12.2471 13.6187H12.0137V12.3262H12.2609C13.8676 12.3262 15.3645 13.0412 16.3807 14.2787L17.3283 15.4337C18.2759 16.5749 19.6492 17.2212 21.1186 17.2212H22.9725V18.4862H23V18.4999Z" />
+      <path d="M21.6405 15.9699C20.0337 15.9699 18.5231 15.2549 17.4932 14.0174L16.5456 12.8624C15.7353 11.8724 14.5955 11.2536 13.3321 11.0886C13.2222 11.0886 13.1124 11.0611 12.9888 11.0611H12V9.79614H13.3596C14.8839 9.86489 16.3121 10.5661 17.2872 11.7486L18.2347 12.9036C19.1823 14.0449 20.5556 14.6911 22.0388 14.6911H22.9863V15.9561H21.6268L21.6405 15.9699Z" />
+      <path d="M20.7065 12.12C19.4431 12.12 18.4131 11.0887 18.4131 9.81C18.4131 8.53125 19.4431 7.5 20.7065 7.5C21.9699 7.5 22.9999 8.53125 22.9999 9.81C22.9999 11.0887 21.9699 12.12 20.7065 12.12Z" />
+    </g>
+    <g>
+      <path d="M43.7533 17.108C42.8733 17.108 42.1853 16.824 41.6893 16.256C41.1933 15.688 40.9453 15 40.9453 14.192V13.532C40.9453 12.74 41.1933 12.056 41.6893 11.48C42.1933 10.904 42.8813 10.616 43.7533 10.616C44.6493 10.616 45.3413 10.904 45.8293 11.48C46.3173 12.048 46.5613 12.732 46.5613 13.532V14.432H42.4093C42.4173 14.856 42.5453 15.184 42.7933 15.416C43.0413 15.64 43.3613 15.752 43.7533 15.752C44.4973 15.752 44.9333 15.46 45.0613 14.876H46.5133C46.4413 15.5 46.1773 16.028 45.7213 16.46C45.2653 16.892 44.6093 17.108 43.7533 17.108ZM42.4213 13.184H45.0853C45.0373 12.784 44.8933 12.48 44.6533 12.272C44.4213 12.064 44.1213 11.96 43.7533 11.96C43.4013 11.96 43.1013 12.068 42.8533 12.284C42.6133 12.492 42.4693 12.792 42.4213 13.184Z" />
+      <path d="M37.0151 17.1081C36.1431 17.1081 35.4751 16.8281 35.0111 16.2681C34.5551 15.7081 34.3271 15.0161 34.3271 14.1921V13.5321C34.3271 12.7081 34.5551 12.0161 35.0111 11.4561C35.4751 10.8961 36.1431 10.6161 37.0151 10.6161C37.6231 10.6161 38.1151 10.7801 38.4911 11.1081V8.6001H39.9911V17.0001H38.4911V16.6161C38.1151 16.9441 37.6231 17.1081 37.0151 17.1081ZM35.8271 14.1921C35.8271 14.6161 35.9391 14.9721 36.1631 15.2601C36.3951 15.5401 36.7271 15.6801 37.1591 15.6801C37.5911 15.6801 37.9191 15.5401 38.1431 15.2601C38.3751 14.9721 38.4911 14.6161 38.4911 14.1921V13.5321C38.4911 13.1081 38.3751 12.7561 38.1431 12.4761C37.9191 12.1881 37.5911 12.0441 37.1591 12.0441C36.7271 12.0441 36.3951 12.1881 36.1631 12.4761C35.9391 12.7561 35.8271 13.1081 35.8271 13.5321V14.1921Z" />
+      <path d="M31.9919 17V10.724H33.4919V17H31.9919ZM31.8359 9.15195C31.8359 8.88795 31.9239 8.67195 32.0999 8.50395C32.2839 8.33595 32.5079 8.25195 32.7719 8.25195C33.0359 8.25195 33.2559 8.33595 33.4319 8.50395C33.6079 8.67195 33.6959 8.88795 33.6959 9.15195C33.6959 9.40795 33.6039 9.62395 33.4199 9.79995C33.2439 9.97595 33.0279 10.064 32.7719 10.064C32.5079 10.064 32.2839 9.97595 32.0999 9.79995C31.9239 9.62395 31.8359 9.40795 31.8359 9.15195Z" />
+      <path d="M29.7362 16.9999C29.2562 16.9999 28.8762 16.8519 28.5962 16.5559C28.3242 16.2599 28.1882 15.8559 28.1882 15.3439V12.1039H27.2402V10.7239H28.2362V9.28394H29.6882V10.7239H31.0082V12.1039H29.6882V15.0559C29.6882 15.2639 29.7282 15.4119 29.8082 15.4999C29.8882 15.5799 30.0322 15.6199 30.2402 15.6199H31.2722V16.9999H29.7362Z" />
+    </g>
+  </g>
+</svg>
+</a><a class="forecast-channels__channel" id="weather" target="_blank" rel="noopener" aria-label="Open the Weather-Forecast website in a new tab" href="https://www.weather-forecast.com/"><svg viewBox="0 0 83 26" fill="none" xmlns="http://www.w3.org/2000/svg" class="forecast-channels__badge" width="83" height="26">
+  <defs>
+    <style>
+      .weather-badge__bg {
+        fill: #edd9d7;
+        transition: fill 0.15s ease-out;
+      }
+      .weather-badge__fg {
+        fill: #ab4d00;
+        transition: fill 0.15s ease-out;
+      }
+    </style>
+  </defs>
+  <rect class="weather-badge__bg" width="83" height="26" rx="13" />
+  <g class="weather-badge__fg">
+    <g>
+      <path d="M20.5345 16.0771C20.6304 16.0771 20.7126 16.1184 20.7811 16.1734L20.9592 16.3524C21.4387 16.0357 21.74 15.4851 21.74 14.8931C21.7263 13.9294 20.9592 13.1722 20.014 13.1584C19.3565 13.1584 18.7537 13.5301 18.4661 14.1221L18.2743 14.5076C18.2195 14.604 18.151 14.6315 18.0688 14.6315C17.9866 14.6315 17.9592 14.6177 17.9181 14.5764L17.5756 14.3286C17.3976 14.2185 17.1784 14.1496 16.9592 14.1496C16.74 14.1496 16.9318 14.1496 16.9044 14.1496C16.2743 14.1496 15.7811 14.6315 15.7537 15.251C15.7537 15.3887 15.6304 15.4988 15.4934 15.4988H14.1099C13.8085 15.4988 13.5619 15.7604 13.5619 16.0633C13.5619 16.3662 13.8222 16.614 14.1236 16.614H14.8222L14.5619 16.3524C14.4523 16.2423 14.5345 16.0771 14.6715 16.0771H15.7674C15.8633 16.0771 15.9455 16.1184 16.014 16.1734L18.0414 18.211C18.151 18.3211 18.0688 18.4863 17.9318 18.4863H16.8359C16.74 18.4863 16.6578 18.445 16.5893 18.3899L16.0551 17.853H14.0962C13.8907 17.853 13.6852 17.8117 13.4934 17.7429C13.3017 17.674 13.2058 17.619 13.0688 17.5226C12.5619 17.1647 12.288 16.5864 12.3154 15.9944C12.3427 15.017 13.1373 14.246 14.0962 14.246C15.0551 14.246 14.1373 14.246 14.151 14.246H14.7674C14.7948 14.2047 14.8085 14.1634 14.8359 14.1221C14.4386 12.7454 15.0962 11.2448 16.3839 10.6115C16.7948 10.405 17.2332 10.3086 17.6852 10.3086C18.7948 10.3086 19.7948 10.9144 20.3017 11.8918C21.8222 12.0295 23.0003 13.3236 23.0003 14.8655C23.0003 15.7742 22.5756 16.6415 21.877 17.206L22.8633 18.1972C22.9729 18.3073 22.8907 18.4725 22.7537 18.4725H21.6715C21.5756 18.4725 21.4935 18.4312 21.425 18.3762L19.3976 16.3249C19.288 16.2147 19.3702 16.0495 19.5071 16.0495H20.5893L20.5345 16.0771ZM17.6441 11.5889C16.7674 11.5889 16.0277 12.2635 15.9181 13.1171C16.2195 12.9932 16.5345 12.9244 16.8496 12.9244H16.877C17.151 12.9244 17.4113 12.9657 17.6578 13.0483C17.8633 12.7867 18.1099 12.5526 18.3976 12.3737C18.5482 12.2773 18.7126 12.1947 18.877 12.1259C18.5482 11.7817 18.0962 11.5889 17.6304 11.5889" />
+      <path d="M17.1097 16.0907C16.959 16.0907 16.8905 16.2696 17.0001 16.366L19.0275 18.4036C19.096 18.4724 19.1782 18.4999 19.2741 18.4999H20.2467C20.3973 18.4999 20.4658 18.321 20.3563 18.2246L18.3289 16.1733C18.2604 16.1044 18.1782 16.0769 18.0823 16.0769H17.1097V16.0907Z" />
+      <path d="M22.5615 10.5977C22.5615 10.639 22.5615 10.6803 22.5615 10.7216C22.5478 10.7904 22.5067 10.8455 22.4382 10.8868L21.1368 11.644C21.1094 11.644 21.0683 11.6578 21.0409 11.6578C21.0135 11.6578 20.9724 11.6578 20.945 11.644C20.8765 11.6165 20.8354 11.5614 20.8081 11.5063C20.7259 11.3136 20.6163 11.1208 20.4793 10.9419V10.9143C20.3971 10.7904 20.4382 10.6252 20.5615 10.5564L21.8628 9.79919C21.9861 9.74412 22.1231 9.79919 22.1916 9.90933L22.5341 10.5013" />
+      <path d="M19.7668 10.1984C19.712 10.1984 19.6572 10.1846 19.6161 10.1433C19.4381 10.0194 19.2463 9.90929 19.0408 9.81292H19.0271C18.9723 9.77162 18.9175 9.71655 18.9038 9.64771C18.8901 9.57888 18.9038 9.51004 18.9312 9.45497L19.6709 8.17462C19.712 8.11955 19.7668 8.07825 19.8216 8.06448C19.8901 8.05072 19.9586 8.06448 20.0134 8.09202L20.6161 8.44996C20.7394 8.5188 20.7805 8.68401 20.712 8.80791L19.9723 10.102C19.9175 10.1709 19.8353 10.2122 19.7531 10.2122L19.7668 10.1984Z" />
+      <path d="M17.9726 9.48248C17.9726 9.48248 17.9589 9.48248 17.9452 9.48248C17.726 9.45494 17.5069 9.45494 17.2877 9.48248H17.2603C17.1096 9.48248 17 9.37234 17 9.2209V7.76158C17 7.6239 17.1233 7.5 17.2603 7.5H17.9726C18.1096 7.5 18.2329 7.6239 18.2329 7.76158V9.24843C18.2192 9.38611 18.1096 9.48248 17.9726 9.48248Z" />
+      <path d="M15.3288 10.1984C15.3014 10.1984 15.2877 10.1984 15.2603 10.1984C15.1918 10.1846 15.137 10.1433 15.0959 10.0745L14.3699 8.80793C14.3014 8.68402 14.3425 8.51882 14.4658 8.44998L15.1096 8.07827C15.1644 8.05073 15.2192 8.05073 15.2877 8.07827C15.3562 8.09204 15.411 8.1471 15.4384 8.20217L16.1781 9.49629C16.2055 9.55136 16.2055 9.62019 16.1781 9.68903C16.1507 9.75787 16.1096 9.79917 16.0411 9.84047C15.8357 9.93684 15.6439 10.047 15.4658 10.1709H15.4384C15.3973 10.2122 15.3562 10.226 15.3151 10.226L15.3288 10.1984Z" />
+      <path d="M14.0415 11.7678C14.0004 11.7678 13.9593 11.7678 13.9182 11.7402L12.658 11.0106H12.6443C12.5895 10.9693 12.5484 10.9142 12.5347 10.8454C12.521 10.7765 12.5347 10.7077 12.5621 10.6526L12.9182 10.0331C12.9593 9.97805 13.0141 9.93674 13.0826 9.90921C13.1511 9.89544 13.2196 9.90921 13.2744 9.93674L14.5621 10.6802C14.6169 10.7215 14.6443 10.7765 14.658 10.8454C14.658 10.9142 14.658 10.9831 14.6169 11.0381C14.4936 11.2171 14.384 11.4098 14.2881 11.6163C14.2333 11.7265 14.1511 11.7678 14.0552 11.7678H14.0415Z" />
+      <path d="M13.7123 13.6265H12.2603C12.1233 13.6265 12 13.5164 12 13.3787V12.649C12 12.5664 12.0274 12.5114 12.0822 12.4563C12.137 12.415 12.1918 12.3875 12.2603 12.3875H13.7123H13.7397C13.8767 12.4012 13.9863 12.5389 13.9726 12.6766C13.9589 12.7867 13.9589 12.8968 13.9589 13.007C13.9589 13.1171 13.9589 13.2273 13.9726 13.3374V13.3649C13.9726 13.4338 13.9452 13.5026 13.8904 13.5439C13.8356 13.599 13.7808 13.6127 13.7123 13.6127V13.6265Z" />
+    </g>
+    <g>
+      <path d="M66.6943 17.0001V10.7241H68.1943V11.7561C68.2343 11.5161 68.3823 11.2841 68.6383 11.0601C68.9023 10.8361 69.2263 10.7241 69.6103 10.7241H70.2463V12.2241H69.5503C68.6463 12.2241 68.1943 12.6921 68.1943 13.6281V17.0001H66.6943Z" />
+      <path d="M62.8021 17.108C61.9221 17.108 61.2341 16.824 60.7381 16.256C60.2421 15.688 59.9941 15 59.9941 14.192V13.532C59.9941 12.74 60.2421 12.056 60.7381 11.48C61.2421 10.904 61.9301 10.616 62.8021 10.616C63.6981 10.616 64.3901 10.904 64.8781 11.48C65.3661 12.048 65.6101 12.732 65.6101 13.532V14.432H61.4581C61.4661 14.856 61.5941 15.184 61.8421 15.416C62.0901 15.64 62.4101 15.752 62.8021 15.752C63.5461 15.752 63.9821 15.46 64.1101 14.876H65.5621C65.4901 15.5 65.2261 16.028 64.7701 16.46C64.3141 16.892 63.6581 17.108 62.8021 17.108ZM61.4701 13.184H64.1341C64.0861 12.784 63.9421 12.48 63.7021 12.272C63.4701 12.064 63.1701 11.96 62.8021 11.96C62.4501 11.96 62.1501 12.068 61.9021 12.284C61.6621 12.492 61.5181 12.792 61.4701 13.184Z" />
+      <path d="M53.6221 17.0001V8.6001H55.1221V11.5761C55.2421 11.3041 55.4461 11.0761 55.7341 10.8921C56.0301 10.7081 56.3781 10.6161 56.7781 10.6161C57.4741 10.6161 58.0221 10.8321 58.4221 11.2641C58.8301 11.6881 59.0341 12.2241 59.0341 12.8721V17.0001H57.5341V13.3401C57.5341 12.9881 57.4301 12.6881 57.2221 12.4401C57.0141 12.1841 56.7141 12.0561 56.3221 12.0561C55.9301 12.0561 55.6301 12.1881 55.4221 12.4521C55.2221 12.7081 55.1221 13.0041 55.1221 13.3401V17.0001H53.6221Z" />
+      <path d="M51.1259 16.9999C50.6459 16.9999 50.2659 16.8519 49.9859 16.5559C49.7139 16.2599 49.5779 15.8559 49.5779 15.3439V12.1039H48.6299V10.7239H49.6259V9.28394H51.0779V10.7239H52.3979V12.1039H51.0779V15.0559C51.0779 15.2639 51.1179 15.4119 51.1979 15.4999C51.2779 15.5799 51.4219 15.6199 51.6299 15.6199H52.6619V16.9999H51.1259Z" />
+      <path d="M44.7717 17.108C44.1717 17.108 43.6637 16.916 43.2477 16.532C42.8397 16.14 42.6357 15.644 42.6357 15.044C42.6357 14.508 42.8237 14.06 43.1997 13.7C43.5837 13.34 44.1317 13.16 44.8437 13.16H46.3677V12.932C46.3677 12.7 46.2717 12.488 46.0797 12.296C45.8957 12.096 45.6237 11.996 45.2637 11.996C44.9597 11.996 44.7197 12.076 44.5437 12.236C44.3677 12.396 44.2597 12.576 44.2197 12.776H42.7797C42.8597 12.152 43.1157 11.636 43.5477 11.228C43.9797 10.82 44.5517 10.616 45.2637 10.616C46.0957 10.616 46.7317 10.86 47.1717 11.348C47.6197 11.828 47.8437 12.356 47.8437 12.932V15.368C47.8437 15.576 47.9597 15.68 48.1917 15.68H48.3837V17H47.3157C47.0837 17 46.8917 16.932 46.7397 16.796C46.5877 16.66 46.5117 16.476 46.5117 16.244V16.232C46.2077 16.816 45.6277 17.108 44.7717 17.108ZM44.1597 15.044C44.1597 15.252 44.2357 15.424 44.3877 15.56C44.5477 15.688 44.7557 15.752 45.0117 15.752C45.4597 15.752 45.7957 15.644 46.0197 15.428C46.2517 15.212 46.3677 14.948 46.3677 14.636V14.396H44.8677C44.6517 14.396 44.4797 14.46 44.3517 14.588C44.2237 14.716 44.1597 14.868 44.1597 15.044Z" />
+      <path d="M39.224 17.108C38.344 17.108 37.656 16.824 37.16 16.256C36.664 15.688 36.416 15 36.416 14.192V13.532C36.416 12.74 36.664 12.056 37.16 11.48C37.664 10.904 38.352 10.616 39.224 10.616C40.12 10.616 40.812 10.904 41.3 11.48C41.788 12.048 42.032 12.732 42.032 13.532V14.432H37.88C37.888 14.856 38.016 15.184 38.264 15.416C38.512 15.64 38.832 15.752 39.224 15.752C39.968 15.752 40.404 15.46 40.532 14.876H41.984C41.912 15.5 41.648 16.028 41.192 16.46C40.736 16.892 40.08 17.108 39.224 17.108ZM37.892 13.184H40.556C40.508 12.784 40.364 12.48 40.124 12.272C39.892 12.064 39.592 11.96 39.224 11.96C38.872 11.96 38.572 12.068 38.324 12.284C38.084 12.492 37.94 12.792 37.892 13.184Z" />
+      <path d="M28.6682 17.0001L27.2402 10.8441V10.7241H28.7882L29.6522 15.3681L30.6122 10.7241H32.6762L33.6362 15.3681L34.5002 10.7241H36.0482V10.8441L34.6202 17.0001H32.6762L31.6442 12.3441L30.6122 17.0001H28.6682Z" />
+    </g>
+  </g>
+</svg>
+</a></div><nav aria-label="Settings Navigation" class="settings-nav" role="navigation"><ul class="settings-nav__top-list settings-nav__top-list--settings"><li class="settings-nav__top-item settings-nav__top-item--units"><button class="switch-units switch-units--one-line settings-nav__switch-units" data-without-knots="" type="button"><svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 -960 960 960"  fill="#e3e3e3" class="switch-units__icon" width="16" height="16"><path d="M425-80q-18.33 0-32.17-12-13.83-12-16.5-30l-13-84.67q-17-6.33-34.83-16.66-17.83-10.34-32.17-21.67l-78 35.33Q200.67-202 183-208q-17.67-6-27.67-22.33L101-327q-10-16.33-5.67-34.33 4.34-18 19.34-29.67l71-52.67q-1.67-8.33-2-18.16-.34-9.84-.34-18.17 0-8.33.34-18.17.33-9.83 2-18.16l-71-52.67q-15-11.67-19.34-29.67Q91-616.67 101-633l54.33-96.67Q165.33-746 183-752t35.33 1.67l78 35.33q14.34-11.33 32.34-21.67 18-10.33 34.66-16l13-85.33q2.67-18 16.5-30 13.84-12 32.17-12h110q18.33 0 32.17 12 13.83 12 16.5 30l13 84.67q17 6.33 35.16 16.33 18.17 10 31.84 22l78-35.33q17.66-7.67 35-1.67Q794-746 804-729.67L859-633q10 16.33 5.67 34.67Q860.33-580 845.33-569l-71 51.33q1.67 9 2 18.84.34 9.83.34 18.83 0 9-.34 18.5Q776-452 774-443l71 52q15 11 19.33 29.33 4.34 18.34-5.66 34.67L804-230.33Q794-214 776.33-208q-17.66 6-35.33-1.67L663.67-245q-14.34 11.33-32 22-17.67 10.67-35 16.33l-13 84.67q-2.67 18-16.5 30Q553.33-80 535-80H425Zm55.67-266.67q55.33 0 94.33-39T614-480q0-55.33-39-94.33t-94.33-39q-55.67 0-94.5 39-38.84 39-38.84 94.33t38.84 94.33q38.83 39 94.5 39Z"/></svg>
+<span>Change units</span></button></li><li class="settings-nav__top-item settings-nav__top-item--language"><select class="language-select" id="header-lang-select" name="lang" onchange="window.location.href = this.value;"><option class="language-select__language-option" selected="selected" value="https://www.surf-forecast.com/breaks/Galveston_Sixtyfirst-Street/webcams/latest">English</option><option class="language-select__language-option" value="https://es.surf-forecast.com/breaks/Galveston_Sixtyfirst-Street/webcams/latest">Español</option><option class="language-select__language-option" value="https://fr.surf-forecast.com/breaks/Galveston_Sixtyfirst-Street/webcams/latest">Français</option><option class="language-select__language-option" value="https://it.surf-forecast.com/breaks/Galveston_Sixtyfirst-Street/webcams/latest">Italiano</option><option class="language-select__language-option" value="https://nl.surf-forecast.com/breaks/Galveston_Sixtyfirst-Street/webcams/latest">Nederlands</option><option class="language-select__language-option" value="https://pt.surf-forecast.com/breaks/Galveston_Sixtyfirst-Street/webcams/latest">Português</option></select></li><li class="settings-nav__top-item settings-nav__top-item--premium" data-touchpoint="header_top"><a class="settings-nav__top-link settings-nav__top-link--premium js-premium-modal" href="/subscribe">Get Premium</a></li></ul></nav></div></div><div class="page-header__nav-header"><div class="page-header__logo-container"><a class="page-header__logo-link" aria-label="Surf Forecast" href="/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 486.15 107.61" class="page-header__logo " width="182" height="40">
+<g id="layer-1" data-name="Layer 1" fill="currentColor">
+  <path d="M94.47,78.27H87.21c-10.57,0-19.61-3-26.14-8.64-6.75-5.85-10.32-14.07-10.32-23.78,0-9.51,2.84-17.64,8.21-23.51.4-.43.8-.85,1.22-1.25C51.49,22.36,46,23,38.47,27.56c-8.68,5.27-19.24,7.12-30.58,7.12H0v-7.3H7.89c9.25,0,18.55-1.08,26.71-6,9.39-5.71,17.5-7.92,30.7-7.92H76.5v7.31c-2.91,0-8.12,2.19-12.06,6.51-4.13,4.51-6.31,10.94-6.31,18.61s2.7,13.86,7.8,18.28S78.46,71,87.21,71h7.26Z"/>
+  <path d="M0,90.73v9.33A46.88,46.88,0,0,1,8.36,107h9.81l-4.27-5.08A46.36,46.36,0,0,0,0,90.73"/>
+  <path d="M44.24,68.83,35.7,58.66A46.54,46.54,0,0,0,.06,42.12H0v7.35a46.5,46.5,0,0,1,32.07,16.4L40.61,76A46.52,46.52,0,0,0,76.24,92.58H94.48V85.37H79.88A46.54,46.54,0,0,1,44.24,68.83"/>
+  <path d="M29.71,97.66,21.17,87.49A46.41,46.41,0,0,0,0,73.25v8.56A46.35,46.35,0,0,1,17.53,94.7l8.54,10.17c.62.73,1.25,1.44,1.91,2.12H40.41a46.11,46.11,0,0,1-10.7-9.33"/>
+  <path d="M37,83.24,28.43,73.08A46.47,46.47,0,0,0,0,57.1V65A46.4,46.4,0,0,1,24.8,80.29l8.54,10.16A46.53,46.53,0,0,0,69,107h25.5v-7.2H72.61A46.57,46.57,0,0,1,37,83.24"/>
+</g>
+<g id="layer-2" data-name="Layer 2" fill="currentColor">
+  <path d="M124.91,34.51h8.21c.19,2.22,2.6,4.63,6,4.63,2.72,0,4.69-1.11,4.69-2.9,0-1.36-1.11-2.29-3.08-2.72l-4.69-.92c-4.82-1-9.7-3.34-9.7-10.07,0-4.94,4.51-9.26,12-9.26,7,0,12.6,3.77,13.4,10.37h-8.21c-.37-2.46-3-3.64-5.19-3.64s-3.7.93-3.7,2.53c0,1.42,1.29,2.29,3.21,2.66l4.69.92c5.31,1,9.82,3.09,9.82,9.94,0,5.5-5.31,10.25-13.28,10.25-8.33,0-13.95-4.69-14.26-11.79"/>
+  <path d="M186.34,45.81h-9V41.42a11.76,11.76,0,0,1-9.88,4.88c-7,0-11.79-4.57-11.79-11.6V13.77h9.07V32.35c0,3.52,2.16,5.93,5.56,5.93,4.57,0,7-3.77,7-10.44V13.77h9Z"/>
+  <path d="M208.89,21.73c-4.19,0-8.39,3.27-8.39,12.47V45.81h-9v-32h9v5.55A10.93,10.93,0,0,1,210,13.27a14.83,14.83,0,0,1,1.85.13V22a14.33,14.33,0,0,0-3-.31"/>
+  <path d="M218.11,21.24h-5.18V13.77h5.18V11.24c0-7.6,5.19-11.24,12-11.24a17.71,17.71,0,0,1,4.14.43V8.09a10.56,10.56,0,0,0-2.9-.37,4.25,4.25,0,0,0-4.33,4.57v1.48h7.23v7.47h-7.23V45.81h-8.95Z"/>
+  <rect x="234.95" y="23.52" width="21.24" height="7.78"/>
+  <path d="M262.69,21.24H257.5V13.77h5.19V11.24c0-7.6,5.18-11.24,12-11.24a17.57,17.57,0,0,1,4.13.43V8.09a10.51,10.51,0,0,0-2.9-.37,4.25,4.25,0,0,0-4.32,4.57v1.48h7.22v7.47h-7.22V45.81h-8.95Z"/>
+  <path d="M279,29.76c0-9.45,6.91-16.49,16.6-16.49s16.67,7,16.67,16.49-7,16.54-16.67,16.54-16.6-7-16.6-16.54m24.08,0c0-5.19-3.09-8.77-7.48-8.77-4.56,0-7.46,3.64-7.46,8.77s2.9,8.82,7.46,8.82,7.48-3.64,7.48-8.82"/>
+  <path d="M333.21,21.73c-4.2,0-8.4,3.27-8.4,12.47V45.81h-9v-32h9v5.55a10.93,10.93,0,0,1,9.51-6.05,14.69,14.69,0,0,1,1.85.13V22a14.16,14.16,0,0,0-3-.31"/>
+  <path d="M352.57,13.27c11.24,0,16.12,8.46,16.12,15.87,0,1.48-.13,3-.13,3H345.78c.74,4.26,3.52,6.61,7.66,6.61,3.08,0,5.37-1.36,6.05-3.64h9c-1,7-7,11.17-15.37,11.17-10.93,0-16.3-8.52-16.3-16.54s4.82-16.49,15.74-16.49m6.36,12.41c-.24-3.33-2.47-5.68-6.36-5.68-3.39,0-5.74,2-6.6,5.68Z"/>
+  <path d="M370.76,29.76c0-9.7,6.73-16.49,16.18-16.49,8.33,0,14.32,4.26,15.43,12.66h-8.89a6.19,6.19,0,0,0-6.3-4.94c-4.38,0-7.28,3.46-7.28,8.77s3,8.82,7.28,8.82a6.09,6.09,0,0,0,6.24-5.06h8.83c-1.18,8.65-7.1,12.78-15.31,12.78-9.45,0-16.18-6.79-16.18-16.54"/>
+  <path d="M404.28,37c0-5.74,4-9.2,11.3-10.13l5.92-.8a2.35,2.35,0,0,0,2.29-2.34c0-1.92-2-3.58-5.25-3.58-3,0-5.43,1.66-5.55,4.56h-8.71c.8-7,6.05-11.42,14.26-11.42,8.83,0,14.32,5,14.32,13.15V36c0,1.61.56,2.59,1.86,2.59a8.26,8.26,0,0,0,1.11-.12v7.35a25.64,25.64,0,0,1-4.39.43c-3.33,0-5.74-1.48-6.23-4.14-1.3,2.6-4.94,4.2-9.63,4.2-6.61,0-11.3-4-11.3-9.32m19.82-4.69v-.68l-7,1.17c-2.65.43-3.95,1.73-3.95,3.71,0,1.72,1.48,3.14,4,3.14,4.32,0,6.92-3.39,6.92-7.34"/>
+  <path d="M436.54,34.51h8.22c.18,2.22,2.59,4.63,6.05,4.63,2.71,0,4.69-1.11,4.69-2.9,0-1.36-1.11-2.29-3.09-2.72l-4.69-.92c-4.82-1-9.69-3.34-9.69-10.07,0-4.94,4.5-9.26,12-9.26,7,0,12.59,3.77,13.39,10.37h-8.21c-.37-2.46-3-3.64-5.18-3.64s-3.71.93-3.71,2.53c0,1.42,1.3,2.29,3.21,2.66l4.69.92c5.31,1,9.82,3.09,9.82,9.94,0,5.5-5.31,10.25-13.27,10.25-8.34,0-14-4.69-14.27-11.79"/>
+  <path d="M469.91,35.07V21.24h-5.18V13.77h5.18V4.44H479v9.33h7.16v7.47H479V34c0,2.9,1.85,4.57,4.32,4.57a10.73,10.73,0,0,0,2.84-.44v7.72a17.89,17.89,0,0,1-4.13.43c-6.92,0-12.11-3.64-12.11-11.23"/>
+  <rect x="126.39" y="97.97" width="9.57" height="9.14"/>
+  <path d="M138.46,91.06c0-9.69,6.73-16.48,16.18-16.48,8.33,0,14.32,4.26,15.43,12.65h-8.89a6.18,6.18,0,0,0-6.29-4.94c-4.39,0-7.29,3.46-7.29,8.77s3,8.83,7.29,8.83a6.1,6.1,0,0,0,6.23-5.06H170c-1.17,8.64-7.1,12.78-15.31,12.78-9.45,0-16.18-6.79-16.18-16.55"/>
+  <path d="M171.46,91.06c0-9.44,6.92-16.48,16.61-16.48s16.67,7,16.67,16.48-7,16.55-16.67,16.55-16.61-7-16.61-16.55m24.08,0c0-5.19-3.09-8.77-7.47-8.77-4.57,0-7.47,3.65-7.47,8.77s2.9,8.83,7.47,8.83,7.47-3.64,7.47-8.83"/>
+  <path d="M208.24,75.07h9v4.44a10.25,10.25,0,0,1,9.08-4.93c5.06,0,8.21,2,9.82,5.74a12,12,0,0,1,10.68-5.74c7,0,11.54,4.57,11.54,10.74v21.79H249.3V88c0-3.58-2-5.8-5.31-5.8-4,0-6.18,3.33-6.18,8.58v16.36h-9V88c0-3.58-2-5.8-5.25-5.8-4,0-6.3,3.4-6.3,8.58v16.36h-9Z"/>
+</g>
+</svg></a><a class="page-header__icon-link" aria-label="Surf Forecast" href="/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 107.61 107.61" class="page-header__icon " width="40" height="40">
+<g id="layer-1" data-name="Layer 1" fill="currentColor">
+  <path d="M94.47,78.27H87.21c-10.57,0-19.61-3-26.14-8.64-6.75-5.85-10.32-14.07-10.32-23.78,0-9.51,2.84-17.64,8.21-23.51.4-.43.8-.85,1.22-1.25C51.49,22.36,46,23,38.47,27.56c-8.68,5.27-19.24,7.12-30.58,7.12H0v-7.3H7.89c9.25,0,18.55-1.08,26.71-6,9.39-5.71,17.5-7.92,30.7-7.92H76.5v7.31c-2.91,0-8.12,2.19-12.06,6.51-4.13,4.51-6.31,10.94-6.31,18.61s2.7,13.86,7.8,18.28S78.46,71,87.21,71h7.26Z"/>
+  <path d="M0,90.73v9.33A46.88,46.88,0,0,1,8.36,107h9.81l-4.27-5.08A46.36,46.36,0,0,0,0,90.73"/>
+  <path d="M44.24,68.83,35.7,58.66A46.54,46.54,0,0,0,.06,42.12H0v7.35a46.5,46.5,0,0,1,32.07,16.4L40.61,76A46.52,46.52,0,0,0,76.24,92.58H94.48V85.37H79.88A46.54,46.54,0,0,1,44.24,68.83"/>
+  <path d="M29.71,97.66,21.17,87.49A46.41,46.41,0,0,0,0,73.25v8.56A46.35,46.35,0,0,1,17.53,94.7l8.54,10.17c.62.73,1.25,1.44,1.91,2.12H40.41a46.11,46.11,0,0,1-10.7-9.33"/>
+  <path d="M37,83.24,28.43,73.08A46.47,46.47,0,0,0,0,57.1V65A46.4,46.4,0,0,1,24.8,80.29l8.54,10.16A46.53,46.53,0,0,0,69,107h25.5v-7.2H72.61A46.57,46.57,0,0,1,37,83.24"/>
+</g>
+</svg>
+</a></div><div class="location-nav-header-text-field"><div class="location-nav-header-text-field__search-container"><form action="/breaks/catch" class="location-nav-header-text-field__search-form" id="locationform" method="post"><input autocomplete="off" class="location-search-field location-nav-header-text-field__search-input" id="header-search" name="query" onfocus="this.value=&#39;&#39;;" placeholder="Enter a country, region, break..." type="text" /><input class="loc-id-field" name="loc_id" type="hidden" /><input name="action" type="hidden" value="save" /><input id="loc-ac-filename" name="loc_ac_filename" type="hidden" /><button aria-label="Search" class="location-nav-header-text-field__search-button" type="submit"><svg viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg" class="location-nav-header-text-field__search-icon" width="16" height="16">
+<path d="M72.2226 134.445C106.587 134.445 134.445 106.587 134.445 72.2226C134.445 37.858 106.587 10 72.2226 10C37.858 10 10 37.858 10 72.2226C10 106.587 37.858 134.445 72.2226 134.445Z" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M150.001 150.001L116.167 116.167" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</button></form></div><button aria-controls="locationform" aria-expanded="false" class="location-nav-header-text-field__mob-search-button" type="button"><svg viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg" class="location-nav-header-text-field__mob-search-icon" width="16" height="16">
+<path d="M72.2226 134.445C106.587 134.445 134.445 106.587 134.445 72.2226C134.445 37.858 106.587 10 72.2226 10C37.858 10 10 37.858 10 72.2226C10 106.587 37.858 134.445 72.2226 134.445Z" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M150.001 150.001L116.167 116.167" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</button></div><nav aria-label="Main Navigation" class="page-header__nav-container" role="navigation"><ul class="page-header__nav-list"><li class="page-header__nav-item page-header__nav-item--weather"><button aria-controls="weather-navigation" aria-expanded="false" class="page-header__button page-header__button--weather" id="weather">Forecasts<svg viewBox="0 0 17 10" fill="none" xmlns="http://www.w3.org/2000/svg" class="page-header__down-arrow-icon " width="9" height="6">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M16.276 0.723528C16.7967 1.24423 16.7967 2.08845 16.276 2.60914L9.6093 9.27581C9.08864 9.79647 8.24437 9.79647 7.7237 9.27581L1.05704 2.60914C0.53637 2.08845 0.53637 1.24423 1.05704 0.723527C1.5777 0.202834 2.42197 0.202834 2.94264 0.723527L8.6665 6.44741L14.3904 0.723528C14.9111 0.202834 15.7553 0.202834 16.276 0.723528Z" fill="currentColor"/>
+</svg>
+</button><div aria-hidden="true" aria-labelledby="weather" class="page-header__dropdown page-header__dropdown--weather" id="weather-navigation"><ul class="page-header__dropdown-container"><li class="page-header__dropdown-item page-header__dropdown-item--countries"><a class="page-header__dropdown-link" href="/countries">Surf Spots</a></li><li class="page-header__dropdown-item page-header__dropdown-item--maps"><a class="page-header__dropdown-link" href="/weather_maps">Weather Maps</a></li><li class="page-header__dropdown-item page-header__dropdown-item--wavefinder"><a class="page-header__dropdown-link" href="/wavefinder">WaveFinder</a></li></ul></div></li><li class="page-header__nav-item page-header__nav-item--webcams"><a class="page-header__nav-link" href="/webcams">Webcams</a></li><li class="page-header__nav-item page-header__nav-item--news"><a class="page-header__nav-link" href="https://www.surf-forecast.com/greenroom">News</a></li><li class="page-header__nav-item page-header__nav-item--photos"><a class="page-header__nav-link" href="/photos">Photos</a></li><li class="page-header__nav-item page-header__nav-item--mysurf"><button aria-controls="mysurf-navigation" aria-expanded="false" class="page-header__button page-header__button--mysurf" id="mysurf"><span>My<span>Surf</span></span><svg viewBox="0 0 17 10" fill="none" xmlns="http://www.w3.org/2000/svg" class="page-header__down-arrow-icon " width="9" height="6">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M16.276 0.723528C16.7967 1.24423 16.7967 2.08845 16.276 2.60914L9.6093 9.27581C9.08864 9.79647 8.24437 9.79647 7.7237 9.27581L1.05704 2.60914C0.53637 2.08845 0.53637 1.24423 1.05704 0.723527C1.5777 0.202834 2.42197 0.202834 2.94264 0.723527L8.6665 6.44741L14.3904 0.723528C14.9111 0.202834 15.7553 0.202834 16.276 0.723528Z" fill="currentColor"/>
+</svg>
+</button><div aria-hidden="true" aria-labelledby="mysurf" class="page-header__dropdown page-header__dropdown--mysurf" id="mysurf-navigation"><div class="my-surf__container"><div class="my-surf__login"><h3 class="my-surf__login-title">Log in or sign up to save your favourites</h3><a class="my-surf__signup-link" href="/sign_up">Create a free account</a><p class="my-surf__login-text">Already a Member? <a class="my-surf__login-link" href="/sign_in">Log In</a></p></div></div></div></li><li class="page-header__nav-item page-header__nav-item--account"><a class="page-header__nav-link page-header__nav-link--login" id="signin-link" aria-label="Log in to your account" title="Log in to your account" href="/sign_in">Log In<svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="page-header__user-icon" width="36" height="36">
+<circle cx="18" cy="18" r="15" fill="white"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M18 0C8.0586 0 0 8.0586 0 18C0 27.9414 8.0586 36 18 36C27.9414 36 36 27.9414 36 18C36 8.0586 27.9414 0 18 0ZM11.7 13.5C11.7 12.6727 11.863 11.8534 12.1796 11.0891C12.4962 10.3247 12.9602 9.63024 13.5452 9.04523C14.1302 8.46022 14.8247 7.99616 15.5891 7.67956C16.3534 7.36295 17.1727 7.2 18 7.2C18.8273 7.2 19.6466 7.36295 20.4109 7.67956C21.1753 7.99616 21.8698 8.46022 22.4548 9.04523C23.0398 9.63024 23.5038 10.3247 23.8204 11.0891C24.137 11.8534 24.3 12.6727 24.3 13.5C24.3 15.1709 23.6363 16.7733 22.4548 17.9548C21.2733 19.1363 19.6709 19.8 18 19.8C16.3291 19.8 14.7267 19.1363 13.5452 17.9548C12.3637 16.7733 11.7 15.1709 11.7 13.5ZM29.2644 26.9712C27.9165 28.6656 26.2035 30.0339 24.2531 30.9739C22.3026 31.9139 20.1651 32.4014 18 32.4C15.8349 32.4014 13.6974 31.9139 11.7469 30.9739C9.79649 30.0339 8.08346 28.6656 6.7356 26.9712C9.6534 24.8778 13.635 23.4 18 23.4C22.365 23.4 26.3466 24.8778 29.2644 26.9712Z" fill="#D9D9D9"/>
+</svg>
+</a></li><li class="page-header__nav-item page-header__nav-item--mobile-menu"><button aria-controls="mobile-menu-navigation" aria-expanded="false" aria-label="Mobile Menu" class="page-header__button page-header__button--mobile-menu" id="mobile-menu"><svg class="page-header__menu-icon" fill="white" height="36" viewBox="0 0 100 100" width="36"><rect class="page-header__top-bar" height="8%" width="60%" x="20%" y="25%"></rect><rect class="page-header__mid-bar" height="8%" width="60%" x="20%" y="46%"></rect><rect class="page-header__bot-bar" height="8%" width="60%" x="20%" y="67%"></rect></svg></button></li></ul></nav></div><nav aria-labelledby="menu" class="menu-nav" id="menu-navigation" role="navigation"><div class="menu-nav__menu-container"><div class="menu-nav__menu-body"><ul class="menu-nav__list menu-nav__list--user-nav"><li class="menu-nav__user-item menu-nav__user-item--signup"><a class="menu-nav__user-link menu-nav__user-link--signup" href="/sign_up">Sign Up</a></li><li class="menu-nav__user-item menu-nav__user-item--login"><a class="menu-nav__user-link menu-nav__user-link--login" href="/sign_in">Log In</a></li></ul><ul class="menu-nav__list menu-nav__list--main-nav"><li class="menu-nav__item menu-nav__item--weather"><button aria-controls="weather-mobile-navigation" aria-expanded="true" class="menu-nav__button menu-nav__button--weather" id="weather-mobile">Weather<svg viewBox="0 0 17 10" fill="none" xmlns="http://www.w3.org/2000/svg" class="menu-nav__down-arrow-icon" width="16" height="10">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M16.276 0.723528C16.7967 1.24423 16.7967 2.08845 16.276 2.60914L9.6093 9.27581C9.08864 9.79647 8.24437 9.79647 7.7237 9.27581L1.05704 2.60914C0.53637 2.08845 0.53637 1.24423 1.05704 0.723527C1.5777 0.202834 2.42197 0.202834 2.94264 0.723527L8.6665 6.44741L14.3904 0.723528C14.9111 0.202834 15.7553 0.202834 16.276 0.723528Z" fill="currentColor"/>
+</svg>
+</button><div aria-labelledby="weather-mobile" class="menu-nav__weather-dropdown" id="weather-mobile-navigation"><ul class="menu-nav__weather-container"><li class="menu-nav__weather-item menu-nav__weather-item--countries"><a class="menu-nav__weather-link" href="/countries">Surf Spots</a></li><li class="menu-nav__weather-item menu-nav__weather-item--maps"><a class="menu-nav__weather-link" href="/weather_maps">Weather Maps</a></li><li class="menu-nav__weather-item menu-nav__weather-item--wavefinder"><a class="menu-nav__weather-link" href="/wavefinder">WaveFinder</a></li></ul></div></li><li class="menu-nav__item menu-nav__item--webcams"><a class="menu-nav__link" href="/webcams">Webcams</a></li><li class="menu-nav__item menu-nav__item--news"><a class="menu-nav__link" href="https://www.surf-forecast.com/greenroom">News</a></li><li class="menu-nav__item menu-nav__item--photos"><a class="menu-nav__link" href="/photos">Photos</a></li><li class="menu-nav__item menu-nav__item--mysurf"><button aria-controls="mysurf-mobile-navigation" aria-expanded="false" class="menu-nav__button menu-nav__button--mysurf" id="mysurf-mobile"><span>My<span>Surf</span></span><svg viewBox="0 0 17 10" fill="none" xmlns="http://www.w3.org/2000/svg" class="menu-nav__down-arrow-icon" width="16" height="10">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M16.276 0.723528C16.7967 1.24423 16.7967 2.08845 16.276 2.60914L9.6093 9.27581C9.08864 9.79647 8.24437 9.79647 7.7237 9.27581L1.05704 2.60914C0.53637 2.08845 0.53637 1.24423 1.05704 0.723527C1.5777 0.202834 2.42197 0.202834 2.94264 0.723527L8.6665 6.44741L14.3904 0.723528C14.9111 0.202834 15.7553 0.202834 16.276 0.723528Z" fill="currentColor"/>
+</svg>
+</button><div aria-hidden="true" aria-labelledby="mysurf-mobile" class="menu-nav__mysurf-dropdown" id="mysurf-mobile-navigation"><div class="my-surf__container"><div class="my-surf__login"><h3 class="my-surf__login-title">Log in or sign up to save your favourites</h3><a class="my-surf__signup-link" href="/sign_up">Create a free account</a><p class="my-surf__login-text">Already a Member? <a class="my-surf__login-link" href="/sign_in">Log In</a></p></div></div></div></li><li class="menu-nav__item menu-nav__item--settings"><button aria-controls="settings-mobile-navigation" aria-expanded="false" class="menu-nav__button menu-nav__button--settings" id="settings-mobile">Settings<svg viewBox="0 0 17 10" fill="none" xmlns="http://www.w3.org/2000/svg" class="menu-nav__down-arrow-icon" width="16" height="10">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M16.276 0.723528C16.7967 1.24423 16.7967 2.08845 16.276 2.60914L9.6093 9.27581C9.08864 9.79647 8.24437 9.79647 7.7237 9.27581L1.05704 2.60914C0.53637 2.08845 0.53637 1.24423 1.05704 0.723527C1.5777 0.202834 2.42197 0.202834 2.94264 0.723527L8.6665 6.44741L14.3904 0.723528C14.9111 0.202834 15.7553 0.202834 16.276 0.723528Z" fill="currentColor"/>
+</svg>
+</button><div aria-hidden="true" aria-labelledby="settings-mobile" class="menu-nav__settings-dropdown" id="settings-mobile-navigation"><form action="" method="POST"><ul class="menu-nav__settings-container"><li class="menu-nav__settings-item menu-nav__settings-item--length"><h5 class="menu-nav__settings-title">Height / Distance</h5><input class="menu-nav__settings-input menu-nav__settings-input--length-met" id="meters" name="length" type="radio" value="Metric" /><label class="menu-nav__settings-label" for="meters">Meters / Kilometers</label><br /><input class="menu-nav__settings-input menu-nav__settings-input--length-imp" id="feet" name="length" type="radio" value="Imperial" /><label class="menu-nav__settings-label" for="feet">Feet / Miles</label></li><li class="menu-nav__settings-item menu-nav__settings-item--speed"><h5 class="menu-nav__settings-title">Speed</h5><input class="menu-nav__settings-input menu-nav__settings-input--speed-met" id="kph" name="speed" type="radio" value="Metric" /><label class="menu-nav__settings-label" for="kph">Kilometers per hour (km/h)</label><br /><input class="menu-nav__settings-input menu-nav__settings-input--speed-imp" id="mph" name="speed" type="radio" value="Imperial" /><label class="menu-nav__settings-label" for="mph">Miles per hour (mph)</label></li><li class="menu-nav__settings-item menu-nav__settings-item--temp"><h5 class="menu-nav__settings-title">Temperature</h5><input class="menu-nav__settings-input menu-nav__settings-input--temp-met" id="celsius" name="temperature" type="radio" value="Metric" /><label class="menu-nav__settings-label" for="celsius">Celsius (°C)</label><br /><input class="menu-nav__settings-input menu-nav__settings-input--temp-imp" id="fahrenheit" name="temperature" type="radio" value="Imperial" /><label class="menu-nav__settings-label" for="fahrenheit">Fahrenheit (°F)</label></li><li class="menu-nav__settings-item menu-nav__settings-item--language" id="mobile-lang_selector"><h5 class="menu-nav__settings-title">Language</h5><select class="language-select" id="mob-header-lang-select" name="lang" onchange="window.location.href = this.value;"><option class="language-select__language-option" selected="selected" value="https://www.surf-forecast.com/breaks/Galveston_Sixtyfirst-Street/webcams/latest">English</option><option class="language-select__language-option" value="https://es.surf-forecast.com/breaks/Galveston_Sixtyfirst-Street/webcams/latest">Español</option><option class="language-select__language-option" value="https://fr.surf-forecast.com/breaks/Galveston_Sixtyfirst-Street/webcams/latest">Français</option><option class="language-select__language-option" value="https://it.surf-forecast.com/breaks/Galveston_Sixtyfirst-Street/webcams/latest">Italiano</option><option class="language-select__language-option" value="https://nl.surf-forecast.com/breaks/Galveston_Sixtyfirst-Street/webcams/latest">Nederlands</option><option class="language-select__language-option" value="https://pt.surf-forecast.com/breaks/Galveston_Sixtyfirst-Street/webcams/latest">Português</option></select></li></ul></form></div></li></ul></div><div class="menu-nav__menu-footer"><ul class="menu-nav__list menu-nav__list--app-nav"><li class="menu-nav__app-item"><a target="_blank" rel="noopener" class="menu-nav__app-link" href="/redirect_to_app_stores">Continue in app</a></li></ul></div></div></nav></header><div class="wrapper"><main class="main-container" id="ucent"><section class="location-subheader not_in_print"><div class="location-subheader__container"><div class="location-subheader-background"><div class="location-subheader-background__container"></div><img alt="Galveston-61st Street Pier Surf Break" class="location-subheader-background__image" fetchpriority="high" src="https://www.surf-forecast.com/system/images/13701/large/Galveston_Sixtyfirst-Street.jpg?1766430796" /></div><div class="location-subheader__header-container"><div class="location-subheader__page-nav"><form class="location-nav-dropdown" id="dropform" action="/breaks/selected" accept-charset="UTF-8" method="post"><input type="hidden" name="utf8" value="&#x2713;" autocomplete="off" /><input type="hidden" name="authenticity_token" value="a9cwcA3nyn5IfuN6IgyTnt_J28SKaLm4YKCpSBNObDxTn6mRr6STXPDMdToFlXgzWWtH-ZSwhRIxvHaSjLN1Yw" autocomplete="off" /><div class="location-nav-dropdown__container dropformcont" id="dropformcont-nav"><div class="location-nav-dropdown__country-container"><select name="country_id" id="country_id"><option value="369">Albania</option>
+<option value="339">Algeria</option>
+<option value="332">American Samoa</option>
+<option value="43">Angola</option>
+<option value="390">Anguilla</option>
+<option value="8">Argentina</option>
+<option value="423">Aruba</option>
+<option value="213">Australia</option>
+<option value="394">Bahamas</option>
+<option value="260">Bangladesh</option>
+<option value="317">Barbados</option>
+<option value="46">Belgium</option>
+<option value="393">Belize</option>
+<option value="350">Benin</option>
+<option value="374">Bermuda</option>
+<option value="6">Brazil</option>
+<option value="233">British Virgin Islands</option>
+<option value="362">Brunei Darussalam</option>
+<option value="324">Bulgaria</option>
+<option value="354">Cambodia</option>
+<option value="406">Cameroon</option>
+<option value="63">Canada</option>
+<option value="333">Cape Verde</option>
+<option value="424">Cayman Islands</option>
+<option value="75">Chile</option>
+<option value="366">China</option>
+<option value="403">Christmas Island</option>
+<option value="33">Colombia</option>
+<option value="347">Cook Islands</option>
+<option value="225">Costa Rica</option>
+<option value="170">Côte d&#39;Ivoire</option>
+<option value="378">Croatia</option>
+<option value="387">Cyprus</option>
+<option value="336">Denmark</option>
+<option value="226">Dominican Republic</option>
+<option value="389">East Timor</option>
+<option value="60">Ecuador</option>
+<option value="321">Egypt</option>
+<option value="210">El Salvador</option>
+<option value="419">Estonia</option>
+<option value="365">Falkland Islands</option>
+<option value="398">Faroe Islands</option>
+<option value="382">Fiji</option>
+<option value="417">Finland</option>
+<option value="20">France</option>
+<option value="342">French Guiana</option>
+<option value="222">French Polynesia</option>
+<option value="379">Gabon</option>
+<option value="405">Gambia</option>
+<option value="376">Germany</option>
+<option value="330">Ghana</option>
+<option value="316">Greece</option>
+<option value="381">Grenada</option>
+<option value="334">Guadeloupe</option>
+<option value="371">Guam</option>
+<option value="359">Guatemala</option>
+<option value="399">Haiti</option>
+<option value="414">Honduras</option>
+<option value="203">Iceland</option>
+<option value="328">India</option>
+<option value="3">Indonesia</option>
+<option value="422">Ireland</option>
+<option value="318">Israel</option>
+<option value="12">Italy</option>
+<option value="372">Jamaica</option>
+<option value="18">Japan</option>
+<option value="329">Kazakhstan</option>
+<option value="409">Kenya</option>
+<option value="266">Kiribati</option>
+<option value="410">Kuwait</option>
+<option value="415">Latvia</option>
+<option value="201">Lebanon</option>
+<option value="357">Liberia</option>
+<option value="401">Libya</option>
+<option value="404">Lithuania</option>
+<option value="90">Madagascar</option>
+<option value="235">Malaysia</option>
+<option value="65">Maldives</option>
+<option value="351">Malta</option>
+<option value="341">Martinique</option>
+<option value="407">Mauritania</option>
+<option value="364">Mauritius</option>
+<option value="211">Mexico</option>
+<option value="420">Micronesia</option>
+<option value="361">Montserrat</option>
+<option value="23">Morocco</option>
+<option value="349">Mozambique</option>
+<option value="395">Namibia</option>
+<option value="363">Netherlands</option>
+<option value="388">Netherlands Antilles</option>
+<option value="384">New Caledonia</option>
+<option value="214">New Zealand</option>
+<option value="346">Nicaragua</option>
+<option value="408">Nigeria</option>
+<option value="368">Northern Mariana Islands</option>
+<option value="335">Norway</option>
+<option value="331">Oman</option>
+<option value="397">Pakistan</option>
+<option value="412">Palau</option>
+<option value="232">Panama</option>
+<option value="327">Papua New Guinea</option>
+<option value="32">Peru</option>
+<option value="40">Philippines</option>
+<option value="380">Poland</option>
+<option value="11">Portugal</option>
+<option value="348">Puerto Rico</option>
+<option value="385">Republic of the Congo</option>
+<option value="356">Reunion</option>
+<option value="411">Romania</option>
+<option value="320">Russia</option>
+<option value="326">Saint Barthélemy</option>
+<option value="413">Saint Kitts and Nevis</option>
+<option value="383">Saint Lucia</option>
+<option value="322">Samoa</option>
+<option value="353">Senegal</option>
+<option value="340">Seychelles</option>
+<option value="315">Sierra Leone</option>
+<option value="386">Solomon Islands</option>
+<option value="416">Somalia</option>
+<option value="319">South Africa</option>
+<option value="377">South Korea</option>
+<option value="221">Spain (Africa)</option>
+<option value="14">Spain (Europe)</option>
+<option value="344">Sri Lanka</option>
+<option value="338">Sweden</option>
+<option value="360">Taiwan</option>
+<option value="400">Tanzania</option>
+<option value="343">Thailand</option>
+<option value="337">Togo</option>
+<option value="421">Tokelau</option>
+<option value="375">Tonga</option>
+<option value="325">Trinidad and Tobago</option>
+<option value="355">Tunisia</option>
+<option value="323">Turkey</option>
+<option value="396">Turks and Caicos Islands</option>
+<option value="345">Ukraine</option>
+<option value="402">United Arab Emirates</option>
+<option value="5">United Kingdom</option>
+<option selected="selected" value="2">United States</option>
+<option value="358">Uruguay</option>
+<option value="373">US Virgin Islands</option>
+<option value="370">Vanuatu</option>
+<option value="50">Venezuela</option>
+<option value="352">Vietnam</option>
+<option value="367">Western Sahara</option>
+<option value="418">Yemen</option></select></div><div class="location-nav-dropdown__region-break-wrapper second_step_span"><div class="location-nav-dropdown__region-select-container region_step_flex"><div class="location-nav-dropdown__region-container second_step_span"><select name="region_id" id="region_id"><option value="">Choose</option><option value="1932">Alabama</option>
+<option value="1581">Alaska - Kodiak Island</option>
+<option value="1569">Alaska - Mainland</option>
+<option value="2172">Baja Norte</option>
+<option value="1579">CAL - Del Norte County</option>
+<option value="1574">CAL - Humboldt</option>
+<option value="1537">CAL - LA County</option>
+<option value="2160">CAL - Marin County</option>
+<option value="1568">CAL - Mendocino County</option>
+<option value="1548">CAL - Monterey</option>
+<option value="1980">CAL - Orange County</option>
+<option value="1981">CAL - San Diego County</option>
+<option value="1553">CAL - San Luis Obispo</option>
+<option value="1550">CAL - San Mateo</option>
+<option value="1564">CAL - Santa Barbara</option>
+<option value="1565">CAL - Santa Cruz</option>
+<option value="1570">CAL - Sonoma</option>
+<option value="1578">CAL - Ventura</option>
+<option value="1555">Carolina North</option>
+<option value="1551">Carolina South</option>
+<option value="174">Delaware</option>
+<option value="1549">Florida - Gulf</option>
+<option value="1554">Florida - North</option>
+<option value="1571">Florida - South</option>
+<option value="296">Georgia</option>
+<option value="1547">HAW - Big Island</option>
+<option value="2157">HAW - Kaua&#39;i</option>
+<option value="1556">HAW - Maui</option>
+<option value="1567">HAW - Molokai</option>
+<option value="1545">HAW - Oahu</option>
+<option value="458">Lake Erie</option>
+<option value="455">Lake Huron</option>
+<option value="454">Lake Michigan</option>
+<option value="459">Lake Ontario</option>
+<option value="452">Lake Superior</option>
+<option value="288">Long Island NY</option>
+<option value="1944">Louisiana</option>
+<option value="448">Maine</option>
+<option value="99">Maryland</option>
+<option value="283">Massachusetts</option>
+<option value="334">New Hampshire</option>
+<option value="106">New Jersey</option>
+<option value="1561">Oregon North</option>
+<option value="1546">Oregon South</option>
+<option value="426">Rhode Island</option>
+<option selected="selected" value="205">Texas</option>
+<option value="294">Virginia</option>
+<option value="56">Washington</option></select></div><div class="location-nav-dropdown__break-container third_step_span"><select name="location_filename_part" id="location_filename_part"><option value="">Choose</option><option value="Bob-Hall-Pier">Bob Hall Pier</option>
+<option value="Boca-Chica">Boca Chica</option>
+<option value="Bolivar">Bolivar</option>
+<option value="Coastal-Bend-Area">Coastal Bend Area</option>
+<option value="Condos_1">Condos</option>
+<option value="Corpus-Christi">Corpus Christi</option>
+<option value="Cove">Cove</option>
+<option value="Fish-Pass-Jetty">Fish Pass Jetty</option>
+<option value="Freeport-Channel">Freeport Channel</option>
+<option value="Freeport-Pier">Freeport Pier</option>
+<option value="Galveston">Galveston</option>
+<option value="Galveston-Flagship">Galveston - Flagship Pier</option>
+<option selected="selected" value="Galveston_Sixtyfirst-Street">Galveston-61st Street Pier</option>
+<option value="Horace-Caldwell-Pier">Horace Caldwell Pier</option>
+<option value="Jamaica-Beach">Jamaica Beach</option>
+<option value="J-P-Luby-Pier">JP Luby Pier</option>
+<option value="Matagorda">Matagorda</option>
+<option value="Meacom-Pier">Meacom Pier</option>
+<option value="Octagon">Octagon House</option>
+<option value="Packery-Channel">Packery Channel</option>
+<option value="Port-Aransas">Port Aransas</option>
+<option value="Port-Isabel">Port Isabel</option>
+<option value="Port-Mansfield-Jetty">Port Mansfield Jetty</option>
+<option value="Port-Oconner">Port O&#39;Conner</option>
+<option value="Quintana-Jetty">Quintana Jetty</option>
+<option value="San-Jose-Island">San Jose Island</option>
+<option value="South-Padre-Island">South Padre Island</option>
+<option value="South-Padre-Island-1">South Padre Island</option>
+<option value="St-Joe-s-Island">St Joe s Island</option>
+<option value="Surfside">Surfside</option>
+<option value="Surfside-Beach-Octagone">Surfside Beach Octagone</option>
+<option value="Surfside-Jetty_1">Surfside Jetty</option></select></div></div></div></div></form><div class="location-subheader__breadcrumbs"><nav aria-label="Breadcrumb" class="location-subheader-breadcrumbs"><ol class="location-subheader-breadcrumbs__list"><li class="location-subheader-breadcrumbs__item location-subheader-breadcrumbs__item--resorts"><a class="location-subheader-breadcrumbs__link" href="/countries">Surf Breaks</a></li><li class="location-subheader-breadcrumbs__item location-subheader-breadcrumbs__item--country"><a class="location-subheader-breadcrumbs__link" href="/countries/United-States/breaks">USA<span class="location-subheader-breadcrumbs__count">&thinsp;(1297)</span></a></li><li class="location-subheader-breadcrumbs__item location-subheader-breadcrumbs__item--region"><a class="location-subheader-breadcrumbs__link" href="/regions/Texas">Texas<span class="location-subheader-breadcrumbs__count">&thinsp;(32)</span></a></li><li class="location-subheader-breadcrumbs__item"><a class="location-subheader-breadcrumbs__link" href="/provinces/Texas/breaks">Texas<span class="location-subheader-breadcrumbs__count">&thinsp;(32)</span></a></li><li class="location-subheader-breadcrumbs__item"><a aria-current="page" class="location-subheader-breadcrumbs__link location-subheader-breadcrumbs__link--name" href="/breaks/Galveston_Sixtyfirst-Street/webcams/latest">Galveston-61st Street Pier</a></li></ol></nav></div></div><div class="location-subheader-header"><div class="location-subheader-header__location-info-container"><p class="location-subheader-header__latlong">Lat Long: <span class="latitude" title="29.30">29.30&deg; N</span> <span class="longitude" title="-94.78">94.78&deg; W</span></p><div class="location-subheader-header__title"><svg xmlns="http://www.w3.org/2000/svg" id="flag-icons-us" viewBox="0 0 640 480" class="country-flag-inline" width="24" height="18">
+  <path fill="#bd3d44" d="M0 0h640v480H0"/>
+  <path stroke="#fff" stroke-width="37" d="M0 55.3h640M0 129h640M0 203h640M0 277h640M0 351h640M0 425h640"/>
+  <path fill="#192f5d" d="M0 0h364.8v258.5H0"/>
+  <marker id="a" markerHeight="30" markerWidth="30">
+    <path fill="#fff" d="m14 0 9 27L0 10h28L5 27z"/>
+  </marker>
+  <path fill="none" marker-mid="url(#a)" d="m0 0 16 11h61 61 61 61 60L47 37h61 61 60 61L16 63h61 61 61 61 60L47 89h61 61 60 61L16 115h61 61 61 61 60L47 141h61 61 60 61L16 166h61 61 61 61 60L47 192h61 61 60 61L16 218h61 61 61 61 60L0 0"/>
+</svg><h1 class="location-subheader-header__header">Galveston-61st Street Pier Webcam and Surf Cam</h1></div></div><div class="location-subheader-header__controls"><div class="location-subheader-header__forecast-info-container"><div class="location-subheader-issued"><div class="location-subheader-issued__issued"><p class="location-subheader-issued__text">Issued: <b>5&thinsp;pm 04 Dec 2026</b> (local time)</p></div><div class="location-subheader-issued__update-in"><p class="location-subheader-issued__text" data-countdown="">Forecast update in <b><span class="hours"></span>&thinsp;hr <span class="minutes"></span>&thinsp;min </b></p></div><div class="location-subheader-issued__temperature"><div class="location-subheader-issued__inline-text">Today's <span>Galveston-61st Street Pier</span> sea temperature is <div class="location-subheader-issued__temperature-value temp-value temp-value--standard temp-value--9" data-precise="" data-units="" data-value="17.3" data-variant="standard"><span class="temp-value__value"><span class="temp-value__number">17.3</span><span class="temp-value__degree">&deg;</span><span class="temp-value__units">C</span></span></div><div class="tooltip tooltip--hint" data-tooltip-img="" data-tooltip-text="<b><span class='temp' data-conv-i='6.8'>3.8</span>° colder</b> than average for this time of year" data-tooltip-video=""><span class="location-subheader-issued__temperature-difference location-subheader-issued__temperature-difference--below"><span class="location-subheader-issued__temperature-difference-arrow"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 800 800" fill="currentColor" class="location-subheader-issued__temperature-difference-arrow-icon" width="11" height="11">
+  <polygon points="691 381.7 400 80 109 381.7 188.5 464.2 343.8 303.1 343.8 720 456.2 720 456.2 303.2 611.5 464.2 691 381.7"/>
+</svg>
+</span><span class="location-subheader-issued__temperature-difference-value"><span class='temp' data-conv-i='6.8'>3.8</span>&deg;&thinsp;</span></span></div></div></div><div class="location-subheader-issued__water-notice"><p class="location-subheader-issued__text">Galveston-61st Street Pier surf forecast is for near shore open water. Breaking waves will often be smaller at less exposed spots.</p></div></div></div><div class="location-subheader-header__mobile-user-controls"><div class="forecast-user-control"><a class="forecast-user-control__button" title="Add to favourites" href="/sign_in"><span class="my-surf"><span class="forecast-user-control__add"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 472 472" fill="currentColor" width="20" height="20">
+  <path d="M130.4,68.5c24.2,0,47,9.5,64.2,26.7l13.1,13.1,28.3,28.3,28.3-28.3,12.9-12.9c17.1-17.1,39.9-26.6,64.1-26.6s46.9,9.4,64,26.5c17.1,17.1,26.5,39.8,26.4,64h0c0,24.3-9.4,47.1-26.6,64.2l-169.3,168.7L66.7,223.1c-17.2-17.2-26.7-39.9-26.7-64s9.4-47,26.5-64.1c17.1-17.1,39.8-26.5,63.9-26.5M130.4,28.5c-34.8,0-67.6,13.6-92.2,38.2C13.5,91.4,0,124.2,0,159.1s13.7,67.6,38.4,92.3l187.8,187.8c2.6,2.6,6.1,4,9.5,4s6.9-1.3,9.5-3.9l188.2-187.5c24.7-24.7,38.3-57.5,38.3-92.4.1-34.9-13.4-67.7-38.1-92.4s-57.4-38.2-92.3-38.2-67.7,13.6-92.4,38.3l-12.9,12.9-13.1-13.1c-24.7-24.7-57.6-38.4-92.5-38.4h0Z"/>
+</svg>
+</span><span class="forecast-user-control__remove"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 472 472" fill="red" width="20" height="20">
+  <path d="M130.4,28.5c-34.8,0-67.6,13.6-92.2,38.2C13.5,91.4,0,124.2,0,159.1s13.7,67.6,38.4,92.3l187.8,187.8c2.6,2.6,6.1,4,9.5,4s6.9-1.3,9.5-3.9l188.2-187.5c24.7-24.7,38.3-57.5,38.3-92.4.1-34.9-13.4-67.7-38.1-92.4-24.7-24.7-57.4-38.2-92.3-38.2s-67.7,13.6-92.4,38.3l-12.9,12.9-13.1-13.1c-24.7-24.7-57.6-38.4-92.5-38.4h0Z"/>
+</svg>
+</span></span></a><a class="forecast-user-control__button" title="Create surf alert" href="/breaks/Galveston_Sixtyfirst-Street/alert_conditions/new"><span class="forecast-user-control__button-text"><svg fill="currentColor"   viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="20" height="20"><path d="M10,21h4a2,2,0,0,1-4,0ZM3.076,18.383a1,1,0,0,1,.217-1.09L5,15.586V10a7.006,7.006,0,0,1,6-6.92V2a1,1,0,0,1,2,0V3.08A7.006,7.006,0,0,1,19,10v5.586l1.707,1.707A1,1,0,0,1,20,19H4A1,1,0,0,1,3.076,18.383ZM6.414,17H17.586l-.293-.293A1,1,0,0,1,17,16V10A5,5,0,0,0,7,10v6a1,1,0,0,1-.293.707Z"/></svg>
+</span></a><button class="forecast-user-control__button" data-share-desktop="true" title="Share" type="button"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="forecast-user-control__share-icon" width="20" height="20">
+<path d="M31.2,14.2,41,24.1l-9.8,9.8V26.8L27,27c-6.8.3-12,1-16.1,2.4,3.6-3.8,9.3-6.8,16.7-7.5l3.6-.3V14.2M28.3,6a1.2,1.2,0,0,0-1.1,1.3V17.9C12,19.4,2.2,29.8,2,40.3c0,.6.2,1,.6,1s.7-.3,1.1-1.1c2.4-5.4,7.8-8.5,23.5-9.2v9.7A1.2,1.2,0,0,0,28.3,42a.9.9,0,0,0,.8-.4L45.6,25.1a1.5,1.5,0,0,0,0-2L29.1,6.4a.9.9,0,0,0-.8-.4Z"/>
+</svg>
+</button><button class="forecast-user-control__button" data-share-mobile="true" title="Share" type="button"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="forecast-user-control__share-icon" width="20" height="20">
+<path d="M31.2,14.2,41,24.1l-9.8,9.8V26.8L27,27c-6.8.3-12,1-16.1,2.4,3.6-3.8,9.3-6.8,16.7-7.5l3.6-.3V14.2M28.3,6a1.2,1.2,0,0,0-1.1,1.3V17.9C12,19.4,2.2,29.8,2,40.3c0,.6.2,1,.6,1s.7-.3,1.1-1.1c2.4-5.4,7.8-8.5,23.5-9.2v9.7A1.2,1.2,0,0,0,28.3,42a.9.9,0,0,0,.8-.4L45.6,25.1a1.5,1.5,0,0,0,0-2L29.1,6.4a.9.9,0,0,0-.8-.4Z"/>
+</svg>
+</button><a class="forecast-user-control__button" onclick="window.print(); return false;" title="Print Table" href="#"><svg xmlns="http://www.w3.org/2000/svg"   viewBox="0 0 96 96" fill="currentColor" class="forecast-user-control__print-icon" width="20" height="20">
+<path d="M64 32V20H32V32H24V12H72V32H64ZM72 50C73.1333 50 74.084 49.616 74.852 48.848C75.62 48.08 76.0027 47.1307 76 46C75.9973 44.8693 75.6133 43.92 74.848 43.152C74.0827 42.384 73.1333 42 72 42C70.8667 42 69.9173 42.384 69.152 43.152C68.3867 43.92 68.0027 44.8693 68 46C67.9973 47.1307 68.3813 48.0813 69.152 48.852C69.9227 49.6227 70.872 50.0053 72 50ZM64 76V60H32V76H64ZM72 84H24V68H8V44C8 40.6 9.16667 37.7507 11.5 35.452C13.8333 33.1533 16.6667 32.0027 20 32H76C79.4 32 82.2507 33.1507 84.552 35.452C86.8533 37.7533 88.0027 40.6027 88 44V68H72V84ZM80 60V44C80 42.8667 79.616 41.9173 78.848 41.152C78.08 40.3867 77.1307 40.0027 76 40H20C18.8667 40 17.9173 40.384 17.152 41.152C16.3867 41.92 16.0027 42.8693 16 44V60H24V52H72V60H80Z"/>
+</svg>
+</a></div></div></div></div></div></div></section><section class="location-subheader__sticky-nav-container not_in_print"><button class="location-subheader__sticky-nav-button" id="sticky-nav-button" title="Open/close the navigation menu"><svg class="plus location-subheader__sticky-nav-button-icon" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 100 100" fill="currentColor" width="16" height="16">
+  <rect class="plus__vertical" x="42" y="0" width="16" height="100"/>
+  <rect class="plus__horizontal" x="0" y="42" width="100" height="16"/>
+</svg>
+</button><div class="location-subheader__sticky-nav-wrapper"><div class="location-subheader__nav-overflow-container"><nav class="location-subheader__location-nav"><div class="location-subheader__location-tabs"><ul class="location-subheader__nav-list"><li class="location-subheader__nav-item"><button class="location-subheader__nav-button" id="tab-1">Forecast</button></li><li class="location-subheader__nav-item"><a class="location-subheader__nav-button current-page" id="tab-2" href="/breaks/Galveston_Sixtyfirst-Street/webcams/latest">Webcams (1)<span class="location-subheader__webcam-live"><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" class="location-subheader__live-icon" width="18" height="18">
+  <path d="M6.34277267,4.93867691 C6.73329697,5.3292012 6.73329697,5.96236618 6.34277267,6.35289047 C3.21757171,9.47809143 3.21757171,14.5450433 6.34277267,17.6702443 C6.73329697,18.0607686 6.73329697,18.6939336 6.34277267,19.0844579 C5.95224838,19.4749821 5.3190834,19.4749821 4.92855911,19.0844579 C1.02230957,15.1782083 1.02230957,8.84492646 4.92855911,4.93867691 C5.3190834,4.54815262 5.95224838,4.54815262 6.34277267,4.93867691 Z M19.0743401,4.93867691 C22.9805896,8.84492646 22.9805896,15.1782083 19.0743401,19.0844579 C18.6838158,19.4749821 18.0506508,19.4749821 17.6601265,19.0844579 C17.2696022,18.6939336 17.2696022,18.0607686 17.6601265,17.6702443 C20.7853275,14.5450433 20.7853275,9.47809143 17.6601265,6.35289047 C17.2696022,5.96236618 17.2696022,5.3292012 17.6601265,4.93867691 C18.0506508,4.54815262 18.6838158,4.54815262 19.0743401,4.93867691 Z M9.3094225,7.81205295 C9.69994679,8.20257725 9.69994679,8.83574222 9.3094225,9.22626652 C7.77845993,10.7572291 7.77845993,13.2394099 9.3094225,14.7703724 C9.69994679,15.1608967 9.69994679,15.7940617 9.3094225,16.184586 C8.91889821,16.5751103 8.28573323,16.5751103 7.89520894,16.184586 C5.58319778,13.8725748 5.58319778,10.1240641 7.89520894,7.81205295 C8.28573323,7.42152866 8.91889821,7.42152866 9.3094225,7.81205295 Z M16.267742,7.81205295 C18.5797531,10.1240641 18.5797531,13.8725748 16.267742,16.184586 C15.8772177,16.5751103 15.2440527,16.5751103 14.8535284,16.184586 C14.4630041,15.7940617 14.4630041,15.1608967 14.8535284,14.7703724 C16.384491,13.2394099 16.384491,10.7572291 14.8535284,9.22626652 C14.4630041,8.83574222 14.4630041,8.20257725 14.8535284,7.81205295 C15.2440527,7.42152866 15.8772177,7.42152866 16.267742,7.81205295 Z M12.0814755,10.5814755 C12.9099026,10.5814755 13.5814755,11.2530483 13.5814755,12.0814755 C13.5814755,12.9099026 12.9099026,13.5814755 12.0814755,13.5814755 C11.2530483,13.5814755 10.5814755,12.9099026 10.5814755,12.0814755 C10.5814755,11.2530483 11.2530483,10.5814755 12.0814755,10.5814755 Z" />
+</svg></span></a></li><li class="location-subheader__nav-item"><button class="location-subheader__nav-button" id="tab-3">Live</button></li><li class="location-subheader__nav-item"><button class="location-subheader__nav-button" id="tab-4">Tides &amp; Sea Temp.</button></li><li class="location-subheader__nav-item"><button class="location-subheader__nav-button" id="tab-5">Spot Info</button></li></ul><div class="location-subheader__desktop-user-controls"><div class="forecast-user-control"><a class="forecast-user-control__button" title="Add to favourites" href="/sign_in"><span class="my-surf"><span class="forecast-user-control__add"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 472 472" fill="currentColor" width="20" height="20">
+  <path d="M130.4,68.5c24.2,0,47,9.5,64.2,26.7l13.1,13.1,28.3,28.3,28.3-28.3,12.9-12.9c17.1-17.1,39.9-26.6,64.1-26.6s46.9,9.4,64,26.5c17.1,17.1,26.5,39.8,26.4,64h0c0,24.3-9.4,47.1-26.6,64.2l-169.3,168.7L66.7,223.1c-17.2-17.2-26.7-39.9-26.7-64s9.4-47,26.5-64.1c17.1-17.1,39.8-26.5,63.9-26.5M130.4,28.5c-34.8,0-67.6,13.6-92.2,38.2C13.5,91.4,0,124.2,0,159.1s13.7,67.6,38.4,92.3l187.8,187.8c2.6,2.6,6.1,4,9.5,4s6.9-1.3,9.5-3.9l188.2-187.5c24.7-24.7,38.3-57.5,38.3-92.4.1-34.9-13.4-67.7-38.1-92.4s-57.4-38.2-92.3-38.2-67.7,13.6-92.4,38.3l-12.9,12.9-13.1-13.1c-24.7-24.7-57.6-38.4-92.5-38.4h0Z"/>
+</svg>
+</span><span class="forecast-user-control__remove"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 472 472" fill="red" width="20" height="20">
+  <path d="M130.4,28.5c-34.8,0-67.6,13.6-92.2,38.2C13.5,91.4,0,124.2,0,159.1s13.7,67.6,38.4,92.3l187.8,187.8c2.6,2.6,6.1,4,9.5,4s6.9-1.3,9.5-3.9l188.2-187.5c24.7-24.7,38.3-57.5,38.3-92.4.1-34.9-13.4-67.7-38.1-92.4-24.7-24.7-57.4-38.2-92.3-38.2s-67.7,13.6-92.4,38.3l-12.9,12.9-13.1-13.1c-24.7-24.7-57.6-38.4-92.5-38.4h0Z"/>
+</svg>
+</span></span></a><a class="forecast-user-control__button" title="Create surf alert" href="/breaks/Galveston_Sixtyfirst-Street/alert_conditions/new"><span class="forecast-user-control__button-text"><svg fill="currentColor"   viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="20" height="20"><path d="M10,21h4a2,2,0,0,1-4,0ZM3.076,18.383a1,1,0,0,1,.217-1.09L5,15.586V10a7.006,7.006,0,0,1,6-6.92V2a1,1,0,0,1,2,0V3.08A7.006,7.006,0,0,1,19,10v5.586l1.707,1.707A1,1,0,0,1,20,19H4A1,1,0,0,1,3.076,18.383ZM6.414,17H17.586l-.293-.293A1,1,0,0,1,17,16V10A5,5,0,0,0,7,10v6a1,1,0,0,1-.293.707Z"/></svg>
+</span></a><button class="forecast-user-control__button" data-share-desktop="true" title="Share" type="button"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="forecast-user-control__share-icon" width="20" height="20">
+<path d="M31.2,14.2,41,24.1l-9.8,9.8V26.8L27,27c-6.8.3-12,1-16.1,2.4,3.6-3.8,9.3-6.8,16.7-7.5l3.6-.3V14.2M28.3,6a1.2,1.2,0,0,0-1.1,1.3V17.9C12,19.4,2.2,29.8,2,40.3c0,.6.2,1,.6,1s.7-.3,1.1-1.1c2.4-5.4,7.8-8.5,23.5-9.2v9.7A1.2,1.2,0,0,0,28.3,42a.9.9,0,0,0,.8-.4L45.6,25.1a1.5,1.5,0,0,0,0-2L29.1,6.4a.9.9,0,0,0-.8-.4Z"/>
+</svg>
+</button><button class="forecast-user-control__button" data-share-mobile="true" title="Share" type="button"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="forecast-user-control__share-icon" width="20" height="20">
+<path d="M31.2,14.2,41,24.1l-9.8,9.8V26.8L27,27c-6.8.3-12,1-16.1,2.4,3.6-3.8,9.3-6.8,16.7-7.5l3.6-.3V14.2M28.3,6a1.2,1.2,0,0,0-1.1,1.3V17.9C12,19.4,2.2,29.8,2,40.3c0,.6.2,1,.6,1s.7-.3,1.1-1.1c2.4-5.4,7.8-8.5,23.5-9.2v9.7A1.2,1.2,0,0,0,28.3,42a.9.9,0,0,0,.8-.4L45.6,25.1a1.5,1.5,0,0,0,0-2L29.1,6.4a.9.9,0,0,0-.8-.4Z"/>
+</svg>
+</button><a class="forecast-user-control__button" onclick="window.print(); return false;" title="Print Table" href="#"><svg xmlns="http://www.w3.org/2000/svg"   viewBox="0 0 96 96" fill="currentColor" class="forecast-user-control__print-icon" width="20" height="20">
+<path d="M64 32V20H32V32H24V12H72V32H64ZM72 50C73.1333 50 74.084 49.616 74.852 48.848C75.62 48.08 76.0027 47.1307 76 46C75.9973 44.8693 75.6133 43.92 74.848 43.152C74.0827 42.384 73.1333 42 72 42C70.8667 42 69.9173 42.384 69.152 43.152C68.3867 43.92 68.0027 44.8693 68 46C67.9973 47.1307 68.3813 48.0813 69.152 48.852C69.9227 49.6227 70.872 50.0053 72 50ZM64 76V60H32V76H64ZM72 84H24V68H8V44C8 40.6 9.16667 37.7507 11.5 35.452C13.8333 33.1533 16.6667 32.0027 20 32H76C79.4 32 82.2507 33.1507 84.552 35.452C86.8533 37.7533 88.0027 40.6027 88 44V68H72V84ZM80 60V44C80 42.8667 79.616 41.9173 78.848 41.152C78.08 40.3867 77.1307 40.0027 76 40H20C18.8667 40 17.9173 40.384 17.152 41.152C16.3867 41.92 16.0027 42.8693 16 44V60H24V52H72V60H80Z"/>
+</svg>
+</a></div></div></div></nav><nav class="location-subheader__sub-nav"><div class="location-subheader__sub-nav-container" id="tab-1"><div class="location-subheader__sub-nav-scroll-container" id="tab-1-content"><ul class="location-subheader__sub-nav-list"><li class="location-subheader__sub-nav-item"><a class="location-subheader__sub-nav-link" id="16-day-forecast" href="/breaks/Galveston_Sixtyfirst-Street/forecasts/latest/six_day">16 Day Forecast</a></li><li class="location-subheader__sub-nav-item"><a class="location-subheader__sub-nav-link" id="hourly" href="/breaks/Galveston_Sixtyfirst-Street/forecasts/latest">Hourly</a></li><li class="location-subheader__sub-nav-item"><a class="location-subheader__sub-nav-link" id="wavefinder" href="/breaks/Galveston_Sixtyfirst-Street/wavefinder">WaveFinder</a></li><li class="location-subheader__sub-nav-item"><a class="location-subheader__sub-nav-link" id="wave-energy-map" href="/weather_maps/Texas">Wave Energy Map</a></li><li class="location-subheader__sub-nav-item"><a class="location-subheader__sub-nav-link" id="wave-height-map" href="/weather_maps/Texas?type=htsgw">Wave Height Map</a></li><li class="location-subheader__sub-nav-item"><a class="location-subheader__sub-nav-link" id="wind-map" href="/weather_maps/Texas?over=pressure_arrows&amp;type=wind">Wind Map</a></li></ul></div></div><div class="location-subheader__sub-nav-container" id="tab-2"><div class="location-subheader__sub-nav-scroll-container" id="tab-2-content"><ul class="location-subheader__sub-nav-list"><li class="location-subheader__sub-nav-item"><a class="location-subheader__sub-nav-link active" id="nearby-webcams" href="/breaks/Galveston_Sixtyfirst-Street/webcams/latest">Nearby Webcams</a></li></ul></div></div><div class="location-subheader__sub-nav-container" id="tab-3"><div class="location-subheader__sub-nav-scroll-container" id="tab-3-content"><ul class="location-subheader__sub-nav-list"><li class="location-subheader__sub-nav-item"><a class="location-subheader__sub-nav-link" id="live-weather" href="/breaks/Galveston_Sixtyfirst-Street/metars/latest">Live Weather</a></li><li class="location-subheader__sub-nav-item"><a class="location-subheader__sub-nav-link" id="wave-buoys" href="/breaks/Galveston_Sixtyfirst-Street/buoys">Wave Buoys</a></li></ul></div></div><div class="location-subheader__sub-nav-container" id="tab-4"><div class="location-subheader__sub-nav-scroll-container" id="tab-4-content"><ul class="location-subheader__sub-nav-list"><li class="location-subheader__sub-nav-item"><a class="location-subheader__sub-nav-link" id="tides" href="/breaks/Galveston_Sixtyfirst-Street/tides/latest">Tides</a></li><li class="location-subheader__sub-nav-item"><a class="location-subheader__sub-nav-link" id="sea-temperature" href="/breaks/Galveston_Sixtyfirst-Street/seatemp">Sea Temperature</a></li></ul></div></div><div class="location-subheader__sub-nav-container" id="tab-5"><div class="location-subheader__sub-nav-scroll-container" id="tab-5-content"><ul class="location-subheader__sub-nav-list"><li class="location-subheader__sub-nav-item"><a class="location-subheader__sub-nav-link" id="guide" href="/breaks/Galveston_Sixtyfirst-Street">Guide</a></li><li class="location-subheader__sub-nav-item"><a class="location-subheader__sub-nav-link" id="reviews" href="/breaks/Galveston_Sixtyfirst-Street/reviews">Reviews</a></li><li class="location-subheader__sub-nav-item"><a class="location-subheader__sub-nav-link" id="photos" href="/breaks/Galveston_Sixtyfirst-Street/photos">Photos (3)</a></li></ul></div></div></nav></div></div></section><dialog class="share-modal" closedby="any" data-check-out-this-surf-break-forecast="Check out this surf break on Surf-Forecast" data-copied="Copied!" data-copy-link="Copy link" id="share-dialog"><div class="share-modal__header"><button aria-label="Close" class="share-modal__close-button"><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" class="share-modal__close-icon" width="18" height="18">
+<path d="M20.7457 3.32851C20.3552 2.93798 19.722 2.93798 19.3315 3.32851L12.0371 10.6229L4.74275 3.32851C4.35223 2.93798 3.71906 2.93798 3.32854 3.32851C2.93801 3.71903 2.93801 4.3522 3.32854 4.74272L10.6229 12.0371L3.32856 19.3314C2.93803 19.722 2.93803 20.3551 3.32856 20.7457C3.71908 21.1362 4.35225 21.1362 4.74277 20.7457L12.0371 13.4513L19.3315 20.7457C19.722 21.1362 20.3552 21.1362 20.7457 20.7457C21.1362 20.3551 21.1362 19.722 20.7457 19.3315L13.4513 12.0371L20.7457 4.74272C21.1362 4.3522 21.1362 3.71903 20.7457 3.32851Z"/>
+</svg></button></div><h2 class="share-modal__title">Share this surf break</h2><div class="share-modal__content"><div class="share-modal__socials-container"><h3 class="share-modal__subtitle">Share this link via</h3><div class="share-modal__social-buttons-container"><button class="share-modal__share-button" data-share="facebook" title="Share on Facebook"><svg fill="currentColor"   xmlns="http://www.w3.org/2000/svg"
+	 viewBox="-337 273 123.5 256" width="18" height="18">
+<path d="M-260.9,327.8c0-10.3,9.2-14,19.5-14c10.3,0,21.3,3.2,21.3,3.2l6.6-39.2c0,0-14-4.8-47.4-4.8c-20.5,0-32.4,7.8-41.1,19.3
+	c-8.2,10.9-8.5,28.4-8.5,39.7v25.7H-337V396h26.5v133h49.6V396h39.3l2.9-38.3h-42.2V327.8z"/>
+</svg>
+</button><button class="share-modal__share-button" data-share="x" title="Share on X"><svg xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 512 462.799" fill="currentColor" width="18" height="18"><path fill-rule="nonzero" d="M403.229 0h78.506L310.219 196.04 512 462.799H354.002L230.261 301.007 88.669 462.799h-78.56l183.455-209.683L0 0h161.999l111.856 147.88L403.229 0zm-27.556 415.805h43.505L138.363 44.527h-46.68l283.99 371.278z"/></svg></button><button class="share-modal__share-button" data-share="linkedin" title="Share on LinkedIn"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg"   viewBox="0 0 93.06 93.06" width="18" height="18">
+<path d="M11.185,0.08C5.004,0.08,0.001,5.092,0,11.259c0,6.173,5.003,11.184,11.186,11.184c6.166,0,11.176-5.011,11.176-11.184 C22.362,5.091,17.351,0.08,11.185,0.08z"/>
+<rect x="1.538" y="30.926" width="19.287" height="62.054"/>
+<path d="M69.925,29.383c-9.382,0-15.673,5.144-18.248,10.022h-0.258v-8.479H32.921H32.92v62.053h19.27V62.281 c0-8.093,1.541-15.932,11.575-15.932c9.89,0,10.022,9.256,10.022,16.451v30.178H93.06V58.942 C93.06,42.235,89.455,29.383,69.925,29.383z"/>
+</svg></button><button class="share-modal__share-button" data-share="whatsapp" title="Share on WhatsApp"><svg fill="currentColor"   viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" width="18" height="18"><path d="M11.42 9.49c-.19-.09-1.1-.54-1.27-.61s-.29-.09-.42.1-.48.6-.59.73-.21.14-.4 0a5.13 5.13 0 0 1-1.49-.92 5.25 5.25 0 0 1-1-1.29c-.11-.18 0-.28.08-.38s.18-.21.28-.32a1.39 1.39 0 0 0 .18-.31.38.38 0 0 0 0-.33c0-.09-.42-1-.58-1.37s-.3-.32-.41-.32h-.4a.72.72 0 0 0-.5.23 2.1 2.1 0 0 0-.65 1.55A3.59 3.59 0 0 0 5 8.2 8.32 8.32 0 0 0 8.19 11c.44.19.78.3 1.05.39a2.53 2.53 0 0 0 1.17.07 1.93 1.93 0 0 0 1.26-.88 1.67 1.67 0 0 0 .11-.88c-.05-.07-.17-.12-.36-.21z"/><path d="M13.29 2.68A7.36 7.36 0 0 0 8 .5a7.44 7.44 0 0 0-6.41 11.15l-1 3.85 3.94-1a7.4 7.4 0 0 0 3.55.9H8a7.44 7.44 0 0 0 5.29-12.72zM8 14.12a6.12 6.12 0 0 1-3.15-.87l-.22-.13-2.34.61.62-2.28-.14-.23a6.18 6.18 0 0 1 9.6-7.65 6.12 6.12 0 0 1 1.81 4.37A6.19 6.19 0 0 1 8 14.12z"/></svg></button><button class="share-modal__share-button" data-share="telegram" title="Share on Telegram"><svg fill="currentColor"   viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" width="18" height="18">
+  <path d="M29.919 6.163l-4.225 19.925c-0.319 1.406-1.15 1.756-2.331 1.094l-6.438-4.744-3.106 2.988c-0.344 0.344-0.631 0.631-1.294 0.631l0.463-6.556 11.931-10.781c0.519-0.462-0.113-0.719-0.806-0.256l-14.75 9.288-6.35-1.988c-1.381-0.431-1.406-1.381 0.288-2.044l24.837-9.569c1.15-0.431 2.156 0.256 1.781 2.013z"/>
+</svg></button><button class="share-modal__share-button" data-share="reddit" title="Share on Reddit"><svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="18" height="18">
+<path d="M18 10.1c0-1-.8-1.8-1.8-1.7-.4 0-.9.2-1.2.5-1.4-.9-3-1.5-4.7-1.5l.8-3.8 2.6.6c0 .7.6 1.2 1.3 1.2.7 0 1.2-.6 1.2-1.3 0-.7-.6-1.2-1.3-1.2-.5 0-.9.3-1.1.7L11 2.9h-.2c-.1 0-.1.1-.1.2l-1 4.3C8 7.4 6.4 7.9 5 8.9c-.7-.7-1.8-.7-2.5 0s-.7 1.8 0 2.5c.1.1.3.3.5.3v.5c0 2.7 3.1 4.9 7 4.9s7-2.2 7-4.9v-.5c.6-.3 1-.9 1-1.6zM6 11.4c0-.7.6-1.2 1.2-1.2.7 0 1.2.6 1.2 1.2s-.6 1.2-1.2 1.2c-.7 0-1.2-.5-1.2-1.2zm7 3.3c-.9.6-1.9 1-3 .9-1.1 0-2.1-.3-3-.9-.1-.1-.1-.3 0-.5.1-.1.3-.1.4 0 .7.5 1.6.8 2.5.7.9.1 1.8-.2 2.5-.7.1-.1.3-.1.5 0s.2.3.1.5zm-.3-2.1c-.7 0-1.2-.6-1.2-1.2s.6-1.2 1.2-1.2c.7 0 1.2.6 1.2 1.2.1.7-.5 1.2-1.2 1.2z"/>
+</svg></button><a class="share-modal__share-button" href="/cdn-cgi/l/email-protection#17286462757d7274632a50767b6172646378793a21266463322527446365727263322527477e726532252740727574767a3225277679733225274462657132252754767a31767a672c7578736e2a547f72747c322527786263322527637f7e6432252764626571322527756572767c3225277879322527446265713a51786572747664633227563227567f6363676432245632255132255160606039646265713a71786572747664633974787a322551756572767c6432255150767b61726463787948447e6f636e717e6564633a44636572726332255160727574767a643225517b766372646332275632275650767b6172646378793a21266463322527446365727263322527477e726532252760727574767a3225273a322527747f72747c322527786263322527637f7232252760766172322527747879737e637e787964322527766332252732252750767b6172646378793a21266463322527446365727263322527477e7265322527607e637f3225277862653225277b7874767b3225276462657132252774767a3225277e7a76707264" noopener="true" noreferrer="true" target="_blank" title="Share via email"><svg viewBox="0 0 12 12" version="1.1" xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="18" height="18">
+  <g>
+    <polygon points="6,6.3818359 12,2.0180664 12,1 0,1 0,2.0181274"/>
+    <polygon points="6,7.6181641 0,3.2543335 0,11 12,11 12,3.2542725"/>
+  </g>
+</svg></a></div></div><div class="share-modal__copy-container"><h3 class="share-modal__subtitle">Or copy link</h3><div class="share-modal__copy-input-container"><input class="share-modal__copy-input" name="share-url" readonly="" type="text" value="surf-forecast.com/breaks/Galveston_Sixtyfirst-Street/webcams/latest" /><button class="share-modal__copy-button" title="Copy link to clipboard">Copy link</button></div></div></div></dialog><div id="flash">
+</div><div class="content-wrapper page-width has-padding free-mode"><div class="sidebar">
+
+
+<div class="bn-placeholder bn-placeholder-visual bn-placeholder-vcentered bn-placeholder-0" id="cont_bn_desk_lhs_vert_1" data-adbridg-ad-class="adb-st-side">
+</div>
+
+
+<section class="signup-prompt signup-prompt__text"><a class="signup-prompt__link js-premium-modal" data-user-source="Prompt-Type: text-link | Page: webcams | Position: desk_lhs_vert_1" data-touchpoint="ad_free_desk_lhs_vert_1" href="#">Go Pro for an ad-free experience</a></section><div class="something-useful not_in_print">
+
+
+<div class="leftbsect bn-placeholder bn-placeholder-visual bn-placeholder-vcentered bn-placeholder-1" id="cont_bn_desk_lhs_vert_2" data-adbridg-ad-class="adb-st-side-bot">
+</div>
+
+
+<section class="signup-prompt signup-prompt__text"><a class="signup-prompt__link js-premium-modal" data-user-source="Prompt-Type: text-link | Page: webcams | Position: desk_lhs_vert_2" data-touchpoint="ad_free_desk_lhs_vert_2" href="#">Go Pro for an ad-free experience</a></section></div></div><div class="content with-sticky-banner" id="content"><div class="not_in_print resp-leaderboard-cont"></div><div id="contdiv"><div class="like-row"><section class="surf-break-webcams"><div class="surf-break-webcams__section-subtitle"><div class="surf-break-webcams__section-subtitle-bar"></div>We link you straight to cams owned by locals — we never install our own cameras and crowd out the lineup.</div><div class="surf-break-webcams__section"><h3 class="surf-break-webcams__section-title">Nearby Cams (1)</h3><div class="surf-break-webcams__list"><div class="surf-break-webcams__item"><button class="surf-break-webcams__item-image surf-break-webcams__preview-button" data-modal="{&quot;name&quot;:&quot;Galveston, Texas | 24/7 Live Beach Camera&quot;,&quot;image_url&quot;:&quot;https://i.ytimg.com/vi/HkHhXsWci7Q/hqdefault.jpg?v=258f4&quot;,&quot;special_url&quot;:&quot;https://www.youtube.com/embed/HkHhXsWci7Q?autoplay=1\u0026mute=1&quot;,&quot;special_type&quot;:&quot;youtube&quot;,&quot;aspect_ratio&quot;:null,&quot;credit_label&quot;:&quot;youtube: ABC13Houston&quot;,&quot;credit_url&quot;:&quot;https://www.youtube.com/@ABC13Houston/streams&quot;,&quot;distance_km&quot;:0,&quot;location_name&quot;:&quot;Galveston-61st Street Pier&quot;,&quot;location_url&quot;:&quot;/breaks/Galveston_Sixtyfirst-Street/webcams/latest&quot;}" type="button"><img alt="Galveston, Texas | 24/7 Live Beach Camera" class="surf-break-webcams__image" src="https://i.ytimg.com/vi/HkHhXsWci7Q/hqdefault.jpg?v=258f4" /></button><div class="surf-break-webcams__item-content"><div class="surf-break-webcams__item-name"><a class="surf-break-webcams__item-link" href="/breaks/Galveston_Sixtyfirst-Street/webcams/latest">Galveston, Texas | 24/7 Live Beach Camera</a> (Galveston-61st Street Pier)</div></div></div></div></div><section class="webcam-suggestion-form" data-scroll-on-load="false" id="webcam-suggestion-form"><div class="webcam-suggestion-form__cta"><button class="webcam-suggestion-form__toggle" data-role="toggle" type="button">Suggest a webcam for Galveston-61st Street Pier (click to reveal the form)</button></div><form class="webcam-suggestion-form__form webcam-suggestion-form__form webcam-suggestion-form__form--hidden" id="webcam_form" action="/breaks/Galveston_Sixtyfirst-Street/webcams" accept-charset="UTF-8" method="post"><input type="hidden" name="utf8" value="&#x2713;" autocomplete="off" /><input type="hidden" name="authenticity_token" value="j_b2YM-70lkDSMRdnXhoXBNEhMWzek8yIvYxzz8fn8Z4h_F_H2g0KYPNnx8zqTmoJ_IYcse2dqqAcXFV4g8XMg" autocomplete="off" /><header class="webcam-suggestion-form__header"><h3 class="webcam-suggestion-form__title">Can you suggest a better Galveston-61st Street Pier webcam source?</h3></header><div class="webcam-suggestion-form__grid"><div class="webcam-suggestion-form__field"><div class="webcam-suggestion-form__label-box"><label class="webcam-suggestion-form__label" for="webcam_suggestion_form_page_url">1) Enter the webcam page URL (if available)</label><input size="29" class="webcam-suggestion-form__input c-input" type="text" name="webcam_suggestion_form[page_url]" id="webcam_suggestion_form_page_url" /></div></div><div class="webcam-suggestion-form__field"><div class="webcam-suggestion-form__label-box"><label class="webcam-suggestion-form__label" for="webcam_suggestion_form_image_url">2) Enter the direct image URL (if available)</label><input size="29" class="webcam-suggestion-form__input c-input" type="text" name="webcam_suggestion_form[image_url]" id="webcam_suggestion_form_image_url" /></div></div><fieldset class="webcam-suggestion-form__field"><legend class="webcam-suggestion-form__label">3) Please explain your relation to the webcam resource</legend><div class="webcam-suggestion-form__choices"><label class="webcam-suggestion-form__choice"><input type="radio" value="visitor" checked="checked" name="webcam_suggestion_form[relation]" id="webcam_suggestion_form_relation_visitor" /><span>I have just been visiting it</span></label><label class="webcam-suggestion-form__choice"><input type="radio" value="owner" name="webcam_suggestion_form[relation]" id="webcam_suggestion_form_relation_owner" /><span>I&#39;m the owner of the web resource</span></label></div></fieldset></div><div class="webcam-suggestion-form__actions"><button name="button" type="submit" class="webcam-suggestion-form__submit">Send</button></div></form></section><div class="surf-break-webcams__map"><div class="webcam-map leaflet" data-map-id="0"><div class="webcam-map__stage"><div class="webcam-map__container"></div><div class="webcam-map__details webcam-map__details--hidden"><div class="webcam-map__details-header"><a class="webcam-map__details-title-link" href="#"></a><i class="fa fa-times webcam-map__details-close-icon" tabindex="0"></i></div><div class="webcam-map__details-list"></div></div></div><div class="webcam-map__legend"><div class="webcam-map__legend-grid"><div class="webcam-map__legend-item"><span class="webcam-map__legend-dot webcam-map__legend-dot--blue"></span><span>surf breaks with webcams</span></div><div class="webcam-map__legend-item"><span class="webcam-map__legend-dot webcam-map__legend-dot--blue-faded"></span><span>surf breaks with external webcam links</span></div><div class="webcam-map__legend-item"><span class="webcam-map__legend-dot webcam-map__legend-dot--gray"></span><span>surf breaks without webcams and links</span></div></div></div></div></div></section></div><div class="webcam-popup"><div class="webcam-popup__modal webcam-popup__modal--hidden"><div class="webcam-popup__modal-overlay"></div><button class="webcam-popup__modal-close" type="button"><i class="fa fa-times"></i></button><div class="webcam-popup__modal-content"><div class="webcam-popup__modal-media"><img alt="" class="webcam-popup__modal-image" /><div class="webcam-popup__modal-special webcam-popup__modal-special--hidden"></div></div><div class="webcam-popup__modal-body"><h4 class="webcam-popup__modal-title"></h4><div class="webcam-popup__modal-credit webcam-popup__modal-credit--hidden"><span>Credit:</span><a class="webcam-popup__modal-credit-link" target="_blank" rel="nofollow noopener" href="#"></a></div><div class="webcam-popup__modal-distance webcam-popup__modal-distance--hidden"></div><div class="webcam-popup__modal-location webcam-popup__modal-location--hidden"><span>Surf break:</span><a class="webcam-popup__modal-location-link" href="#"></a></div></div></div></div></div><div class="like-row"><p>This is the best Galveston-61st Street Pier webcam that we have found on the web. The Galveston-61st Street Pier surf cam and those surfcams nearby are not operated by surf-forecast.com, so please contact us if you find the Galveston-61st Street Pier surf cam is dead or frequently offline. Also, if you know of a better beach camera that points at a surf spot in the region, let us know.  Webcams for Galveston-61st Street Pier and elsewhere along the Texas coast are useful as indicators for general surf conditions that affect other surf breaks in the region.</p></div></div></div></div></main></div><footer class="page-footer not_in_print js-stopper-footer"><div class="page-footer__container"><div class="page-footer__top-container"><div class="page-footer__logo-container"><a class="page-footer__logo-link" href="/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 486.15 107.61" class="page-footer__logo" width="289" height="64">
+<g id="layer-1" data-name="Layer 1" fill="currentColor">
+  <path d="M94.47,78.27H87.21c-10.57,0-19.61-3-26.14-8.64-6.75-5.85-10.32-14.07-10.32-23.78,0-9.51,2.84-17.64,8.21-23.51.4-.43.8-.85,1.22-1.25C51.49,22.36,46,23,38.47,27.56c-8.68,5.27-19.24,7.12-30.58,7.12H0v-7.3H7.89c9.25,0,18.55-1.08,26.71-6,9.39-5.71,17.5-7.92,30.7-7.92H76.5v7.31c-2.91,0-8.12,2.19-12.06,6.51-4.13,4.51-6.31,10.94-6.31,18.61s2.7,13.86,7.8,18.28S78.46,71,87.21,71h7.26Z"/>
+  <path d="M0,90.73v9.33A46.88,46.88,0,0,1,8.36,107h9.81l-4.27-5.08A46.36,46.36,0,0,0,0,90.73"/>
+  <path d="M44.24,68.83,35.7,58.66A46.54,46.54,0,0,0,.06,42.12H0v7.35a46.5,46.5,0,0,1,32.07,16.4L40.61,76A46.52,46.52,0,0,0,76.24,92.58H94.48V85.37H79.88A46.54,46.54,0,0,1,44.24,68.83"/>
+  <path d="M29.71,97.66,21.17,87.49A46.41,46.41,0,0,0,0,73.25v8.56A46.35,46.35,0,0,1,17.53,94.7l8.54,10.17c.62.73,1.25,1.44,1.91,2.12H40.41a46.11,46.11,0,0,1-10.7-9.33"/>
+  <path d="M37,83.24,28.43,73.08A46.47,46.47,0,0,0,0,57.1V65A46.4,46.4,0,0,1,24.8,80.29l8.54,10.16A46.53,46.53,0,0,0,69,107h25.5v-7.2H72.61A46.57,46.57,0,0,1,37,83.24"/>
+</g>
+<g id="layer-2" data-name="Layer 2" fill="currentColor">
+  <path d="M124.91,34.51h8.21c.19,2.22,2.6,4.63,6,4.63,2.72,0,4.69-1.11,4.69-2.9,0-1.36-1.11-2.29-3.08-2.72l-4.69-.92c-4.82-1-9.7-3.34-9.7-10.07,0-4.94,4.51-9.26,12-9.26,7,0,12.6,3.77,13.4,10.37h-8.21c-.37-2.46-3-3.64-5.19-3.64s-3.7.93-3.7,2.53c0,1.42,1.29,2.29,3.21,2.66l4.69.92c5.31,1,9.82,3.09,9.82,9.94,0,5.5-5.31,10.25-13.28,10.25-8.33,0-13.95-4.69-14.26-11.79"/>
+  <path d="M186.34,45.81h-9V41.42a11.76,11.76,0,0,1-9.88,4.88c-7,0-11.79-4.57-11.79-11.6V13.77h9.07V32.35c0,3.52,2.16,5.93,5.56,5.93,4.57,0,7-3.77,7-10.44V13.77h9Z"/>
+  <path d="M208.89,21.73c-4.19,0-8.39,3.27-8.39,12.47V45.81h-9v-32h9v5.55A10.93,10.93,0,0,1,210,13.27a14.83,14.83,0,0,1,1.85.13V22a14.33,14.33,0,0,0-3-.31"/>
+  <path d="M218.11,21.24h-5.18V13.77h5.18V11.24c0-7.6,5.19-11.24,12-11.24a17.71,17.71,0,0,1,4.14.43V8.09a10.56,10.56,0,0,0-2.9-.37,4.25,4.25,0,0,0-4.33,4.57v1.48h7.23v7.47h-7.23V45.81h-8.95Z"/>
+  <rect x="234.95" y="23.52" width="21.24" height="7.78"/>
+  <path d="M262.69,21.24H257.5V13.77h5.19V11.24c0-7.6,5.18-11.24,12-11.24a17.57,17.57,0,0,1,4.13.43V8.09a10.51,10.51,0,0,0-2.9-.37,4.25,4.25,0,0,0-4.32,4.57v1.48h7.22v7.47h-7.22V45.81h-8.95Z"/>
+  <path d="M279,29.76c0-9.45,6.91-16.49,16.6-16.49s16.67,7,16.67,16.49-7,16.54-16.67,16.54-16.6-7-16.6-16.54m24.08,0c0-5.19-3.09-8.77-7.48-8.77-4.56,0-7.46,3.64-7.46,8.77s2.9,8.82,7.46,8.82,7.48-3.64,7.48-8.82"/>
+  <path d="M333.21,21.73c-4.2,0-8.4,3.27-8.4,12.47V45.81h-9v-32h9v5.55a10.93,10.93,0,0,1,9.51-6.05,14.69,14.69,0,0,1,1.85.13V22a14.16,14.16,0,0,0-3-.31"/>
+  <path d="M352.57,13.27c11.24,0,16.12,8.46,16.12,15.87,0,1.48-.13,3-.13,3H345.78c.74,4.26,3.52,6.61,7.66,6.61,3.08,0,5.37-1.36,6.05-3.64h9c-1,7-7,11.17-15.37,11.17-10.93,0-16.3-8.52-16.3-16.54s4.82-16.49,15.74-16.49m6.36,12.41c-.24-3.33-2.47-5.68-6.36-5.68-3.39,0-5.74,2-6.6,5.68Z"/>
+  <path d="M370.76,29.76c0-9.7,6.73-16.49,16.18-16.49,8.33,0,14.32,4.26,15.43,12.66h-8.89a6.19,6.19,0,0,0-6.3-4.94c-4.38,0-7.28,3.46-7.28,8.77s3,8.82,7.28,8.82a6.09,6.09,0,0,0,6.24-5.06h8.83c-1.18,8.65-7.1,12.78-15.31,12.78-9.45,0-16.18-6.79-16.18-16.54"/>
+  <path d="M404.28,37c0-5.74,4-9.2,11.3-10.13l5.92-.8a2.35,2.35,0,0,0,2.29-2.34c0-1.92-2-3.58-5.25-3.58-3,0-5.43,1.66-5.55,4.56h-8.71c.8-7,6.05-11.42,14.26-11.42,8.83,0,14.32,5,14.32,13.15V36c0,1.61.56,2.59,1.86,2.59a8.26,8.26,0,0,0,1.11-.12v7.35a25.64,25.64,0,0,1-4.39.43c-3.33,0-5.74-1.48-6.23-4.14-1.3,2.6-4.94,4.2-9.63,4.2-6.61,0-11.3-4-11.3-9.32m19.82-4.69v-.68l-7,1.17c-2.65.43-3.95,1.73-3.95,3.71,0,1.72,1.48,3.14,4,3.14,4.32,0,6.92-3.39,6.92-7.34"/>
+  <path d="M436.54,34.51h8.22c.18,2.22,2.59,4.63,6.05,4.63,2.71,0,4.69-1.11,4.69-2.9,0-1.36-1.11-2.29-3.09-2.72l-4.69-.92c-4.82-1-9.69-3.34-9.69-10.07,0-4.94,4.5-9.26,12-9.26,7,0,12.59,3.77,13.39,10.37h-8.21c-.37-2.46-3-3.64-5.18-3.64s-3.71.93-3.71,2.53c0,1.42,1.3,2.29,3.21,2.66l4.69.92c5.31,1,9.82,3.09,9.82,9.94,0,5.5-5.31,10.25-13.27,10.25-8.34,0-14-4.69-14.27-11.79"/>
+  <path d="M469.91,35.07V21.24h-5.18V13.77h5.18V4.44H479v9.33h7.16v7.47H479V34c0,2.9,1.85,4.57,4.32,4.57a10.73,10.73,0,0,0,2.84-.44v7.72a17.89,17.89,0,0,1-4.13.43c-6.92,0-12.11-3.64-12.11-11.23"/>
+  <rect x="126.39" y="97.97" width="9.57" height="9.14"/>
+  <path d="M138.46,91.06c0-9.69,6.73-16.48,16.18-16.48,8.33,0,14.32,4.26,15.43,12.65h-8.89a6.18,6.18,0,0,0-6.29-4.94c-4.39,0-7.29,3.46-7.29,8.77s3,8.83,7.29,8.83a6.1,6.1,0,0,0,6.23-5.06H170c-1.17,8.64-7.1,12.78-15.31,12.78-9.45,0-16.18-6.79-16.18-16.55"/>
+  <path d="M171.46,91.06c0-9.44,6.92-16.48,16.61-16.48s16.67,7,16.67,16.48-7,16.55-16.67,16.55-16.61-7-16.61-16.55m24.08,0c0-5.19-3.09-8.77-7.47-8.77-4.57,0-7.47,3.65-7.47,8.77s2.9,8.83,7.47,8.83,7.47-3.64,7.47-8.83"/>
+  <path d="M208.24,75.07h9v4.44a10.25,10.25,0,0,1,9.08-4.93c5.06,0,8.21,2,9.82,5.74a12,12,0,0,1,10.68-5.74c7,0,11.54,4.57,11.54,10.74v21.79H249.3V88c0-3.58-2-5.8-5.31-5.8-4,0-6.18,3.33-6.18,8.58v16.36h-9V88c0-3.58-2-5.8-5.25-5.8-4,0-6.3,3.4-6.3,8.58v16.36h-9Z"/>
+</g>
+</svg></a><div class="page-footer__app-buttons-container"><h3 class="page-footer__app-title">Discover our app</h3><div class="page-footer__app-row"><img alt="QR code to download the Surf-Forecast app" class="page-footer__app-qr" width="88" height="88" loading="lazy" src="/packs/components/app-store/static/app-qr-41442b492e15062f7fd448f0ca73f1bf.svg" /><div class="page-footer__store-buttons"><a target="_blank" rel="noopener" class="app-buttons__button" href="https://surf-forecas.onelink.me/L42F/wytjirvj"><img alt="app store" class="app-buttons__store-image" src="/packs/components/app-store/static/ios-8241d26b4dfb5f16ea745d9ce821f85d.svg" /></a><a target="_blank" rel="noopener" class="app-buttons__button" href="https://surf-forecas.onelink.me/L42F/wytjirvj"><img alt="play store" class="app-buttons__store-image" src="/packs/components/app-store/static/google-play-46357c6a6a02d715837dac2c86a4a951.svg" /></a></div></div></div><div class="page-footer__language-container"><select class="language-select" id="footer-lang-select" name="lang" onchange="window.location.href = this.value;"><option class="language-select__language-option" selected="selected" value="https://www.surf-forecast.com/breaks/Galveston_Sixtyfirst-Street/webcams/latest">English</option><option class="language-select__language-option" value="https://es.surf-forecast.com/breaks/Galveston_Sixtyfirst-Street/webcams/latest">Español</option><option class="language-select__language-option" value="https://fr.surf-forecast.com/breaks/Galveston_Sixtyfirst-Street/webcams/latest">Français</option><option class="language-select__language-option" value="https://it.surf-forecast.com/breaks/Galveston_Sixtyfirst-Street/webcams/latest">Italiano</option><option class="language-select__language-option" value="https://nl.surf-forecast.com/breaks/Galveston_Sixtyfirst-Street/webcams/latest">Nederlands</option><option class="language-select__language-option" value="https://pt.surf-forecast.com/breaks/Galveston_Sixtyfirst-Street/webcams/latest">Português</option></select></div></div><nav aria-label="Footer Navigation" class="page-footer__nav-container" role="navigation"><div class="page-footer__explore-container"><h3 class="page-footer__nav-title">Explore</h3><ul class="page-footer__nav-list"><li class="page-footer__nav-item"><a class="page-footer__nav-link" href="/countries">Surf Spots</a></li><li class="page-footer__nav-item"><a class="page-footer__nav-link" href="/weather_maps">Wave &amp; Wind Maps</a></li><li class="page-footer__nav-item"><a class="page-footer__nav-link" target="_blank" rel="noopener" href="https://www.surf-forecast.com/greenroom/">Greenroom News</a></li><li class="page-footer__nav-item"><a class="page-footer__nav-link" href="/photos">Photo Gallery</a></li></ul></div><div class="page-footer__services-container"><h3 class="page-footer__nav-title">Services</h3><ul class="page-footer__nav-list"><li class="page-footer__nav-item"><a class="page-footer__nav-link" href="/sign_up">Email Surf Alerts</a></li><li class="page-footer__nav-item"><a class="page-footer__nav-link" href="/pages/app-store">Mobile Surf App</a></li><li class="page-footer__nav-item"><a class="page-footer__nav-link" href="/pages/eyeball_report">Eyeball Reporters</a></li><li class="page-footer__nav-item"><a class="page-footer__nav-link" href="/pages/configure_widget">Weather Feeds</a></li></ul></div><div class="page-footer__social-container"><h3 class="page-footer__nav-title">Social</h3><ul class="page-footer__nav-list"><li class="page-footer__nav-item"><a class="page-footer__nav-link" target="_blank" rel="noopener" href="https://www.facebook.com/surfreports">Facebook</a></li><li class="page-footer__nav-item"><a class="page-footer__nav-link" target="_blank" rel="noopener" href="https://www.instagram.com/surfforecast">Instagram</a></li><li class="page-footer__nav-item"><a class="page-footer__nav-link" target="_blank" rel="noopener" href="https://www.tiktok.com/@surf.forecast">TikTok</a></li><li class="page-footer__nav-item"><a class="page-footer__nav-link" target="_blank" rel="noopener" href="https://www.youtube.com/surf-forecast">YouTube</a></li></ul></div><div class="page-footer__forecasts-container"><h3 class="page-footer__nav-title">Forecast Every Adventure</h3><ul class="page-footer__forecasts-list"><li class="page-footer__forecasts-item"><a class="page-footer__link" target="_blank" rel="noopener noreferrer" href="https://www.snow-forecast.com"><img class="page-footer__forecast-logo" alt="Snow Forecast" loading="lazy" src="/packs/components/page-footer/static/snow-forecast__logo--white-223c4cd03b0d9d9b353ab3bc86c9be7a.png" width="116" height="24" /></a></li><li class="page-footer__forecasts-item"><a class="page-footer__link" target="_blank" rel="noopener noreferrer" href="https://www.mountain-forecast.com"><img class="page-footer__forecast-logo" alt="Mountain Forecast" loading="lazy" src="/packs/components/page-footer/static/mountain-forecast__logo--white-1fd14abf3576a073cd5235de88ab22ba.png" width="143" height="24" /></a></li><li class="page-footer__forecasts-item"><a class="page-footer__link" target="_blank" rel="noopener noreferrer" href="https://www.tide-forecast.com"><img class="page-footer__forecast-logo" alt="Tide Forecast" loading="lazy" src="/packs/components/page-footer/static/tide-forecast__logo--white-9992114e798c0bd4741b0f5ab793e794.png" width="108" height="24" /></a></li><li class="page-footer__forecasts-item"><a class="page-footer__link" target="_blank" rel="noopener noreferrer" href="https://www.weather-forecast.com"><img class="page-footer__forecast-logo" alt="Weather Forecast" loading="lazy" src="/packs/components/page-footer/static/weather-forecast__logo--white-6a052c15fdac1e6118418e3bdd24e95f.png" width="134" height="24" /></a></li></ul></div></nav></div><div class="page-footer__company-container"><ul class="page-footer__company-list"><li class="page-footer__company-item"><a target="_blank" rel="noopener noreferrer" class="page-footer__meteo-link" href="https://meteo365.com"><img class="page-footer__meteo-logo" alt="Meteo365" loading="lazy" src="/packs/components/page-footer/static/meteo365__logo--white-77eb2c6ada0afc40dc316b22e1df739d.png" width="67" height="24" /></a></li><li class="page-footer__company-item"><a class="page-footer__company-link" href="/pages/sponsor">Advertising</a></li><li class="page-footer__company-item"><a class="page-footer__company-link" href="/pages/faq">Support</a></li><li class="page-footer__company-item"><a class="page-footer__company-link" href="/pages/contact">Contact Us</a></li></ul></div><div class="page-footer__copyright-container"><p class="page-footer__copyright-text">&copy; 2026 Meteo365 Ltd. All rights reserved</p></div><div class="page-footer__legal-container"><ul class="page-footer__legal-list"><li class="page-footer__legal-item"><a class="page-footer__legal-link" href="/pages/terms">Terms of Use</a></li><li class="page-footer__legal-item"><a class="page-footer__legal-link" href="/pages/privacy_policy">Privacy Policy</a></li><li class="page-footer__legal-item"><a class="page-footer__legal-link" href="/pages/cookie_policy">Cookie Policy</a></li><li class="page-footer__legal-item">
+  <a id="gdpr_link" class="change-consent page-footer__legal-link" style="display: none; cursor: pointer;" onclick="window.__tcfapi('displayConsentUi', 2, function() {} );">Privacy Settings</a>
+</li>
+<li class="page-footer__legal-item">
+  <a id="ccpa_link" class="page-footer__legal-link" style="display: none; cursor: pointer;" onclick="window.__uspapi('displayUspUi')">Do Not Sell My Personal Information</a>
+</li>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="text/javascript">
+    if (typeof window.__uspapi === 'function') {
+        window.__uspapi('uspPing', 1, function(obj, status) {
+            if (status && obj.mode.includes('USP') && obj.jurisdiction.includes(obj.location.toUpperCase())) {
+                document.getElementById("ccpa_link").style.display = "block";
+            }
+        });
+    }
+
+    window.__tcfapi('getTCData',2,function(data,success){
+        console.log("data.gdprApplies: "  + data.gdprApplies);
+        if(data.gdprApplies){
+            document.getElementById("gdpr_link").style.display = "block";
+        }
+    });
+</script>
+</ul></div></div></footer><script>
+//<![CDATA[
+window.FCGON = {"signedIn":false,"emailVerified":false,"forcedCurrency":null,"email":null,"premiumExpires":null,"paymentProblem":false,"premium":false,"subscribed":false,"legacy12day":false,"sign_up_popup":{"localization":{"title":"Join Surf-Forecast for FREE to unlock 12 day and hourly surf forecasts.","sign_up":"Sign up","why_sign_up":"Why are we asking you to signup?","why_sign_up_p":"We’re asking you to join so we have the option of letting you know about useful new features or problems with the website in the future (the update to 12-day forecasts, for example). If you’re already a part of our community you’ll know that in 20 years we’ve yet to bother you with any emails apart from the surf and wind alerts you configure (always free from ads). As long as site ad income continues to cover our server and development costs, ALL of surf-forecast.com will remain free for everyone","login":"Login","log_in":"Log In","free_accounts_allow":"Join Surf-Forecast for \u003cb\u003eFree accounts\u003c/b\u003e to view 12 day and hourly forecasts. Also create and manage your email surf \u0026 wind alerts.","email_address":"Email Address","password":"Password","confirm_password":"Confirm password","accept_continue":"Please accept terms then continue","accept":"I accept the Surf-Forecast","terms_and_services":"Terms \u0026 Services","join":"Join Free","sign_in_to":"Sign in to Surf-Forecast.","already_a_member":"Already a Member?","required":"Required","invalid_email":"Please enter a valid email","taken":"has already been taken","invalid_password_length":"Must be at least 6 characters","invalid_password_match":"Passwords must be identical","something_went_wrong":"Something went wrong, please try again","please_confirm_account":"\u003cspan class=\"translation_missing\" title=\"translation missing: en.sessions.popup.confirmation.please_confirm_account\"\u003ePlease Confirm Account\u003c/span\u003e","confirmation_code_sent_email":"The confirmation code will be sent to your email address","confirmation_code_sent_to":"The confirmation code was sent to","confirmation_code_sent_to_email":"by email","did_not_get_code":"Did not get the code?","enter_code":"Enter your code here","confirmation_code":"Confirmation code","code_sent":"The new code was sent","wrong_email":"Wrong email address? Click to update","submit":"Submit","forgot_password":"Forgot Password","reset_password_via_email":"Reset it via email","send":"Send","welcome":"Welcome to the surf-forecast.com community","welcome_p":"You now have access to 12 day and hourly surf forecasts. You can also setup free surf and wind alerts, which keep you updated when your favourite surf conditions are forecast.","finish":"Finish"}},"forecast_update_ts":1796459826,"server_time":1796457019,"webcam_maps":[{"tileUrl":"https://snowmap.fast-sfc.com/osm_tiles/{z}/{x}/{y}.png","currentLocationId":4826,"currentLocation":{"lat":29.3019,"lng":-94.7755},"pointsUrl":"/webcam_maps/points.json"}]};
+//]]>
+</script><script src="/assets/application-3ae1a29b64d752de9149711a94d811c4f56fdb461d8a8e36564a4720607468c7.js"></script><script src="/packs/js/application-6786e9e75453e6ced7c8.js" async="async"></script>    <script>
+        (function() {
+            
+            window.googletag = window.googletag || { cmd: [] };
+            googletag.cmd.push(function() {
+                googletag.pubads().addEventListener('slotRenderEnded', event => {
+                    if (!event.isEmpty) {
+                        var slotId = event.slot.getSlotElementId();
+                        var el = document.getElementById(slotId);
+                        el.classList.remove('bn-placeholder-visual');
+                    }
+                });
+            });
+        })();
+    </script>
+<div class="autoCompleteBackground flag-sprites" id="header-search_autocomplete"><a class="nearby" rel="nofollow" tabindex="0" data-nearest-path="/breaks/nearest" href="/breaks/Grandview-1/forecasts/latest"><img class="nearby__icon" alt="Nearest location" src="/packs/components/nearby/static/nearby-location--blue-bf9a1cd4aa131975e4c62f649ad3833c.svg" />Nearest</a><div class="autocomplete__content"></div></div><script>if ((typeof init_uj) != "undefined") { init_uj() };</script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6517594bec4d69c',t:'MTc5NjQ1NzAxOQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6517594bec4d69c',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body></html>
