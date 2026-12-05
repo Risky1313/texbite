@@ -154,11 +154,12 @@ async function spots(old,cache){const S=[];const keep=k=>old.filter(s=>s.k===k);
   if(pa)for(const f of pa){const a=f.attributes,p=pt(f)||(isFinite(a.LATDD)?{lat:r5(a.LATDD),lng:r5(a.LONGDD)}:null);if(!p)continue;
     S.push(Object.assign({id:"pt"+a.OBJECTID,k:"access",n:clean(a.Label||a.PaddlingTrailName),w:clean(a.Water_Body),trail:clean(a.PaddlingTrailName)},p));}
   else S.push(...keep("access").filter(s=>s.trail));
-  // state park fishing piers
-  const pier=await agolAll("Texas_State_Parks_Public_Areas/FeatureServer/1","Descriptor LIKE '%Fish%' OR Descriptor LIKE '%Pier%'","OBJECTID,ParkName,Descriptor");
-  if(pier)for(const f of pier){const a=f.attributes,p=pt(f);if(!p||!/fish|pier/i.test(a.Descriptor||""))continue;
-    S.push(Object.assign({id:"sp"+a.OBJECTID,k:/pier/i.test(a.Descriptor)?"pier":"fishing",n:clean(a.Descriptor)+" ("+clean(a.ParkName)+" State Park)",park:clean(a.ParkName)},p));}
-  else S.push(...keep("pier").filter(s=>s.park),...keep("fishing").filter(s=>s.park));
+  // state park fishing piers (not ones OpenStreetMap already has)
+  const osmPiers=(()=>{try{return JSON.parse(fs.readFileSync("data/places.json","utf8")).places.filter(p=>p.k==="pier");}catch(e){return [];}})();
+  const pier=await agolAll("Texas_State_Parks_Public_Areas/FeatureServer/1","Descriptor = 'Pier'","OBJECTID,ParkName,Descriptor");
+  if(pier)for(const f of pier){const a=f.attributes,p=pt(f);if(!p)continue;if(osmPiers.some(o=>miles(o.lat,o.lng,p.lat,p.lng)<0.1))continue;
+    S.push(Object.assign({id:"sp"+a.OBJECTID,k:"pier",n:"Fishing pier, "+clean(a.ParkName)+" State Park",park:clean(a.ParkName)},p));}
+  else S.push(...keep("pier").filter(s=>s.park));
   // trout stocking (winter) and Neighborhood Fishin' lakes
   const tr=await txt("https://tpwd.texas.gov/fishboat/fish/management/stocking/trout_stocking.phtml");
   const trout=[];if(tr)for(const row of (tr.match(/<tbody[\s\S]*?<\/tbody>/i)||[""])[0].split(/<tr/i).slice(1)){const c=[...row.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi)].map(m=>m[1]);if(c.length<5)continue;
@@ -179,6 +180,39 @@ async function spots(old,cache){const S=[];const keep=k=>old.filter(s=>s.k===k);
   console.log("trout sites placed:",placed,"of",trout.length);
   if(!trout.length)S.push(...keep("stocked"));
   return S;}
+
+// ---------- rivers ----------
+// TPWD's named streams, cut into half-degree squares so the app only loads the piece of map it needs
+async function streams(){const feats=[];for(let off=0;off<10000;off+=2000){
+    const j=await getJSON(`${AG}Streams/FeatureServer/0/query?where=${encodeURIComponent("Name <> 'N/A' AND Name <> '' AND Type LIKE 'Stream%'")}&outFields=Name,Type&outSR=4326&maxAllowableOffset=0.001&geometryPrecision=4&resultOffset=${off}&resultRecordCount=2000&f=geojson`);
+    if(!j||!j.features){if(!off)return null;break;}feats.push(...j.features);if(j.features.length<2000&&!(j.properties&&j.properties.exceededTransferLimit))break;}
+  const cells={};const key=(y,x)=>`${(Math.floor(y*2)/2).toFixed(1)}_${(Math.floor(x*2)/2).toFixed(1)}`;
+  for(const f of feats){const g=f.geometry;if(!g)continue;const lines=g.type==="LineString"?[g.coordinates]:g.type==="MultiLineString"?g.coordinates:[];
+    const n=clean(f.properties.Name),i=/intermittent/i.test(f.properties.Type||"")?1:0;
+    for(const ln of lines){// split a line at cell edges (keep the point on each side so segments stay whole)
+      let cur=null,ck=null;for(let k=0;k<ln.length;k++){const c=ln[k],kk=key(c[1],c[0]);
+        if(kk!==ck){if(cur&&cur.length>1)(cells[ck]||(cells[ck]={}))[n+"|"+i]=((cells[ck]||{})[n+"|"+i]||[]).concat([cur]);cur=k?[ln[k-1],c]:[c];ck=kk;}else cur.push(c);}
+      if(cur&&cur.length>1)(cells[ck]||(cells[ck]={}))[n+"|"+i]=((cells[ck]||{})[n+"|"+i]||[]).concat([cur]);}}
+  fs.rmSync(OUT+"/streams",{recursive:true,force:true});fs.mkdirSync(OUT+"/streams",{recursive:true});
+  for(const [k,v] of Object.entries(cells))fs.writeFileSync(`${OUT}/streams/${k}.json`,JSON.stringify(Object.entries(v).map(([nk,ls])=>{const [n,i]=nk.split("|");const o={n,l:ls};if(+i)o.i=1;return o;}))+"\n");
+  console.log("named streams:",feats.length,"in",Object.keys(cells).length,"map squares");return true;}
+// how much water a river usually has this time of year: USGS daily flow percentiles for every Texas stream gauge,
+// boiled down to one row per month (10th, 25th, 50th, 75th, 90th percentile, cubic feet per second)
+async function flowNormals(){const iv=await getJSON("https://waterservices.usgs.gov/nwis/iv/?format=json&stateCd=tx&siteType=ST&parameterCd=00060&siteStatus=active",{"User-Agent":OSM["User-Agent"]});
+  const sites=[...new Set(((iv&&iv.value&&iv.value.timeSeries)||[]).map(t=>t.sourceInfo.siteCode[0].value))];console.log("USGS stream gauges with flow:",sites.length);if(sites.length<300)return null;
+  const per={};
+  for(let i=0;i<sites.length;i+=10){const b=sites.slice(i,i+10);
+    const t=await txt(`https://waterservices.usgs.gov/nwis/stat/?format=rdb&sites=${b.join(",")}&statReportType=daily&statTypeCd=p10,p25,p50,p75,p90&parameterCd=00060`,{"User-Agent":OSM["User-Agent"]});await sleep(300);
+    if(!t)continue;const lines=t.split("\n").filter(l=>l&&l[0]!=="#");const h=(lines[0]||"").split("\t");const ix=n=>h.indexOf(n);
+    for(const l of lines.slice(2)){const c=l.split("\t");const site=c[ix("site_no")],m=+c[ix("month_nu")];if(!site||!m)continue;
+      if(+c[ix("count_nu")]<5)continue;const v=["p10_va","p25_va","p50_va","p75_va","p90_va"].map(k=>parseFloat(c[ix(k)]));if(v.some(x=>!isFinite(x)))continue;
+      const s=per[site]||(per[site]={});(s[m]||(s[m]=[])).push(v);}}
+  const med=a=>{a=a.slice().sort((x,y)=>x-y);return a[Math.floor(a.length/2)];};
+  const groups={};for(const [site,ms] of Object.entries(per)){const rows=[];for(let m=1;m<=12;m++){const d=ms[m];rows.push(d?[0,1,2,3,4].map(k=>{const x=med(d.map(r=>r[k]));return x>=100?Math.round(x):+x.toFixed(1);}):null);}
+    if(rows.filter(Boolean).length>=10)(groups[site.slice(0,4)]||(groups[site.slice(0,4)]={}))[site]=rows;}
+  fs.rmSync(OUT+"/flow",{recursive:true,force:true});fs.mkdirSync(OUT+"/flow",{recursive:true});
+  for(const [k,v] of Object.entries(groups))fs.writeFileSync(`${OUT}/flow/${k}.json`,JSON.stringify(v)+"\n");
+  console.log("gauges with normal flows:",Object.values(groups).reduce((n,g)=>n+Object.keys(g).length,0));return true;}
 
 // ---------- everything ----------
 async function main(){
@@ -244,6 +278,8 @@ async function main(){
     if(L.facts&&L.facts.acres)row.a=L.facts.acres;if(L.tw)row.tw=L.tw;if(L.wb)row.wb=L.wb;if((L.regs||[]).some(r=>r.x))row.x=1;if(L.noPage)row.np=1;
     idx.push(row);fs.writeFileSync(`${OUT}/lake/${L.id}.json`,JSON.stringify(L)+"\n");}
   const S=await spots(oldSpots,cache).catch(e=>{console.log("spots failed:",e);return oldSpots;});
+  await streams().catch(e=>console.log("streams failed:",e));
+  await flowNormals().catch(e=>console.log("flow normals failed:",e));
   fs.writeFileSync(OUT+"/geocache.json",JSON.stringify(cache)+"\n");
   fs.writeFileSync(OUT+"/spots.json",JSON.stringify({updated,source:"Texas Parks and Wildlife Department; locations of trout ponds © OpenStreetMap contributors",spots:S})+"\n");
   idx.sort((a,b)=>a.n.localeCompare(b.n));
