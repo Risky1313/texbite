@@ -1,0 +1,517 @@
+{
+ "vg-index.html": {
+  "status": 200,
+  "type": "text/html",
+  "xfo": "SAMEORIGIN",
+  "bytes": 325166,
+  "url": "https://www.visitgalveston.com/webcams/"
+ },
+ "pages": [
+  "https://www.visitgalveston.com/webcams/moody-gardens-webcam/",
+  "https://www.visitgalveston.com/webcams/babes-beach-webcam/",
+  "https://www.visitgalveston.com/webcams/downtown-galveston-webcam/",
+  "https://www.visitgalveston.com/webcams/east-beach-webcam/",
+  "https://www.visitgalveston.com/webcams/galveston-harbor-webcam/",
+  "https://www.visitgalveston.com/webcams/north-galveston-webcam/",
+  "https://www.visitgalveston.com/webcams/penguin-webcam/",
+  "https://www.visitgalveston.com/webcams/pyramid-cam/",
+  "https://www.visitgalveston.com/webcams/rainforest-webcam/",
+  "https://www.visitgalveston.com/webcams/seawall-beach-webcam/",
+  "https://www.visitgalveston.com/webcams/61st-seawall/",
+  "https://www.visitgalveston.com/webcams/south-galveston-webcam/"
+ ],
+ "vg-0.html": {
+  "status": 200,
+  "type": "text/html",
+  "xfo": "SAMEORIGIN",
+  "bytes": 250182,
+  "url": "https://www.visitgalveston.com/webcams/moody-gardens-webcam/"
+ },
+ "oz-EMB_QTTY00000363-iframe.html": {
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "xfo": null,
+  "bytes": 744,
+  "url": "https://relay.ozolio.com/pub.cgi?cmd=iframe&oid=EMB_QTTY00000363&app_mode=view"
+ },
+ "oz-EMB_QTTY00000363-embed.js": {
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "xfo": null,
+  "bytes": 1227,
+  "url": "https://relay.ozolio.com/pub.api?cmd=embed&oid=EMB_QTTY00000363"
+ },
+ "oz-EMB_QTTY00000363-snap.jpg": {
+  "status": 200,
+  "type": "image/jpeg",
+  "xfo": null,
+  "bytes": 82280,
+  "url": "https://relay.ozolio.com/pub.cgi?cmd=snap&oid=EMB_QTTY00000363"
+ },
+ "vg-1.html": {
+  "status": 200,
+  "type": "text/html",
+  "xfo": "SAMEORIGIN",
+  "bytes": 266021,
+  "url": "https://www.visitgalveston.com/webcams/babes-beach-webcam/"
+ },
+ "oz-EMB_JITC0000062E-iframe.html": {
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "xfo": null,
+  "bytes": 718,
+  "url": "https://relay.ozolio.com/pub.cgi?cmd=iframe&oid=EMB_JITC0000062E&app_mode=view"
+ },
+ "oz-EMB_JITC0000062E-embed.js": {
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "xfo": null,
+  "bytes": 1636,
+  "url": "https://relay.ozolio.com/pub.api?cmd=embed&oid=EMB_JITC0000062E"
+ },
+ "oz-EMB_JITC0000062E-snap.jpg": {
+  "status": 200,
+  "type": "image/jpeg",
+  "xfo": null,
+  "bytes": 262853,
+  "url": "https://relay.ozolio.com/pub.cgi?cmd=snap&oid=EMB_JITC0000062E"
+ },
+ "vg-2.html": {
+  "status": 200,
+  "type": "text/html",
+  "xfo": "SAMEORIGIN",
+  "bytes": 268656,
+  "url": "https://www.visitgalveston.com/webcams/downtown-galveston-webcam/"
+ },
+ "oz-EMB_FPDQ000003B3-iframe.html": {
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "xfo": null,
+  "bytes": 721,
+  "url": "https://relay.ozolio.com/pub.cgi?cmd=iframe&oid=EMB_FPDQ000003B3&app_mode=view"
+ },
+ "oz-EMB_FPDQ000003B3-embed.js": {
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "xfo": null,
+  "bytes": 1150,
+  "url": "https://relay.ozolio.com/pub.api?cmd=embed&oid=EMB_FPDQ000003B3"
+ },
+ "oz-EMB_FPDQ000003B3-snap.jpg": {
+  "status": 200,
+  "type": "image/jpeg",
+  "xfo": null,
+  "bytes": 325627,
+  "url": "https://relay.ozolio.com/pub.cgi?cmd=snap&oid=EMB_FPDQ000003B3"
+ },
+ "vg-3.html": {
+  "status": 200,
+  "type": "text/html",
+  "xfo": "SAMEORIGIN",
+  "bytes": 278081,
+  "url": "https://www.visitgalveston.com/webcams/east-beach-webcam/"
+ },
+ "oz-EMB_HFUJ00000359-iframe.html": {
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "xfo": null,
+  "bytes": 714,
+  "url": "https://relay.ozolio.com/pub.cgi?cmd=iframe&oid=EMB_HFUJ00000359&app_mode=view"
+ },
+ "oz-EMB_HFUJ00000359-embed.js": {
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "xfo": null,
+  "bytes": 1249,
+  "url": "https://relay.ozolio.com/pub.api?cmd=embed&oid=EMB_HFUJ00000359"
+ },
+ "oz-EMB_HFUJ00000359-snap.jpg": {
+  "status": 200,
+  "type": "image/jpeg",
+  "xfo": null,
+  "bytes": 288811,
+  "url": "https://relay.ozolio.com/pub.cgi?cmd=snap&oid=EMB_HFUJ00000359"
+ },
+ "vg-4.html": {
+  "status": 200,
+  "type": "text/html",
+  "xfo": "SAMEORIGIN",
+  "bytes": 267845,
+  "url": "https://www.visitgalveston.com/webcams/galveston-harbor-webcam/"
+ },
+ "oz-EMB_YFMN00000B83-iframe.html": {
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "xfo": null,
+  "bytes": 716,
+  "url": "https://relay.ozolio.com/pub.cgi?cmd=iframe&oid=EMB_YFMN00000B83&app_mode=view"
+ },
+ "oz-EMB_YFMN00000B83-embed.js": {
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "xfo": null,
+  "bytes": 1259,
+  "url": "https://relay.ozolio.com/pub.api?cmd=embed&oid=EMB_YFMN00000B83"
+ },
+ "oz-EMB_YFMN00000B83-snap.jpg": {
+  "status": 200,
+  "type": "image/jpeg",
+  "xfo": null,
+  "bytes": 243624,
+  "url": "https://relay.ozolio.com/pub.cgi?cmd=snap&oid=EMB_YFMN00000B83"
+ },
+ "vg-5.html": {
+  "status": 200,
+  "type": "text/html",
+  "xfo": "SAMEORIGIN",
+  "bytes": 261863,
+  "url": "https://www.visitgalveston.com/webcams/north-galveston-webcam/"
+ },
+ "oz-EMB_RSMZ00000327-iframe.html": {
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "xfo": null,
+  "bytes": 726,
+  "url": "https://relay.ozolio.com/pub.cgi?cmd=iframe&oid=EMB_RSMZ00000327&app_mode=view"
+ },
+ "oz-EMB_RSMZ00000327-embed.js": {
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "xfo": null,
+  "bytes": 1354,
+  "url": "https://relay.ozolio.com/pub.api?cmd=embed&oid=EMB_RSMZ00000327"
+ },
+ "oz-EMB_RSMZ00000327-snap.jpg": {
+  "status": 200,
+  "type": "image/jpeg",
+  "xfo": null,
+  "bytes": 113762,
+  "url": "https://relay.ozolio.com/pub.cgi?cmd=snap&oid=EMB_RSMZ00000327"
+ },
+ "vg-6.html": {
+  "status": 200,
+  "type": "text/html",
+  "xfo": "SAMEORIGIN",
+  "bytes": 279025,
+  "url": "https://www.visitgalveston.com/webcams/penguin-webcam/"
+ },
+ "oz-EMB_RARD00000B06-iframe.html": {
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "xfo": null,
+  "bytes": 729,
+  "url": "https://relay.ozolio.com/pub.cgi?cmd=iframe&oid=EMB_RARD00000B06&app_mode=view"
+ },
+ "oz-EMB_RARD00000B06-embed.js": {
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "xfo": null,
+  "bytes": 657,
+  "url": "https://relay.ozolio.com/pub.api?cmd=embed&oid=EMB_RARD00000B06"
+ },
+ "oz-EMB_RARD00000B06-snap.jpg": {
+  "status": 200,
+  "type": "image/jpeg",
+  "xfo": null,
+  "bytes": 250433,
+  "url": "https://relay.ozolio.com/pub.cgi?cmd=snap&oid=EMB_RARD00000B06"
+ },
+ "vg-7.html": {
+  "status": 200,
+  "type": "text/html",
+  "xfo": "SAMEORIGIN",
+  "bytes": 285140,
+  "url": "https://www.visitgalveston.com/webcams/pyramid-cam/"
+ },
+ "oz-EMB_SSGP00000B01-iframe.html": {
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "xfo": null,
+  "bytes": 729,
+  "url": "https://relay.ozolio.com/pub.cgi?cmd=iframe&oid=EMB_SSGP00000B01&app_mode=view"
+ },
+ "oz-EMB_SSGP00000B01-embed.js": {
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "xfo": null,
+  "bytes": 720,
+  "url": "https://relay.ozolio.com/pub.api?cmd=embed&oid=EMB_SSGP00000B01"
+ },
+ "oz-EMB_SSGP00000B01-snap.jpg": {
+  "status": 200,
+  "type": "image/jpeg",
+  "xfo": null,
+  "bytes": 248337,
+  "url": "https://relay.ozolio.com/pub.cgi?cmd=snap&oid=EMB_SSGP00000B01"
+ },
+ "vg-8.html": {
+  "status": 200,
+  "type": "text/html",
+  "xfo": "SAMEORIGIN",
+  "bytes": 280982,
+  "url": "https://www.visitgalveston.com/webcams/rainforest-webcam/"
+ },
+ "oz-EMB_PGUS00000B0B-iframe.html": {
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "xfo": null,
+  "bytes": 732,
+  "url": "https://relay.ozolio.com/pub.cgi?cmd=iframe&oid=EMB_PGUS00000B0B&app_mode=view"
+ },
+ "oz-EMB_PGUS00000B0B-embed.js": {
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "xfo": null,
+  "bytes": 989,
+  "url": "https://relay.ozolio.com/pub.api?cmd=embed&oid=EMB_PGUS00000B0B"
+ },
+ "oz-EMB_PGUS00000B0B-snap.jpg": {
+  "status": 200,
+  "type": "image/jpeg",
+  "xfo": null,
+  "bytes": 319798,
+  "url": "https://relay.ozolio.com/pub.cgi?cmd=snap&oid=EMB_PGUS00000B0B"
+ },
+ "vg-9.html": {
+  "status": 200,
+  "type": "text/html",
+  "xfo": "SAMEORIGIN",
+  "bytes": 266682,
+  "url": "https://www.visitgalveston.com/webcams/seawall-beach-webcam/"
+ },
+ "oz-EMB_EXSX00000340-iframe.html": {
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "xfo": null,
+  "bytes": 718,
+  "url": "https://relay.ozolio.com/pub.cgi?cmd=iframe&oid=EMB_EXSX00000340&app_mode=view"
+ },
+ "oz-EMB_EXSX00000340-embed.js": {
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "xfo": null,
+  "bytes": 1348,
+  "url": "https://relay.ozolio.com/pub.api?cmd=embed&oid=EMB_EXSX00000340"
+ },
+ "oz-EMB_EXSX00000340-snap.jpg": {
+  "status": 200,
+  "type": "image/jpeg",
+  "xfo": null,
+  "bytes": 231106,
+  "url": "https://relay.ozolio.com/pub.cgi?cmd=snap&oid=EMB_EXSX00000340"
+ },
+ "vg-10.html": {
+  "status": 200,
+  "type": "text/html",
+  "xfo": "SAMEORIGIN",
+  "bytes": 270600,
+  "url": "https://www.visitgalveston.com/webcams/61st-seawall/"
+ },
+ "oz-EMB_HJLT000010A6-iframe.html": {
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "xfo": null,
+  "bytes": 722,
+  "url": "https://relay.ozolio.com/pub.cgi?cmd=iframe&oid=EMB_HJLT000010A6&app_mode=view"
+ },
+ "oz-EMB_HJLT000010A6-embed.js": {
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "xfo": null,
+  "bytes": 1202,
+  "url": "https://relay.ozolio.com/pub.api?cmd=embed&oid=EMB_HJLT000010A6"
+ },
+ "oz-EMB_HJLT000010A6-snap.jpg": {
+  "status": 200,
+  "type": "image/jpeg",
+  "xfo": null,
+  "bytes": 198865,
+  "url": "https://relay.ozolio.com/pub.cgi?cmd=snap&oid=EMB_HJLT000010A6"
+ },
+ "vg-11.html": {
+  "status": 200,
+  "type": "text/html",
+  "xfo": "SAMEORIGIN",
+  "bytes": 261704,
+  "url": "https://www.visitgalveston.com/webcams/south-galveston-webcam/"
+ },
+ "oz-EMB_BLGA0000034A-iframe.html": {
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "xfo": null,
+  "bytes": 726,
+  "url": "https://relay.ozolio.com/pub.cgi?cmd=iframe&oid=EMB_BLGA0000034A&app_mode=view"
+ },
+ "oz-EMB_BLGA0000034A-embed.js": {
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "xfo": null,
+  "bytes": 1443,
+  "url": "https://relay.ozolio.com/pub.api?cmd=embed&oid=EMB_BLGA0000034A"
+ },
+ "oz-EMB_BLGA0000034A-snap.jpg": {
+  "status": 200,
+  "type": "image/jpeg",
+  "xfo": null,
+  "bytes": 185590,
+  "url": "https://relay.ozolio.com/pub.cgi?cmd=snap&oid=EMB_BLGA0000034A"
+ },
+ "cams": {
+  "https://www.visitgalveston.com/webcams/moody-gardens-webcam/": {
+   "oids": [
+    "EMB_QTTY00000363"
+   ],
+   "title": "Moody Gardens Aquarium Webcam in Galveston, TX | Visit Galveston",
+   "live": null,
+   "yt": [],
+   "img": null,
+   "embeds": [
+    "//www.googletagmanager.com/ns.html?id=GTM-WLXXHG5",
+    "https://relay.ozolio.com/pub.api?cmd=embed&oid=EMB_QTTY00000363"
+   ]
+  },
+  "https://www.visitgalveston.com/webcams/babes-beach-webcam/": {
+   "oids": [
+    "EMB_JITC0000062E"
+   ],
+   "title": "Babe&#039;s Beach Webcam in Galveston, TX | Visit Galveston",
+   "live": "Get a live look at Babe's Beach along Seawall Blvd.",
+   "yt": [],
+   "img": null,
+   "embeds": [
+    "//www.googletagmanager.com/ns.html?id=GTM-WLXXHG5",
+    "https://relay.ozolio.com/pub.api?cmd=embed&oid=EMB_JITC0000062E"
+   ]
+  },
+  "https://www.visitgalveston.com/webcams/downtown-galveston-webcam/": {
+   "oids": [
+    "EMB_FPDQ000003B3"
+   ],
+   "title": "Downtown Galveston, TX Webcam | Visit Galveston",
+   "live": "Get a live look of what's happening in historic downtown Galveston.",
+   "yt": [],
+   "img": null,
+   "embeds": [
+    "//www.googletagmanager.com/ns.html?id=GTM-WLXXHG5",
+    "https://relay.ozolio.com/pub.api?cmd=embed&oid=EMB_FPDQ000003B3"
+   ]
+  },
+  "https://www.visitgalveston.com/webcams/east-beach-webcam/": {
+   "oids": [
+    "EMB_HFUJ00000359"
+   ],
+   "title": "East Beach Webcam in Galveston, TX | Visit Galveston",
+   "live": "Get a live look on our East Beach webcam.",
+   "yt": [],
+   "img": null,
+   "embeds": [
+    "//www.googletagmanager.com/ns.html?id=GTM-WLXXHG5",
+    "https://relay.ozolio.com/pub.api?cmd=embed&oid=EMB_HFUJ00000359"
+   ]
+  },
+  "https://www.visitgalveston.com/webcams/galveston-harbor-webcam/": {
+   "oids": [
+    "EMB_YFMN00000B83"
+   ],
+   "title": "Galveston Harbor Webcam | Live Cruise Cam | Visit Galveston",
+   "live": "Get a live look at Babe's Beach along Seawall Blvd.",
+   "yt": [],
+   "img": null,
+   "embeds": [
+    "//www.googletagmanager.com/ns.html?id=GTM-WLXXHG5",
+    "https://relay.ozolio.com/pub.api?cmd=embed&oid=EMB_YFMN00000B83"
+   ]
+  },
+  "https://www.visitgalveston.com/webcams/north-galveston-webcam/": {
+   "oids": [
+    "EMB_RSMZ00000327"
+   ],
+   "title": "North SkyCam Webcam in Galveston, TX | Visit Galveston",
+   "live": "Get a live look at Babe's Beach along Seawall Blvd.",
+   "yt": [],
+   "img": null,
+   "embeds": [
+    "//www.googletagmanager.com/ns.html?id=GTM-WLXXHG5",
+    "https://relay.ozolio.com/pub.api?cmd=embed&oid=EMB_RSMZ00000327"
+   ]
+  },
+  "https://www.visitgalveston.com/webcams/penguin-webcam/": {
+   "oids": [
+    "EMB_RARD00000B06"
+   ],
+   "title": "Moody Gardens Penguin Webcam in Galveston, TX | Visit Galveston",
+   "live": "Get a live look at Babe's Beach along Seawall Blvd.",
+   "yt": [],
+   "img": null,
+   "embeds": [
+    "//www.googletagmanager.com/ns.html?id=GTM-WLXXHG5",
+    "https://relay.ozolio.com/pub.api?cmd=embed&oid=EMB_RARD00000B06"
+   ]
+  },
+  "https://www.visitgalveston.com/webcams/pyramid-cam/": {
+   "oids": [
+    "EMB_SSGP00000B01"
+   ],
+   "title": "Moody Gardens Pyramid Webcam in Galveston, TX | Visit Galveston",
+   "live": "Get a live look at Babe's Beach along Seawall Blvd.",
+   "yt": [],
+   "img": null,
+   "embeds": [
+    "//www.googletagmanager.com/ns.html?id=GTM-WLXXHG5",
+    "https://relay.ozolio.com/pub.api?cmd=embed&oid=EMB_SSGP00000B01"
+   ]
+  },
+  "https://www.visitgalveston.com/webcams/rainforest-webcam/": {
+   "oids": [
+    "EMB_PGUS00000B0B"
+   ],
+   "title": "Moody Gardens Rainforest Webcam in Galveston, TX | Visit Galveston",
+   "live": "Get a live look at Babe's Beach along Seawall Blvd.",
+   "yt": [],
+   "img": null,
+   "embeds": [
+    "//www.googletagmanager.com/ns.html?id=GTM-WLXXHG5",
+    "https://relay.ozolio.com/pub.api?cmd=embed&oid=EMB_PGUS00000B0B"
+   ]
+  },
+  "https://www.visitgalveston.com/webcams/seawall-beach-webcam/": {
+   "oids": [
+    "EMB_EXSX00000340"
+   ],
+   "title": "Seawall Beach Webcam in Galveston, TX | Visit Galveston",
+   "live": "Get a live look at Seawall Boulevard at 28th Street in Galveston, TX.",
+   "yt": [],
+   "img": null,
+   "embeds": [
+    "//www.googletagmanager.com/ns.html?id=GTM-WLXXHG5",
+    "https://relay.ozolio.com/pub.api?cmd=embed&oid=EMB_EXSX00000340"
+   ]
+  },
+  "https://www.visitgalveston.com/webcams/61st-seawall/": {
+   "oids": [
+    "EMB_HJLT000010A6"
+   ],
+   "title": "61st and Seawall Webcam in Galveston, TX | Visit Galveston",
+   "live": "Get a live look of what's happening in historic downtown Galveston.",
+   "yt": [],
+   "img": null,
+   "embeds": [
+    "//www.googletagmanager.com/ns.html?id=GTM-WLXXHG5",
+    "https://relay.ozolio.com/pub.api?cmd=embed&oid=EMB_HJLT000010A6"
+   ]
+  },
+  "https://www.visitgalveston.com/webcams/south-galveston-webcam/": {
+   "oids": [
+    "EMB_BLGA0000034A"
+   ],
+   "title": "South SkyCam Webcam in Galveston, TX | Visit Galveston",
+   "live": "Get a live look at Babe's Beach along Seawall Blvd.",
+   "yt": [],
+   "img": null,
+   "embeds": [
+    "//www.googletagmanager.com/ns.html?id=GTM-WLXXHG5",
+    "https://relay.ozolio.com/pub.api?cmd=embed&oid=EMB_BLGA0000034A"
+   ]
+  }
+ }
+}
