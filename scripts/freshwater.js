@@ -15,10 +15,11 @@ const OUT="data/fw";
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 // every request gives up after 40 seconds (a stuck connection would otherwise hang the job)
 async function txt(u,h){for(let i=0;i<3;i++){try{const r=await fetch(u,{headers:h||UA,signal:AbortSignal.timeout(40000)});if(r.ok)return await r.text();if(r.status===404)return null;}catch(e){}await sleep(2500*(i+1));}return null;}
+async function txt1(u,h){try{const r=await fetch(u,{headers:h||UA,signal:AbortSignal.timeout(40000)});return r.ok?await r.text():null;}catch(e){return null;}}
 async function getJSON(u,h){const t=await txt(u,h);try{return t?JSON.parse(t):null;}catch(e){return null;}}
 const ent=s=>String(s||"").replace(/&nbsp;/g," ").replace(/&quot;/g,'"').replace(/&#0?39;|&apos;|&rsquo;|&lsquo;/g,"'").replace(/&ldquo;|&rdquo;/g,'"').replace(/&ndash;|&mdash;/g,"-").replace(/&deg;/g,"°").replace(/&amp;/g,"&");
 const clean=s=>ent(String(s||"").replace(/<!--[\s\S]*?-->/g," ").replace(/<br\s*\/?>/gi," ").replace(/<[^>]+>/g," ")).replace(/\s+/g," ").replace(/\s+([.,;:!?])/g,"$1").trim();
-const norm=s=>String(s||"").toLowerCase().replace(/&/g," and ").replace(/\b(lake|lakes|reservoir|res|the|of|o')\b/g," ").replace(/[^a-z0-9]/g,"");
+const norm=s=>String(s||"").toLowerCase().replace(/&/g," and ").replace(/\b(lake|lakes|reservoir|res|the|of|o'|international)\b/g," ").replace(/[^a-z0-9]/g,"");
 const words=s=>String(s||"").toLowerCase().replace(/&/g," ").split(/[^a-z0-9]+/).filter(w=>w.length>1&&!/^(the|of|at|on|and|lake|ramp|boat|public|area|access|site|point|launch|marina|county|city|park|tx|texas)$/.test(w));
 const miles=(a,b,c,d)=>{const R=3958.8,r=Math.PI/180,dl=(c-a)*r,dg=(d-b)*r;const h=Math.sin(dl/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin(dg/2)**2;return 2*R*Math.asin(Math.sqrt(h));};
 const r5=x=>Math.round(x*1e5)/1e5;
@@ -82,7 +83,7 @@ function parseAccess(pages){const rows=[],sites=[];
     if(best>=0){out[best].has=[...new Set(out[best].has.concat(r.has))];}else out.push({n:r.n,d:[],has:r.has});}
   return out.map(s=>{const o={n:s.n};if(s.d.length)o.d=s.d.slice(0,8);if(s.has.length)o.has=s.has;return o;});}
 // fishregs2.php: one entry per fish group
-function parseRegs(h){return [...(h||"").matchAll(/<dt>([\s\S]*?)<\/dt>\s*<dd>([\s\S]*?)<\/dd>/gi)].map(m=>({g:clean(m[1]),t:clean(m[2].replace(/<a [^>]*>(Get details|Report your harvest[^<]*)<\/a>\.?/gi,"")).replace(/\s*\.\s*\./g,".")})).filter(x=>x.g&&x.t);}
+function parseRegs(h){return [...(h||"").matchAll(/<dt>([\s\S]*?)<\/dt>\s*<dd>([\s\S]*?)<\/dd>/gi)].map(m=>({g:clean(m[1]),t:clean(m[2].replace(/<a [^>]*>(Get details|Report your harvest[^<]*)<\/a>\.?/gi,"")).replace(/\s*\.\s*\./g,".").replace(/^(19|20)\d\d\s+(?=[A-Z])/,"")})).filter(x=>x.g&&x.t);}
 function parseStock(h){const rows=[];const t=(h||"").match(/<tbody>([\s\S]*?)<\/tbody>/i);if(!t)return rows;
   for(const tr of t[1].split(/<tr/i).slice(1)){const c=[...tr.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi)].map(m=>clean(m[1]));
     if(c.length>=4&&/^\d{4}$/.test(c[1]))rows.push({sp:spName(c[0]),y:+c[1],n:+c[2].replace(/[^\d]/g,"")||0,size:c[3]});}
@@ -129,31 +130,38 @@ async function agolAll(path,where,fields){const out=[];for(let off=0;off<20000;o
     const j=await getJSON(`${AG}${path}/query?where=${encodeURIComponent(where||"1=1")}&outFields=${fields||"*"}&outSR=4326&resultOffset=${off}&resultRecordCount=1000&f=json`);
     if(!j||!j.features)return off?out:null;out.push(...j.features);if(!j.exceededTransferLimit&&j.features.length<1000)break;}return out;}
 const pt=f=>f.geometry&&isFinite(f.geometry.y)?{lat:r5(f.geometry.y),lng:r5(f.geometry.x)}:null;
-async function geocodePlace(name,city,cache){const key=(name+"|"+city).toLowerCase();if(cache[key]!==undefined)return cache[key];
-  const ck="city|"+city.toLowerCase();if(cache[ck]===undefined){const c=(await nominatim(city+", Texas")).find(r=>/Texas/.test(r.display_name||""));cache[ck]=c?[r5(+c.lat),r5(+c.lon)]:null;}
-  const ctr=cache[ck];let hit=null;
-  const base=name.replace(/\(([^)]*)\)/g," ").replace(/\s+/g," ").trim(),inCity=(name.match(/\(([^)]*)\)/)||[])[1]||city;
-  for(const q of [`${base}, ${inCity}, Texas`,`${base}, Texas`]){const res=(await nominatim(q)).filter(r=>/Texas/.test(r.display_name||""));
-    const good=res.filter(r=>!ctr||miles(ctr[0],ctr[1],+r.lat,+r.lon)<25).sort((a,b)=>(/water|park|leisure|natural/.test(b.category+b.type)?1:0)-(/water|park|leisure|natural/.test(a.category+a.type)?1:0));
-    if(good.length){hit=[r5(+good[0].lat),r5(+good[0].lon)];break;}}
-  cache[key]=hit;return hit;}
+async function geocodePlace(name,city,cache){const key=("pond|"+name+"|"+city).toLowerCase();if(cache[key])return cache[key];
+  const ck="town|"+city.toLowerCase();if(!cache[ck]){const c=(await nominatim(city+", Texas","&featuretype=settlement")).find(r=>/Texas/.test(r.display_name||""));if(c)cache[ck]=[r5(+c.lat),r5(+c.lon)];}
+  const ctr=cache[ck];if(!ctr)return null;
+  // "Beltmill Parkway North Pond (Saginaw)" -> "Beltmill Parkway North Pond", then the park it's in: "Beltmill Parkway"
+  const base=name.replace(/\(([^)]*)\)|\[[^\]]*\]|\*|#\s*\d+/g," ").replace(/\s+/g," ").trim();
+  const park=base.replace(/\s+(north|south|east|west|ne|nw|se|sw)?\s*(pond|lake|ponds)(\s*[a-z0-9])?$/i,"").replace(/\s+(pond|lake)\s+\d+$/i,"").trim();
+  const d=0.35,vb=`&viewbox=${ctr[1]-d},${ctr[0]+d},${ctr[1]+d},${ctr[0]-d}&bounded=1`;
+  for(const q of [...new Set([base,park,park&&park!==base?park+" Park":null].filter(x=>x&&x.length>3))]){
+    const res=(await nominatim(q,vb)).filter(r=>/Texas/.test(r.display_name||"")&&miles(ctr[0],ctr[1],+r.lat,+r.lon)<20);
+    const pick=res.find(r=>/water|pond|lake|reservoir/.test(r.category+" "+r.type))||res.find(r=>/park|leisure|nature|recreation/.test(r.category+" "+r.type))||null;
+    if(pick){cache[key]=[r5(+pick.lat),r5(+pick.lon)];return cache[key];}}
+  return null;}
 async function spots(old,cache){const S=[];const keep=k=>old.filter(s=>s.k===k);
   // fish attractors (brush piles, rock piles and the like) TPWD placed in lakes
   const fa=await agolAll("Texas_Fish_Habitat_Structures_20221206/FeatureServer/1","1=1","OBJECTID,Site,Type_General,Type_Detail,Waterbody,Installed,LatDD,LongDD");
   if(fa)for(const f of fa){const a=f.attributes,p=pt(f)||(isFinite(a.LatDD)?{lat:r5(a.LatDD),lng:r5(a.LongDD)}:null);if(!p)continue;
     const yr=a.Installed?new Date(typeof a.Installed==="number"?a.Installed:Date.parse(a.Installed)).getFullYear():null;
-    S.push(Object.assign({id:"fa"+a.OBJECTID,k:"attractor",n:clean(a.Type_Detail||a.Type_General||"Fish attractor"),w:clean(a.Waterbody)},p,yr&&yr>1980?{y:yr}:{}));}
+    S.push(Object.assign({id:"fa"+a.OBJECTID,k:"attractor",n:"Fish attractor",what:clean(a.Type_Detail||a.Type_General||""),w:clean(a.Waterbody)},p,yr&&yr>1980?{y:yr}:{}));}
   else S.push(...keep("attractor"));
   // river access leases (TPWD River Access and Conservation Areas)
   const ra=await getJSON("https://tpwd.texas.gov/arcgis/rest/services/Inland/River_Access_and_Conservation_Areas/MapServer/0/query?where=1%3D1&outFields=*&outSR=4326&f=json");
   if(ra&&ra.features)for(const f of ra.features){const a=f.attributes,p=pt(f)||(isFinite(a.Latitude)?{lat:r5(a.Latitude),lng:r5(a.Longitude)}:null);if(!p)continue;
     if(a.Lease_Status&&!/active|open|current/i.test(a.Lease_Status))continue;
-    S.push(Object.assign({id:"ra"+(a.OBJECTID||a.FID),k:"access",n:clean(a.RACA_site_name),w:clean(a.River),d:clean(a.Description).slice(0,400),how:clean(a.Directions).slice(0,300),raca:1},p));}
+    S.push(Object.assign({id:"ra"+(a.OBJECTID||a.FID),k:"access",n:clean(a.RACA_site_name),w:/river|creek|bayou/i.test(a.River||"")?clean(a.River):clean(a.River)+" River",d:clean(a.Description).slice(0,400),how:/^https?:/i.test(clean(a.Directions))?undefined:clean(a.Directions).slice(0,300)||undefined,raca:1},p));}
   else S.push(...keep("access").filter(s=>s.raca));
   // paddling trail put-ins and take-outs (also a way to reach the bank)
   const pa=await agolAll("Texas_Paddling_Trails_Feature_Layer/FeatureServer/0","1=1","OBJECTID,PaddlingTrailName,Label,Water_Body,Nearest_Town,LATDD,LONGDD");
   if(pa)for(const f of pa){const a=f.attributes,p=pt(f)||(isFinite(a.LATDD)?{lat:r5(a.LATDD),lng:r5(a.LONGDD)}:null);if(!p)continue;
-    S.push(Object.assign({id:"pt"+a.OBJECTID,k:"access",n:clean(a.Label||a.PaddlingTrailName),w:clean(a.Water_Body),trail:clean(a.PaddlingTrailName)},p));}
+    const lab=clean(a.Label),full=clean(a.PaddlingTrailName);if(!/access/i.test(lab)||/emergency/i.test(lab))continue;
+    const m=full.match(/^(.*?Paddling Trail)\b[:\s-]*(.*)$/i)||[null,full,""];
+    const site=m[2].replace(/^([A-Za-z' .]+Section\s+)?(Initial |Intial |Alternate )?(Acc?ee?ss|Access)?\s*(Take[- ]?Out)?\s*(Point)?\s*/i,"").trim();
+    S.push(Object.assign({id:"pt"+a.OBJECTID,k:"access",n:site||m[1]+" access",w:clean(a.Water_Body),trail:m[1].replace(/^[^:]*:\s*/,"").trim()},p));}
   else S.push(...keep("access").filter(s=>s.trail));
   // state park fishing piers (not ones OpenStreetMap already has)
   const osmPiers=(()=>{try{return JSON.parse(fs.readFileSync("data/places.json","utf8")).places.filter(p=>p.k==="pier");}catch(e){return [];}})();
@@ -175,7 +183,7 @@ async function spots(old,cache){const S=[];const keep=k=>old.filter(s=>s.k===k);
   let placed=0;
   for(const t of trout){const ll=await geocodePlace(t.name,t.city,cache);if(!ll){console.log("  trout site not found:",t.name,"|",t.city);continue;}placed++;
     S.push({id:"ts"+norm(t.name+t.city).slice(0,24),k:"stocked",n:t.name.replace(/\s*\([^)]*\)/,""),city:t.city,lat:ll[0],lng:ll[1],trout:{n:t.total,dates:t.dates},nf:t.nf?1:undefined,how:t.how||undefined});}
-  for(const x of nf){let ll=x.ll;if(!ll){const k="nf|"+x.q.toLowerCase();if(cache[k]===undefined){const r=(await nominatim(x.q)).find(r=>/Texas/.test(r.display_name||""));cache[k]=r?[r5(+r.lat),r5(+r.lon)]:null;}ll=cache[k];}
+  for(const x of nf){let ll=x.ll;if(!ll){const k="nf|"+x.q.toLowerCase();if(!cache[k]){const r=(await nominatim(x.q)).find(r=>/Texas/.test(r.display_name||""));if(r)cache[k]=[r5(+r.lat),r5(+r.lon)];}ll=cache[k];}
     if(!ll)continue;const same=S.find(s=>s.k==="stocked"&&miles(s.lat,s.lng,ll[0],ll[1])<0.6);
     if(same){same.nf=1;same.lat=ll[0];same.lng=ll[1];same.n=x.name;}else S.push({id:"nf"+norm(x.name).slice(0,24),k:"stocked",n:x.name,lat:ll[0],lng:ll[1],nf:1});}
   console.log("trout sites placed:",placed,"of",trout.length);
@@ -201,13 +209,15 @@ async function streams(){const feats=[];for(let off=0;off<10000;off+=2000){
 // boiled down to one row per month (10th, 25th, 50th, 75th, 90th percentile, cubic feet per second)
 async function flowNormals(){const iv=await getJSON("https://waterservices.usgs.gov/nwis/iv/?format=json&stateCd=tx&siteType=ST&parameterCd=00060&siteStatus=active",{"User-Agent":OSM["User-Agent"]});
   const sites=[...new Set(((iv&&iv.value&&iv.value.timeSeries)||[]).map(t=>t.sourceInfo.siteCode[0].value))];console.log("USGS stream gauges with flow:",sites.length);if(sites.length<300)return null;
-  const per={};
-  for(let i=0;i<sites.length;i+=10){const b=sites.slice(i,i+10);
-    const t=await txt(`https://waterservices.usgs.gov/nwis/stat/?format=rdb&sites=${b.join(",")}&statReportType=daily&statTypeCd=p10,p25,p50,p75,p90&parameterCd=00060`,{"User-Agent":OSM["User-Agent"]});await sleep(300);
-    if(!t)continue;const lines=t.split("\n").filter(l=>l&&l[0]!=="#");const h=(lines[0]||"").split("\t");const ix=n=>h.indexOf(n);
+  const per={};let okCalls=0,calls=0,firstErr=null;
+  const read=t=>{const lines=t.split("\n").filter(l=>l&&l[0]!=="#");const h=(lines[0]||"").split("\t");const ix=n=>h.indexOf(n);
     for(const l of lines.slice(2)){const c=l.split("\t");const site=c[ix("site_no")],m=+c[ix("month_nu")];if(!site||!m)continue;
       if(+c[ix("count_nu")]<5)continue;const v=["p10_va","p25_va","p50_va","p75_va","p90_va"].map(k=>parseFloat(c[ix(k)]));if(v.some(x=>!isFinite(x)))continue;
-      const s=per[site]||(per[site]={});(s[m]||(s[m]=[])).push(v);}}
+      const s=per[site]||(per[site]={});(s[m]||(s[m]=[])).push(v);}};
+  const stat=async b=>{calls++;const u=`https://waterservices.usgs.gov/nwis/stat/?format=rdb&sites=${b.join(",")}&statReportType=daily&statTypeCd=p10,p25,p50,p75,p90&parameterCd=00060`;
+    const t=await txt1(u,{"User-Agent":OSM["User-Agent"]});await sleep(200);if(t&&/agency_cd/.test(t)){okCalls++;read(t);return true;}if(!firstErr)firstErr=u;return false;};
+  for(let i=0;i<sites.length;i+=10){const b=sites.slice(i,i+10);if(!await stat(b))for(const one of b)await stat([one]);}
+  console.log("USGS statistics calls ok:",okCalls,"of",calls,firstErr?"first failure: "+firstErr:"");
   const med=a=>{a=a.slice().sort((x,y)=>x-y);return a[Math.floor(a.length/2)];};
   const groups={};for(const [site,ms] of Object.entries(per)){const rows=[];for(let m=1;m<=12;m++){const d=ms[m];rows.push(d?[0,1,2,3,4].map(k=>{const x=med(d.map(r=>r[k]));return x>=100?Math.round(x):+x.toFixed(1);}):null);}
     if(rows.filter(Boolean).length>=10)(groups[site.slice(0,4)]||(groups[site.slice(0,4)]={}))[site]=rows;}
@@ -220,7 +230,7 @@ async function main(){
   fs.mkdirSync(OUT+"/lake",{recursive:true});
   const oldIdx=(()=>{try{return JSON.parse(fs.readFileSync(OUT+"/index.json","utf8"));}catch(e){return {lakes:[]};}})();
   const oldSpots=(()=>{try{return JSON.parse(fs.readFileSync(OUT+"/spots.json","utf8")).spots;}catch(e){return [];}})();
-  const cache=(()=>{try{return JSON.parse(fs.readFileSync(OUT+"/geocache.json","utf8"));}catch(e){return {};}})();
+  const cache=(()=>{try{const c=JSON.parse(fs.readFileSync(OUT+"/geocache.json","utf8"));for(const k in c)if(!/^(town|pond|nf)\|/.test(k)||!c[k])delete c[k];return c;}catch(e){return {};}})();
   const oldLake=id=>{try{return JSON.parse(fs.readFileSync(`${OUT}/lake/${id}.json`,"utf8"));}catch(e){return null;}};
   const list=await txt(BASE+"lakelist.phtml")||"";const slugs={};
   for(const m of list.matchAll(/<a\s+href="(?:\/fishboat\/fish\/recreational\/lakes\/)?([a-z0-9_]+)\/?(?:index\.phtml)?"\s*>\s*([^<]+?)\s*<\/a>/g))if(!slugs[m[1]])slugs[m[1]]=clean(m[2]);
@@ -239,7 +249,7 @@ async function main(){
     while(todo.length&&seen.size<4){const p=todo.shift();if(seen.has(p))continue;seen.add(p);const a=await txt(BASE+slug+"/"+p);await sleep(250);if(!a)continue;pages.push(a);
       for(const m of a.matchAll(/href="((?:\.\/)?access\d*\.phtml)/gi)){const q=m[1].replace(/^\.\//,"");if(!seen.has(q))todo.push(q);}}
     delete L.accessPages;L.access=parseAccess(pages);
-    if(L.wb){const [rg,st,rc]=await Promise.all([txt(ACT+"fishregs2.php?water="+L.wb),txt(ACT+"stock_bywater.php?WB_code="+L.wb),txt(ACT+"waterecords.php?WB_code="+L.wb)]);await sleep(250);
+    if(L.wb){const [rg,st,rc]=await Promise.all([txt1(ACT+"fishregs2.php?water="+L.wb),txt(ACT+"stock_bywater.php?WB_code="+L.wb),txt(ACT+"waterecords.php?WB_code="+L.wb)]);await sleep(250);
       const o=oldLake(slug)||{};
       L.regs=rg?parseRegs(rg):(o.regs||[]);if(!L.regs.length&&o.regs)L.regs=o.regs;
       L.stock=st?parseStock(st).filter(x=>x.y>=new Date().getFullYear()-3):(o.stock||[]);
@@ -247,13 +257,19 @@ async function main(){
     lakes.push(L);if(lakes.length%20===0)console.log(" ",lakes.length,"lakes read,",Math.round((Date.now()-t0)/1000),"s");};
   const queue=Object.entries(slugs);await Promise.all([0,1,2].map(async()=>{while(queue.length)await readLake(queue.shift());}));
   lakes.sort((a,b)=>a.id.localeCompare(b.id));
-  // statewide = what most lakes say for a fish group; a lake that says something else has a special limit
-  const groups={};for(const L of lakes)for(const r of L.regs||[]){const g=groups[r.g]||(groups[r.g]={});g[r.t]=(g[r.t]||0)+1;}
-  const statewide={};for(const [g,c] of Object.entries(groups)){const top=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];if(top&&top[1]>=lakes.length*0.4)statewide[g]=top[0];}
-  for(const L of lakes)for(const r of L.regs||[]){delete r.x;delete r.sw;if(statewide[r.g]&&r.t!==statewide[r.g]){r.x=1;r.sw=statewide[r.g];}}
+  // statewide = what most lakes say for a fish group (lakes with only statewide limits have no limits page)
+  for(const L of lakes){const nt=(L.regs||[]).filter(r=>/^note/i.test(r.g));if(nt.length){L.notes=(L.notes||[]).concat(nt.map(r=>r.t));L.regs=L.regs.filter(r=>!/^note/i.test(r.g));}}
+  const withRegs=lakes.filter(L=>(L.regs||[]).length);
+  const groups={};for(const L of withRegs)for(const r of L.regs){const g=groups[r.g]||(groups[r.g]={n:0,t:{}});g.n++;g.t[r.t]=(g.t[r.t]||0)+1;}
+  const statewide={},order=[];for(const [g,c] of Object.entries(groups)){if(c.n<withRegs.length*0.5)continue;const top=Object.entries(c.t).sort((a,b)=>b[1]-a[1])[0];if(top&&top[1]>=Math.max(8,c.n*0.3)){statewide[g]=top[0];order.push(g);}}
+  console.log("statewide groups:",order.join(", "));
+  for(const L of lakes){
+    if(!(L.regs||[]).length&&/statewide regulations/i.test(L.rules||"")&&!L.noPage)L.regs=order.map(g=>({g,t:statewide[g]}));
+    for(const r of L.regs||[]){delete r.x;delete r.sw;if(statewide[r.g]){if(r.t!==statewide[r.g]){r.x=1;r.sw=statewide[r.g];}}else r.x=1;}}
   // where each lake is: TPWD outline, else OpenStreetMap, else its ramps or its TWDB gauge
   const used=new Set();let osmN=0,pinN=0;
-  for(const L of lakes){const k=norm(L.n),k2=norm(slugs[L.id]||"");let o=outlines[k]||outlines[k2];
+  const fuzzy=(k)=>{if(k.length<5)return null;const hits=Object.keys(outlines).filter(o=>o.length>=5&&(o.includes(k)||k.includes(o)));return hits.length===1?outlines[hits[0]]:null;};
+  for(const L of lakes){const k=norm(L.n),k2=norm(slugs[L.id]||"");let o=outlines[k]||outlines[k2]||fuzzy(k);if(o&&used.has(norm(o.n)))o=outlines[k]||outlines[k2]||null;
     if(o){used.add(norm(o.n));L.shape=roundG(o.g);L.src="tpwd";if(!L.facts.acres&&o.acres)L.facts.acres=Math.round(o.acres);}
     else{const prev=oldLake(L.id);if(prev&&prev.shape&&prev.src==="osm"){L.shape=prev.shape;L.src="osm";}
       else{const g=await osmOutline(L).catch(()=>null);if(g){L.shape=roundG(g.g);L.src="osm";osmN++;}}}
