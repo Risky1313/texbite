@@ -1,0 +1,16 @@
+{"note":"Hand-picked public cameras on the Texas coast that their owners share for embedding. scripts/cams.js checks them every 2 hours and writes data/cams.json. lat/lng is where the camera is. yt: YouTube channel id, a title pattern and the live search that finds the current stream. oz: Ozolio camera id (emb: the owner's public embed id).",
+"cams":[
+ {"id":"packery","n":"Packery Channel jetties","area":"North Padre Island","lat":27.615,"lng":-97.201,"by":"Packery Surf Cam (packerysurfcam.com)","yt":{"ch":"UCrxFWEsUjk4f5YPfmahOs8Q","title":"Packery","q":"packery surf cam"}},
+ {"id":"np-seawall","n":"North Padre seawall (Ellis Beach)","area":"North Padre Island","faces":"Looks south toward Bob Hall Pier","lat":27.6081,"lng":-97.2083,"by":"City of Corpus Christi","oz":"CID_BHYP000002DB"},
+ {"id":"whitecap","n":"Whitecap Beach","area":"North Padre Island","faces":"Looks south toward Bob Hall Pier","lat":27.6002,"lng":-97.2148,"by":"City of Corpus Christi","oz":"CID_XCLW000002D1"},
+ {"id":"malaquite","n":"Malaquite Beach","area":"Padre Island National Seashore","lat":27.4244,"lng":-97.299,"by":"National Park Service","img":"https://www.nps.gov/webcams-pais/camera.jpg"},
+ {"id":"spi-courtyard","n":"South Padre beach at the Courtyard","area":"South Padre Island","lat":26.1368,"lng":-97.1698,"by":"EnjoySPI.com","yt":{"ch":"UC7KUFEpqlSDLWewaBjr6a8w","title":"Courtyard","q":"south padre island live cam"}},
+ {"id":"spi-lacopa","n":"South Padre beach at La Copa Inn","area":"South Padre Island","lat":26.0861,"lng":-97.1617,"by":"EnjoySPI.com","yt":{"ch":"UC7KUFEpqlSDLWewaBjr6a8w","title":"La Copa","q":"south padre island live cam"}},
+ {"id":"isla-blanca","n":"Isla Blanca Park beach","area":"South Padre Island","lat":26.0719,"lng":-97.1567,"by":"South Padre Surf Company","yt":{"ch":"UCDkP5NWUhfHXZNhcGr2G2pQ","title":"Isla Blanca|Surf Cam","q":"south padre surf cam"}},
+ {"id":"galv-east","n":"East Beach","area":"Galveston","lat":29.329,"lng":-94.7347,"by":"Saltwater Recon for Visit Galveston","oz":"EMB_HFUJ00000359","emb":"EMB_HFUJ00000359"},
+ {"id":"galv-murdochs","n":"Seawall at Murdoch's (23rd St)","area":"Galveston","lat":29.2899,"lng":-94.7874,"by":"Galveston.com","yt":{"ch":"UCTprn7AEnBMwRwkhs9jUFTg","title":"MURDOCH","q":"galveston live cam"}},
+ {"id":"galv-28","n":"Seawall at 28th St","area":"Galveston","lat":29.2862,"lng":-94.7938,"by":"Saltwater Recon for Visit Galveston","oz":"EMB_EXSX00000340","emb":"EMB_EXSX00000340"},
+ {"id":"galv-43","n":"Seawall at 43rd St (surf cam)","area":"Galveston","lat":29.2772,"lng":-94.808,"by":"Galveston.com","yt":{"ch":"UCTprn7AEnBMwRwkhs9jUFTg","title":"SURF CAM","q":"galveston live cam"}},
+ {"id":"galv-61","n":"Seawall at 61st St","area":"Galveston","lat":29.2665,"lng":-94.8264,"by":"Saltwater Recon for Visit Galveston","oz":"EMB_HJLT000010A6","emb":"EMB_HJLT000010A6"},
+ {"id":"galv-73","n":"Seawall at 73rd St (Babe's Beach)","area":"Galveston","lat":29.2608,"lng":-94.8369,"by":"Saltwater Recon for Visit Galveston","oz":"EMB_JITC0000062E","emb":"EMB_JITC0000062E"}
+]}
