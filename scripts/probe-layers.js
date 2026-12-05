@@ -1,13 +1,19 @@
-// One-off checks (GitHub Actions): Texas coast live cams, round 3: what each stream shows right now
-// (YouTube live thumbnails) and map positions for the ones still missing. Writes tests/fixtures/probe14/*.
-const fs=require("fs");const D="tests/fixtures/probe14";fs.mkdirSync(D,{recursive:true});
-const sleep=ms=>new Promise(r=>setTimeout(r,ms));const sum={thumbs:{},geo:{}};
-const IDS="5s6X2045OTs Mn3vY8bordE dzylsC0KcOE aZ0tx7eeLYU kJ_EXhKsH30 r9PwbZwEFas HkHhXsWci7Q jJwx_ycP5u0 0Y9Du5nVWWA 0FaRaPPTS8M bvL_3W7F4Fk yWMBJHyKp2E Vo4qJmcj5Tw R6mgkdG33Do PMVJd8xOUkE ZMqebn9QBsU".split(" ");
-const GEO={"Murdochs":"Murdoch's Bathhouse Galveston","Murdochs2":"2215 Seawall Boulevard, Galveston, TX","Sand Rose":"Sandrose, South Padre Island","Sand Rose2":"Sand Rose Beach Resort","Malaquite":"Malaquite Beach","Malaquite2":"Malaquite Visitor Center","Packery jetty":"Packery Channel Jetty","Whitecap beach":"Whitecap Beach, Corpus Christi","Aransas Pass harbor park":"Harbor Park, Aransas Pass"};
+// One-off checks (GitHub Actions): Visit Galveston (Galveston Island Park Board) webcams on Ozolio.
+// Writes tests/fixtures/probe15/*.
+const fs=require("fs");const D="tests/fixtures/probe15";fs.mkdirSync(D,{recursive:true});
+const H={"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",Accept:"text/html,*/*"};
+const sum={};
+const get=async(n,u)=>{try{const r=await fetch(u,{headers:H});const b=Buffer.from(await r.arrayBuffer());sum[n]={status:r.status,type:r.headers.get("content-type"),xfo:r.headers.get("x-frame-options"),bytes:b.length,url:u};fs.writeFileSync(D+"/"+n,b.subarray(0,600000));return b.toString("utf8");}catch(e){sum[n]={err:String(e),url:u};return "";}};
 (async()=>{
-  for(const id of IDS){for(const n of ["maxresdefault_live","hqdefault_live"]){try{const r=await fetch(`https://i.ytimg.com/vi/${id}/${n}.jpg`);const b=Buffer.from(await r.arrayBuffer());
-    sum.thumbs[id+"/"+n]={status:r.status,bytes:b.length,lm:r.headers.get("last-modified"),age:r.headers.get("age")};if(r.ok){fs.writeFileSync(`${D}/${id}-${n}.jpg`,b);break;}}catch(e){sum.thumbs[id+"/"+n]={err:String(e)};}}}
-  for(const [k,q] of Object.entries(GEO)){try{const r=await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=4&countrycodes=us&q="+encodeURIComponent(q),{headers:{"User-Agent":"TexBite (github.com/Risky1313/texbite)"}});
-    sum.geo[k]=(await r.json()).map(x=>({lat:+x.lat,lng:+x.lon,name:x.display_name.slice(0,140),type:x.type}));}catch(e){sum.geo[k]={err:String(e)};}await sleep(1200);}
-  fs.writeFileSync(D+"/summary.json",JSON.stringify(sum,null,1));console.log(JSON.stringify(sum,null,1).slice(0,5000));
+  const idx=await get("vg-index.html","https://www.visitgalveston.com/webcams/");
+  const pages=[...new Set([...idx.matchAll(/href="((?:https:\/\/www\.visitgalveston\.com)?\/webcams\/[\w-]+\/?)"/g)].map(m=>m[1].replace(/^\//,"https://www.visitgalveston.com/")))];
+  sum.pages=pages;const cams={};
+  for(const [i,u] of pages.slice(0,20).entries()){const t=await get(`vg-${i}.html`,u);
+    const oids=[...new Set([...t.matchAll(/oid=((?:EMB|CID)_\w+)/g)].map(m=>m[1]))];
+    const txt=t.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g," ").replace(/<[^>]+>/g," ").replace(/\s+/g," ");
+    cams[u]={oids,title:(t.match(/<title>([^<]*)/)||[])[1],live:(txt.match(/Get a live look[^.]*\./)||[])[0]||null,yt:[...new Set([...t.matchAll(/(?:youtube(?:-nocookie)?\.com\/embed\/|youtu\.be\/)([\w-]{11})/g)].map(m=>m[1]))],
+      img:(t.match(/property="og:image" content="([^"]+)"/)||[])[1]||null,embeds:[...new Set([...t.matchAll(/<iframe[^>]+src="([^"]+)"/g)].map(m=>m[1]))].slice(0,5)};
+    for(const oid of oids){await get(`oz-${oid}-iframe.html`,`https://relay.ozolio.com/pub.cgi?cmd=iframe&oid=${oid}&app_mode=view`);
+      await get(`oz-${oid}-embed.js`,`https://relay.ozolio.com/pub.api?cmd=embed&oid=${oid}`);await get(`oz-${oid}-snap.jpg`,`https://relay.ozolio.com/pub.cgi?cmd=snap&oid=${oid}`);}}
+  sum.cams=cams;fs.writeFileSync(D+"/summary.json",JSON.stringify(sum,null,1));console.log(JSON.stringify(cams,null,1).slice(0,6000));
 })();
