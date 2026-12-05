@@ -1,0 +1,138 @@
+{
+ "at": "2026-12-05T08:33:50.864Z",
+ "searches": {
+  "port aransas surf | today": {
+   "err": "TypeError: fetch failed"
+  },
+  "port aransas surf | week": {
+   "err": "TypeError: fetch failed"
+  },
+  "port aransas surf report | today": {
+   "err": "TypeError: fetch failed"
+  },
+  "port aransas surf report | week": {
+   "err": "TypeError: fetch failed"
+  },
+  "port aransas beach today | today": {
+   "err": "TypeError: fetch failed"
+  },
+  "port aransas beach today | week": {
+   "err": "TypeError: fetch failed"
+  },
+  "mustang island surf | today": {
+   "err": "TypeError: fetch failed"
+  },
+  "mustang island surf | week": {
+   "err": "TypeError: fetch failed"
+  },
+  "surfside beach texas surf | today": {
+   "err": "TypeError: fetch failed"
+  },
+  "surfside beach texas surf | week": {
+   "err": "TypeError: fetch failed"
+  },
+  "surfside beach texas | today": {
+   "err": "TypeError: fetch failed"
+  },
+  "surfside beach texas | week": {
+   "err": "TypeError: fetch failed"
+  },
+  "bolivar surf | today": {
+   "err": "TypeError: fetch failed"
+  },
+  "bolivar surf | week": {
+   "err": "TypeError: fetch failed"
+  },
+  "crystal beach texas surf | today": {
+   "err": "TypeError: fetch failed"
+  },
+  "crystal beach texas surf | week": {
+   "err": "TypeError: fetch failed"
+  },
+  "galveston surf | today": {
+   "err": "TypeError: fetch failed"
+  },
+  "galveston surf | week": {
+   "err": "TypeError: fetch failed"
+  },
+  "galveston surf report | today": {
+   "err": "TypeError: fetch failed"
+  },
+  "galveston surf report | week": {
+   "err": "TypeError: fetch failed"
+  },
+  "galveston beach today | today": {
+   "err": "TypeError: fetch failed"
+  },
+  "galveston beach today | week": {
+   "err": "TypeError: fetch failed"
+  },
+  "south padre surf | today": {
+   "err": "TypeError: fetch failed"
+  },
+  "south padre surf | week": {
+   "err": "TypeError: fetch failed"
+  },
+  "south padre surf report | today": {
+   "err": "TypeError: fetch failed"
+  },
+  "south padre surf report | week": {
+   "err": "TypeError: fetch failed"
+  },
+  "corpus christi surf | today": {
+   "err": "TypeError: fetch failed"
+  },
+  "corpus christi surf | week": {
+   "err": "TypeError: fetch failed"
+  },
+  "bob hall pier | today": {
+   "err": "TypeError: fetch failed"
+  },
+  "bob hall pier | week": {
+   "err": "TypeError: fetch failed"
+  },
+  "packery channel surf | today": {
+   "err": "TypeError: fetch failed"
+  },
+  "packery channel surf | week": {
+   "err": "TypeError: fetch failed"
+  },
+  "texas surf report | today": {
+   "err": "TypeError: fetch failed"
+  },
+  "texas surf report | week": {
+   "err": "TypeError: fetch failed"
+  },
+  "texas surf | today": {
+   "err": "TypeError: fetch failed"
+  },
+  "texas surf | week": {
+   "err": "TypeError: fetch failed"
+  },
+  "matagorda surf | today": {
+   "err": "TypeError: fetch failed"
+  },
+  "matagorda surf | week": {
+   "err": "TypeError: fetch failed"
+  },
+  "port aransas fishing report | today": {
+   "err": "TypeError: fetch failed"
+  },
+  "port aransas fishing report | week": {
+   "err": "TypeError: fetch failed"
+  },
+  "galveston fishing report | today": {
+   "err": "TypeError: fetch failed"
+  },
+  "galveston fishing report | week": {
+   "err": "TypeError: fetch failed"
+  },
+  "texas surf fishing | today": {
+   "err": "TypeError: fetch failed"
+  },
+  "texas surf fishing | week": {
+   "err": "TypeError: fetch failed"
+  }
+ },
+ "embed": {}
+}
