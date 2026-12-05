@@ -2259,7 +2259,7 @@ function renderMap(){
   const el=$("#p-map");
   if(!el.querySelector("#map")){
     el.innerHTML=`<div id="map"></div>
-      <button type="button" id="mSearch" class="msearch">Search piers, jetties, parks…</button>
+      <button type="button" id="mSearch" class="msearch">Search lakes, piers, parks…</button>
       <div class="mapbtns"><button type="button" id="mMore" class="mbtn" aria-label="More map options">More</button><button type="button" id="mLocate" class="mbtn locbtn" aria-label="Go to my location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 3.4 3.9 10.3c-.8.3-.7 1.4.1 1.6l6.6 1.5 1.5 6.6c.2.8 1.3.9 1.6.1l6.9-16.7c.2-.5-.3-1-.8-.8z"/></svg></button></div>
       <div class="legend" id="mLegend" hidden></div>
       <div id="mWarn" class="warnchip" hidden></div>
@@ -2791,7 +2791,12 @@ const Depth={cache:{},
             :t&&now<=0?`<div><b class="bigdepth">Dry now</b></div><div class="muted small">${F(ft)} ft at average sea level; ${tideTxt(t)}</div><div class="src">NOAA NCEI elevation model · NOAA tides</div>`
             :`<div><b class="bigdepth">${F(ft)} ft</b></div><div class="muted small">at average sea level. No tide gauge nearby to adjust it.</div><div class="src">NOAA NCEI elevation model</div>`;
           return this.cache[k]={html,until:Date.now()+6*60e3};});}
-      else html=nearLake(lat,lng)?`<div class="muted small">Lake depth map isn't available for this spot yet.</div>`:`<div class="muted small">Dry land (${fmt.n(v/FT)} ft above sea level).</div>`;
+      else return fwWhere(lat,lng).catch(()=>null).then(w=>{
+        const d=w&&w.kind==="lake"&&w.lk.L&&w.lk.L.facts&&/^\s*([\d.]+)/.exec(w.lk.L.facts.depth||"");
+        html=w&&w.kind==="lake"?(d?`<div><b class="bigdepth">Up to ${fmt.n(+d[1])} ft</b></div><div class="muted small">deepest spot in the lake. No depth map for this lake yet.</div><div class="src">TPWD</div>`:`<div class="muted small">No depth map for this lake yet.</div>`)
+          :w&&w.kind==="river"?`<div class="muted small">River depth isn't mapped. It rises and falls with the flow.</div>`
+          :nearLake(lat,lng)?`<div class="muted small">Lake depth map isn't available for this spot yet.</div>`:`<div class="muted small">Dry land (${fmt.n(v/FT)} ft above sea level).</div>`;
+        return this.cache[k]={html};});
       return this.cache[k]={html};}).catch(()=>({html:`<div class="muted small">Couldn't reach the depth service.</div>`}));}};
 function nearLake(lat,lng){return !!(LAKE_STATE.lakes||[]).find(l=>Data.miles(lat,lng,l.lat,l.lng)<8);}
 

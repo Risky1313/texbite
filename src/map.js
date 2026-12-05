@@ -122,7 +122,7 @@ function renderMap(){
   const el=$("#p-map");
   if(!el.querySelector("#map")){
     el.innerHTML=`<div id="map"></div>
-      <button type="button" id="mSearch" class="msearch">Search piers, jetties, parks…</button>
+      <button type="button" id="mSearch" class="msearch">Search lakes, piers, parks…</button>
       <div class="mapbtns"><button type="button" id="mMore" class="mbtn" aria-label="More map options">More</button><button type="button" id="mLocate" class="mbtn locbtn" aria-label="Go to my location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 3.4 3.9 10.3c-.8.3-.7 1.4.1 1.6l6.6 1.5 1.5 6.6c.2.8 1.3.9 1.6.1l6.9-16.7c.2-.5-.3-1-.8-.8z"/></svg></button></div>
       <div class="legend" id="mLegend" hidden></div>
       <div id="mWarn" class="warnchip" hidden></div>

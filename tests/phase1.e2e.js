@@ -304,9 +304,15 @@ let fails=0;const ok=(c,m)=>{console.log((c?"ok   ":"FAIL ")+m);if(!c)fails++;};
   await p.click(".lakepage .camclose");await p.waitForTimeout(500);
   await p.evaluate(()=>{closeCard();spotCard({lat:27.5385,lng:-99.4525});});await p.waitForTimeout(1800);
   ok(await p.textContent("#mCard h3")==="Lake Casa Blanca"&&/Shore of the lake/.test(await p.textContent("#cLake")),"tapping the bank still shows the lake");
+  // inland the elevation model gives the water's surface, not its depth: say what we know instead of "dry land"
+  const land=r=>r.fulfill({status:200,contentType:"application/json",headers:{"access-control-allow-origin":"*"},body:JSON.stringify({name:"Pixel",value:"134.2"})});
+  await p.route(/gis\.ngdc\.noaa\.gov.*identify/,land);
+  await p.evaluate(()=>{closeCard();spotCard({lat:27.5483,lng:-99.4302});});await p.waitForTimeout(1800);
+  const ld=await p.textContent("#cDepth");ok(/Up to 36 ft/.test(ld)&&!/Dry land/.test(ld),"lake depth: deepest spot from TPWD when there's no depth map ("+ld.replace(/\s+/g," ").trim().slice(0,60)+")");
   const rg=await p.evaluate(async()=>{const c=await fwCell("27.5_-99.5");const r=c.find(s=>s.n==="Rio Grande");return r.l[0][Math.floor(r.l[0].length/2)];});
   await p.evaluate(([x,y])=>{closeCard();MAP.jumpTo({center:[x,y],zoom:13});spotCard({lat:y+0.0008,lng:x});},rg);await p.waitForTimeout(1800);
   ok(await p.textContent("#mCard h3")==="Rio Grande"&&/River/.test(await p.textContent("#cLake")),"tapping a river names it (Rio Grande)");
+  ok(/River depth isn't mapped/.test(await p.textContent("#cDepth")),"river depth: no false \"dry land\" on a river");
   ok(await p.evaluate(()=>sameRiver("Rio Grande at Laredo, TX","Rio Grande")&&sameRiver("Guadalupe Rv at Comfort, TX","Guadalupe River")&&!sameRiver("Zacate Ck at Laredo, TX","Rio Grande")),"a gauge counts for a river only when it's on that river");
   // a gauge in the recorded flow records: a reading under its usual low for the month, and one at its middle
   const FL=(()=>{const dir=path.join(FIX,"fw/flow");const f=fs.readdirSync(dir)[0],j=JSON.parse(fs.readFileSync(path.join(dir,f),"utf8"));const m=new Date(FIXT||Date.now()).getMonth();
@@ -314,6 +320,7 @@ let fails=0;const ok=(c,m)=>{console.log((c?"ok   ":"FAIL ")+m);if(!c)fails++;};
   const fw=await p.evaluate(async F=>{const d=document.createElement("div");d.innerHTML=`<span class="floww" data-site="USGS-${F.site}" data-v="${F.low}"></span><span class="floww" data-site="USGS-${F.site}" data-v="${F.mid}"></span>`;document.body.appendChild(d);fillFlowWords(d);await new Promise(r=>setTimeout(r,600));const t=[...d.children].map(x=>x.textContent);d.remove();return t;},FL);
   ok(/^(very )?low for [A-Z][a-z]{2}$/.test(fw[0])&&/^normal for [A-Z][a-z]{2}$/.test(fw[1]),"river flow: low, normal or high for the month from USGS records ("+fw.join(" | ")+")");
   await p.screenshot({path:OUT+"/river-card.png"});
+  await p.unroute(/gis\.ngdc\.noaa\.gov.*identify/,land);
   // TPWD places: a state park fishing pier, a trout pond with its stocking dates, a fish attractor
   ok(await p.evaluate(()=>(PLACES||[]).some(x=>x.k==="pier"&&/Lake Casa Blanca/.test(x.n))),"state park fishing piers are on the map");
   await p.evaluate(()=>{closeCard();const x=PLACES.find(q=>q.k==="stocked");MAP.jumpTo({center:[x.lng,x.lat],zoom:14});spotCard({lat:x.lat,lng:x.lng,place:x});});await p.waitForTimeout(1500);

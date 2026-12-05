@@ -171,7 +171,12 @@ const Depth={cache:{},
             :t&&now<=0?`<div><b class="bigdepth">Dry now</b></div><div class="muted small">${F(ft)} ft at average sea level; ${tideTxt(t)}</div><div class="src">NOAA NCEI elevation model · NOAA tides</div>`
             :`<div><b class="bigdepth">${F(ft)} ft</b></div><div class="muted small">at average sea level. No tide gauge nearby to adjust it.</div><div class="src">NOAA NCEI elevation model</div>`;
           return this.cache[k]={html,until:Date.now()+6*60e3};});}
-      else html=nearLake(lat,lng)?`<div class="muted small">Lake depth map isn't available for this spot yet.</div>`:`<div class="muted small">Dry land (${fmt.n(v/FT)} ft above sea level).</div>`;
+      else return fwWhere(lat,lng).catch(()=>null).then(w=>{
+        const d=w&&w.kind==="lake"&&w.lk.L&&w.lk.L.facts&&/^\s*([\d.]+)/.exec(w.lk.L.facts.depth||"");
+        html=w&&w.kind==="lake"?(d?`<div><b class="bigdepth">Up to ${fmt.n(+d[1])} ft</b></div><div class="muted small">deepest spot in the lake. No depth map for this lake yet.</div><div class="src">TPWD</div>`:`<div class="muted small">No depth map for this lake yet.</div>`)
+          :w&&w.kind==="river"?`<div class="muted small">River depth isn't mapped. It rises and falls with the flow.</div>`
+          :nearLake(lat,lng)?`<div class="muted small">Lake depth map isn't available for this spot yet.</div>`:`<div class="muted small">Dry land (${fmt.n(v/FT)} ft above sea level).</div>`;
+        return this.cache[k]={html};});
       return this.cache[k]={html};}).catch(()=>({html:`<div class="muted small">Couldn't reach the depth service.</div>`}));}};
 function nearLake(lat,lng){return !!(LAKE_STATE.lakes||[]).find(l=>Data.miles(lat,lng,l.lat,l.lng)<8);}
 
