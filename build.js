@@ -3,7 +3,7 @@
 const fs=require("fs");
 const read=f=>fs.readFileSync(f,"utf8");
 const css=read("src/styles.css"), body=read("src/body.html");
-const js=["src/regions.js","src/vendor-suncalc.js","src/solunar.js","src/data.js","src/app.js","src/spots.js","src/catches.js","src/guide.js","src/map.js","src/depthlines.js","src/fishing.js","src/go.js","src/water.js","src/boat.js","src/cams.js","src/boot.js"].map(read).join("\n");
+const js=["src/regions.js","src/vendor-suncalc.js","src/solunar.js","src/data.js","src/app.js","src/spots.js","src/catches.js","src/guide.js","src/map.js","src/depthlines.js","src/fishing.js","src/fresh.js","src/go.js","src/water.js","src/boat.js","src/cams.js","src/boot.js"].map(read).join("\n");
 const V=(js.match(/const APP_V="([^"]+)"/)||[])[1]||"0";
 
 // Firebase sign-in loads a helper frame from the project's auth domain.
@@ -62,7 +62,7 @@ ${js}</script>
 // Service worker: the app opens with no signal. Pages and version.json try the network first
 // (so updates land fast) and fall back to the cache; everything else is cache-first.
 const shell=["./","index.html","web.js","firebase-config.js","manifest.webmanifest","icon-180.png","icon-192.png","icon-512.png","icon-maskable-512.png","favicon-64.png","img/logo/icon.svg","img/logo/mark.svg",
-  "vendor/maplibre-gl.js","vendor/maplibre-gl.css","data/noaa-stations.json","data/lakes.json","data/places.json",
+  "vendor/maplibre-gl.js","vendor/maplibre-gl.css","data/noaa-stations.json","data/lakes.json","data/places.json","data/fw/index.json","data/fw/spots.json",
   FB+"firebase-app-compat.js",FB+"firebase-auth-compat.js",FB+"firebase-firestore-compat.js"];
 const sw=`// Written by build.js. Do not edit by hand.
 const CACHE="texbite-${V}";

@@ -546,8 +546,8 @@ details.more summary{font-weight:600;font-size:.9rem;cursor:pointer}
 .livepill.off::before{background:var(--muted);animation:none}
 @keyframes livepulse{50%{opacity:.25}}
 @media (prefers-reduced-motion:reduce){.livepill::before{animation:none}}
-.campage .camhead{display:flex;align-items:center;gap:10px;margin:-4px 0 10px;min-height:44px}
-.campage .camhead h3{margin:0;font-size:1.05rem;line-height:1.25}
+.campage .camhead,.lakepage .camhead{display:flex;align-items:center;gap:10px;margin:-4px 0 10px;min-height:44px}
+.campage .camhead h3,.lakepage .camhead h3{margin:0;font-size:1.05rem;line-height:1.25}
 .camclose{flex:0 0 auto;width:38px;height:38px;border:0;border-radius:50%;background:var(--bg2);color:var(--ink);font:700 1rem/1 var(--f-body);cursor:pointer;margin-right:-6px}
 .camclose:active{transform:scale(.94)}
 .campage .camframe{position:relative;margin:0 -4px;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}
@@ -587,3 +587,19 @@ html.camwide .sheet .campage{position:fixed;inset:0;width:auto;max-width:none;ma
   background:#000;transform:none!important;animation:none!important;overflow:hidden;display:flex;align-items:center;justify-content:center}
 html.camwide .sheet .campage::before,html.camwide .campage>:not(.camframe){display:none}
 html.camwide .campage .camframe{margin:0;border-radius:0;width:100%;height:100%;aspect-ratio:auto}
+/* lakes and rivers */
+.clake{margin-top:8px;min-height:0}
+.lakebox .rates{margin:4px 0 0}.lakebox .rates .placerow{padding:5px 0}
+.special{margin-top:8px;padding:8px 10px;border-radius:12px;background:color-mix(in srgb,var(--accent) 12%,transparent);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}
+.special>b{display:block;color:var(--accent);font-size:.86rem}
+.lakepage .special{margin-top:6px}
+.limitspecial{color:var(--accent);font-weight:600}
+.lakebtn{margin-top:10px;min-height:44px}
+.cplace{margin:6px 0 2px;line-height:1.45}
+.floww{font-weight:600}.floww.fw-good{color:var(--good)}.floww.fw-warn{color:var(--warn)}.floww.fw-bad{color:var(--bad)}
+.lakepage .fsec{margin-top:14px;padding-top:12px;border-top:1px solid var(--hair)}
+.lakepage .fsec p{margin:6px 0 0}
+.lakepage .lvl{margin:2px 0 4px}
+.accs li{align-items:flex-start;gap:10px;padding:8px 0}
+.btn.sm{min-height:36px;padding:0 12px;font-size:.85rem;flex:none}
+.placerow i.lk{border-radius:4px}

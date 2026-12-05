@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Barlow+Condensed:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&display=swap">
-<script>window.APP_BUILD="0.12.0";</script>
+<script>window.APP_BUILD="0.13.0";</script>
 <script src="firebase-config.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -569,8 +569,8 @@ details.more summary{font-weight:600;font-size:.9rem;cursor:pointer}
 .livepill.off::before{background:var(--muted);animation:none}
 @keyframes livepulse{50%{opacity:.25}}
 @media (prefers-reduced-motion:reduce){.livepill::before{animation:none}}
-.campage .camhead{display:flex;align-items:center;gap:10px;margin:-4px 0 10px;min-height:44px}
-.campage .camhead h3{margin:0;font-size:1.05rem;line-height:1.25}
+.campage .camhead,.lakepage .camhead{display:flex;align-items:center;gap:10px;margin:-4px 0 10px;min-height:44px}
+.campage .camhead h3,.lakepage .camhead h3{margin:0;font-size:1.05rem;line-height:1.25}
 .camclose{flex:0 0 auto;width:38px;height:38px;border:0;border-radius:50%;background:var(--bg2);color:var(--ink);font:700 1rem/1 var(--f-body);cursor:pointer;margin-right:-6px}
 .camclose:active{transform:scale(.94)}
 .campage .camframe{position:relative;margin:0 -4px;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}
@@ -610,6 +610,22 @@ html.camwide .sheet .campage{position:fixed;inset:0;width:auto;max-width:none;ma
   background:#000;transform:none!important;animation:none!important;overflow:hidden;display:flex;align-items:center;justify-content:center}
 html.camwide .sheet .campage::before,html.camwide .campage>:not(.camframe){display:none}
 html.camwide .campage .camframe{margin:0;border-radius:0;width:100%;height:100%;aspect-ratio:auto}
+/* lakes and rivers */
+.clake{margin-top:8px;min-height:0}
+.lakebox .rates{margin:4px 0 0}.lakebox .rates .placerow{padding:5px 0}
+.special{margin-top:8px;padding:8px 10px;border-radius:12px;background:color-mix(in srgb,var(--accent) 12%,transparent);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}
+.special>b{display:block;color:var(--accent);font-size:.86rem}
+.lakepage .special{margin-top:6px}
+.limitspecial{color:var(--accent);font-weight:600}
+.lakebtn{margin-top:10px;min-height:44px}
+.cplace{margin:6px 0 2px;line-height:1.45}
+.floww{font-weight:600}.floww.fw-good{color:var(--good)}.floww.fw-warn{color:var(--warn)}.floww.fw-bad{color:var(--bad)}
+.lakepage .fsec{margin-top:14px;padding-top:12px;border-top:1px solid var(--hair)}
+.lakepage .fsec p{margin:6px 0 0}
+.lakepage .lvl{margin:2px 0 4px}
+.accs li{align-items:flex-start;gap:10px;padding:8px 0}
+.btn.sm{min-height:36px;padding:0 12px;font-size:.85rem;flex:none}
+.placerow i.lk{border-radius:4px}
 </style>
 </head><body>
 <header class="top">
@@ -1237,7 +1253,7 @@ const Data=(function(){
 if(typeof module!=="undefined")module.exports=Data;
 
 // ---------- Version (bump with every change so home-screen phones reload) ----------
-const APP_V="0.12.0";
+const APP_V="0.13.0";
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -1430,13 +1446,17 @@ const fmt={
 const WX={0:"Clear",1:"Mostly clear",2:"Partly cloudy",3:"Cloudy",45:"Fog",48:"Fog",51:"Drizzle",53:"Drizzle",55:"Drizzle",61:"Light rain",63:"Rain",65:"Heavy rain",80:"Showers",81:"Showers",82:"Heavy showers",95:"Thunderstorms",96:"Thunderstorms, hail",99:"Thunderstorms, hail"};
 const spotById=id=>(S&&S.spots||[]).find(x=>x.id===id)||null;
 // Public fishing places (piers, jetties, ramps, parks) from OpenStreetMap, refreshed weekly.
-const PLACE_KINDS={pier:{name:"Pier",color:"#C8553D",type:"pier"},jetty:{name:"Jetty",color:"#6B4E9B",type:"jetty"},fishing:{name:"Fishing spot",color:"#2F7D4F",type:"other"},park:{name:"Park",color:"#3B7A2A",type:"bank"},ramp:{name:"Boat ramp",color:"#2E86AB",type:"ramp"}};
+const PLACE_KINDS={pier:{name:"Pier",color:"#C8553D",type:"pier"},jetty:{name:"Jetty",color:"#6B4E9B",type:"jetty"},fishing:{name:"Fishing spot",color:"#2F7D4F",type:"other"},park:{name:"Park",color:"#3B7A2A",type:"bank"},ramp:{name:"Boat ramp",color:"#2E86AB",type:"ramp"},
+  access:{name:"Water access",color:"#9A5B2E",type:"bank"},stocked:{name:"Stocked pond",color:"#B8860B",type:"bank"},attractor:{name:"Fish attractor",color:"#D9480F",type:"other"}};
 let PLACES=null,placesP=null;
 // Fishing places from OpenStreetMap, with boat ramps from the official Texas lists (TPWD and GLO) when they load
 function loadPlaces(){if(PLACES)return Promise.resolve(PLACES);
   const get=u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null);
-  if(!placesP)placesP=Promise.all([get("data/places.json"),get("data/ramps.json")]).then(([j,rj])=>{j=j||{places:[]};let list=j.places||[];
-    if(rj&&rj.ramps&&rj.ramps.length)list=list.filter(p=>p.k!=="ramp").concat(rj.ramps);PLACES=list;PLACES_META=j;return PLACES;});return placesP;}
+  // plus TPWD's river access sites, trout ponds, state park piers and fish attractors (data/fw/spots.json)
+  if(!placesP)placesP=Promise.all([get("data/places.json"),get("data/ramps.json"),get("data/fw/spots.json")]).then(([j,rj,fw])=>{j=j||{places:[]};let list=j.places||[];
+    if(rj&&rj.ramps&&rj.ramps.length)list=list.filter(p=>p.k!=="ramp").concat(rj.ramps);
+    if(fw&&fw.spots)list=list.concat(fw.spots.filter(p=>PLACE_KINDS[p.k]&&p.n).map(p=>Object.assign({tpwd:1},p)));
+    PLACES=list;PLACES_META=j;return PLACES;});return placesP;}
 // Shore anglers see the ramps OpenStreetMap shows; kayak and boat anglers see every public ramp
 const placeShown=p=>p.k!=="ramp"||p.osm||!p.src||!!craft();
 function rampInfo(p){if(!p||p.k!=="ramp")return [];const o=[];if(p.w&&!new RegExp(p.w.replace(/[^\w ]/g,"."),"i").test(p.n))o.push(p.w);
@@ -1448,14 +1468,14 @@ function currentTarget(){
   const h=decodeURIComponent((location.hash||"").slice(1));
   if(h.startsWith("spot-"))return spotById(h.slice(5));
   if(h.startsWith("place-")){const pl=(PLACES||[]).find(x=>x.id===h.slice(6));if(!pl)return PLACES?false:null;
-    return {id:"place-"+pl.id,name:pl.n,lat:pl.lat,lng:pl.lng,type:PLACE_KINDS[pl.k].type,share:"place",kind:pl.k,notes:"",fee:pl.fee&&pl.fee!=="Free"&&pl.k!=="ramp"?pl.fee:null,access:pl.access,info:rampInfo(pl),at:pl.at};}
+    return {id:"place-"+pl.id,name:pl.n,lat:pl.lat,lng:pl.lng,type:PLACE_KINDS[pl.k].type,share:"place",kind:pl.k,notes:"",fee:pl.fee&&pl.fee!=="Free"&&pl.k!=="ramp"?pl.fee:null,access:pl.access,info:rampInfo(pl).concat(placeLines(pl)),at:pl.at,place:pl};}
   if(h.startsWith("at-")){const [a,b]=h.slice(3).split(",").map(Number);if(!isFinite(a)||!isFinite(b))return false;
     return {id:"at-"+a.toFixed(4)+","+b.toFixed(4),name:nearName(a,b),lat:a,lng:b,type:"other",share:"point",notes:""};}
   return false;
 }
 // Closest public place to a point, for naming dropped pins and the "near you" list
 // names a dropped pin after the nearest fishing landmark (official-list ramps without a local name don't count)
-function nearPlace(lat,lng,maxMi){const n=Data.nearest((PLACES||[]).filter(p=>p.k!=="ramp"||p.osm||!p.src),lat,lng);return n&&n.miles<=(maxMi||3)?{p:n.s,miles:n.miles}:null;}
+function nearPlace(lat,lng,maxMi){const n=Data.nearest((PLACES||[]).filter(p=>(p.k!=="ramp"||p.osm||!p.src)&&p.k!=="attractor"),lat,lng);return n&&n.miles<=(maxMi||3)?{p:n.s,miles:n.miles}:null;}
 function nearName(lat,lng){const n=nearPlace(lat,lng,5);return n?(n.miles<0.15?n.p.n:"Near "+n.p.n):"Dropped pin";}
 function mapsLink(lat,lng){return /iPhone|iPad|Macintosh/.test(navigator.userAgent)?`https://maps.apple.com/?daddr=${lat},${lng}`:`https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;}
 function showOnMap(lat,lng){try{localStorage.setItem("tb-mapview",JSON.stringify({lat,lng,zoom:15}))}catch(e){}if(MAP)MAP.jumpTo({center:[lng,lat],zoom:15});location.hash="#map";}
@@ -1554,7 +1574,7 @@ function renderSpot(){
   el.innerHTML=`<div class="row" style="align-items:center"><a href="${saved?"#today":"#map"}" class="x" style="padding-left:0">‹ ${saved?"Today":"Map"}</a><span class="grow"></span>
       <button class="x" id="spRefresh">Refresh</button>${saved?`<button class="x" id="spEdit">Edit</button>`:""}</div>
     <div><h2>${esc(sp.name)}</h2><div class="muted small">${sp.share==="place"?esc(PLACE_KINDS[sp.kind].name):typeName(sp.type)} · ${shareChip(sp)}${sp.fee?" · fee":""}${sp.access?" · access: "+esc(sp.access):""}</div>${sp.at?`<div class="muted small">${esc(sp.at)}</div>`:""}${sp.info&&sp.info.length?`<div class="gochips" style="margin-top:6px">${sp.info.map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div>`:""}
-      ${sp.notes?`<p class="small" style="margin:6px 0 0">${esc(sp.notes)}</p>`:""}
+      ${sp.notes?`<p class="small" style="margin:6px 0 0">${esc(sp.notes)}</p>`:""}${placeMore(sp.place)}
       <div class="row" style="margin-top:10px;flex-wrap:wrap">${saved?"":`<button class="btn" id="spSave">Save to my spots</button>`}
         <button class="btn ghost" id="spCatch">Log a catch here</button><a class="btn ghost" href="${mapsLink(sp.lat,sp.lng)}" target="_blank" rel="noopener">Directions</a><button class="btn ghost" id="spMap">On map</button></div></div>
     <div id="spCam"></div>
@@ -1569,7 +1589,7 @@ function renderSpot(){
   if(saved)$("#spEdit").onclick=()=>spotSheet(sp);
   else $("#spSave").onclick=()=>spotSheet(null,{lat:sp.lat,lng:sp.lng,name:sp.share==="place"||sp.name!=="Dropped pin"?sp.name:"",type:sp.type});
   $("#spRefresh").onclick=()=>{toast("Refreshing…");load(true);};
-  const load=force=>Data.load(sp,(n,fromCache,err)=>{if(n){COND[sp.id]=n;fish(n);}const b=$("#spBody");if(b&&page()==="spot"&&(currentTarget()||{}).id===sp.id)b.innerHTML=n?spotBody(sp,n):`<div class="card"><p class="muted" style="margin:0">${err==="offline"?"No signal and nothing saved for this spot yet.":"Couldn't reach the data sources. Pull to refresh or try again."}</p></div>`;if(n&&b&&page()==="spot"&&(currentTarget()||{}).id===sp.id)(craft()?Promise.all([Launch.at(sp,n,0),Launch.ramps(sp.lat,sp.lng)]).then(([L,R])=>{const el=$("#spBoat");if(!el)return;if(L)el.innerHTML=`<div class="kicker">${CRAFT_NAME[L.kind]}: on the water</div>${launchHtml(L,R)}`;else el.remove();}).catch(()=>{const el=$("#spBoat");if(el)el.remove();}):0);WaterNow.at(sp,n,0).then(w=>{const el=$("#spWater");if(!el)return;const h=waterHtml(w);if(h)el.innerHTML=`<div class="kicker">The water</div>${h}`;else el.remove();}).catch(()=>{const el=$("#spWater");if(el)el.remove();});},force);
+  const load=force=>Data.load(sp,(n,fromCache,err)=>{if(n){COND[sp.id]=n;fish(n);}const b=$("#spBody");if(b&&page()==="spot"&&(currentTarget()||{}).id===sp.id){b.innerHTML=n?spotBody(sp,n):`<div class="card"><p class="muted" style="margin:0">${err==="offline"?"No signal and nothing saved for this spot yet.":"Couldn't reach the data sources. Pull to refresh or try again."}</p></div>`;fillFlowWords(b);}if(n&&b&&page()==="spot"&&(currentTarget()||{}).id===sp.id)(craft()?Promise.all([Launch.at(sp,n,0),Launch.ramps(sp.lat,sp.lng)]).then(([L,R])=>{const el=$("#spBoat");if(!el)return;if(L)el.innerHTML=`<div class="kicker">${CRAFT_NAME[L.kind]}: on the water</div>${launchHtml(L,R)}`;else el.remove();}).catch(()=>{const el=$("#spBoat");if(el)el.remove();}):0);WaterNow.at(sp,n,0).then(w=>{const el=$("#spWater");if(!el)return;const h=waterHtml(w);if(h)el.innerHTML=`<div class="kicker">The water</div>${h}`;else el.remove();}).catch(()=>{const el=$("#spWater");if(el)el.remove();});},force);
   load(false);
   clearInterval(spotTimer);spotTimer=setInterval(()=>{if(page()==="spot"&&document.visibilityState==="visible")load(false);else clearInterval(spotTimer);},30*60e3);
 }
@@ -1622,7 +1642,7 @@ function spotBody(sp,c){
   if(c.lake)out.push(`<div class="card"><div class="kicker">Lake level</div><div class="big">${esc(c.lake.name)}: ${fmt.n(c.lake.pct,1)}% full</div>
     <div class="muted small">${fmt.n(c.lake.elev,2)} ft, ${c.lake.pool!=null?fmt.n(c.lake.elev-c.lake.pool,2)+" ft vs. normal pool":""}</div>${srcTag(Object.assign({},c.lake,{station:{name:"daily reading",miles:c.lake.miles}}),"lake")}</div>`);
   if(c.river)out.push(`<div class="card"><div class="kicker">River gauge</div><div><b>${esc(c.river.name)}</b></div>
-    <div class="grid2">${c.river.flow?`<div><div class="big">${fmt.n(c.river.flow.v)}<span class="unit">cfs</span></div><div class="muted small">Flow</div></div>`:""}${c.river.height?`<div><div class="big">${fmt.n(c.river.height.v,2)}<span class="unit">ft</span></div><div class="muted small">Gauge height</div></div>`:""}</div>
+    <div class="grid2">${c.river.flow?`<div><div class="big">${fmt.n(c.river.flow.v)}<span class="unit">cfs</span></div><div class="muted small">Flow <span class="floww" data-site="${esc(c.river.id)}" data-v="${c.river.flow.v}"></span></div></div>`:""}${c.river.height?`<div><div class="big">${fmt.n(c.river.height.v,2)}<span class="unit">ft</span></div><div class="muted small">Gauge height</div></div>`:""}</div>
     ${srcTag({src:c.river.src,at:(c.river.flow||c.river.height||{}).at,station:{name:c.river.id.replace("USGS-","USGS "),miles:c.river.miles}},"river")}</div>`);
   // Sun and moon
   out.push(solunarCard(sp.lat,sp.lng,sp.name));
@@ -2158,7 +2178,7 @@ function mapStyleSpec(){
     chart:{type:"raster",tiles:[`https://gis.charttools.noaa.gov/arcgis/rest/services/MCS/NOAAChartDisplay/MapServer/exts/MaritimeChartService/MapServer/export?bbox={bbox-epsg-3857}&bboxSR=3857&imageSR=3857&size=512,512&format=png&transparent=true&f=image&display_params=${ENC_PARAMS}`],tileSize:512,minzoom:12,maxzoom:18,attribution:"Soundings: NOAA charts (not for navigation)"},
     radar:{type:"raster",tiles:[RADAR()],tileSize:256,maxzoom:10,attribution:"Radar: NWS via Iowa Environmental Mesonet"},
     river:{type:"raster",tiles:["https://tpwd.texas.gov/arcgis/rest/services/Inland/River_Access_and_Conservation_Areas/MapServer/export?bbox={bbox-epsg-3857}&bboxSR=3857&imageSR=3857&size=512,512&format=png32&transparent=true&f=image"],tileSize:512,minzoom:7,attribution:"River access: TPWD"},
-    warnings:{type:"geojson",data:EMPTY},places:{type:"geojson",data:EMPTY},cams:{type:"geojson",data:EMPTY},vids:{type:"geojson",data:EMPTY},stations:{type:"geojson",data:EMPTY},catches:{type:"geojson",data:EMPTY},tap:{type:"geojson",data:EMPTY},range:{type:"geojson",data:EMPTY},rangelabels:{type:"geojson",data:EMPTY},lakedepth:{type:"geojson",data:EMPTY},lakelabels:{type:"geojson",data:EMPTY},depthlines:{type:"geojson",data:EMPTY,tolerance:0.2},depthlabels:{type:"geojson",data:EMPTY,tolerance:0.2},channels:{type:"geojson",data:EMPTY,tolerance:0.2},channellabels:{type:"geojson",data:EMPTY,tolerance:0.2}},
+    warnings:{type:"geojson",data:EMPTY},places:{type:"geojson",data:EMPTY},cams:{type:"geojson",data:EMPTY},vids:{type:"geojson",data:EMPTY},stations:{type:"geojson",data:EMPTY},catches:{type:"geojson",data:EMPTY},tap:{type:"geojson",data:EMPTY},lakehl:{type:"geojson",data:EMPTY},range:{type:"geojson",data:EMPTY},rangelabels:{type:"geojson",data:EMPTY},lakedepth:{type:"geojson",data:EMPTY},lakelabels:{type:"geojson",data:EMPTY},depthlines:{type:"geojson",data:EMPTY,tolerance:0.2},depthlabels:{type:"geojson",data:EMPTY,tolerance:0.2},channels:{type:"geojson",data:EMPTY,tolerance:0.2},channellabels:{type:"geojson",data:EMPTY,tolerance:0.2}},
   layers:[
     {id:"sat",type:"raster",source:"sat"},{id:"satoff",type:"raster",source:"satoff",layout:{visibility:"none"}},{id:"osm",type:"raster",source:"osm"},{id:"topo",type:"raster",source:"topo"},
     {id:"depth",type:"raster",source:"depth",paint:{"raster-opacity":0.8}},
@@ -2178,9 +2198,11 @@ function mapStyleSpec(){
     {id:"stations-label",type:"symbol",source:"stations",minzoom:10,layout:{"text-field":["get","n"],"text-font":["Noto Sans Regular"],"text-size":11,"text-offset":[0,1.1],"text-anchor":"top","text-optional":true},paint:{"text-color":"#0B3954","text-halo-color":"#fff","text-halo-width":1.5}},
     {id:"catches-dot",type:"circle",source:"catches",paint:{"circle-radius":["interpolate",["linear"],["zoom"],6,3,12,6],"circle-color":["get","c"],"circle-stroke-color":"#fff","circle-stroke-width":2}},
     {id:"catches-label",type:"symbol",source:"catches",minzoom:12,layout:{"text-field":["get","label"],"text-font":["Noto Sans Regular"],"text-size":11,"text-offset":[0,1.1],"text-anchor":"top","text-optional":true},paint:{"text-color":"#fff","text-halo-color":"rgba(0,0,0,.85)","text-halo-width":1.5}},
-    {id:"places-dot",type:"circle",source:"places",maxzoom:9,paint:{"circle-radius":["interpolate",["linear"],["zoom"],5,2.5,9,4.5],"circle-color":["match",["get","k"],...Object.entries(PLACE_KINDS).flatMap(([k,v])=>[k,v.color]),"#555"],"circle-stroke-color":"#fff","circle-stroke-width":1}},
-    {id:"places-icon",type:"symbol",source:"places",minzoom:9,layout:{"icon-image":["concat","pk-",["get","k"]],"icon-size":["interpolate",["linear"],["zoom"],9,0.6,13,0.9],"icon-allow-overlap":true,"symbol-sort-key":["match",["get","k"],"pier",0,"jetty",1,"fishing",2,"park",3,4]}},
-    {id:"places-label",type:"symbol",source:"places",minzoom:11,layout:{"text-field":["get","n"],"text-font":["Noto Sans Regular"],"text-size":12,"text-offset":[0,1.4],"text-anchor":"top","text-max-width":9,"text-optional":true},paint:{"text-color":"#fff","text-halo-color":"rgba(0,0,0,.85)","text-halo-width":1.6}},
+    {id:"lakehl-line",type:"line",source:"lakehl",paint:{"line-color":"#7FD4F5","line-width":2.5,"line-opacity":0.9}},
+    {id:"fa-dot",type:"circle",source:"places",minzoom:11.5,filter:["==",["get","k"],"attractor"],paint:{"circle-radius":["interpolate",["linear"],["zoom"],11.5,3,15,6],"circle-color":PLACE_KINDS.attractor.color,"circle-stroke-color":"#fff","circle-stroke-width":1.5}},
+    {id:"places-dot",type:"circle",source:"places",maxzoom:9,filter:["!=",["get","k"],"attractor"],paint:{"circle-radius":["interpolate",["linear"],["zoom"],5,2.5,9,4.5],"circle-color":["match",["get","k"],...Object.entries(PLACE_KINDS).flatMap(([k,v])=>[k,v.color]),"#555"],"circle-stroke-color":"#fff","circle-stroke-width":1}},
+    {id:"places-icon",type:"symbol",source:"places",minzoom:9,filter:["!=",["get","k"],"attractor"],layout:{"icon-image":["concat","pk-",["get","k"]],"icon-size":["interpolate",["linear"],["zoom"],9,0.6,13,0.9],"icon-allow-overlap":true,"symbol-sort-key":["match",["get","k"],"pier",0,"jetty",1,"fishing",2,"stocked",2,"access",3,"park",3,4]}},
+    {id:"places-label",type:"symbol",source:"places",minzoom:11,filter:["!=",["get","k"],"attractor"],layout:{"text-field":["get","n"],"text-font":["Noto Sans Regular"],"text-size":12,"text-offset":[0,1.4],"text-anchor":"top","text-max-width":9,"text-optional":true},paint:{"text-color":"#fff","text-halo-color":"rgba(0,0,0,.85)","text-halo-width":1.6}},
     {id:"places-cam",type:"symbol",source:"places",minzoom:9,filter:["==",["get","cam"],1],layout:{"icon-image":"cambadge","icon-size":["interpolate",["linear"],["zoom"],9,0.6,13,0.9],"icon-offset":[16,-16],"icon-allow-overlap":true,"icon-ignore-placement":true}},
     {id:"vids-icon",type:"symbol",source:"vids",layout:{"icon-image":"vid","icon-size":["interpolate",["linear"],["zoom"],5,0.5,9,0.65,13,0.9],"icon-allow-overlap":true}},
     {id:"cams-icon",type:"symbol",source:"cams",layout:{"icon-image":["case",["get","live"],"cam","cam-off"],"icon-size":["interpolate",["linear"],["zoom"],5,0.5,9,0.65,13,0.9],"icon-allow-overlap":true,"symbol-sort-key":["case",["get","live"],0,1]}},
@@ -2199,9 +2221,13 @@ function placeIcon(kind){
   else if(kind==="jetty"){[[12,24,5],[20,21,5.5],[28,18,5]].forEach(([x,y,s])=>{g.moveTo(x+s,y);g.arc(x,y,s,0,7);});g.fill();
     g.beginPath();g.moveTo(8,31);g.quadraticCurveTo(12,28,16,31);g.quadraticCurveTo(20,34,24,31);g.lineWidth=1.8;g.stroke();}
   else if(kind==="ramp"){g.moveTo(8,28);g.lineTo(32,28);g.lineTo(32,14);g.closePath();g.fill();}
+  else if(kind==="access"){g.moveTo(20,7);g.lineTo(20,21);g.moveTo(14,15);g.lineTo(20,21);g.lineTo(26,15);g.stroke();
+    g.beginPath();g.moveTo(8,28);g.quadraticCurveTo(11,25,14,28);g.quadraticCurveTo(17,31,20,28);g.quadraticCurveTo(23,25,26,28);g.quadraticCurveTo(29,31,32,28);g.lineWidth=2;g.stroke();}
+  else if(kind==="attractor"){g.moveTo(20,31);g.lineTo(20,12);g.moveTo(20,22);g.lineTo(12,14);g.moveTo(20,18);g.lineTo(28,11);g.moveTo(14,31);g.lineTo(26,31);g.stroke();}
   else if(kind==="park"){g.moveTo(20,8);g.lineTo(29,21);g.lineTo(24,21);g.lineTo(31,29);g.lineTo(9,29);g.lineTo(16,21);g.lineTo(11,21);g.closePath();g.fill();g.fillRect(18.5,28,3,5);}
   else{g.ellipse(18,20,9,5.5,0,0,7);g.fill();g.beginPath();g.moveTo(26,20);g.lineTo(32,14);g.lineTo(32,26);g.closePath();g.fill();
-    g.beginPath();g.arc(14,19,1.4,0,7);g.fillStyle=PLACE_KINDS.fishing.color;g.fill();}
+    g.beginPath();g.arc(14,19,1.4,0,7);g.fillStyle=PLACE_KINDS[kind].color;g.fill();
+    if(kind==="stocked"){g.fillStyle="#fff";[[11,10,1.6],[16,8,2.1],[22,10,1.4]].forEach(([x,y,r])=>{g.beginPath();g.arc(x,y,r,0,7);g.fill();});}}
   return {width:S2,height:S2,data:g.getImageData(0,0,S2,S2).data};
 }
 const offlineNow=()=>navigator.onLine===false;
@@ -2213,7 +2239,7 @@ function applyLayers(){
   vis("depth",m==="depth");vis("chart",m==="depth"&&p.chart);vis("depthlines-line",m==="depth");vis("depthlines-label",m==="depth");vis("chan-line",m==="depth");vis("chan-label",m==="depth");vis("lakedepth-line",m==="depth");vis("lakedepth-label",m==="depth");
   vis("radar",p.radar);
   vis("warn-fill",p.warnings);vis("warn-line",p.warnings);
-  ["places-dot","places-icon","places-label"].forEach(l=>vis(l,p.places));
+  ["places-dot","places-icon","places-label","fa-dot"].forEach(l=>vis(l,p.places));
   // live cams: a camera next to a pier or jetty shows as a badge on that place's icon (when places are on)
   vis("cams-icon",p.cams);vis("places-cam",p.cams&&p.places);vis("vids-icon",p.cams);
   if(MAP.getLayer("cams-icon"))MAP.setFilter("cams-icon",p.places?["!=",["get","merged"],1]:null);
@@ -2223,7 +2249,7 @@ function applyLayers(){
   document.querySelectorAll("#mModes [data-m]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m));
   // Depth mode has no color key: zoomed in, the lines say the depth in feet
   const lg=$("#mLegend");if(lg){lg.hidden=!(m==="fish"&&p.places);lg.classList.toggle("min",lsGet("tb-legend")!=="open");
-    lg.innerHTML=`<b class="lk">Key</b>`+Object.entries(PLACE_KINDS).map(([k,v])=>`<span><i style="--c:${v.color}"></i>${v.name}</span>`).join("");}
+    lg.innerHTML=`<b class="lk">Key</b>`+Object.entries(PLACE_KINDS).filter(([k])=>k!=="attractor"||MAP.getZoom()>=11.5).map(([k,v])=>`<span><i style="--c:${v.color}"></i>${v.name}</span>`).join("");}
   const h=$("#mModeHint");if(h)h.textContent=m==="depth"?(MAP.getZoom()<12.5?"":(DL.tide?`Depth in feet right now · tide ${DL.tide.off>=0?"+":"−"}${fmt.n(Math.abs(DL.tide.off),1)} ft (${DL.tide.kind})`:"Depth in feet at average sea level")):"";
 }
 function setMode(m){const p=mapPrefs();p.mode=m;saveMapPrefs(p);applyLayers();updateDepthLines();Range.draw();}
@@ -2290,14 +2316,14 @@ function initMap(){
   addEventListener("online",applyLayers);addEventListener("offline",applyLayers);
   // Tap: a catch opens it; anything else (a place or open water) opens the spot card
   MAP.on("click",e=>{
-    const f=MAP.queryRenderedFeatures(e.point,{layers:["cams-icon","vids-icon","catches-dot","places-icon","places-dot"].filter(l=>MAP.getLayer(l)&&MAP.getLayoutProperty(l,"visibility")!=="none")});
+    const f=MAP.queryRenderedFeatures(e.point,{layers:["cams-icon","vids-icon","catches-dot","places-icon","places-dot","fa-dot"].filter(l=>MAP.getLayer(l)&&MAP.getLayoutProperty(l,"visibility")!=="none")});
     const cm=f.find(x=>x.layer.id==="cams-icon");if(cm){camSheet(cm.properties.id);return;}
     const vd=f.find(x=>x.layer.id==="vids-icon");if(vd){vidSheet(vd.properties.id);return;}
     const k=f.find(x=>x.layer.id==="catches-dot");if(k){location.hash="#catch-"+k.properties.id;return;}
-    const pl=f.find(x=>x.layer.id.startsWith("places"));
+    const pl=f.find(x=>x.layer.id.startsWith("places")||x.layer.id==="fa-dot");
     if(pl){const p=(PLACES||[]).find(x=>x.id===pl.properties.id);if(p)return spotCard({lat:p.lat,lng:p.lng,place:p});}
     spotCard({lat:e.lngLat.lat,lng:e.lngLat.lng});});
-  ["cams-icon","vids-icon","places-icon","places-dot","catches-dot"].forEach(l=>{MAP.on("mouseenter",l,()=>MAP.getCanvas().style.cursor="pointer");MAP.on("mouseleave",l,()=>MAP.getCanvas().style.cursor="");});
+  ["cams-icon","vids-icon","places-icon","places-dot","fa-dot","catches-dot"].forEach(l=>{MAP.on("mouseenter",l,()=>MAP.getCanvas().style.cursor="pointer");MAP.on("mouseleave",l,()=>MAP.getCanvas().style.cursor="");});
   $("#mModes").onclick=e=>{const b=e.target.closest("[data-m]");if(b){setMode(b.dataset.m);hideHint();}};
   $("#mMore").onclick=moreSheet;$("#mSearch").onclick=searchSheet;$("#mLocate").onclick=()=>showMe(true);MAP.on("dragstart",()=>{const b=$("#mLocate");if(b)b.classList.remove("on");});
   $("#mLegend").onclick=()=>{const l=$("#mLegend");l.classList.toggle("min");try{localStorage.setItem("tb-legend",l.classList.contains("min")?"min":"open")}catch(e){}};
@@ -2325,14 +2351,18 @@ function drawMarkers(){
 // ---------- search ----------
 function searchSheet(){
   const sh=document.createElement("div");sh.className="sheet";
-  sh.innerHTML=`<div class="card" role="dialog" aria-label="Search places" style="min-height:60vh"><div class="row" style="align-items:center"><input id="qIn" type="search" placeholder="Pier, jetty, park or ramp name" class="grow" autocomplete="off"><button class="x" data-close>Close</button></div><ul class="list" id="qList"></ul></div>`;
+  sh.innerHTML=`<div class="card" role="dialog" aria-label="Search places" style="min-height:60vh"><div class="row" style="align-items:center"><input id="qIn" type="search" placeholder="Lake, pier, jetty, park or ramp" class="grow" autocomplete="off"><button class="x" data-close>Close</button></div><ul class="list" id="qList"></ul></div>`;
   document.body.appendChild(sh);const inp=sh.querySelector("#qIn");inp.focus();
   const c=MAP?MAP.getCenter():{lat:TX_CENTER.lat,lng:TX_CENTER.lng};
-  const run=()=>loadPlaces().then(list=>{const q=inp.value.trim().toLowerCase();
-    const hits=list.filter(p=>!q||p.n.toLowerCase().includes(q)||PLACE_KINDS[p.k].name.toLowerCase().includes(q)).map(p=>({p,mi:Data.miles(c.lat,c.lng,p.lat,p.lng)})).sort((a,b)=>a.mi-b.mi).slice(0,30);
-    sh.querySelector("#qList").innerHTML=hits.length?hits.map(({p,mi})=>`<li><button type="button" class="placerow" data-id="${esc(p.id)}"><i style="--c:${PLACE_KINDS[p.k].color}"></i><span class="grow"><b>${esc(p.n)}</b><br><span class="muted small">${PLACE_KINDS[p.k].name}</span></span><span class="muted small">${fmt.n(mi,mi<10?1:0)} mi</span></button></li>`).join(""):`<li class="muted">No places match. Try part of the name, like "pier" or "Galveston".</li>`;});
+  const run=()=>Promise.all([loadPlaces(),fwIndex()]).then(([list,I])=>{const q=inp.value.trim().toLowerCase();
+    const lakes=q.length<3?[]:I.lakes.filter(l=>l.n.toLowerCase().includes(q.replace(/^lake\s+/,""))).map(l=>({l,mi:Data.miles(c.lat,c.lng,l.c[0],l.c[1])})).sort((a,b)=>a.mi-b.mi).slice(0,5);
+    const hits=list.filter(p=>p.k!=="attractor"&&(!q||p.n.toLowerCase().includes(q)||PLACE_KINDS[p.k].name.toLowerCase().includes(q))).map(p=>({p,mi:Data.miles(c.lat,c.lng,p.lat,p.lng)})).sort((a,b)=>a.mi-b.mi).slice(0,30);
+    sh.querySelector("#qList").innerHTML=lakes.length||hits.length?lakes.map(({l,mi})=>`<li><button type="button" class="placerow" data-lakeid="${esc(l.id)}"><i class="lk" style="--c:#2B8CC4"></i><span class="grow"><b>${esc(l.n)}</b><br><span class="muted small">Lake${l.a?" · "+fmt.n(l.a)+" acres":""}</span></span><span class="muted small">${fmt.n(mi,mi<10?1:0)} mi</span></button></li>`).join("")
+      +hits.map(({p,mi})=>`<li><button type="button" class="placerow" data-id="${esc(p.id)}"><i style="--c:${PLACE_KINDS[p.k].color}"></i><span class="grow"><b>${esc(p.n)}</b><br><span class="muted small">${PLACE_KINDS[p.k].name}</span></span><span class="muted small">${fmt.n(mi,mi<10?1:0)} mi</span></button></li>`).join(""):`<li class="muted">Nothing matches. Try part of the name, like "pier", "Galveston" or "Casa Blanca".</li>`;});
   inp.oninput=run;run();
   sh.addEventListener("click",e=>{if(e.target===sh||e.target.closest("[data-close]"))return sh.remove();
+    const lb=e.target.closest("[data-lakeid]");if(lb){fwIndex().then(I=>{const l=I.lakes.find(x=>x.id===lb.dataset.lakeid);if(!l)return;sh.remove();
+      if(MAP){if(l.b)MAP.fitBounds([[l.b[0],l.b[1]],[l.b[2],l.b[3]]],{padding:40,duration:0});else MAP.jumpTo({center:[l.c[1],l.c[0]],zoom:12});lakeSheet(l.id);}else lakeSheet(l.id);});return;}
     const b=e.target.closest("[data-id]");if(b){const p=PLACES.find(x=>x.id===b.dataset.id);sh.remove();if(MAP){MAP.jumpTo({center:[p.lng,p.lat],zoom:15});spotCard({lat:p.lat,lng:p.lng,place:p});}else location.hash="#place-"+p.id;}});
 }
 
@@ -2372,12 +2402,11 @@ let CARD=null;
 function closeCard(){const c=$("#mCard");if(c&&!c.hidden){
     // slide the card down, then clear it (unless a new card opened meanwhile)
     if(REDUCED.matches){c.hidden=true;c.innerHTML="";}
-    else{c.classList.add("out");const tok=c.dataset.tok=String(Math.random());setTimeout(()=>{if(c.dataset.tok!==tok)return;c.classList.remove("out");c.hidden=true;c.innerHTML="";},220);}}CARD=null;Range.cast(null);if(MAP&&MAP.getSource("tap"))MAP.getSource("tap").setData(EMPTY);}
+    else{c.classList.add("out");const tok=c.dataset.tok=String(Math.random());setTimeout(()=>{if(c.dataset.tok!==tok)return;c.classList.remove("out");c.hidden=true;c.innerHTML="";},220);}}CARD=null;Range.cast(null);if(MAP&&MAP.getSource("tap"))MAP.getSource("tap").setData(EMPTY);if(MAP&&MAP.getSource("lakehl"))MAP.getSource("lakehl").setData(EMPTY);}
 function spotCard(t){
   const c=$("#mCard");if(!c)return;
   const lat=t.lat,lng=t.lng,pl=t.place,sp=t.spot;
-  const lk=!sp&&!pl&&(LAKE_STATE.lakes||[]).find(l=>Data.miles(lat,lng,l.lat,l.lng)<6);
-  const title=sp?sp.name:pl?pl.n:lk?"On "+lk.name:nearName(lat,lng);
+  const title=sp?sp.name:pl?pl.n:nearName(lat,lng);
   const target=sp?{id:sp.id,lat,lng}:pl?{id:"place-"+pl.id,lat,lng}:{id:"at-"+lat.toFixed(4)+","+lng.toFixed(4),lat,lng};
   const fhash=sp?"#spot-"+sp.id:pl?"#place-"+pl.id:"#at-"+lat.toFixed(5)+","+lng.toFixed(5);
   CARD={lat,lng,id:target.id};
@@ -2386,11 +2415,13 @@ function spotCard(t){
   c.hidden=false;
   c.innerHTML=`<div class="grab" aria-hidden="true"></div>
     <div class="row" style="align-items:flex-start;flex-wrap:nowrap"><div class="grow"><h3 style="margin:0">${esc(title)}</h3><div class="muted small">${pl?esc(PLACE_KINDS[pl.k].name)+" · ":sp?"Your spot · ":""}<span id="cDist">${fmt.n(lat,4)}, ${fmt.n(lng,4)}</span></div></div></div>
+    ${pl&&(placeLines(pl).length||pl.d)?`<div class="cplace small">${placeLines(pl).map(esc).join("<br>")}${placeMore(pl)}</div>`:""}
     <div id="cCam"></div>
     <div class="cardbtns"><a class="btn" href="${fhash}">Full forecast</a>${sp?"":`<button class="btn ghost" id="cSave">Save spot</button>`}<button class="btn ghost" id="cLog">Log catch</button><a class="btn ghost" href="${mapsLink(lat,lng)}" target="_blank" rel="noopener">Directions</a></div>
     <div id="cWarn"></div>
     <div class="cgrid"><div class="cbox" id="cDepth"><div class="kicker">Depth here</div><div class="muted small">Checking…</div></div>
       <div class="cbox" id="cNow"><div class="kicker">Right now</div><div class="muted small">Loading…</div></div></div>
+    <div class="cbox clake" id="cLake" hidden></div>
     <div class="cbox cboat" id="cBoat" hidden></div>
     <div class="cbox cwater" id="cWater" hidden></div>
     <div id="cBite"></div><div id="cFish"><div class="kicker" style="margin-top:12px">What's caught here</div><p class="muted small">Looking…</p></div>`;
@@ -2400,6 +2431,14 @@ function spotCard(t){
   const sv=$("#cSave");if(sv)sv.onclick=()=>spotSheet(null,{lat,lng,name:pl?pl.n:"",type:pl?PLACE_KINDS[pl.k].type:undefined});
   $("#cLog").onclick=()=>catchSheet(null,{lat,lng,place:sp?sp.name:pl?pl.n:title.replace(/^Dropped pin$/,"").replace(/^On /,""),spot:sp?"spot-"+sp.id:pl?"place-"+pl.id:""});
   const still=()=>CARD&&CARD.id===target.id&&!$("#mCard").hidden;
+  // lake or river: the card takes its name, and shows what TPWD says about it
+  if(MAP&&MAP.getSource("lakehl"))MAP.getSource("lakehl").setData(EMPTY);
+  const W=fwWhere(lat,lng);
+  W.then(w=>{if(!still()||!w)return;const el=$("#cLake");
+    if(!sp&&!pl){const h=c.querySelector("h3");if(h)h.textContent=w.kind==="lake"?w.lk.L.n:w.s.n;}
+    if(w.kind==="lake"){el.innerHTML=lakeCardHtml(w);el.hidden=false;if(w.lk.L.shape&&MAP&&MAP.getSource("lakehl"))MAP.getSource("lakehl").setData({type:"Feature",geometry:w.lk.L.shape,properties:{}});}
+    else{el.innerHTML=riverCardHtml(w);riverAccessHtml(lat,lng,w.s.n).then(h=>{const a=$("#cRiverAcc");if(a&&still()&&h){a.innerHTML=h;el.hidden=false;}});}});
+  c.querySelector("#cLake").onclick=e=>{const b=e.target.closest("[data-sp]");if(b)speciesSheet(b.dataset.sp);};
   // warnings at this point
   const ws=Warn.at(lat,lng);$("#cWarn").innerHTML=ws.map(w=>`<button class="banner bad warnrow" data-w="${esc(w.id)}"><b>${esc(w.event)}</b><br><span class="small">until ${fmt.time(w.ends||w.expires)} · tap for details</span></button>`).join("");
   $("#cWarn").onclick=e=>{const b=e.target.closest("[data-w]");if(b)warningsSheet(ws.filter(w=>w.id===b.dataset.w));};
@@ -2408,14 +2447,19 @@ function spotCard(t){
   // conditions now + bite outlook
   Data.load(target,(cond)=>{if(!still()||!cond)return;
     const w=Data.windNow(cond),nt=Data.nextTides(cond,1)[0],wt=cond.waterTemp||cond.marine;
-    $("#cNow").innerHTML=`<div class="kicker">Right now</div>
+    W.then(where=>{if(!still())return;
+      // a lake's level only when the state measures that lake; a river's flow only from a gauge on that same river
+      const lv=cond.lake&&(!where||where.kind!=="lake"||where.lk.L.tw===cond.lake.name)?cond.lake:null;
+      const rv=where&&where.kind==="river"&&cond.river&&cond.river.flow&&sameRiver(cond.river.name,where.s.n)?cond.river:null;
+      $("#cNow").innerHTML=`<div class="kicker">Right now</div>
       ${w?`<div><b>${fmt.n(w.speed)} mph</b> ${Data.compass(w.dir)}${w.gust?` <span class="muted small">gusts ${fmt.n(w.gust)}</span>`:""}</div>`:""}
-      ${nt?`<div class="small">${nt.type==="H"?"High":"Low"} tide ${fmt.time(nt.t)}</div>`:cond.lake?`<div class="small">${esc(cond.lake.name)} ${fmt.n(cond.lake.pct,1)}% full</div>`:""}
-      ${wt&&(wt.v!=null||wt.sst!=null)?`<div class="small">Water ${fmt.n(wt.v!=null?wt.v:wt.sst)}°F</div>`:""}`;
+      ${nt?`<div class="small">${nt.type==="H"?"High":"Low"} tide ${fmt.time(nt.t)}</div>`:lv?`<div class="small">${esc(lv.name)} ${fmt.n(lv.pct,1)}% full</div>`:rv?`<div class="small">River ${fmt.n(rv.flow.v)} cfs <span class="floww" data-site="${esc(rv.id)}" data-v="${rv.flow.v}"></span></div>`:""}
+      ${wt&&(wt.v!=null||wt.sst!=null)?`<div class="small">Water ${fmt.n(wt.v!=null?wt.v:wt.sst)}°F</div>`:""}`;fillFlowWords($("#cNow"));
+      const rf=$("#cRiverFlow");if(rf&&rv)$("#cLake").hidden=false;if(rf)rf.innerHTML=rv?`<div class="small" style="margin-top:4px"><b>${fmt.n(rv.flow.v)} cfs</b> at ${esc(rv.name)} <span class="floww" data-site="${esc(rv.id)}" data-v="${rv.flow.v}"></span></div>`:"";if(rf)fillFlowWords(rf);});
     $("#cBite").innerHTML=biteHtml(Bite.outlook(cond,lat,lng));
     if(craft())Launch.at({lat,lng,type:sp?sp.type:pl?PLACE_KINDS[pl.k].type:null},cond,0).then(L=>{const el=$("#cBoat");if(!still()||!el||!L)return;el.hidden=false;el.innerHTML=`<div class="kicker">${CRAFT_NAME[L.kind]}</div>${launchHtml(L,null,true)}`;}).catch(()=>{});
     WaterNow.at({lat,lng,type:sp?sp.type:pl?PLACE_KINDS[pl.k].type:null},cond,0).then(w=>{const el=$("#cWater");if(!still()||!el)return;const h=waterHtml(w,true);el.hidden=!h;el.innerHTML=h?`<div class="kicker">The water</div>${h}`:"";}).catch(()=>{});
-    whatsCaught(lat,lng,!!cond.coastal).then(h=>{if(still())$("#cFish").innerHTML=h;});
+    whatsCaught(lat,lng,!!cond.coastal,{lake:false}).then(h=>{if(still())$("#cFish").innerHTML=h;});
   });
 }
 
@@ -2580,7 +2624,6 @@ const memo=(fn)=>{let p=null;return()=>p||(p=fn().catch(e=>{p=null;throw e;}));}
 
 // ---------- TPWD limits and fish pictures (refreshed weekly by a GitHub Action) ----------
 const Refs={regs:memo(()=>getJ("data/regs.json").catch(()=>null)),fish:memo(()=>Promise.all([getJ("data/fish.json").catch(()=>({species:{}})),getJ("data/fish-info.json").catch(()=>null)]).then(([f,i])=>{f.info=(i&&i.species)||{};return f;}))};
-Refs.lakes=memo(()=>getJ("data/lakeguides.json").catch(()=>({lakes:{}})));
 // A real photo that fails to load (no signal) falls back to the saved drawing
 document.addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="IMG"&&t.dataset&&t.dataset.fb){const fb=t.dataset.fb;delete t.dataset.fb;t.src=fb;}},true);
 // Which TPWD entry covers each fish in the species list
@@ -2849,21 +2892,15 @@ async function inatNear(lat,lng){
   try{localStorage.setItem(k,JSON.stringify({at:Date.now(),r}))}catch(e){}
   return r;
 }
-// TPWD biologists' write-up for the nearest lake: how good each fish is there, plus tips
+// TPWD lake ratings name fish loosely ("Catfish"): which fish page each opens
 const RATE_FISH=[[/largemouth/i,"Largemouth bass"],[/guadalupe/i,"Guadalupe bass"],[/white bass/i,"White bass"],[/hybrid/i,"Hybrid striped bass"],[/striped/i,"Striped bass"],[/crappie/i,"Crappie"],[/catfish/i,"Channel catfish"],[/sunfish|bluegill/i,"Bluegill"],[/trout/i,"Rainbow trout"],[/gar/i,"Alligator gar"]];
-async function lakeGuideHtml(lat,lng){const [G,RD]=await Promise.all([Refs.lakes(),LAKE_STATE.lakes?null:Data.refData().catch(()=>null)]);const lk=(LAKE_STATE.lakes||(RD&&RD.lakes)||[]).map(l=>({l,d:Data.miles(lat,lng,l.lat,l.lng)})).filter(x=>x.d<8&&G.lakes[x.l.name]).sort((a,b)=>a.d-b.d)[0];
-  if(!lk)return "";const g=G.lakes[lk.l.name],lv={Poor:1,Fair:2,Good:3,Excellent:4},f=g.facts||{};
-  return `<div class="kicker" style="margin-top:12px">${esc(lk.l.name)}: TPWD fishing guide</div>
-    ${g.ratings.length?`<ul class="list rates">${g.ratings.map(x=>{const sp=(RATE_FISH.find(([re])=>re.test(x.f))||[])[1];return `<li>${sp?`<button type="button" class="placerow" data-sp="${esc(sp)}">`:`<div class="placerow">`}<span class="grow"><b>${esc(x.f)}</b></span><span class="rate r${lv[x.r]}"><i></i><i></i><i></i><i></i></span><span class="small rtxt">${esc(x.r)}</span>${sp?"</button>":"</div>"}</li>`;}).join("")}</ul>`:""}
-    ${g.angling?`<p class="small" style="margin:8px 0 0">${esc(g.angling)}</p>`:""}
-    ${g.cover||g.tips?`<details class="more"><summary>Where they hold and how to fish it</summary>${g.cover?`<p class="small"><b>Cover and structure:</b> ${esc(g.cover)}</p>`:""}${g.tips?`<p class="small"><b>Tips:</b> ${esc(g.tips)}</p>`:""}</details>`:""}
-    ${f["Maximum depth"]||f.Clarity?`<p class="small muted" style="margin:6px 0 0">${[f["Surface area"],f["Maximum depth"]&&"max depth "+f["Maximum depth"],f.Clarity&&"water "+f.Clarity.toLowerCase()].filter(Boolean).map(esc).join(" · ")}</p>`:""}
-    <div class="src">Texas Parks and Wildlife fisheries biologists · checked ${Data.age(Date.parse(G.updated))}</div>`;}
-async function whatsCaught(lat,lng,salt){
-  const [R,F,inat]=await Promise.all([Refs.regs(),Refs.fish(),offlineNow()?[]:inatNear(lat,lng).catch(()=>[])]);
+// opt.lake:false leaves out the lake summary (the map card shows it higher up)
+async function whatsCaught(lat,lng,salt,opt){opt=opt||{};
+  const [R,F,inat,W]=await Promise.all([Refs.regs(),Refs.fish(),offlineNow()?[]:inatNear(lat,lng).catch(()=>[]),salt?null:fwWhere(lat,lng)]);
+  const LK=W&&W.kind==="lake"?W.lk.L:null;
   const sci2name={};Object.entries(F.species||{}).forEach(([n,f])=>sci2name[f.sci]=n);
   const row=(name,sub,right)=>`<li><button type="button" class="placerow" data-sp="${esc(name)}">${fishPic(F,R,name,"fishthumb")}<span class="grow"><b>${esc(shortSpecies(name))}</b><br><span class="muted small">${sub}</span></span>${right||""}</button></li>`;
-  const lim=name=>{const r=regFor(R,name);return r?esc(limitLine(r)):"Tap for limits";};
+  const lim=name=>{const sp=lakeLimitFor(LK,name);if(sp)return `<span class="limitspecial">Special here: ${esc(sp)}</span>`;const r=regFor(R,name);return r?esc(limitLine(r)):"Tap for limits";};
   // 1) your crew's catches within 3 miles
   const ks=(S.catches||[]).filter(k=>Data.miles(lat,lng,k.lat,k.lng)<=3),by={};
   ks.forEach(k=>{const b=by[k.species]||(by[k.species]={n:0,baits:{},stages:{}});b.n+=k.n;if(k.bait)b.baits[k.bait]=(b.baits[k.bait]||0)+k.n;if(k.cond&&k.cond.stage)b.stages[k.cond.stage]=(b.stages[k.cond.stage]||0)+k.n;});
@@ -2876,7 +2913,7 @@ async function whatsCaught(lat,lng,salt){
   // 3) what's usually biting this month for this kind of water
   const m=new Date().getMonth()+1,season=guideFor(salt,m).filter(x=>!listed.has(x.n)).slice(0,4);
   const mName=new Date().toLocaleDateString(undefined,{month:"long"});
-  const lg=salt?"":await lakeGuideHtml(lat,lng).catch(()=>"");
+  const lg=W&&opt.lake!==false?`<div class="kicker" style="margin-top:12px">${esc(W.kind==="lake"?W.lk.L.n:W.s.n)}</div>${W.kind==="lake"?lakeCardHtml(W):riverCardHtml(W)}`:"";
   return `${lg}<div class="kicker" style="margin-top:12px">What's caught here</div>
     ${crew.length?`<div class="subhead">Your crew, within 3 miles</div><ul class="list">${crew.map(([n,b])=>{const bt=top(b.baits),st=top(b.stages);return row(n,`${b.n} caught${bt?" · best bait: "+esc(bt[0]):""}${st?" · "+esc(st[0])+" tide":""}`,"");}).join("")}</ul>`:""}
     ${rep.length?`<div class="subhead">Reported within 7 miles${inat===rep?"":""} around this time of year</div><ul class="list">${rep.map(x=>x.name?row(x.name,`${x.n} report${x.n>1?"s":""} · ${lim(x.name)}`,"")
@@ -2912,6 +2949,150 @@ const Offline={KEY:"tb-offline",
 // Same tile box text MapLibre writes for {bbox-epsg-3857}, so saved pieces match what the map asks for
 function tileBBox(x,y,z){y=2**z-y-1;const m=(px,py)=>{const r=(2*Math.PI*6378137/256)/2**z;return [px*r-Math.PI*6378137,py*r-Math.PI*6378137];};
   const a=m(x*256,y*256),b=m((x+1)*256,(y+1)*256);return a[0]+","+a[1]+","+b[0]+","+b[1];}
+
+// ---------- Lakes and rivers ----------
+// Every Texas lake TPWD has a fishing page for (data/fw/, refreshed weekly): its outline, facts, how good each fish
+// is, where they hold and how to fish it, the public access points, the lake's own limits, stocking and records.
+// Rivers: the river's name (TPWD streams map) and whether a gauge's flow is low, normal or high for the month
+// (USGS records for that gauge).
+const FW={idxP:null,lake:{},cell:{},flow:{},where:{}};
+const fwGet=u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null);
+function fwIndex(){return FW.idxP||(FW.idxP=fwGet("data/fw/index.json").then(j=>j&&j.lakes?j:{lakes:[]}));}
+function fwLake(id){return FW.lake[id]||(FW.lake[id]=fwGet(`data/fw/lake/${encodeURIComponent(id)}.json`));}
+const BANK=0.25; // miles: a tap on the shore (where you'd stand) still counts as the lake
+// shortest distance in miles from a point to a set of lines or polygon rings
+function lineMiles(lines,lat,lng){let best=1e9;const kx=Math.cos(lat*Math.PI/180)*69.17,ky=69.05;
+  for(const r of lines)for(let i=1;i<r.length;i++){const ax=(r[i-1][0]-lng)*kx,ay=(r[i-1][1]-lat)*ky,bx=(r[i][0]-lng)*kx,by=(r[i][1]-lat)*ky;
+    const dx=bx-ax,dy=by-ay,L=dx*dx+dy*dy;let t=L?-(ax*dx+ay*dy)/L:0;t=t<0?0:t>1?1:t;const d=Math.hypot(ax+t*dx,ay+t*dy);if(d<best)best=d;}
+  return best;}
+const ringsOf=g=>g.type==="Polygon"?g.coordinates:g.type==="MultiPolygon"?g.coordinates.flat():[];
+// the lake at this point (on the water or on its shore), or null
+async function lakeAt(lat,lng){const I=await fwIndex(),py=BANK/69,px=py/Math.cos(lat*Math.PI/180);
+  const cand=I.lakes.filter(l=>l.b?lng>=l.b[0]-px&&lng<=l.b[2]+px&&lat>=l.b[1]-py&&lat<=l.b[3]+py:Data.miles(lat,lng,l.c[0],l.c[1])<=l.r);
+  let best=null;
+  for(const row of cand.slice(0,8)){
+    if(!row.b){const d=Data.miles(lat,lng,row.c[0],row.c[1]);if(!best||d<best.score)best={row,score:d,approx:true};continue;}
+    const L=await fwLake(row.id);if(!L||!L.shape)continue;
+    const inside=inGeom(L.shape,lng,lat),e=inside?0:lineMiles(ringsOf(L.shape),lat,lng);
+    // a lake with a TPWD page wins over a bare outline; on the water wins over the shore
+    if(inside||e<=BANK){const score=(inside?-1:e)+(row.np?0.5:0);if(!best||score<best.score)best={row,L,shore:!inside,score};}}
+  if(best&&!best.L)best.L=await fwLake(best.row.id);
+  return best&&best.L?best:null;}
+const cellKey=(lat,lng)=>`${(Math.floor(lat*2)/2).toFixed(1)}_${(Math.floor(lng*2)/2).toFixed(1)}`;
+function fwCell(k){return FW.cell[k]||(FW.cell[k]=fwGet(`data/fw/streams/${k}.json`).then(j=>j||[]));}
+// the named river or creek within a few hundred yards
+async function streamAt(lat,lng,maxMi){maxMi=maxMi||0.3;const d=maxMi/69+0.001;
+  const keys=[...new Set([[lat-d,lng-d],[lat-d,lng+d],[lat+d,lng-d],[lat+d,lng+d]].map(([a,b])=>cellKey(a,b)))];
+  let best=null;for(const c of await Promise.all(keys.map(fwCell)))for(const s of c){const m=lineMiles(s.l,lat,lng),sc=m+(s.i?0.08:0);if(m<=maxMi&&(!best||sc<best.sc))best={n:s.n,i:!!s.i,miles:m,sc};}
+  return best;}
+// what kind of water a point is on: a lake, a river, or neither (memoized per spot)
+function fwWhere(lat,lng){const k=lat.toFixed(4)+","+lng.toFixed(4);
+  return FW.where[k]||(FW.where[k]=lakeAt(lat,lng).then(async lk=>{if(lk)return {kind:"lake",lk};const s=await streamAt(lat,lng);return s?{kind:"river",s}:null;}).catch(()=>null));}
+// normal flow for this month at a USGS gauge: [p10,p25,p50,p75,p90] in cubic feet per second
+async function flowNormal(site){const id=String(site||"").replace(/^USGS-/,"");if(!/^\d{8,15}$/.test(id))return null;const k=id.slice(0,4);
+  const g=await (FW.flow[k]||(FW.flow[k]=fwGet(`data/fw/flow/${k}.json`)));const m=new Date().getMonth(),p=g&&g[id]&&g[id][m];return p?{p,month:MONTHS[m]}:null;}
+function flowWord(v,p){if(v==null||!p)return null;return v<p[0]?["very low","bad"]:v<p[1]?["low","warn"]:v<=p[3]?["normal","good"]:p[4]==null||v<=p[4]?["high","warn"]:["very high","bad"];}
+// fills <span class="floww" data-site data-v> with "low for Dec" once the month's normal flow loads
+function fillFlowWords(root){(root||document).querySelectorAll(".floww[data-site]:not(.done)").forEach(el=>{el.classList.add("done");
+  flowNormal(el.dataset.site).then(n=>{const w=n&&flowWord(+el.dataset.v,n.p);if(!w)return;el.className="floww done fw-"+w[1];
+    el.textContent=`${w[0]} for ${n.month}`;el.title=`Usual for ${n.month}: ${fmt.n(n.p[1])} to ${fmt.n(n.p[3])} cfs (USGS records)`;});});}
+
+// ---------- the lake's own limits ----------
+const FW_GROUP=[[/largemouth|smallmouth|spotted bass|guadalupe bass|alabama bass|black bass/i,/^Black bass/i],[/white bass/i,/^White bass/i],[/striped|hybrid|sunshine|palmetto/i,/^Striped/i],
+  [/catfish/i,/^Catfish/i],[/crappie/i,/^Crappie/i],[/\bgar\b/i,/^Gar/i],[/trout/i,/^Trout/i],[/sunfish|bluegill|redear|warmouth|longear/i,/^Sunfish/i],[/carp/i,/^Carp/i],[/walleye/i,/^Walleye/i]];
+const sentences=t=>String(t||"").match(/[^.!?]+[.!?]?/g)||[];
+const tidyLimit=t=>t.replace(/minimum length limit\s*=\s*/gi,"minimum length ").replace(/daily bag limit\s*=\s*/gi,"daily bag ").replace(/\s*=\s*/g," ").replace(/\s+/g," ").trim();
+// the sentences that differ from statewide
+function specialPart(r){const sw=new Set(sentences(r.sw).map(s=>s.trim()));return sentences(r.t).map(s=>s.trim()).filter(s=>s&&!sw.has(s));}
+function statewidePart(r){const lk=new Set(sentences(r.t).map(s=>s.trim()));return sentences(r.sw).map(s=>s.trim()).filter(s=>s&&!lk.has(s));}
+// the lake's limit for one fish, when it differs from statewide: "Special here: For largemouth bass, minimum length 18 inches."
+function lakeLimitFor(L,name){if(!L||!L.regs)return null;const gm=FW_GROUP.find(([re])=>re.test(name));if(!gm)return null;
+  const r=L.regs.find(x=>gm[1].test(x.g));if(!r||!r.x)return null;
+  const key=(String(name).toLowerCase().match(/largemouth|smallmouth|spotted|guadalupe|alabama|channel|blue|flathead|white|black|striped|hybrid|alligator|rainbow|brown/)||[])[0];
+  const ss=sentences(r.t).map(s=>s.trim()).filter(Boolean);
+  const mine=ss.filter(s=>key&&new RegExp("\\b"+key+"\\b","i").test(s)||!/^For /i.test(s)&&!/^No (bag|minimum)/i.test(s));
+  return tidyLimit((mine.length?mine:specialPart(r)).join(" "));}
+
+// ---------- on the map card: a short lake summary ----------
+const RATE_LV={Poor:1,Fair:2,Good:3,Excellent:4};
+const rateSp=f=>(RATE_FISH.find(([re])=>re.test(f))||[])[1];
+const num=n=>Number(n).toLocaleString("en-US");
+const acresTxt=a=>a?num(a)+" acres":"";
+// "Channel catfish" -> "channel catfish" mid-sentence; "Lone Star bass" stays
+const spLow=n=>/^(Lone Star|Florida|ShareLunker|Guadalupe|Alabama|Rio Grande|Texas)\b/.test(n)?n:n.charAt(0).toLowerCase()+n.slice(1);
+function lakeFacts(L){const f=L.facts||{};return [acresTxt(f.acres),f.depth&&"up to "+f.depth.replace(/\s*feet/i," ft")+" deep",f.clarity&&"water "+f.clarity.toLowerCase()].filter(Boolean).join(" · ");}
+function lakeCardHtml(w){const L=w.lk.L,row=w.lk.row;
+  const top=(L.ratings||[]).slice().sort((a,b)=>RATE_LV[b.r]-RATE_LV[a.r]).slice(0,4);
+  const sp=(L.regs||[]).filter(r=>r.x);
+  const acc=(L.access||[]).slice(0,3);
+  const yr=(L.stock||[]).length?L.stock[0].y:null,st=yr?L.stock.filter(s=>s.y===yr).slice(0,3):[];
+  return `<div class="lakebox">
+    <div class="kicker">${w.lk.shore?"Shore of the lake":"On the lake"}</div>
+    ${lakeFacts(L)?`<div class="small muted">${esc(lakeFacts(L))}</div>`:""}
+    ${top.length?`<ul class="list rates">${top.map(x=>{const s=rateSp(x.f);return `<li>${s?`<button type="button" class="placerow" data-sp="${esc(s)}">`:`<div class="placerow">`}<span class="grow"><b>${esc(x.f)}</b></span><span class="rate r${RATE_LV[x.r]}"><i></i><i></i><i></i><i></i></span><span class="small rtxt">${esc(x.r)}</span>${s?"</button>":"</div>"}</li>`;}).join("")}</ul>`:""}
+    ${sp.length?`<div class="special"><b>Special limits here</b>${sp.slice(0,3).map(r=>`<div class="small"><b>${esc(r.g)}:</b> ${esc(tidyLimit(specialPart(r).join(" ")))}</div>`).join("")}</div>`:row.np?"":`<div class="small" style="margin-top:6px"><span class="limitok">Statewide limits apply</span> on this lake.</div>`}
+    ${acc.length?`<div class="small" style="margin-top:6px"><b>Get on the water:</b> ${acc.map(a=>esc(a.n)).join(" · ")}${(L.access||[]).length>3?` and ${L.access.length-3} more`:""}</div>`:""}
+    ${st.length?`<div class="small" style="margin-top:4px"><b>Stocked in ${yr}:</b> ${st.map(s=>`${num(s.n)} ${esc(spLow(s.sp))}`).join(", ")}</div>`:""}
+    ${row.np?"":`<button type="button" class="btn block lakebtn" data-lake="${esc(row.id)}">Everything about ${esc(L.n)}</button>`}
+  </div>`;}
+function riverCardHtml(w,pl){const s=w.s;
+  return `<div class="lakebox"><div class="kicker">${s.i?"Creek":"River"}</div>${s.i?`<div class="small">Runs after rain, often dry in summer.</div>`:""}
+    <div id="cRiverFlow"></div><div id="cRiverAcc"></div></div>`;}
+// river access points and stocked ponds near a river spot
+async function riverAccessHtml(lat,lng,name){const list=(await loadPlaces()).filter(p=>(p.k==="access"||p.k==="stocked")&&Data.miles(lat,lng,p.lat,p.lng)<12)
+    .map(p=>({p,mi:Data.miles(lat,lng,p.lat,p.lng)})).sort((a,b)=>a.mi-b.mi).slice(0,3);
+  if(!list.length)return "";
+  return `<div class="subhead">Public access nearby</div><ul class="list">${list.map(({p,mi})=>`<li><a class="placerow" href="#place-${esc(p.id)}"><i style="--c:${PLACE_KINDS[p.k].color}"></i><span class="grow"><b>${esc(p.n)}</b><br><span class="muted small">${esc(PLACE_KINDS[p.k].name)}${p.w?" · "+esc(p.w):""}</span></span><span class="muted small">${fmt.n(mi,mi<10?1:0)} mi</span></a></li>`).join("")}</ul>`;}
+
+// ---------- the whole lake page ----------
+async function lakeSheet(id){const L=await fwLake(id);if(!L)return toast("Couldn't load that lake. Check your signal.");
+  const RD=await Data.refData().catch(()=>null);const tw=L.tw&&RD&&(RD.lakes||[]).find(x=>x.name===L.tw);
+  const f=L.facts||{},sp=(L.regs||[]).filter(r=>r.x),same=(L.regs||[]).filter(r=>!r.x);
+  const years=[...new Set((L.stock||[]).map(s=>s.y))].slice(0,3);
+  const sh=document.createElement("div");sh.className="sheet";
+  const sec=(t,b)=>b?`<div class="fsec"><div class="kicker">${t}</div>${b}</div>`:"";
+  const dirs=a=>a.ll?`<a class="btn ghost sm" href="${mapsLink(a.ll[0],a.ll[1])}" target="_blank" rel="noopener">Directions</a>`:"";
+  sh.innerHTML=`<div class="card lakepage" role="dialog" aria-label="${esc(L.n)}">
+    <div class="camhead"><div class="grow"><h3>${esc(L.n)}</h3>${f.loc?`<div class="muted small">${esc(f.loc)}</div>`:""}</div><button type="button" class="camclose" aria-label="Close">✕</button></div>
+    ${tw&&tw.pct!=null?`<div class="lvl"><b>${fmt.n(tw.pct,1)}% full</b><span class="muted small"> · level ${fmt.n(tw.elev,1)} ft${tw.pool?" (full pool "+fmt.n(tw.pool)+")":""} · ${esc(tw.date)} · Texas Water Development Board</span></div>`:""}
+    ${(L.notes||[]).map(n=>`<div class="banner" style="margin-top:8px">${esc(n)}</div>`).join("")}
+    ${sec("How the fishing is",`${(L.ratings||[]).length?`<ul class="list rates">${L.ratings.map(x=>{const s=rateSp(x.f);return `<li>${s?`<button type="button" class="placerow" data-sp="${esc(s)}">`:`<div class="placerow">`}<span class="grow"><b>${esc(x.f)}</b></span><span class="rate r${RATE_LV[x.r]}"><i></i><i></i><i></i><i></i></span><span class="small rtxt">${esc(x.r)}</span>${s?"</button>":"</div>"}</li>`;}).join("")}</ul>`:""}
+      ${L.angling?`<p class="small">${esc(L.angling)}</p>`:""}`)}
+    ${sec("Where they hold",L.cover?`<p class="small">${esc(L.cover)}</p>`:"")}
+    ${sec("How to catch them",L.tips?`<p class="small">${esc(L.tips)}</p>`:"")}
+    ${sec("Limits on this lake",`${sp.map(r=>`<div class="special"><b>${esc(r.g)}: special limit</b><div class="small">${esc(tidyLimit(r.t))}</div><div class="small muted">Statewide: ${esc(tidyLimit(statewidePart(r).join(" ")))}</div></div>`).join("")}
+      ${same.length?`<details class="more"${sp.length?"":" open"}><summary>${sp.length?"Every other fish: statewide limits":"Statewide limits apply to every fish here"}</summary>${same.map(r=>`<p class="small"><b>${esc(r.g)}:</b> ${esc(tidyLimit(r.t))}</p>`).join("")}</details>`:""}
+      ${L.rules&&!/^This (reservoir|lake) has special/i.test(L.rules)?`<p class="small" style="margin-top:8px">${esc(L.rules)}</p>`:""}`)}
+    ${sec("Where to get on the water",(L.access||[]).length?`<ul class="list accs">${L.access.map(a=>`<li><div class="grow"><b>${esc(a.n)}</b>${(a.d||[]).map(x=>`<div class="small">${esc(x)}</div>`).join("")}${(a.has||[]).length?`<div class="gochips" style="margin-top:4px">${a.has.map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div>`:""}</div>${dirs(a)}</li>`).join("")}</ul>`:"")}
+    ${sec("Stocked by TPWD",years.length?years.map(y=>`<div class="small"><b>${y}:</b> ${L.stock.filter(s=>s.y===y).map(s=>`${num(s.n)} ${esc(spLow(s.sp))}${s.size?" ("+esc(s.size.toLowerCase())+")":""}`).join(", ")}</div>`).join(""):"")}
+    ${sec("Lake records",(L.records||[]).length?`<ul class="list">${L.records.map(r=>`<li><div class="grow"><b>${esc(r.sp)}</b> ${r.lb?fmt.n(r.lb,2)+" lb":""}${r.len?" · "+fmt.n(r.len,1)+" in":""}<br><span class="muted small">${esc(r.d||"")}${r.bait?" · on "+esc(r.bait):""}</span></div></li>`).join("")}${(L.cr||[]).map(r=>`<li><div class="grow"><b>${esc(r.sp)}</b> ${fmt.n(r.len,1)} in, released<br><span class="muted small">${esc(r.d||"")}${r.bait?" · on "+esc(r.bait):""}</span></div></li>`).join("")}</ul>`:"")}
+    ${sec("About the lake",`<div class="small">${[acresTxt(f.acres),f.depth&&"Deepest: "+f.depth,f.built&&"Built "+f.built,f.clarity&&"Water usually "+f.clarity.toLowerCase(),f.fluct&&"Level: "+f.fluct,L.veg&&"Plants: "+L.veg,L.auth&&"Run by "+L.auth].filter(Boolean).map(esc).join("<br>")}</div>`)}
+    <div class="src">Texas Parks and Wildlife Department lake guide${L.src==="osm"?"; outline © OpenStreetMap contributors":""} · checked ${Data.age(Date.parse(L.updated))}</div>
+    <div class="row" style="margin-top:12px"><button class="btn ghost grow" data-close>Close</button></div></div>`;
+  document.body.appendChild(sh);
+  sh.addEventListener("click",e=>{if(e.target===sh||e.target.closest(".camclose,[data-close]"))return sh.remove();
+    const s=e.target.closest("[data-sp]");if(s)speciesSheet(s.dataset.sp);});}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-lake]");if(b){e.preventDefault();lakeSheet(b.dataset.lake);}});
+
+// ---------- public places from TPWD: river access, stocked ponds, fish attractors ----------
+const fmtDay=d=>new Date(d+"T12:00:00").toLocaleDateString(undefined,{month:"short",day:"numeric"});
+function placeLines(p){const o=[];if(!p)return o;
+  if(p.k==="stocked"&&p.trout&&p.trout.dates&&p.trout.dates.length){const today=new Date().toISOString().slice(0,10),next=p.trout.dates.find(d=>d>=today);
+    o.push(next?`Rainbow trout stocking: ${fmtDay(next)}`:`Trout stocked ${p.trout.dates.map(fmtDay).join(", ")}`);
+    if(next&&p.trout.dates.length>1)o.push("Also "+p.trout.dates.filter(d=>d!==next).map(fmtDay).join(", "));
+    if(p.trout.n)o.push(`${num(p.trout.n)} trout this winter · keep 5 a day`);}
+  if(p.k==="stocked"&&p.nf)o.push("Neighborhood Fishin' lake: TPWD stocks it often");
+  if(p.k==="stocked"&&p.city)o.push(p.city);
+  if(p.k==="attractor")o.push([p.what,p.w].filter(Boolean).join(" · "),`Sunk by TPWD${p.y?" in "+p.y:""} to hold fish: cast right to it`);
+  if(p.k==="access"&&p.trail)o.push(`On the ${p.trail}${/trail/i.test(p.trail)?"":" paddling trail"}`);
+  if(p.k==="access"&&p.w)o.push(p.w);
+  if(p.k==="access"&&p.raca)o.push("TPWD river access site");
+  if(p.k==="pier"&&p.park)o.push("In "+p.park+" State Park");
+  return o;}
+function placeMore(p){if(!p)return "";const t=[p.d,p.how&&"Getting there: "+p.how].filter(Boolean);return t.map(x=>`<p class="small" style="margin:6px 0 0">${esc(x)}</p>`).join("");}
+// a USGS gauge name ("Guadalupe Rv at Comfort, TX") is on this river ("Guadalupe River")
+function sameRiver(gauge,river){const g=String(gauge||"").toLowerCase().replace(/\brv\b|\br\b/g,"river").replace(/\bck\b|\bcrk\b/g,"creek").replace(/\bbr\b/g,"branch").replace(/\s+/g," ");
+  const base=String(river||"").toLowerCase().replace(/\s+(river|creek|bayou|branch|fork)$/,"").trim();return !!base&&g.startsWith(base);}
 
 // ---------- "Should I go?": Go / Maybe / Skip for each saved spot, for each day of the coming week ----------
 // Weighs what makes a shore trip worth it: wind and gusts, surf height (beach, jetty, pier, wade),
@@ -3159,11 +3340,9 @@ function clarityGuess(c,wavy){const now=Date.now(),since=now-36*3600e3;
     return Object.assign(mx<=10?{k:"green",label:"Likely clear to slightly stained"}:mx<=18?{k:"sandy",label:"Likely stained"}:{k:"murky",label:"Likely muddy"},
       {sub:mx<=10?"Light winds lately, so shallow water has settled.":mx<=18?"Breezy lately; shallow, open water stirs up.":"Strong wind lately muddies shallow bays and lake arms.",guess:`Estimate: wind up to ${fmt.n(mx)} mph in the last 36 hours`});}}
   return null;}
-// TPWD's usual clarity for the nearest guided lake (within 8 miles)
-async function lakeClarity(lat,lng){const [G,RD]=await Promise.all([Refs.lakes(),Data.refData().catch(()=>null)]);
-  const lk=((typeof LAKE_STATE!=="undefined"&&LAKE_STATE.lakes)||(RD&&RD.lakes)||[]).map(l=>({l,d:Data.miles(lat,lng,l.lat,l.lng)})).filter(x=>x.d<8&&G.lakes&&G.lakes[x.l.name]).sort((a,b)=>a.d-b.d)[0];
-  const f=lk&&G.lakes[lk.l.name].facts;if(!f||!f.Clarity)return null;const t=f.Clarity,lc=t.toLowerCase();
-  return {k:/turbid|muddy/.test(lc)?"muddy":/^stained|moderately stained/.test(lc)?"murky":/clear/.test(lc)&&!/stain/.test(lc)?"clear":"sandy",label:"Usually "+lc,sub:`${lk.l.name}, from the TPWD lake guide (typical water, not a reading for today). Heavy rain muddies it for a few days.`,guess:"TPWD lake guide"};}
+// TPWD's usual clarity for the lake this spot is on (or its shore)
+async function lakeClarity(lat,lng){const w=await lakeAt(lat,lng);const f=w&&w.L&&w.L.facts;if(!f||!f.clarity)return null;const lc=f.clarity.toLowerCase();
+  return {k:/turbid|muddy/.test(lc)?"muddy":/^stained|moderately stained/.test(lc)?"murky":/clear/.test(lc)&&!/stain/.test(lc)?"clear":"sandy",label:"Usually "+lc,sub:`${w.L.n}, from the TPWD lake guide (typical water, not a reading for today). Heavy rain muddies it for a few days.`,guess:"TPWD lake guide"};}
 
 // Everything about the water for a spot and day: {waves, clarity, rip, src}
 const WaterNow={
@@ -3185,7 +3364,7 @@ const WaterNow={
     else out.waves=chopWords(wind),out.waves&&(out.waves.ft=wind!=null?`wind ${Math.round(wind)} mph`:"",out.waves.src="From the wind: "+(fw&&fw.measured?"measured":"forecast"));
     if(d===0){if(salt){const s=await Clarity.at(target.lat,target.lng).catch(()=>null);
         out.clarity=s?Object.assign(s,{src:`Satellite, ${new Date(s.at).toLocaleDateString(undefined,{month:"short",day:"numeric"})}${s.miles>0.8?`, ${fmt.n(s.miles,1)} mi away`:""} · NOAA VIIRS`}):null;}
-      if(!out.clarity&&c&&!salt&&(c.lake||type==="lake"))out.clarity=await lakeClarity(target.lat,target.lng).catch(()=>null);
+      if(!out.clarity&&c&&!salt)out.clarity=await lakeClarity(target.lat,target.lng).catch(()=>null);
       if(!out.clarity&&c)out.clarity=clarityGuess(c,wavy);
       if(out.clarity&&!out.clarity.srcTxt)out.clarity.srcTxt=out.clarity.guess||"";}
     return out;}};

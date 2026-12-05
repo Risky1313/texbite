@@ -81,11 +81,9 @@ function clarityGuess(c,wavy){const now=Date.now(),since=now-36*3600e3;
     return Object.assign(mx<=10?{k:"green",label:"Likely clear to slightly stained"}:mx<=18?{k:"sandy",label:"Likely stained"}:{k:"murky",label:"Likely muddy"},
       {sub:mx<=10?"Light winds lately, so shallow water has settled.":mx<=18?"Breezy lately; shallow, open water stirs up.":"Strong wind lately muddies shallow bays and lake arms.",guess:`Estimate: wind up to ${fmt.n(mx)} mph in the last 36 hours`});}}
   return null;}
-// TPWD's usual clarity for the nearest guided lake (within 8 miles)
-async function lakeClarity(lat,lng){const [G,RD]=await Promise.all([Refs.lakes(),Data.refData().catch(()=>null)]);
-  const lk=((typeof LAKE_STATE!=="undefined"&&LAKE_STATE.lakes)||(RD&&RD.lakes)||[]).map(l=>({l,d:Data.miles(lat,lng,l.lat,l.lng)})).filter(x=>x.d<8&&G.lakes&&G.lakes[x.l.name]).sort((a,b)=>a.d-b.d)[0];
-  const f=lk&&G.lakes[lk.l.name].facts;if(!f||!f.Clarity)return null;const t=f.Clarity,lc=t.toLowerCase();
-  return {k:/turbid|muddy/.test(lc)?"muddy":/^stained|moderately stained/.test(lc)?"murky":/clear/.test(lc)&&!/stain/.test(lc)?"clear":"sandy",label:"Usually "+lc,sub:`${lk.l.name}, from the TPWD lake guide (typical water, not a reading for today). Heavy rain muddies it for a few days.`,guess:"TPWD lake guide"};}
+// TPWD's usual clarity for the lake this spot is on (or its shore)
+async function lakeClarity(lat,lng){const w=await lakeAt(lat,lng);const f=w&&w.L&&w.L.facts;if(!f||!f.clarity)return null;const lc=f.clarity.toLowerCase();
+  return {k:/turbid|muddy/.test(lc)?"muddy":/^stained|moderately stained/.test(lc)?"murky":/clear/.test(lc)&&!/stain/.test(lc)?"clear":"sandy",label:"Usually "+lc,sub:`${w.L.n}, from the TPWD lake guide (typical water, not a reading for today). Heavy rain muddies it for a few days.`,guess:"TPWD lake guide"};}
 
 // Everything about the water for a spot and day: {waves, clarity, rip, src}
 const WaterNow={
@@ -107,7 +105,7 @@ const WaterNow={
     else out.waves=chopWords(wind),out.waves&&(out.waves.ft=wind!=null?`wind ${Math.round(wind)} mph`:"",out.waves.src="From the wind: "+(fw&&fw.measured?"measured":"forecast"));
     if(d===0){if(salt){const s=await Clarity.at(target.lat,target.lng).catch(()=>null);
         out.clarity=s?Object.assign(s,{src:`Satellite, ${new Date(s.at).toLocaleDateString(undefined,{month:"short",day:"numeric"})}${s.miles>0.8?`, ${fmt.n(s.miles,1)} mi away`:""} · NOAA VIIRS`}):null;}
-      if(!out.clarity&&c&&!salt&&(c.lake||type==="lake"))out.clarity=await lakeClarity(target.lat,target.lng).catch(()=>null);
+      if(!out.clarity&&c&&!salt)out.clarity=await lakeClarity(target.lat,target.lng).catch(()=>null);
       if(!out.clarity&&c)out.clarity=clarityGuess(c,wavy);
       if(out.clarity&&!out.clarity.srcTxt)out.clarity.srcTxt=out.clarity.guess||"";}
     return out;}};

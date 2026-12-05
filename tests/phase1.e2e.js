@@ -9,6 +9,8 @@ const srv=http.createServer((q,s)=>{let p=decodeURIComponent(q.url.split("?")[0]
   if(p==="/version.json"&&global.VJ){s.setHeader("content-type","application/json");return s.end(JSON.stringify({v:global.VJ}));}
   if(p==="/firebase-config.js"){s.setHeader("content-type","text/javascript");return s.end("window.FIREBASE_CONFIG=null;");}
   let f=path.join(ROOT,p);if(p==="/data/places.json")f=path.join(FIX,"places-sample.json");
+  // lakes and rivers: a recorded slice of data/fw (Lake Casa Blanca, Laredo's stretch of the Rio Grande, a few gauges and spots)
+  if(p.startsWith("/data/fw/"))f=path.join(FIX,"fw",p.slice(9));
   if(!fs.existsSync(f)){s.statusCode=404;return s.end();}
   s.setHeader("content-type",{".html":"text/html",".js":"text/javascript",".json":"application/json",".png":"image/png",".css":"text/css",".svg":"image/svg+xml"}[path.extname(f)]||"text/plain");fs.createReadStream(f).pipe(s);}).listen(8767);
 // A small craft advisory over the Port Aransas coastal waters zone (NWS sends no shape; the app joins zone ids to data/zones.json)
@@ -277,6 +279,54 @@ let fails=0;const ok=(c,m)=>{console.log((c?"ok   ":"FAIL ")+m);if(!c)fails++;};
   await p.click(".campage .camalt .vidrow");await p.waitForTimeout(700);
   ok(await p.locator(".sheet .campage").count()===1&&/AAAAAAAAAA3/.test(await p.getAttribute(".vidpage iframe","src")),"and plays it in place of the camera");
   await p.click(".vidpage .camclose");await p.waitForTimeout(500);
+  // Lakes and rivers: Lake Casa Blanca (Laredo) and the Rio Grande, from TPWD's lake guide (data/fw)
+  await p.goto("http://127.0.0.1:8767/#map");await p.waitForTimeout(1200);
+  await p.evaluate(()=>{closeCard();MAP.jumpTo({center:[-99.43,27.55],zoom:13});spotCard({lat:27.548,lng:-99.43});});await p.waitForTimeout(2500);
+  const lk=(await p.textContent("#cLake").catch(()=>"")).replace(/\s+/g," ");console.log("lake card:",lk.slice(0,400));
+  ok(await p.textContent("#mCard h3")==="Lake Casa Blanca","tapping a lake names it (Lake Casa Blanca)");
+  ok(/On the lake/.test(lk)&&/1,680 acres/.test(lk)&&/Catfish\s*Excellent/.test(lk),"lake card: size, depth and how good each fish is (TPWD)");
+  ok(/Special limits here/.test(lk)&&/Black bass: For largemouth bass, minimum length 18 inches/.test(lk),"lake card: the lake's own limits that differ from statewide (largemouth 18 in)");
+  ok(/Get on the water: Lake Casa Blanca State Park/.test(lk)&&/Stocked in 20\d\d: [\d,]+ /.test(lk),"lake card: where to get on the water and recent stocking");
+  ok(await p.evaluate(()=>MAP.getSource("lakehl")._data.geometry&&MAP.getSource("lakehl")._data.geometry.type==="Polygon"),"the lake's outline is drawn on the map");
+  ok(/^For largemouth bass, minimum length 18 inches\. Daily bag for all black bass species is 5/.test(await p.evaluate(async()=>lakeLimitFor(await fwLake("casa_blanca"),"Largemouth bass")))
+    &&await p.evaluate(async()=>lakeLimitFor(await fwLake("casa_blanca"),"Channel catfish"))===null,"a fish's limit on this lake replaces the statewide one only where it differs");
+  const cf=await p.textContent("#cFish").catch(()=>"");ok(!/Largemouth/.test(cf)||/Special here: For largemouth bass, minimum length 18 inches/.test(cf),"what's caught: largemouth shows this lake's limit");
+  await p.evaluate(()=>{$("#mCard").classList.add("tall");const el=$("#cLake");$("#mCard").scrollTop=el.offsetTop-70;});await p.waitForTimeout(400);
+  await p.screenshot({path:OUT+"/lake-card.png"});
+  await p.click("#cLake .lakebtn");await p.waitForSelector(".lakepage");await p.waitForTimeout(700);
+  const lp=(await p.textContent(".lakepage")).replace(/\s+/g," ");
+  ok(/How the fishing is/.test(lp)&&/Where they hold/.test(lp)&&/How to catch them/.test(lp)&&/rip rap along the dam/.test(lp),"lake page: ratings, cover and tips from TPWD biologists");
+  ok(/Black bass: special limit/.test(lp)&&/Statewide: For largemouth and smallmouth bass, minimum length 14 inches/.test(lp)&&/Every other fish: statewide limits/.test(lp),"lake page: special limits next to the statewide ones");
+  ok(/Lake records/.test(lp)&&/14\.79 lb/.test(lp)&&/Where to get on the water/.test(lp)&&/ADA-accessible fishing pier/.test(lp),"lake page: records and access points");
+  ok(/27\.539/.test(await p.getAttribute(".lakepage .accs a.btn","href")||""),"lake page: directions to the state park");
+  await p.screenshot({path:OUT+"/lake-sheet.png"});
+  await p.evaluate(()=>document.querySelector(".lakepage").scrollTop=1400);await p.waitForTimeout(300);await p.screenshot({path:OUT+"/lake-sheet2.png"});
+  await p.click(".lakepage .camclose");await p.waitForTimeout(500);
+  await p.evaluate(()=>{closeCard();spotCard({lat:27.5385,lng:-99.4525});});await p.waitForTimeout(1800);
+  ok(await p.textContent("#mCard h3")==="Lake Casa Blanca"&&/Shore of the lake/.test(await p.textContent("#cLake")),"tapping the bank still shows the lake");
+  const rg=await p.evaluate(async()=>{const c=await fwCell("27.5_-99.5");const r=c.find(s=>s.n==="Rio Grande");return r.l[0][Math.floor(r.l[0].length/2)];});
+  await p.evaluate(([x,y])=>{closeCard();MAP.jumpTo({center:[x,y],zoom:13});spotCard({lat:y+0.0008,lng:x});},rg);await p.waitForTimeout(1800);
+  ok(await p.textContent("#mCard h3")==="Rio Grande"&&/River/.test(await p.textContent("#cLake")),"tapping a river names it (Rio Grande)");
+  ok(await p.evaluate(()=>sameRiver("Rio Grande at Laredo, TX","Rio Grande")&&sameRiver("Guadalupe Rv at Comfort, TX","Guadalupe River")&&!sameRiver("Zacate Ck at Laredo, TX","Rio Grande")),"a gauge counts for a river only when it's on that river");
+  // a gauge in the recorded flow records: a reading under its usual low for the month, and one at its middle
+  const FL=(()=>{const dir=path.join(FIX,"fw/flow");const f=fs.readdirSync(dir)[0],j=JSON.parse(fs.readFileSync(path.join(dir,f),"utf8"));const m=new Date(FIXT||Date.now()).getMonth();
+    const [site,rows]=Object.entries(j).find(([k,r])=>r[m]&&r[m][0]>2);return {site,low:rows[m][0]*0.8,mid:rows[m][2]};})();
+  const fw=await p.evaluate(async F=>{const d=document.createElement("div");d.innerHTML=`<span class="floww" data-site="USGS-${F.site}" data-v="${F.low}"></span><span class="floww" data-site="USGS-${F.site}" data-v="${F.mid}"></span>`;document.body.appendChild(d);fillFlowWords(d);await new Promise(r=>setTimeout(r,600));const t=[...d.children].map(x=>x.textContent);d.remove();return t;},FL);
+  ok(/^(very )?low for [A-Z][a-z]{2}$/.test(fw[0])&&/^normal for [A-Z][a-z]{2}$/.test(fw[1]),"river flow: low, normal or high for the month from USGS records ("+fw.join(" | ")+")");
+  await p.screenshot({path:OUT+"/river-card.png"});
+  // TPWD places: a state park fishing pier, a trout pond with its stocking dates, a fish attractor
+  ok(await p.evaluate(()=>(PLACES||[]).some(x=>x.k==="pier"&&/Lake Casa Blanca/.test(x.n))),"state park fishing piers are on the map");
+  await p.evaluate(()=>{closeCard();const x=PLACES.find(q=>q.k==="stocked");MAP.jumpTo({center:[x.lng,x.lat],zoom:14});spotCard({lat:x.lat,lng:x.lng,place:x});});await p.waitForTimeout(1500);
+  ok(/Rainbow trout stocking: [A-Z][a-z]{2} \d+|Trout stocked/.test(await p.textContent("#mCard .cplace")),"a trout pond shows its stocking dates");
+  await p.screenshot({path:OUT+"/trout-card.png"});
+  await p.evaluate(()=>{closeCard();const x=PLACES.find(q=>q.k==="attractor");MAP.jumpTo({center:[x.lng,x.lat],zoom:15});});await p.waitForTimeout(1500);
+  ok(await p.evaluate(()=>MAP.queryRenderedFeatures({layers:["fa-dot"]}).length)>=1,"fish attractors show as dots when zoomed in");
+  await p.evaluate(()=>{const x=PLACES.find(q=>q.k==="attractor");spotCard({lat:x.lat,lng:x.lng,place:x});});await p.waitForTimeout(1200);
+  ok(/Fish attractor/.test(await p.textContent("#mCard h3"))&&/Sunk by TPWD/.test(await p.textContent("#mCard .cplace")),"a fish attractor says what it is and who put it there");
+  await p.evaluate(()=>closeCard());await p.click("#mSearch");await p.fill("#qIn","casa blanca");await p.waitForTimeout(600);
+  ok(await p.locator('#qList [data-lakeid="casa_blanca"]').count()===1,"search finds a lake by name");
+  await p.click('#qList [data-lakeid="casa_blanca"]');await p.waitForSelector(".lakepage");await p.waitForTimeout(400);
+  ok(/Lake Casa Blanca/.test(await p.textContent(".lakepage h3")),"and opens its page");await p.click(".lakepage .camclose");await p.waitForTimeout(400);
   await p.goto("http://127.0.0.1:8767/#map");await p.waitForTimeout(800);await p.evaluate(()=>{closeCard();MAP.jumpTo({center:[-97.06,27.83],zoom:11});});
   // Should I go? tab replaces Crew
   ok(await p.locator('.tabs a[data-p="go"]').count()===1&&await p.locator('.tabs a[data-p="crew"]').count()===0,"Go tab replaces the Crew tab");

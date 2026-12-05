@@ -4,7 +4,6 @@ const memo=(fn)=>{let p=null;return()=>p||(p=fn().catch(e=>{p=null;throw e;}));}
 
 // ---------- TPWD limits and fish pictures (refreshed weekly by a GitHub Action) ----------
 const Refs={regs:memo(()=>getJ("data/regs.json").catch(()=>null)),fish:memo(()=>Promise.all([getJ("data/fish.json").catch(()=>({species:{}})),getJ("data/fish-info.json").catch(()=>null)]).then(([f,i])=>{f.info=(i&&i.species)||{};return f;}))};
-Refs.lakes=memo(()=>getJ("data/lakeguides.json").catch(()=>({lakes:{}})));
 // A real photo that fails to load (no signal) falls back to the saved drawing
 document.addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="IMG"&&t.dataset&&t.dataset.fb){const fb=t.dataset.fb;delete t.dataset.fb;t.src=fb;}},true);
 // Which TPWD entry covers each fish in the species list
@@ -273,21 +272,15 @@ async function inatNear(lat,lng){
   try{localStorage.setItem(k,JSON.stringify({at:Date.now(),r}))}catch(e){}
   return r;
 }
-// TPWD biologists' write-up for the nearest lake: how good each fish is there, plus tips
+// TPWD lake ratings name fish loosely ("Catfish"): which fish page each opens
 const RATE_FISH=[[/largemouth/i,"Largemouth bass"],[/guadalupe/i,"Guadalupe bass"],[/white bass/i,"White bass"],[/hybrid/i,"Hybrid striped bass"],[/striped/i,"Striped bass"],[/crappie/i,"Crappie"],[/catfish/i,"Channel catfish"],[/sunfish|bluegill/i,"Bluegill"],[/trout/i,"Rainbow trout"],[/gar/i,"Alligator gar"]];
-async function lakeGuideHtml(lat,lng){const [G,RD]=await Promise.all([Refs.lakes(),LAKE_STATE.lakes?null:Data.refData().catch(()=>null)]);const lk=(LAKE_STATE.lakes||(RD&&RD.lakes)||[]).map(l=>({l,d:Data.miles(lat,lng,l.lat,l.lng)})).filter(x=>x.d<8&&G.lakes[x.l.name]).sort((a,b)=>a.d-b.d)[0];
-  if(!lk)return "";const g=G.lakes[lk.l.name],lv={Poor:1,Fair:2,Good:3,Excellent:4},f=g.facts||{};
-  return `<div class="kicker" style="margin-top:12px">${esc(lk.l.name)}: TPWD fishing guide</div>
-    ${g.ratings.length?`<ul class="list rates">${g.ratings.map(x=>{const sp=(RATE_FISH.find(([re])=>re.test(x.f))||[])[1];return `<li>${sp?`<button type="button" class="placerow" data-sp="${esc(sp)}">`:`<div class="placerow">`}<span class="grow"><b>${esc(x.f)}</b></span><span class="rate r${lv[x.r]}"><i></i><i></i><i></i><i></i></span><span class="small rtxt">${esc(x.r)}</span>${sp?"</button>":"</div>"}</li>`;}).join("")}</ul>`:""}
-    ${g.angling?`<p class="small" style="margin:8px 0 0">${esc(g.angling)}</p>`:""}
-    ${g.cover||g.tips?`<details class="more"><summary>Where they hold and how to fish it</summary>${g.cover?`<p class="small"><b>Cover and structure:</b> ${esc(g.cover)}</p>`:""}${g.tips?`<p class="small"><b>Tips:</b> ${esc(g.tips)}</p>`:""}</details>`:""}
-    ${f["Maximum depth"]||f.Clarity?`<p class="small muted" style="margin:6px 0 0">${[f["Surface area"],f["Maximum depth"]&&"max depth "+f["Maximum depth"],f.Clarity&&"water "+f.Clarity.toLowerCase()].filter(Boolean).map(esc).join(" · ")}</p>`:""}
-    <div class="src">Texas Parks and Wildlife fisheries biologists · checked ${Data.age(Date.parse(G.updated))}</div>`;}
-async function whatsCaught(lat,lng,salt){
-  const [R,F,inat]=await Promise.all([Refs.regs(),Refs.fish(),offlineNow()?[]:inatNear(lat,lng).catch(()=>[])]);
+// opt.lake:false leaves out the lake summary (the map card shows it higher up)
+async function whatsCaught(lat,lng,salt,opt){opt=opt||{};
+  const [R,F,inat,W]=await Promise.all([Refs.regs(),Refs.fish(),offlineNow()?[]:inatNear(lat,lng).catch(()=>[]),salt?null:fwWhere(lat,lng)]);
+  const LK=W&&W.kind==="lake"?W.lk.L:null;
   const sci2name={};Object.entries(F.species||{}).forEach(([n,f])=>sci2name[f.sci]=n);
   const row=(name,sub,right)=>`<li><button type="button" class="placerow" data-sp="${esc(name)}">${fishPic(F,R,name,"fishthumb")}<span class="grow"><b>${esc(shortSpecies(name))}</b><br><span class="muted small">${sub}</span></span>${right||""}</button></li>`;
-  const lim=name=>{const r=regFor(R,name);return r?esc(limitLine(r)):"Tap for limits";};
+  const lim=name=>{const sp=lakeLimitFor(LK,name);if(sp)return `<span class="limitspecial">Special here: ${esc(sp)}</span>`;const r=regFor(R,name);return r?esc(limitLine(r)):"Tap for limits";};
   // 1) your crew's catches within 3 miles
   const ks=(S.catches||[]).filter(k=>Data.miles(lat,lng,k.lat,k.lng)<=3),by={};
   ks.forEach(k=>{const b=by[k.species]||(by[k.species]={n:0,baits:{},stages:{}});b.n+=k.n;if(k.bait)b.baits[k.bait]=(b.baits[k.bait]||0)+k.n;if(k.cond&&k.cond.stage)b.stages[k.cond.stage]=(b.stages[k.cond.stage]||0)+k.n;});
@@ -300,7 +293,7 @@ async function whatsCaught(lat,lng,salt){
   // 3) what's usually biting this month for this kind of water
   const m=new Date().getMonth()+1,season=guideFor(salt,m).filter(x=>!listed.has(x.n)).slice(0,4);
   const mName=new Date().toLocaleDateString(undefined,{month:"long"});
-  const lg=salt?"":await lakeGuideHtml(lat,lng).catch(()=>"");
+  const lg=W&&opt.lake!==false?`<div class="kicker" style="margin-top:12px">${esc(W.kind==="lake"?W.lk.L.n:W.s.n)}</div>${W.kind==="lake"?lakeCardHtml(W):riverCardHtml(W)}`:"";
   return `${lg}<div class="kicker" style="margin-top:12px">What's caught here</div>
     ${crew.length?`<div class="subhead">Your crew, within 3 miles</div><ul class="list">${crew.map(([n,b])=>{const bt=top(b.baits),st=top(b.stages);return row(n,`${b.n} caught${bt?" · best bait: "+esc(bt[0]):""}${st?" · "+esc(st[0])+" tide":""}`,"");}).join("")}</ul>`:""}
     ${rep.length?`<div class="subhead">Reported within 7 miles${inat===rep?"":""} around this time of year</div><ul class="list">${rep.map(x=>x.name?row(x.name,`${x.n} report${x.n>1?"s":""} · ${lim(x.name)}`,"")
