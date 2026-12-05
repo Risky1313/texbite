@@ -12,8 +12,6 @@ jobs:
       matrix:
         include:
           - { os: ubuntu-latest, engine: chrome }
-          - { os: ubuntu-latest, engine: android }
-          - { os: macos-latest, engine: iphone }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 25
     steps:
@@ -31,7 +29,7 @@ jobs:
         run: |
           git config user.name "texbite-bot"
           git config user.email "texbite-bot@users.noreply.github.com"
-          git add tests/fixtures/probe17
+          git add tests/fixtures/probe18
           git diff --cached --quiet && exit 0
           git commit -m "Cam player probe results (${{ matrix.engine }})"
           for i in 1 2 3 4 5; do git pull --rebase && git push && exit 0; sleep $((i*5)); done; exit 1
