@@ -1,0 +1,881 @@
+{
+ "Lakes": {
+  "s": 200,
+  "layers": [
+   "0 Lakes"
+  ],
+  "layer0": {
+   "name": "Lakes",
+   "geom": "esriGeometryPolygon",
+   "fields": [
+    "FID",
+    "OBJECTID",
+    "NameCAPS",
+    "Name",
+    "Type",
+    "SqMiCalc",
+    "AcresCalc",
+    "Shape_Leng",
+    "Shape_Area"
+   ],
+   "count": "{\"count\":131,\"extent\":{\"xmin\":-11577359.721923919,\"ymin\":3067986.9722061171,\"xma",
+   "sample": "{\"objectIdFieldName\":\"FID\",\"uniqueIdField\":{\"name\":\"FID\",\"isSystemMaintained\":true},\"globalIdFieldName\":\"\",\"geometryType\":\"esriGeometryPolygon\",\"spatialReference\":{\"wkid\":4326,\"latestWkid\":4326},\"fields\":[{\"name\":\"FID\",\"type\":\"esriFieldTypeOID\",\"alias\":\"FID\",\"sqlType\":\"sqlTypeInteger\",\"domain\":null,\"defaultValue\":null},{\"name\":\"OBJECTID\",\"type\":\"esriFieldTypeInteger\",\"alias\":\"OBJECTID\",\"sqlType\":\"sqlTypeInteger\",\"domain\":null,\"defaultValue\":null},{\"name\":\"NameCAPS\",\"type\":\"esriFieldTypeString\",\"alias\":\"NameCAPS\",\"sqlType\":\"sqlTypeNVarchar\",\"length\":50,\"domain\":null,\"defaultValue\":null},{\"name\":\"Name\",\"type\":\"esriFieldTypeString\",\"alias\":\"Name\",\"sqlType\":\"sqlTypeNVarchar\",\"length\":50,\"domain\":null,\"defaultValue\":null},{\"name\":\"Type\",\"type\":\"esriFieldTypeString\",\"alias\":\"Type\",\"sqlType\":\"sqlTypeNVarchar\",\"length\":10,\"domain\":null,\"defaultValue\":null},{\"name\":\"SqMiCalc\",\"type\":\"esriFieldTypeDouble\",\"alias\":\"SqMiCalc\",\"sqlType\":\"sqlTypeFloat\",\"domain\":null,\"defaultValue\":null},{\"name\":\"AcresCalc\",\"type\":\"esriFieldTypeDouble\",\"alias\":\"AcresCalc\",\"sqlType\":\"sqlTypeFloat\",\"domain\":null,\"defaultValue\":null},{\"name\":\"Shape_Leng\",\"type\":\"esriFieldTypeDouble\",\"alias\":\"Shape_Leng\",\"sqlType\":\"sqlTypeFloat\",\"domain\":null,\"defaultValue\":null},{\"name\":\"Shape_Area\",\"type\":\"esriFieldTypeDouble\",\"alias\":\"Shape_Area\",\"sqlType\":\"sqlTypeFloat\",\"domain\":null,\"defaultValue\":null}],\"exceededTransferLimit\":true,\"features\":[{\"attributes\":{\"FID\":1,\"OBJECTID\":4,\"NameCAPS\":\"AQUILLA LAKE\",\"Name\":\"Aquilla L",
+   "laredo": [
+    {
+     "FID": 46,
+     "OBJECTID": 120,
+     "NameCAPS": "LAKE CASA BLANCA",
+     "Name": "Lake Casa Blanca",
+     "Type": "Lake",
+     "SqMiCalc": 1.49,
+     "AcresCalc": 955.89,
+     "Shape_Leng": 0.219424403369,
+     "Shape_Area": 0.00035344462472
+    }
+   ]
+  }
+ },
+ "Texas_Fish_Habitat_Structures_20221206": {
+  "s": 200,
+  "layers": [
+   "1 Texas_Fish_Habitat_Structures"
+  ],
+  "layer1": {
+   "name": "Texas_Fish_Habitat_Structures",
+   "geom": "esriGeometryPoint",
+   "fields": [
+    "OBJECTID",
+    "Site",
+    "Type_General",
+    "Type_Detail",
+    "LatDD",
+    "LongDD",
+    "Waterbody",
+    "Installed",
+    "GlobalID"
+   ],
+   "count": "{\"count\":1236,\"extent\":{\"xmin\":-106.40581699999996,\"ymin\":25.915828481683452,\"xm",
+   "sample": "{\"objectIdFieldName\":\"OBJECTID\",\"uniqueIdField\":{\"name\":\"OBJECTID\",\"isSystemMaintained\":true},\"globalIdFieldName\":\"GlobalID\",\"serverGens\":{\"minServerGen\":9440328,\"serverGen\":9440328},\"geometryType\":\"esriGeometryPoint\",\"spatialReference\":{\"wkid\":4326,\"latestWkid\":4326},\"fields\":[{\"name\":\"OBJECTID\",\"type\":\"esriFieldTypeOID\",\"alias\":\"OBJECTID\",\"sqlType\":\"sqlTypeOther\",\"domain\":null,\"defaultValue\":null},{\"name\":\"Site\",\"type\":\"esriFieldTypeString\",\"alias\":\"Site\",\"sqlType\":\"sqlTypeOther\",\"length\":8000,\"domain\":null,\"defaultValue\":null},{\"name\":\"Type_General\",\"type\":\"esriFieldTypeString\",\"alias\":\"Type_General\",\"sqlType\":\"sqlTypeOther\",\"length\":8000,\"domain\":null,\"defaultValue\":null},{\"name\":\"Type_Detail\",\"type\":\"esriFieldTypeString\",\"alias\":\"Type_Detail\",\"sqlType\":\"sqlTypeOther\",\"length\":8000,\"domain\":null,\"defaultValue\":null},{\"name\":\"LatDD\",\"type\":\"esriFieldTypeDouble\",\"alias\":\"LatDD\",\"sqlType\":\"sqlTypeOther\",\"domain\":null,\"defaultValue\":null},{\"name\":\"LongDD\",\"type\":\"esriFieldTypeDouble\",\"alias\":\"LongDD\",\"sqlType\":\"sqlTypeOther\",\"domain\":null,\"defaultValue\":null},{\"name\":\"Waterbody\",\"type\":\"esriFieldTypeString\",\"alias\":\"Waterbody\",\"sqlType\":\"sqlTypeOther\",\"length\":8000,\"domain\":null,\"defaultValue\":null},{\"name\":\"Installed\",\"type\":\"esriFieldTypeInteger\",\"alias\":\"Installed\",\"sqlType\":\"sqlTypeOther\",\"domain\":null,\"defaultValue\":null},{\"name\":\"GlobalID\",\"type\":\"esriFieldTypeGlobalID\",\"alias\":\"GlobalID\",\"sqlType\":\"sqlTypeOther\",\"length\":38,\"domain\":null,\"defaultValue\":\"NEWID() WITH VA",
+   "laredo": []
+  }
+ },
+ "Texas_Paddling_Trails_Feature_Layer": {
+  "s": 200,
+  "layers": [
+   "0 Texas_Paddling_Trail_Points",
+   "1 Texas_Paddling_Trails"
+  ],
+  "layer0": {
+   "name": "Texas_Paddling_Trail_Points",
+   "geom": "esriGeometryPoint",
+   "fields": [
+    "OBJECTID",
+    "PaddlingTrailName",
+    "LATDMS_PLOT",
+    "LONGDMS_PLOT",
+    "DDLat",
+    "DDLon",
+    "LATDD",
+    "LONGDD",
+    "LAT_GIS",
+    "LONG_GIS",
+    "County",
+    "Water_Body",
+    "Travel_Region",
+    "Nearest_Town",
+    "Label",
+    "LAT_DMS_GIS",
+    "LONG_DMS_GIS",
+    "GlobalID"
+   ],
+   "count": "{\"count\":389}",
+   "sample": "{\"objectIdFieldName\":\"OBJECTID\",\"uniqueIdField\":{\"name\":\"OBJECTID\",\"isSystemMaintained\":true},\"globalIdFieldName\":\"GlobalID\",\"geometryType\":\"esriGeometryPoint\",\"spatialReference\":{\"wkid\":4326,\"latestWkid\":4326},\"fields\":[{\"name\":\"OBJECTID\",\"type\":\"esriFieldTypeOID\",\"alias\":\"OBJECTID\",\"sqlType\":\"sqlTypeOther\",\"domain\":null,\"defaultValue\":null},{\"name\":\"PaddlingTrailName\",\"type\":\"esriFieldTypeString\",\"alias\":\"PaddlingTrailName\",\"sqlType\":\"sqlTypeOther\",\"length\":255,\"domain\":null,\"defaultValue\":null},{\"name\":\"LATDMS_PLOT\",\"type\":\"esriFieldTypeString\",\"alias\":\"LATDMS_PLOT\",\"sqlType\":\"sqlTypeOther\",\"length\":255,\"domain\":null,\"defaultValue\":null},{\"name\":\"LONGDMS_PLOT\",\"type\":\"esriFieldTypeString\",\"alias\":\"LONGDMS_PLOT\",\"sqlType\":\"sqlTypeOther\",\"length\":255,\"domain\":null,\"defaultValue\":null},{\"name\":\"DDLat\",\"type\":\"esriFieldTypeString\",\"alias\":\"DDLat\",\"sqlType\":\"sqlTypeOther\",\"length\":255,\"domain\":null,\"defaultValue\":null},{\"name\":\"DDLon\",\"type\":\"esriFieldTypeString\",\"alias\":\"DDLon\",\"sqlType\":\"sqlTypeOther\",\"length\":255,\"domain\":null,\"defaultValue\":null},{\"name\":\"LATDD\",\"type\":\"esriFieldTypeDouble\",\"alias\":\"LATDD\",\"sqlType\":\"sqlTypeOther\",\"domain\":null,\"defaultValue\":null},{\"name\":\"LONGDD\",\"type\":\"esriFieldTypeDouble\",\"alias\":\"LONGDD\",\"sqlType\":\"sqlTypeOther\",\"domain\":null,\"defaultValue\":null},{\"name\":\"LAT_GIS\",\"type\":\"esriFieldTypeDouble\",\"alias\":\"LAT_GIS\",\"sqlType\":\"sqlTypeOther\",\"domain\":null,\"defaultValue\":null},{\"name\":\"LONG_GIS\",\"type\":\"esriFieldTypeDouble\",\"alias\":\"LONG_GIS\"",
+   "laredo": []
+  },
+  "layer1": {
+   "name": "Texas_Paddling_Trails",
+   "geom": "esriGeometryPolyline",
+   "fields": [
+    "OBJECTID",
+    "Name",
+    "PaddlingTrail_URL",
+    "Symbol_Code",
+    "Shape__Length",
+    "GlobalID"
+   ],
+   "count": "{\"count\":121}",
+   "sample": "{\"objectIdFieldName\":\"OBJECTID\",\"uniqueIdField\":{\"name\":\"OBJECTID\",\"isSystemMaintained\":true},\"globalIdFieldName\":\"GlobalID\",\"geometryProperties\":{\"shapeLengthFieldName\":\"Shape__Length\",\"units\":\"esriMeters\"},\"geometryType\":\"esriGeometryPolyline\",\"spatialReference\":{\"wkid\":4326,\"latestWkid\":4326},\"fields\":[{\"name\":\"OBJECTID\",\"type\":\"esriFieldTypeOID\",\"alias\":\"OBJECTID\",\"sqlType\":\"sqlTypeOther\",\"domain\":null,\"defaultValue\":null},{\"name\":\"Name\",\"type\":\"esriFieldTypeString\",\"alias\":\"Name\",\"sqlType\":\"sqlTypeOther\",\"length\":60,\"domain\":null,\"defaultValue\":null},{\"name\":\"PaddlingTrail_URL\",\"type\":\"esriFieldTypeString\",\"alias\":\"PaddlingTrail_URL\",\"sqlType\":\"sqlTypeOther\",\"length\":254,\"domain\":null,\"defaultValue\":null},{\"name\":\"Symbol_Code\",\"type\":\"esriFieldTypeString\",\"alias\":\"Symbol_Code\",\"sqlType\":\"sqlTypeOther\",\"length\":50,\"domain\":{\"type\":\"codedValue\",\"name\":\"Symbol\",\"codedValues\":[{\"name\":\"Paddling Trail\",\"code\":\"0\"},{\"name\":\"Section 1 of Paddling Trail\",\"code\":\"1\"},{\"name\":\"Section 2 of Paddling Trail\",\"code\":\"2\"},{\"name\":\"Section 3 of Paddling Trail\",\"code\":\"3\"},{\"name\":\"Section 4 of Paddling Trail\",\"code\":\"4\"},{\"name\":\"Section 5 of Paddling Tail\",\"code\":\"5\"},{\"name\":\"Section 6 of Paddling Trail\",\"code\":\"6\"},{\"name\":\"Section 7 of Paddling Trail\",\"code\":\"7\"},{\"name\":\"Connection Path\",\"code\":\"8\"}]},\"defaultValue\":null},{\"name\":\"Shape__Length\",\"type\":\"esriFieldTypeDouble\",\"alias\":\"Shape__Length\",\"sqlType\":\"sqlTypeDouble\",\"domain\":null,\"defaultValue\":null},{\"name\":\"GlobalID\",\"type",
+   "laredo": []
+  }
+ },
+ "Texas_Paddling_Trails_Waterbodies": {
+  "s": 200,
+  "layers": [
+   "0 TPT_Waterbodies"
+  ],
+  "layer0": {
+   "name": "TPT_Waterbodies",
+   "geom": "esriGeometryPolygon",
+   "fields": [
+    "OBJECTID",
+    "TPTWaterbody",
+    "GlobalID",
+    "Shape__Area",
+    "Shape__Length"
+   ],
+   "count": "{\"count\":94}",
+   "sample": "{\"objectIdFieldName\":\"OBJECTID\",\"uniqueIdField\":{\"name\":\"OBJECTID\",\"isSystemMaintained\":true},\"globalIdFieldName\":\"GlobalID\",\"geometryProperties\":{\"shapeAreaFieldName\":\"Shape__Area\",\"shapeLengthFieldName\":\"Shape__Length\",\"units\":\"esriMeters\"},\"geometryType\":\"esriGeometryPolygon\",\"spatialReference\":{\"wkid\":4326,\"latestWkid\":4326},\"fields\":[{\"name\":\"OBJECTID\",\"type\":\"esriFieldTypeOID\",\"alias\":\"OBJECTID\",\"sqlType\":\"sqlTypeOther\",\"domain\":null,\"defaultValue\":null},{\"name\":\"TPTWaterbody\",\"type\":\"esriFieldTypeString\",\"alias\":\"TPT_Waterbody\",\"sqlType\":\"sqlTypeOther\",\"length\":255,\"domain\":null,\"defaultValue\":null},{\"name\":\"GlobalID\",\"type\":\"esriFieldTypeGlobalID\",\"alias\":\"GlobalID\",\"sqlType\":\"sqlTypeOther\",\"length\":38,\"domain\":null,\"defaultValue\":null},{\"name\":\"Shape__Area\",\"type\":\"esriFieldTypeDouble\",\"alias\":\"Shape__Area\",\"sqlType\":\"sqlTypeDouble\",\"domain\":null,\"defaultValue\":null},{\"name\":\"Shape__Length\",\"type\":\"esriFieldTypeDouble\",\"alias\":\"Shape__Length\",\"sqlType\":\"sqlTypeDouble\",\"domain\":null,\"defaultValue\":null}],\"exceededTransferLimit\":true,\"features\":[{\"attributes\":{\"OBJECTID\":2,\"TPTWaterbody\":\"B. A. Steinhagen Reservoir\",\"GlobalID\":\"201f2a3f-2674-4e4c-9a8a-79e30b8a5e48\",\"Shape__Area\":52517704.66796875,\"Shape__Length\":402220.40079308121},\"geometry\":{\"rings\":[[[-94.2019566517245,30.8722587506999],[-94.2019310524338,30.8723247505954],[-94.2019310524338,30.872187284109],[-94.2018991846991,30.8721212841189],[-94.2017907849938,30.8720938837661],[-94.2016122511193,30.872066350016]",
+   "laredo": []
+  }
+ },
+ "Texas_State_Parks_Public_Areas": {
+  "s": 200,
+  "layers": [
+   "0 Park Headquarters",
+   "1 Public Building/Structure",
+   "2 Campground Area",
+   "3 Day Use Area",
+   "4 Point of Interest",
+   "5 Sport Field/Court"
+  ],
+  "layer0": {
+   "name": "Park Headquarters",
+   "geom": "esriGeometryPoint",
+   "fields": [
+    "OBJECTID",
+    "ParkName",
+    "Type",
+    "County",
+    "Phone",
+    "Street",
+    "City",
+    "Zip",
+    "URL",
+    "Availability",
+    "UseType",
+    "Creator",
+    "CreatedDate",
+    "LastEditor",
+    "LastEditDate",
+    "GlobalID"
+   ],
+   "count": "{\"count\":123}",
+   "sample": "{\"objectIdFieldName\":\"OBJECTID\",\"uniqueIdField\":{\"name\":\"OBJECTID\",\"isSystemMaintained\":true},\"globalIdFieldName\":\"GlobalID\",\"geometryType\":\"esriGeometryPoint\",\"spatialReference\":{\"wkid\":4326,\"latestWkid\":4326},\"fields\":[{\"name\":\"OBJECTID\",\"type\":\"esriFieldTypeOID\",\"alias\":\"OBJECTID\",\"sqlType\":\"sqlTypeOther\",\"domain\":null,\"defaultValue\":null},{\"name\":\"ParkName\",\"type\":\"esriFieldTypeString\",\"alias\":\"Park Name\",\"sqlType\":\"sqlTypeOther\",\"length\":75,\"domain\":{\"type\":\"codedValue\",\"name\":\"ParkName\",\"mergePolicy\":\"esriMPTDefaultValue\",\"splitPolicy\":\"esriSPTDefaultValue\",\"description\":\"Name only for each TPWD site\",\"codedValues\":[{\"name\":\"Abilene\",\"code\":\"Abilene\"},{\"name\":\"Albert and Bessie Kronkosky\",\"code\":\"Albert and Bessie Kronkosky\"},{\"name\":\"Atlanta\",\"code\":\"Atlanta\"},{\"name\":\"Balmorhea\",\"code\":\"Balmorhea\"},{\"name\":\"Barrington Farm Site\",\"code\":\"Barrington Farm Site\"},{\"name\":\"Barton Warnock Visitor Center\",\"code\":\"Barton Warnock Visitor Center\"},{\"name\":\"Bastrop\",\"code\":\"Bastrop\"},{\"name\":\"Battleship Texas\",\"code\":\"Battleship Texas\"},{\"name\":\"Big Bend Ranch\",\"code\":\"Big Bend Ranch\"},{\"name\":\"Big Spring\",\"code\":\"Big Spring\"},{\"name\":\"Blanco\",\"code\":\"Blanco\"},{\"name\":\"Boca Chica\",\"code\":\"Boca Chica\"},{\"name\":\"Bonham\",\"code\":\"Bonham\"},{\"name\":\"Brazos Bend\",\"code\":\"Brazos Bend\"},{\"name\":\"Buescher\",\"code\":\"Buescher\"},{\"name\":\"Caddo Lake\",\"code\":\"Caddo Lake\"},{\"name\":\"Caprock Canyons\",\"code\":\"Caprock Canyons\"},{\"name\":\"Caprock Canyons Trailway\",\"code\":\"Caprock Canyons Trailway\"},{\"",
+   "laredo": [
+    {
+     "OBJECTID": 69,
+     "ParkName": "Lake Casa Blanca International",
+     "Type": "State Park",
+     "County": "Webb",
+     "Phone": "(956) 725-3826",
+     "Street": "5102 Bob Bullock Loop",
+     "City": "Laredo",
+     "Zip": "78044",
+     "URL": "http://www.tpwd.state.tx.us/state-parks/lake-casa-blanca",
+     "Availability": "Open for Public Use",
+     "UseType": "Overnight",
+     "Creator": "TPWD_StateParks",
+     "CreatedDate": 1709335537775,
+     "LastEditor": "TPWD_StateParks",
+     "LastEditDate": 1709335537775,
+     "GlobalID": "7137eb69-29cf-49a3-9146-42933f222b33"
+    }
+   ]
+  },
+  "layer1": {
+   "name": "Public Building/Structure",
+   "geom": "esriGeometryPoint",
+   "fields": [
+    "OBJECTID",
+    "ParkName",
+    "Category",
+    "Descriptor",
+    "Creator",
+    "CreatedDate",
+    "LastEditor",
+    "LastEditDate",
+    "GlobalID"
+   ],
+   "count": "{\"count\":1013}",
+   "sample": "{\"objectIdFieldName\":\"OBJECTID\",\"uniqueIdField\":{\"name\":\"OBJECTID\",\"isSystemMaintained\":true},\"globalIdFieldName\":\"GlobalID\",\"geometryType\":\"esriGeometryPoint\",\"spatialReference\":{\"wkid\":4326,\"latestWkid\":4326},\"fields\":[{\"name\":\"OBJECTID\",\"type\":\"esriFieldTypeOID\",\"alias\":\"OBJECTID\",\"sqlType\":\"sqlTypeOther\",\"domain\":null,\"defaultValue\":null},{\"name\":\"ParkName\",\"type\":\"esriFieldTypeString\",\"alias\":\"Park Name\",\"sqlType\":\"sqlTypeOther\",\"length\":50,\"domain\":null,\"defaultValue\":null},{\"name\":\"Category\",\"type\":\"esriFieldTypeSmallInteger\",\"alias\":\"Subtype\",\"sqlType\":\"sqlTypeOther\",\"domain\":null,\"defaultValue\":0},{\"name\":\"Descriptor\",\"type\":\"esriFieldTypeString\",\"alias\":\"Descriptor\",\"sqlType\":\"sqlTypeOther\",\"length\":50,\"domain\":null,\"defaultValue\":null},{\"name\":\"Creator\",\"type\":\"esriFieldTypeString\",\"alias\":\"Creator\",\"sqlType\":\"sqlTypeOther\",\"length\":255,\"domain\":null,\"defaultValue\":null},{\"name\":\"CreatedDate\",\"type\":\"esriFieldTypeDate\",\"alias\":\"CreatedDate\",\"sqlType\":\"sqlTypeOther\",\"length\":8,\"domain\":null,\"defaultValue\":null},{\"name\":\"LastEditor\",\"type\":\"esriFieldTypeString\",\"alias\":\"LastEditor\",\"sqlType\":\"sqlTypeOther\",\"length\":255,\"domain\":null,\"defaultValue\":null},{\"name\":\"LastEditDate\",\"type\":\"esriFieldTypeDate\",\"alias\":\"LastEditDate\",\"sqlType\":\"sqlTypeOther\",\"length\":8,\"domain\":null,\"defaultValue\":null},{\"name\":\"GlobalID\",\"type\":\"esriFieldTypeGlobalID\",\"alias\":\"GlobalID\",\"sqlType\":\"sqlTypeOther\",\"length\":38,\"domain\":null,\"defaultValue\":null}],\"exceededTransferLimit\":true,\"fea",
+   "laredo": [
+    {
+     "OBJECTID": 2207,
+     "ParkName": "Lake Casa Blanca International",
+     "Category": 2,
+     "Descriptor": "Playground",
+     "Creator": "TPWD_StateParks",
+     "CreatedDate": 1709335537979,
+     "LastEditor": "TPWD_StateParks",
+     "LastEditDate": 1709335537979,
+     "GlobalID": "712819af-d479-4566-aff3-2a6215d46ddf"
+    },
+    {
+     "OBJECTID": 2199,
+     "ParkName": "Lake Casa Blanca International",
+     "Category": 1,
+     "Descriptor": "Comfort Station",
+     "Creator": "TPWD_StateParks",
+     "CreatedDate": 1709335537979,
+     "LastEditor": "TPWD_StateParks",
+     "LastEditDate": 1709335537979,
+     "GlobalID": "0e322f64-817f-43d8-84fa-4ceee990ec68"
+    },
+    {
+     "OBJECTID": 2196,
+     "ParkName": "Lake Casa Blanca International",
+     "Category": 2,
+     "Descriptor": "Pavilion",
+     "Creator": "TPWD_StateParks",
+     "CreatedDate": 1709335537979,
+     "LastEditor": "TPWD_StateParks",
+     "LastEditDate": 1709335537979,
+     "GlobalID": "4124eb48-459b-4772-9523-ccfcc3d2df95"
+    },
+    {
+     "OBJECTID": 2210,
+     "ParkName": "Lake Casa Blanca International",
+     "Category": 1,
+     "Descriptor": "Comfort Station",
+     "Creator": "TPWD_StateParks",
+     "CreatedDate": 1709335537979,
+     "LastEditor": "TPWD_StateParks",
+     "LastEditDate": 1709335537979,
+     "GlobalID": "9a795d2c-3e47-4540-a89d-0f1b22d6ba55"
+    },
+    {
+     "OBJECTID": 2213,
+     "ParkName": "Lake Casa Blanca International",
+     "Category": 1,
+     "Descriptor": "Comfort Station",
+     "Creator": "TPWD_StateParks",
+     "CreatedDate": 1709335537979,
+     "LastEditor": "TPWD_StateParks",
+     "LastEditDate": 1709335537979,
+     "GlobalID": "bc8fd048-ae0e-4db6-bcb6-ac7fb625a22b"
+    },
+    {
+     "OBJECTID": 2205,
+     "ParkName": "Lake Casa Blanca International",
+     "Category": 1,
+     "Descriptor": "Comfort Station",
+     "Creator": "TPWD_StateParks",
+     "CreatedDate": 1709335537979,
+     "LastEditor": "TPWD_StateParks",
+     "LastEditDate": 1709335537979,
+     "GlobalID": "6e16cbbe-a84f-494b-b382-73297222f66f"
+    }
+   ]
+  },
+  "layer2": {
+   "name": "Campground Area",
+   "geom": "esriGeometryPoint",
+   "fields": [
+    "OBJECTID",
+    "ParkName",
+    "Campground",
+    "Creator",
+    "CreatedDate",
+    "LastEditor",
+    "LastEditDate",
+    "GlobalID"
+   ],
+   "count": "{\"count\":468}",
+   "sample": "{\"objectIdFieldName\":\"OBJECTID\",\"uniqueIdField\":{\"name\":\"OBJECTID\",\"isSystemMaintained\":true},\"globalIdFieldName\":\"GlobalID\",\"geometryType\":\"esriGeometryPoint\",\"spatialReference\":{\"wkid\":4326,\"latestWkid\":4326},\"fields\":[{\"name\":\"OBJECTID\",\"type\":\"esriFieldTypeOID\",\"alias\":\"OBJECTID\",\"sqlType\":\"sqlTypeOther\",\"domain\":null,\"defaultValue\":null},{\"name\":\"ParkName\",\"type\":\"esriFieldTypeString\",\"alias\":\"Park Name\",\"sqlType\":\"sqlTypeOther\",\"length\":50,\"domain\":{\"type\":\"codedValue\",\"name\":\"ParkName\",\"mergePolicy\":\"esriMPTDefaultValue\",\"splitPolicy\":\"esriSPTDefaultValue\",\"description\":\"Name only for each TPWD site\",\"codedValues\":[{\"name\":\"Abilene\",\"code\":\"Abilene\"},{\"name\":\"Albert and Bessie Kronkosky\",\"code\":\"Albert and Bessie Kronkosky\"},{\"name\":\"Atlanta\",\"code\":\"Atlanta\"},{\"name\":\"Balmorhea\",\"code\":\"Balmorhea\"},{\"name\":\"Barrington Farm Site\",\"code\":\"Barrington Farm Site\"},{\"name\":\"Barton Warnock Visitor Center\",\"code\":\"Barton Warnock Visitor Center\"},{\"name\":\"Bastrop\",\"code\":\"Bastrop\"},{\"name\":\"Battleship Texas\",\"code\":\"Battleship Texas\"},{\"name\":\"Big Bend Ranch\",\"code\":\"Big Bend Ranch\"},{\"name\":\"Big Spring\",\"code\":\"Big Spring\"},{\"name\":\"Blanco\",\"code\":\"Blanco\"},{\"name\":\"Boca Chica\",\"code\":\"Boca Chica\"},{\"name\":\"Bonham\",\"code\":\"Bonham\"},{\"name\":\"Brazos Bend\",\"code\":\"Brazos Bend\"},{\"name\":\"Buescher\",\"code\":\"Buescher\"},{\"name\":\"Caddo Lake\",\"code\":\"Caddo Lake\"},{\"name\":\"Caprock Canyons\",\"code\":\"Caprock Canyons\"},{\"name\":\"Caprock Canyons Trailway\",\"code\":\"Caprock Canyons Trailway\"},{\"",
+   "laredo": [
+    {
+     "OBJECTID": 109,
+     "ParkName": "Lake Casa Blanca International",
+     "Campground": "Area M",
+     "Creator": "TPWD_StateParks",
+     "CreatedDate": 1709335538635,
+     "LastEditor": "TPWD_StateParks",
+     "LastEditDate": 1709335538635,
+     "GlobalID": "dafabcc6-f0ec-4d79-b733-bdc633215fa0"
+    },
+    {
+     "OBJECTID": 107,
+     "ParkName": "Lake Casa Blanca International",
+     "Campground": "Area J",
+     "Creator": "TPWD_StateParks",
+     "CreatedDate": 1709335538635,
+     "LastEditor": "TPWD_StateParks",
+     "LastEditDate": 1709335538635,
+     "GlobalID": "7fa20df5-3194-4e22-b08c-5364fa2216b3"
+    },
+    {
+     "OBJECTID": 108,
+     "ParkName": "Lake Casa Blanca International",
+     "Campground": "Area N",
+     "Creator": "TPWD_StateParks",
+     "CreatedDate": 1709335538635,
+     "LastEditor": "TPWD_StateParks",
+     "LastEditDate": 1709335538635,
+     "GlobalID": "82fb7dff-921c-45d7-ab9d-d596d07afb11"
+    }
+   ]
+  },
+  "layer3": {
+   "name": "Day Use Area",
+   "geom": "esriGeometryPoint",
+   "fields": [
+    "OBJECTID",
+    "ParkName",
+    "SiteName",
+    "Creator",
+    "CreatedDate",
+    "LastEditor",
+    "LastEditDate",
+    "GlobalID"
+   ],
+   "count": "{\"count\":258}",
+   "sample": "{\"objectIdFieldName\":\"OBJECTID\",\"uniqueIdField\":{\"name\":\"OBJECTID\",\"isSystemMaintained\":true},\"globalIdFieldName\":\"GlobalID\",\"geometryType\":\"esriGeometryPoint\",\"spatialReference\":{\"wkid\":4326,\"latestWkid\":4326},\"fields\":[{\"name\":\"OBJECTID\",\"type\":\"esriFieldTypeOID\",\"alias\":\"OBJECTID\",\"sqlType\":\"sqlTypeOther\",\"domain\":null,\"defaultValue\":null},{\"name\":\"ParkName\",\"type\":\"esriFieldTypeString\",\"alias\":\"Park Name\",\"sqlType\":\"sqlTypeOther\",\"length\":50,\"domain\":{\"type\":\"codedValue\",\"name\":\"ParkName\",\"mergePolicy\":\"esriMPTDefaultValue\",\"splitPolicy\":\"esriSPTDefaultValue\",\"description\":\"Name only for each TPWD site\",\"codedValues\":[{\"name\":\"Abilene\",\"code\":\"Abilene\"},{\"name\":\"Albert and Bessie Kronkosky\",\"code\":\"Albert and Bessie Kronkosky\"},{\"name\":\"Atlanta\",\"code\":\"Atlanta\"},{\"name\":\"Balmorhea\",\"code\":\"Balmorhea\"},{\"name\":\"Barrington Farm Site\",\"code\":\"Barrington Farm Site\"},{\"name\":\"Barton Warnock Visitor Center\",\"code\":\"Barton Warnock Visitor Center\"},{\"name\":\"Bastrop\",\"code\":\"Bastrop\"},{\"name\":\"Battleship Texas\",\"code\":\"Battleship Texas\"},{\"name\":\"Big Bend Ranch\",\"code\":\"Big Bend Ranch\"},{\"name\":\"Big Spring\",\"code\":\"Big Spring\"},{\"name\":\"Blanco\",\"code\":\"Blanco\"},{\"name\":\"Boca Chica\",\"code\":\"Boca Chica\"},{\"name\":\"Bonham\",\"code\":\"Bonham\"},{\"name\":\"Brazos Bend\",\"code\":\"Brazos Bend\"},{\"name\":\"Buescher\",\"code\":\"Buescher\"},{\"name\":\"Caddo Lake\",\"code\":\"Caddo Lake\"},{\"name\":\"Caprock Canyons\",\"code\":\"Caprock Canyons\"},{\"name\":\"Caprock Canyons Trailway\",\"code\":\"Caprock Canyons Trailway\"},{\"",
+   "laredo": [
+    {
+     "OBJECTID": 69,
+     "ParkName": "Lake Casa Blanca International",
+     "SiteName": "Day Use Area B",
+     "Creator": "TPWD_StateParks",
+     "CreatedDate": 1709335538792,
+     "LastEditor": "TPWD_StateParks",
+     "LastEditDate": 1709335538792,
+     "GlobalID": "616fdf12-fb76-44ca-a47f-d43c2b88a628"
+    },
+    {
+     "OBJECTID": 72,
+     "ParkName": "Lake Casa Blanca International",
+     "SiteName": "Day Use Area H",
+     "Creator": "TPWD_StateParks",
+     "CreatedDate": 1709335538792,
+     "LastEditor": "TPWD_StateParks",
+     "LastEditDate": 1709335538792,
+     "GlobalID": "03e654bc-0d93-4d04-a98d-2a79a99fcaaa"
+    },
+    {
+     "OBJECTID": 126,
+     "ParkName": "Lake Casa Blanca International",
+     "SiteName": "Group Picnic Area",
+     "Creator": "TPWD_StateParks",
+     "CreatedDate": 1709335538792,
+     "LastEditor": "TPWD_StateParks",
+     "LastEditDate": 1709335538792,
+     "GlobalID": "9610d9fb-2bc8-4aae-8487-a23e91b8c8f7"
+    },
+    {
+     "OBJECTID": 70,
+     "ParkName": "Lake Casa Blanca International",
+     "SiteName": "Day Use Area E",
+     "Creator": "TPWD_StateParks",
+     "CreatedDate": 1709335538792,
+     "LastEditor": "TPWD_StateParks",
+     "LastEditDate": 1709335538792,
+     "GlobalID": "f26feaf9-7335-49e5-8009-d47a239f88f2"
+    },
+    {
+     "OBJECTID": 125,
+     "ParkName": "Lake Casa Blanca International",
+     "SiteName": "Picnic Area",
+     "Creator": "TPWD_StateParks",
+     "CreatedDate": 1709335538792,
+     "LastEditor": "TPWD_StateParks",
+     "LastEditDate": 1709335538792,
+     "GlobalID": "66762abd-4a50-4cdc-ab7f-b34b1b10cf4a"
+    },
+    {
+     "OBJECTID": 73,
+     "ParkName": "Lake Casa Blanca International",
+     "SiteName": "Area I",
+     "Creator": "TPWD_StateParks",
+     "CreatedDate": 1709335538792,
+     "LastEditor": "TPWD_StateParks",
+     "LastEditDate": 1709335538792,
+     "GlobalID": "bbce4be1-3f08-4dbe-8229-3c1a7b19ba69"
+    }
+   ]
+  }
+ },
+ "Texas_State_Parks_Headquarters__Access_Points": {
+  "s": 200,
+  "layers": [
+   "0 TexasStateParks_Headquarter_Access_Points"
+  ],
+  "layer0": {
+   "name": "TexasStateParks_Headquarter_Access_Points",
+   "geom": "esriGeometryPoint",
+   "fields": [
+    "FID",
+    "OBJECTID",
+    "LoCode",
+    "Name",
+    "Type",
+    "Comments",
+    "URL",
+    "Phone",
+    "Street",
+    "City",
+    "Zip",
+    "County",
+    "UTMZone",
+    "UTMX",
+    "UTMY",
+    "DMSX",
+    "DMSY",
+    "DDX",
+    "DDY",
+    "DDMX",
+    "DDMY"
+   ],
+   "count": "{\"count\":129,\"extent\":{\"xmin\":-11857466.1592,\"ymin\":2998677.2285000011,\"xmax\":-1",
+   "sample": "{\"objectIdFieldName\":\"FID\",\"uniqueIdField\":{\"name\":\"FID\",\"isSystemMaintained\":true},\"globalIdFieldName\":\"\",\"geometryType\":\"esriGeometryPoint\",\"spatialReference\":{\"wkid\":4326,\"latestWkid\":4326},\"fields\":[{\"name\":\"FID\",\"type\":\"esriFieldTypeOID\",\"alias\":\"FID\",\"sqlType\":\"sqlTypeOther\",\"domain\":null,\"defaultValue\":null},{\"name\":\"OBJECTID\",\"type\":\"esriFieldTypeInteger\",\"alias\":\"OBJECTID\",\"sqlType\":\"sqlTypeOther\",\"domain\":null,\"defaultValue\":0},{\"name\":\"LoCode\",\"type\":\"esriFieldTypeString\",\"alias\":\"LoCode\",\"sqlType\":\"sqlTypeOther\",\"length\":5,\"domain\":null,\"defaultValue\":null},{\"name\":\"Name\",\"type\":\"esriFieldTypeString\",\"alias\":\"Name\",\"sqlType\":\"sqlTypeOther\",\"length\":254,\"domain\":null,\"defaultValue\":null},{\"name\":\"Type\",\"type\":\"esriFieldTypeString\",\"alias\":\"Type\",\"sqlType\":\"sqlTypeOther\",\"length\":254,\"domain\":null,\"defaultValue\":null},{\"name\":\"Comments\",\"type\":\"esriFieldTypeString\",\"alias\":\"Comments\",\"sqlType\":\"sqlTypeOther\",\"length\":75,\"domain\":null,\"defaultValue\":null},{\"name\":\"URL\",\"type\":\"esriFieldTypeString\",\"alias\":\"URL\",\"sqlType\":\"sqlTypeOther\",\"length\":254,\"domain\":null,\"defaultValue\":null},{\"name\":\"Phone\",\"type\":\"esriFieldTypeString\",\"alias\":\"Phone\",\"sqlType\":\"sqlTypeOther\",\"length\":254,\"domain\":null,\"defaultValue\":null},{\"name\":\"Street\",\"type\":\"esriFieldTypeString\",\"alias\":\"Street\",\"sqlType\":\"sqlTypeOther\",\"length\":254,\"domain\":null,\"defaultValue\":null},{\"name\":\"City\",\"type\":\"esriFieldTypeString\",\"alias\":\"City\",\"sqlType\":\"sqlTypeOther\",\"length\":254,\"domain\":null,\"defaultVa",
+   "laredo": [
+    {
+     "FID": 67,
+     "OBJECTID": 67,
+     "LoCode": "P156",
+     "Name": "Lake Casa Blanca International",
+     "Type": "State Park",
+     "Comments": "Park Headquarters",
+     "URL": "http://www.tpwd.state.tx.us/state-parks/lake-casa-blanca",
+     "Phone": "(956) 725-3826",
+     "Street": "5102 Bob Bullock Loop",
+     "City": "Laredo",
+     "Zip": "78044",
+     "County": "Webb",
+     "UTMZone": 14,
+     "UTMX": 455431.366137,
+     "UTMY": 3046255.8801,
+     "DMSX": "-99° 27' 4.977\"",
+     "DMSY": "27° 32' 21.634\"",
+     "DDX": -99.451382523,
+     "DDY": 27.5393427246,
+     "DDMX": "-99° 27.083'",
+     "DDMY": "27° 32.361'"
+    }
+   ]
+  }
+ },
+ "Native_Fish_Conservation_Areas_(v2026)": {
+  "s": 200,
+  "layers": [
+   "0 Native_Fish_Conservation_Areas_(v2026)"
+  ],
+  "layer0": {
+   "name": "Native_Fish_Conservation_Areas_(v2026)",
+   "geom": "esriGeometryPolygon",
+   "fields": [
+    "FID",
+    "NFCA_Unit",
+    "HUC12",
+    "Name_HUC12",
+    "richness",
+    "SppList",
+    "Shape_Leng",
+    "Shape_Area",
+    "Version",
+    "Shape__Area",
+    "Shape__Length"
+   ],
+   "count": "{\"count\":2201}",
+   "sample": "{\"objectIdFieldName\":\"FID\",\"uniqueIdField\":{\"name\":\"FID\",\"isSystemMaintained\":true},\"globalIdFieldName\":\"\",\"geometryProperties\":{\"shapeAreaFieldName\":\"Shape__Area\",\"shapeLengthFieldName\":\"Shape__Length\",\"units\":\"esriMeters\"},\"geometryType\":\"esriGeometryPolygon\",\"spatialReference\":{\"wkid\":4326,\"latestWkid\":4326},\"fields\":[{\"name\":\"FID\",\"type\":\"esriFieldTypeOID\",\"alias\":\"FID\",\"sqlType\":\"sqlTypeInteger\",\"domain\":null,\"defaultValue\":null},{\"name\":\"NFCA_Unit\",\"type\":\"esriFieldTypeString\",\"alias\":\"NFCA_Unit\",\"sqlType\":\"sqlTypeNVarchar\",\"length\":254,\"domain\":null,\"defaultValue\":null},{\"name\":\"HUC12\",\"type\":\"esriFieldTypeString\",\"alias\":\"HUC12\",\"sqlType\":\"sqlTypeNVarchar\",\"length\":12,\"domain\":null,\"defaultValue\":null},{\"name\":\"Name_HUC12\",\"type\":\"esriFieldTypeString\",\"alias\":\"Name_HUC12\",\"sqlType\":\"sqlTypeNVarchar\",\"length\":120,\"domain\":null,\"defaultValue\":null},{\"name\":\"richness\",\"type\":\"esriFieldTypeInteger\",\"alias\":\"richness\",\"sqlType\":\"sqlTypeInteger\",\"domain\":null,\"defaultValue\":null},{\"name\":\"SppList\",\"type\":\"esriFieldTypeString\",\"alias\":\"SppList\",\"sqlType\":\"sqlTypeNVarchar\",\"length\":254,\"domain\":null,\"defaultValue\":null},{\"name\":\"Shape_Leng\",\"type\":\"esriFieldTypeDouble\",\"alias\":\"Shape_Leng\",\"sqlType\":\"sqlTypeFloat\",\"domain\":null,\"defaultValue\":null},{\"name\":\"Shape_Area\",\"type\":\"esriFieldTypeDouble\",\"alias\":\"Shape_Area\",\"sqlType\":\"sqlTypeFloat\",\"domain\":null,\"defaultValue\":null},{\"name\":\"Version\",\"type\":\"esriFieldTypeString\",\"alias\":\"Version\",\"sqlType\":\"sqlTypeNVarchar\",\"length",
+   "laredo": [
+    {
+     "FID": 1780,
+     "NFCA_Unit": "Rio Grande - Lower",
+     "HUC12": "130800022806",
+     "Name_HUC12": "San Idelfonso Creek-Rio Grande",
+     "richness": 8,
+     "SppList": "Alligator gar, Tamaulipas shiner, Cycleptus_sp, Speckled chub, Headwater catfish, Texas shiner, Rio Grande shiner, Longnose dace",
+     "Shape_Leng": 33003.490116,
+     "Shape_Area": 42803293.4873,
+     "Version": "v2026",
+     "Shape__Area": 54545250.103515625,
+     "Shape__Length": 37276.1991042536
+    },
+    {
+     "FID": 1789,
+     "NFCA_Unit": "Rio Grande - Lower",
+     "HUC12": "130800022809",
+     "Name_HUC12": "Arroyo Las Animas-Rio Grande",
+     "richness": 5,
+     "SppList": "Alligator gar, Cycleptus_sp, Speckled chub, Tamaulipas shiner, Rio Grande shiner",
+     "Shape_Leng": 42741.2447064,
+     "Shape_Area": 52495560.1057,
+     "Version": "v2026",
+     "Shape__Area": 66784643.787109375,
+     "Shape__Length": 48231.20831104425
+    },
+    {
+     "FID": 1862,
+     "NFCA_Unit": "Rio Grande - Lower",
+     "HUC12": "130800022808",
+     "Name_HUC12": "Becerra Creek",
+     "richness": 4,
+     "SppList": "Alligator gar, Cycleptus_sp, Speckled chub, Tamaulipas shiner",
+     "Shape_Leng": 60039.4819825,
+     "Shape_Area": 101411621.801,
+     "Version": "v2026",
+     "Shape__Area": 129062494.56054688,
+     "Shape__Length": 67774.41085333754
+    },
+    {
+     "FID": 1861,
+     "NFCA_Unit": "Rio Grande - Lower",
+     "HUC12": "130800022805",
+     "Name_HUC12": "City of Laredo-Chacon Creek",
+     "richness": 10,
+     "SppList": "Headwater catfish, Longlip jumprock, Texas shiner, Tamaulipas shiner, Alligator gar, Proserpine darter, Cycleptus_sp, Speckled chub, Rio Grande shiner, Longnose dace",
+     "Shape_Leng": 50826.2207016,
+     "Shape_Area": 97918993.4536,
+     "Version": "v2026",
+     "Shape__Area": 124939612.78125,
+     "Shape__Length": 57419.746788806646
+    },
+    {
+     "FID": 1846,
+     "NFCA_Unit": "Rio Grande - Lower",
+     "HUC12": "130800022802",
+     "Name_HUC12": "Zacata Creek-Rio Grande",
+     "richness": 11,
+     "SppList": "Headwater catfish, Longlip jumprock, Tamaulipas shiner, Alligator gar, Cycleptus_sp, Speckled chub, Proserpine darter, Texas shiner, Rio Grande darter, Rio Grande shiner, Longnose dace",
+     "Shape_Leng": 54620.9061439,
+     "Shape_Area": 102605953.954,
+     "Version": "v2026",
+     "Shape__Area": 131115633.19921875,
+     "Shape__Length": 61770.92633676394
+    },
+    {
+     "FID": 1845,
+     "NFCA_Unit": "Rio Grande - Lower",
+     "HUC12": "130800022801",
+     "Name_HUC12": "Sombrerito Creek",
+     "richness": 9,
+     "SppList": "Longlip jumprock, Headwater catfish, Proserpine darter, Alligator gar, Cycleptus_sp, Rio Grande darter, Speckled chub, Tamaulipas shiner, Rio Grande shiner",
+     "Shape_Leng": 64852.1830374,
+     "Shape_Area": 152001117.294,
+     "Version": "v2026",
+     "Shape__Area": 194708127.30859375,
+     "Shape__Length": 73432.63240368257
+    }
+   ]
+  }
+ },
+ "raca": {
+  "n": 25,
+  "sample": [
+   {
+    "OBJECTID": 53,
+    "RACA_site_name": "John Knox Ranch",
+    "River": "Blanco",
+    "Latitude": 29.96724785,
+    "Longitude": -98.18973049,
+    "Lease_Status": "current",
+    "GlobalID": "{08F389D7-D095-4A83-95BF-6732237EFF59}",
+    "Creator": "GIS",
+    "CreatedDate": 1700227766000,
+    "LastEditor": "GIS",
+    "LastEditDate": 1787082576000,
+    "url": "https://tpwd.texas.gov/fishboat/fish/recreational/rivers/lease_access/blanco_knox.phtml",
+    "Description": "Located on the south bank of the Blanco River in Hays County",
+    "Directions": "https://goo.gl/maps/Kihi7BXKcQo7dadX8",
+    "MapLink": "https://tpwd.texas.gov/fishboat/fish/recreational/rivers/images/blanco_access.png"
+   },
+   {
+    "OBJECTID": 54,
+    "RACA_site_name": "Brazos Outdoor Center",
+    "River": "Brazos",
+    "Latitude": 32.27095163,
+    "Longitude": -97.66411154,
+    "Lease_Status": "current",
+    "GlobalID": "{4FB1ABC1-3F97-46BB-9777-F9ED0A6F4192}",
+    "Creator": "GIS",
+    "CreatedDate": 1700227766000,
+    "LastEditor": "GIS",
+    "LastEditDate": 1787082627000,
+    "url": "https://tpwd.texas.gov/fishboat/fish/recreational/rivers/lease_access/brazos_outdoor_center.phtml",
+    "Description": "Located on the west bank of the Brazos River near Glen Rose, TX in Somervell County, downstream from Lake Granbury. Phone: (682) 262-0925",
+    "Directions": "https://www.google.com/maps?daddr=32.271261,%20-97.666546",
+    "MapLink": "https://tpwd.texas.gov/fishboat/fish/recreational/rivers/images/Brazos-Outdoor-Center.png"
+   },
+   {
+    "OBJECTID": 56,
+    "RACA_site_name": "Spivey Crossing RV Park",
+    "River": "Brazos",
+    "Latitude": 31.801114,
+    "Longitude": -97.307315,
+    "Lease_Status": "current",
+    "GlobalID": "{C28CA4D2-68FD-497C-A45B-165DAA960564}",
+    "Creator": "GIS",
+    "CreatedDate": 1700227766000,
+    "LastEditor": "GIS",
+    "LastEditDate": 1787141372000,
+    "url": "https://tpwd.texas.gov/fishboat/fish/recreational/rivers/lease_access/spivey_crossing.phtml",
+    "Description": "East bank of the Brazos River near Aquilla, in Hill County\r\nPhone: (254) 659-7265 (cell), (254) 694-4256 (home)",
+    "Directions": "https://www.google.com/maps?daddr=31.796011,%20-97.305089",
+    "MapLink": "https://tpwd.texas.gov/fishboat/fish/recreational/rivers/images/brazos_river_access.png"
+   }
+  ]
+ },
+ "regs-cb": {
+  "s": 200,
+  "len": 50612,
+  "text": "Parks Find a Park Reservations Park Passes Maps & Publications Park Events Park FAQs Park Rules Hunting Buy a Hunting License Hunting Regulations Public Hunting Hunter Education Seasons by County Season Dates by Animal Hunting Permits Fishing Buy a Fishing License Fishing Regulations Where to Fish Fishing Reports Fishing Programs Fishing FAQs Fishing Permits Boating Title, Registration & Tax Online Tools and Forms Office Locations Boater Education Boating Laws Boating FAQs Boating Permits Game Warden Field Notes Career Opportunities Law Enforcement Offices Operation Game Thief Activities Camping & Lodging Hiking & Nature Walks Swimming Boating & Paddling All Activities Wildlife Wildlife Fact Sheets Wildlife FAQs Endangered Species Game Management Wildlife Management Areas for Conservation Research Land & Water Lake Finder River Guide Private Lands Invasive Species Landowner Assistance Education Classroom Resources Hunter Education Boater Education Angler Education Water Education Media News TPW Magazine Video Social Media Television Show Work & Volunteer Jobs & Careers Volunteer Opportunities Internships Recruiting Events Friends Groups Calendar of Events Maps & Data Sign Up for Email Contact Us Donate Accessibility Español Fishing, Boating & Hunting Regulations Licenses Fishing Boating Hunting Fishing, Boating & Hunting Regulations App Download Outdoor Annual app for fishing and boating rules on the go. Fishing Regulations for Casa Blanca To combat the spread of invasive zebra mussels, the law requires draining of water from boats and onboard receptacles when leaving or approaching public fresh waters. Black bass For largemouth bass, minimum length limit = 18 inches. For smallmouth bass (if present), minimum length limit = 14 inches. No minimum length limit for Alabama, Guadalupe, and spotted bass. Daily bag for all black bass species is 5 in any combination. Carp There is no minimum length limit or daily bag limit for common carp. Catfish For channel and blue catfish, their hybrids and subspecies, 25 (in any combination - only 10 can be 20 inches or greater in length). For flathead catfish, minimum length = 18 inches and daily bag limit = 5. Crappie For white and black crappie, their hybrids and subspecies, minimum length limit = 10 inches. Daily bag limit = 25 in any combination. Gar For alligator gar, daily bag limit is 1 fish of any size. No bag limits on other species of gar. Mandatory Harvest Reporting - All alligator gar harvested from the public waters of the state other than Falcon International Reservoir must be reported within 24 hours to the department via mobile app or online. Report your harvest with &quot;Texas Hunt & Fish&quot; app . Certain areas may be temporarily closed to alligator gar fishing when optimum spawning conditions occur. Get details . Sunfish There is no minimum length or daily bag limit on bluegill, redear, warmouth or other species of sunfish. Trout For rainbow and brown trout, their hybrids and subspecies, there is no minimum length and daily bag limit = 5 trout in any combination. White bass For white bass, minimum length = 10 inches and daily bag is 25. Striped bass and their Hybrids For striped and hybrid striped bass, minimum length limit = 18 inches and daily bag limit = 5 in any combination. Email Updates Sign Up for Email Updates. Your email address Subscribe account_circle Manage My Subscriptions archive E-Newsletter Archive Your contact information is used to deliver requested updates",
+  "links": []
+ },
+ "regs-falcon": {
+  "s": 200,
+  "len": 50249,
+  "text": "Parks Find a Park Reservations Park Passes Maps & Publications Park Events Park FAQs Park Rules Hunting Buy a Hunting License Hunting Regulations Public Hunting Hunter Education Seasons by County Season Dates by Animal Hunting Permits Fishing Buy a Fishing License Fishing Regulations Where to Fish Fishing Reports Fishing Programs Fishing FAQs Fishing Permits Boating Title, Registration & Tax Online Tools and Forms Office Locations Boater Education Boating Laws Boating FAQs Boating Permits Game Warden Field Notes Career Opportunities Law Enforcement Offices Operation Game Thief Activities Camping & Lodging Hiking & Nature Walks Swimming Boating & Paddling All Activities Wildlife Wildlife Fact Sheets Wildlife FAQs Endangered Species Game Management Wildlife Management Areas for Conservation Research Land & Water Lake Finder River Guide Private Lands Invasive Species Landowner Assistance Education Classroom Resources Hunter Education Boater Education Angler Education Water Education Media News TPW Magazine Video Social Media Television Show Work & Volunteer Jobs & Careers Volunteer Opportunities Internships Recruiting Events Friends Groups Calendar of Events Maps & Data Sign Up for Email Contact Us Donate Accessibility Español Fishing, Boating & Hunting Regulations Licenses Fishing Boating Hunting Fishing, Boating & Hunting Regulations App Download Outdoor Annual app for fishing and boating rules on the go. Fishing Regulations for Falcon To combat the spread of invasive zebra mussels, the law requires draining of water from boats and onboard receptacles when leaving or approaching public fresh waters. Black bass For largemouth and smallmouth bass, minimum length limit = 14 inches. No minimum length limit for Alabama, Guadalupe, and spotted bass. Daily bag limit for all black bass species is 5 in any combination. Carp There is no minimum length limit or daily bag limit for common carp. Catfish For channel and blue catfish, their hybrids and subspecies, 25 (in any combination - only 10 can be 20 inches or greater in length). For flathead catfish, minimum length = 18 inches and daily bag limit = 5. Crappie For white and black crappie, their hybrids and subspecies, minimum length limit = 10 inches. Daily bag limit = 25 in any combination. Gar For alligator gar, daily bag limit = 5 fish and possession limit = 10. No bag or possession limits on other species of gar. Mandatory harvest reporting of alligator gar harvested is not required for Falcon. Certain areas may be temporarily closed to alligator gar fishing when optimum spawning conditions occur. Get details . Sunfish There is no minimum length or daily bag limit on bluegill, redear, warmouth or other species of sunfish. Trout For rainbow and brown trout, their hybrids and subspecies, there is no minimum length and daily bag limit = 5 trout in any combination. White bass For white bass, minimum length = 10 inches and daily bag is 25. Striped bass and their Hybrids For striped and hybrid striped bass, minimum length limit = 18 inches and daily bag limit = 5 in any combination. Email Updates Sign Up for Email Updates. Your email address Subscribe account_circle Manage My Subscriptions archive E-Newsletter Archive Your contact information is used to deliver requested updates or to access your subscriber preferences. Children under 13 years of age must have a parent/guardian&apos;s consent before providing any personal information to the agency. Email subscriber privacy policy and cookie",
+  "links": []
+ },
+ "regs-amistad": {
+  "s": 500,
+  "len": 0,
+  "text": "",
+  "links": []
+ },
+ "records-cb": {
+  "s": 200,
+  "len": 50945,
+  "text": "Parks Find a Park Reservations Park Passes Maps & Publications Park Events Park FAQs Park Rules Hunting Buy a Hunting License Hunting Regulations Public Hunting Hunter Education Seasons by County Season Dates by Animal Hunting Permits Fishing Buy a Fishing License Fishing Regulations Where to Fish Fishing Reports Fishing Programs Fishing FAQs Fishing Permits Boating Title, Registration & Tax Online Tools and Forms Office Locations Boater Education Boating Laws Boating FAQs Boating Permits Game Warden Field Notes Career Opportunities Law Enforcement Offices Operation Game Thief Activities Camping & Lodging Hiking & Nature Walks Swimming Boating & Paddling All Activities Wildlife Wildlife Fact Sheets Wildlife FAQs Endangered Species Game Management Wildlife Management Areas for Conservation Research Land & Water Lake Finder River Guide Private Lands Invasive Species Landowner Assistance Education Classroom Resources Hunter Education Boater Education Angler Education Water Education Media News TPW Magazine Video Social Media Television Show Work & Volunteer Jobs & Careers Volunteer Opportunities Internships Recruiting Events Friends Groups Calendar of Events Maps & Data Sign Up for Email Contact Us Donate Accessibility Español Water Body Records for Casa Blanca Updated December 5, 2026 Weight Records | Catch & Release Records | Return to record search | Submit your record! Weight Records This page ranks weight records caught by rod & reel, fly rod and bow fishing. All-Tackle rankings are displayed on a separate page. All-Ages Rod & Reel Species Weight Length Date Angler Bait or Lure Bass, Largemouth 14.79 0.00 Mar 24, 2010 Jesse Perez Powerbait worm Catfish, Flathead 50.00 46.00 Jan 29, 2006 Zachary Bauer DD22 Crappie, White 1.41 14.00 Nov 3, 2019 Jared L. Gonzales handtied jig Sunfish, Bluegill 0.53 8.50 Mar 25, 2019 Chuck Dewey worm Junior Angler Rod & Reel Species Weight Length Date Angler Bait or Lure Catfish, Flathead 50.00 46.00 Jan 29, 2006 Zachary Bauer DD22 Catch and Release Records (by length) All Ages Rod & Reel Species Length Date Angler Bait or Lure Bass, Largemouth 24.50 Apr 16, 2024 Ricardo Rodriguez II Texas Rig Zoom Craw Email Updates Sign Up for Email Updates. Your email address Subscribe account_circle Manage My Subscriptions archive E-Newsletter Archive Your contact information is used to deliver requested updates or to access your subscriber preferences. Children under 13 years of age must have a parent/guardian&apos;s consent before providing any personal information to the agency. Email subscriber privacy policy and cookie statement . Back to Top expand_less Back to Top Contact Us (512) 389-4800 or (800) 792-1112 About General Information Office Locations Compact with Texans Jobs & Careers Publications Volunteer Opportunities General Policies General FAQs Doing Business Agency Forms Permits Grants & Assistance Bids & Vendor Opportunities Surplus Property Contract Reports TPW Commission Commission Members Commission Meetings Advisory Committees Public Comment Website Policies Privacy & Security Accessibility Policy Linking Policy Copyright Policy Disclaimer All Site Policies Intranet Statewide Information Texas.gov Homeland Security TRAIL Archives Texas Transparency Texas Tourism Texas Veterans Portal Connect Social Media Questions & Comments Open Records Compliments and Complaints Report Fraud Texas Parks and Wildlife 4200 Smith School Rd. Austin, TX 78744 (512) 389-4800 (800) 792-1112 TPW Foundation Official",
+  "links": [
+   "alltackle.php?WB_code=0149"
+  ]
+ },
+ "cfl5": {
+  "s": 200,
+  "len": 52588,
+  "text": "Parks Find a Park Reservations Park Passes Maps & Publications Park Events Park FAQs Park Rules Hunting Buy a Hunting License Hunting Regulations Public Hunting Hunter Education Seasons by County Season Dates by Animal Hunting Permits Fishing Buy a Fishing License Fishing Regulations Where to Fish Fishing Reports Fishing Programs Fishing FAQs Fishing Permits Boating Title, Registration & Tax Online Tools and Forms Office Locations Boater Education Boating Laws Boating FAQs Boating Permits Game Warden Field Notes Career Opportunities Law Enforcement Offices Operation Game Thief Activities Camping & Lodging Hiking & Nature Walks Swimming Boating & Paddling All Activities Wildlife Wildlife Fact Sheets Wildlife FAQs Endangered Species Game Management Wildlife Management Areas for Conservation Research Land & Water Lake Finder River Guide Private Lands Invasive Species Landowner Assistance Education Classroom Resources Hunter Education Boater Education Angler Education Water Education Media News TPW Magazine Video Social Media Television Show Work & Volunteer Jobs & Careers Volunteer Opportunities Internships Recruiting Events Friends Groups Calendar of Events Maps & Data Sign Up for Email Contact Us Donate Accessibility Español Freshwater Fishing Possession and Transport of Exotic Aquatic Species Licenses & Regulations ShareLunkers Fish Identification Fish Consumption Texas Freshwater Fisheries Center See also: Texas Lake Finder (fishing information for 150+ major reservoirs) Texas Community Fishing Lakes Community Fishing Lakes (CFL) : All public impoundments 75 acres or smaller located totally within an incorporated city limits or a municipal, city, county, or state park. These small lakes are subject to special regulations . Visit our online stocking reports for a stocking history of your local lake. --> Big Bend | Gulf Coast | Hill Country | Panhandle | Pineywoods | Prairies & Lakes | South Texas Email Updates Sign Up for Email Updates. Your email address Subscribe account_circle Manage My Subscriptions archive E-Newsletter Archive Your contact information is used to deliver requested updates or to access your subscriber preferences. Children under 13 years of age must have a parent/guardian&apos;s consent before providing any personal information to the agency. Email subscriber privacy policy and cookie statement . Back to Top expand_less Back to Top Contact Us (512) 389-4800 or (800) 792-1112 About General Information Office Locations Compact with Texans Jobs & Careers Publications Volunteer Opportunities General Policies General FAQs Doing Business Agency Forms Permits Grants & Assistance Bids & Vendor Opportunities Surplus Property Contract Reports TPW Commission Commission Members Commission Meetings Advisory Committees Public Comment Website Policies Privacy & Security Accessibility Policy Linking Policy Copyright Policy Disclaimer All Site Policies Intranet Statewide Information Texas.gov Homeland Security TRAIL Archives Texas Transparency Texas Tourism Texas Veterans Portal Connect Social Media Questions & Comments Open Records Compliments and Complaints Report Fraud Texas Parks and Wildlife 4200 Smith School Rd. Austin, TX 78744 (512) 389-4800 (800) 792-1112 TPW Foundation Official Non-Profit Partner Report crimes against wildlife TPWD complies with Federal civil rights laws and is committed to providing its programs and services without discrimination. See the TPWD Nondiscrimination Policy . Content of this site &copy;",
+  "links": [
+   "/fishboat/fish/action/fishregs2.php?water=cfl0",
+   "/fishboat/fish/management/stocking/fishstock_smallwater.phtml",
+   "cfl_r7.phtml?r=7",
+   "cfl_r4.phtml?r=4",
+   "cfl_r6.phtml?r=6",
+   "cfl_r1.phtml?r=1",
+   "cfl_r3.phtml?r=3",
+   "cfl_r2.phtml?r=2",
+   "cfl_r5.phtml?r=5"
+  ]
+ },
+ "cfl": {
+  "s": 200,
+  "len": 52588,
+  "text": "Parks Find a Park Reservations Park Passes Maps & Publications Park Events Park FAQs Park Rules Hunting Buy a Hunting License Hunting Regulations Public Hunting Hunter Education Seasons by County Season Dates by Animal Hunting Permits Fishing Buy a Fishing License Fishing Regulations Where to Fish Fishing Reports Fishing Programs Fishing FAQs Fishing Permits Boating Title, Registration & Tax Online Tools and Forms Office Locations Boater Education Boating Laws Boating FAQs Boating Permits Game Warden Field Notes Career Opportunities Law Enforcement Offices Operation Game Thief Activities Camping & Lodging Hiking & Nature Walks Swimming Boating & Paddling All Activities Wildlife Wildlife Fact Sheets Wildlife FAQs Endangered Species Game Management Wildlife Management Areas for Conservation Research Land & Water Lake Finder River Guide Private Lands Invasive Species Landowner Assistance Education Classroom Resources Hunter Education Boater Education Angler Education Water Education Media News TPW Magazine Video Social Media Television Show Work & Volunteer Jobs & Careers Volunteer Opportunities Internships Recruiting Events Friends Groups Calendar of Events Maps & Data Sign Up for Email Contact Us Donate Accessibility Español Freshwater Fishing Possession and Transport of Exotic Aquatic Species Licenses & Regulations ShareLunkers Fish Identification Fish Consumption Texas Freshwater Fisheries Center See also: Texas Lake Finder (fishing information for 150+ major reservoirs) Texas Community Fishing Lakes Community Fishing Lakes (CFL) : All public impoundments 75 acres or smaller located totally within an incorporated city limits or a municipal, city, county, or state park. These small lakes are subject to special regulations . Visit our online stocking reports for a stocking history of your local lake. --> Big Bend | Gulf Coast | Hill Country | Panhandle | Pineywoods | Prairies & Lakes | South Texas Email Updates Sign Up for Email Updates. Your email address Subscribe account_circle Manage My Subscriptions archive E-Newsletter Archive Your contact information is used to deliver requested updates or to access your subscriber preferences. Children under 13 years of age must have a parent/guardian&apos;s consent before providing any personal information to the agency. Email subscriber privacy policy and cookie statement . Back to Top expand_less Back to Top Contact Us (512) 389-4800 or (800) 792-1112 About General Information Office Locations Compact with Texans Jobs & Careers Publications Volunteer Opportunities General Policies General FAQs Doing Business Agency Forms Permits Grants & Assistance Bids & Vendor Opportunities Surplus Property Contract Reports TPW Commission Commission Members Commission Meetings Advisory Committees Public Comment Website Policies Privacy & Security Accessibility Policy Linking Policy Copyright Policy Disclaimer All Site Policies Intranet Statewide Information Texas.gov Homeland Security TRAIL Archives Texas Transparency Texas Tourism Texas Veterans Portal Connect Social Media Questions & Comments Open Records Compliments and Complaints Report Fraud Texas Parks and Wildlife 4200 Smith School Rd. Austin, TX 78744 (512) 389-4800 (800) 792-1112 TPW Foundation Official Non-Profit Partner Report crimes against wildlife TPWD complies with Federal civil rights laws and is committed to providing its programs and services without discrimination. See the TPWD Nondiscrimination Policy . Content of this site &copy;",
+  "links": [
+   "/fishboat/fish/action/fishregs2.php?water=cfl0",
+   "/fishboat/fish/management/stocking/fishstock_smallwater.phtml",
+   "cfl_r7.phtml?r=7",
+   "cfl_r4.phtml?r=4",
+   "cfl_r6.phtml?r=6",
+   "cfl_r1.phtml?r=1",
+   "cfl_r3.phtml?r=3",
+   "cfl_r2.phtml?r=2",
+   "cfl_r5.phtml?r=5"
+  ]
+ },
+ "nf": {
+  "s": 200,
+  "len": 102914,
+  "text": "Parks Find a Park Reservations Park Passes Maps & Publications Park Events Park FAQs Park Rules Hunting Buy a Hunting License Hunting Regulations Public Hunting Hunter Education Seasons by County Season Dates by Animal Hunting Permits Fishing Buy a Fishing License Fishing Regulations Where to Fish Fishing Reports Fishing Programs Fishing FAQs Fishing Permits Boating Title, Registration & Tax Online Tools and Forms Office Locations Boater Education Boating Laws Boating FAQs Boating Permits Game Warden Field Notes Career Opportunities Law Enforcement Offices Operation Game Thief Activities Camping & Lodging Hiking & Nature Walks Swimming Boating & Paddling All Activities Wildlife Wildlife Fact Sheets Wildlife FAQs Endangered Species Game Management Wildlife Management Areas for Conservation Research Land & Water Lake Finder River Guide Private Lands Invasive Species Landowner Assistance Education Classroom Resources Hunter Education Boater Education Angler Education Water Education Media News TPW Magazine Video Social Media Television Show Work & Volunteer Jobs & Careers Volunteer Opportunities Internships Recruiting Events Friends Groups Calendar of Events Maps & Data Sign Up for Email Contact Us Donate Accessibility Español Neighborhood Fishin&#39; About Where to Go What to Catch Fishing Resources Take kids fishing at Neighborhood Fishin&#39; lakes and ponds en español Neighborhood Fishin&#39; is fun and easy. Kids Fish Free - Kids 16 and under fish for free ( adults must buy their licenses ) Stocked Lakes - with fish big enough to catch and eat! Close to home - 18 clean, well-lit sites in city and county parks near picnic tables, parking and restrooms Sign up for email updates! Text NF to 1-855-784-3034 to get updates by text. Message and Data rates may apply; message frequency varies; text STOP to unsubscribe, text HELP for help. Terms and Conditions Where to Go Amarillo Medical Center South 1100 Wallace Blvd 7 acres Driving Directions Local TPWD Office (Amarillo) (806) 655-4341 Panhandle Fisheries on Facebook Local support from City of Amarillo Sign up for email updates! Text NF to 1-855-784-3034 to get updates by text. Message and Data rates may apply; message frequency varies; text STOP to unsubscribe, text HELP for help. Terms and Conditions Austin Bullfrog Pond Travis County East Metro Park 18701 Blake Manor Rd. 1 acre Driving Directions Kingfisher Lake Travis County East Metro Park 18701 Blake Manor Rd. 2 acres Driving Directions Austin Area Contact Local TPWD Office (512) 353-0072 Austin/San Marcos Fisheries on Facebook Local support from Travis Co. Parks Sign up for email updates! Text NF to 1-855-784-3034 to get updates by text. Message and Data rates may apply; message frequency varies; text STOP to unsubscribe, text HELP for help. Terms and Conditions College Station Central Park Pond 1 1000 Krenek Tap Road 2 acres Driving Directions Local TPWD Office (Houston/College Station) (979) 272-1430 Houston/College Station Fisheries on Facebook Local support from City of College Station Sign up for email updates! Text NF to 1-855-784-3034 to get updates by text. Message and Data rates may apply; message frequency varies; text STOP to unsubscribe, text HELP for help. Terms and Conditions Dallas-Fort Worth Chisholm Park 2200 Norwood Dr. 76054 Hurst 3 acres Tackle Loaner: Hurst Public Library 901 Precinct Line Road Contact: (817) 788-7300 Driving Directions Local support from BNSF Removal requested by Eddie 5/19/20 --> Greenbr",
+  "links": [
+   "/styles/css/neighborhood-fishin.1795017824.css",
+   "stocking.phtml"
+  ]
+ },
+ "stock-small": {
+  "s": 200,
+  "len": 129175,
+  "text": "Parks Find a Park Reservations Park Passes Maps & Publications Park Events Park FAQs Park Rules Hunting Buy a Hunting License Hunting Regulations Public Hunting Hunter Education Seasons by County Season Dates by Animal Hunting Permits Fishing Buy a Fishing License Fishing Regulations Where to Fish Fishing Reports Fishing Programs Fishing FAQs Fishing Permits Boating Title, Registration & Tax Online Tools and Forms Office Locations Boater Education Boating Laws Boating FAQs Boating Permits Game Warden Field Notes Career Opportunities Law Enforcement Offices Operation Game Thief Activities Camping & Lodging Hiking & Nature Walks Swimming Boating & Paddling All Activities Wildlife Wildlife Fact Sheets Wildlife FAQs Endangered Species Game Management Wildlife Management Areas for Conservation Research Land & Water Lake Finder River Guide Private Lands Invasive Species Landowner Assistance Education Classroom Resources Hunter Education Boater Education Angler Education Water Education Media News TPW Magazine Video Social Media Television Show Work & Volunteer Jobs & Careers Volunteer Opportunities Internships Recruiting Events Friends Groups Calendar of Events Maps & Data Sign Up for Email Contact Us Donate Accessibility Español Stocking Public Waters Reports by Species Reports by Water Body Major Lakes & Bays Rivers, Small Lakes & Ponds Rainbow Trout Stocking Neighborhood Fishin' Fish Stocking Reports Water Body Search - Rivers, Small Lakes, and Ponds 874 --> A - B - C - D - E - F - G - H - I - J - K - L - M - N - O - P - Q - R - S - T - U - V - W - X - Y - Z # 29th Street 75-Acre Lake A back to top Abernathy Community Lake Ablon Park (Garland) Adam Orgain Park Pond Airfield Falls West Fork Trinity River (Fort Worth) Albert Sallas County Park American Legion Park Pond Amsler Park Andrew Brown East Park (Coppell) Andrews City Arboretum-College Station Archer City Arthur Storey Park Pond Ascarate Atlanta City Park Lake Auburn Springs South Pond B back to top Bachman Reservoir (Dallas) Bailey Lake Baird Bandera City Park Lake Bane Park Lake Barg Park (Mansfield) Bastrop State Park Bates Allen Park 2 Bates Allen Park Pond 1 Bay Street Pond Beal Park Lake Bear Creek Nature Park (Lancaster) Bear Creek Park (Keller) Beaver Pond Beaver pond - Harris Co. Beavers Bend Pond Bell Street Belle Vue Park Ben Ficklin Ben Gill Park Pond Benjamin City Bentsen State Park Berry Springs Mill Pond Bethany Lakes Reflecting Pond Bethany North Pond Bethany Park Pond A Bethany Park Pond B Bethany Park Pond C Bethany Ridge Pond Bevis Skinner Park Pond Bicentennial Park East Pond (Southlake) Bickley Pond Big Lake Big Lake Big Lake (Mason County) Big Pond Birch Creek #1 Bird Pond Bishop City Lake Bitter Creek Park (Dallas) Black Creek Lake Blanco County Blanco State Park %231 Blanco State Park %232 Blanco State Park %233 Blanco State Park %234 Blanco State Park %235 Blue Blue Heron Pond Blue Hole Park Lake Blue Ridge Park Pond Bluebonnet Park Lake Bluestem Pond Bob Jones Park North Pond (Southlake) Bob Sandlin State Park Bob Woodruff Park Lake Boerne City Bonham State Park Lake Bonnie Wenk Park Pond Borden City Lake Bouton Boyd Park Boykin Springs Boynton Brackenridge Park Bradfield Pond 1 Bradfield Pond 2 Bradford Park (Cedar Hill) Brashear Breckenridge Park Lake Brentwood Park Bridge Bob's Pond Bridgestone Park Pond Bright Lake Brooks Ponds Brothers Pond Bruce Central Park (Seagoville) Brushy Creek (Williamson County) Brushy Creek Reservoir Bruton Park Pond (",
+  "links": [
+   "fishstock_state.phtml",
+   "fishstock_water.phtml",
+   "fishstock_smallwater.phtml",
+   "trout_stocking.phtml",
+   "/fishboat/fish/programs/neighborhood-fishin/",
+   "../../action/stock_bywater.php?WB_code=0018",
+   "../../action/stock_bywater.php?WB_code=0167",
+   "../../action/stock_bywater.php?WB_code=0003",
+   "../../action/stock_bywater.php?WB_code=0978",
+   "../../action/stock_bywater.php?WB_code=2250",
+   "../../action/stock_bywater.php?WB_code=2254",
+   "../../action/stock_bywater.php?WB_code=0007",
+   "../../action/stock_bywater.php?WB_code=0506",
+   "../../action/stock_bywater.php?WB_code=0958",
+   "../../action/stock_bywater.php?WB_code=0043",
+   "../../action/stock_bywater.php?WB_code=0873",
+   "../../action/stock_bywater.php?WB_code=1785",
+   "../../action/stock_bywater.php?WB_code=0022",
+   "../../action/stock_bywater.php?WB_code=1425",
+   "../../action/stock_bywater.php?WB_code=0026",
+   "../../action/stock_bywater.php?WB_code=1742",
+   "../../action/stock_bywater.php?WB_code=1886",
+   "../../action/stock_bywater.php?WB_code=0036",
+   "../../action/stock_bywater.php?WB_code=1286",
+   "../../action/stock_bywater.php?WB_code=0037",
+   "../../action/stock_bywater.php?WB_code=0040",
+   "../../action/stock_bywater.php?WB_code=0042",
+   "../../action/stock_bywater.php?WB_code=1255",
+   "../../action/stock_bywater.php?WB_code=0047",
+   "../../action/stock_bywater.php?WB_code=1879",
+   "../../action/stock_bywater.php?WB_code=1915",
+   "../../action/stock_bywater.php?WB_code=1762",
+   "../../action/stock_bywater.php?WB_code=1935",
+   "../../action/stock_bywater.php?WB_code=0057",
+   "../../action/stock_bywater.php?WB_code=0056",
+   "../../action/stock_bywater.php?WB_code=0054",
+   "../../action/stock_bywater.php?WB_code=1284",
+   "../../action/stock_bywater.php?WB_code=0914",
+   "../../action/stock_bywater.php?WB_code=0058",
+   "../../action/stock_bywater.php?WB_code=1250",
+   "../../action/stock_bywater.php?WB_code=0065",
+   "../../action/stock_bywater.php?WB_code=1171",
+   "../../action/stock_bywater.php?WB_code=0068",
+   "../../action/stock_bywater.php?WB_code=0069",
+   "../../action/stock_bywater.php?WB_code=2044",
+   "../../action/stock_bywater.php?WB_code=1749",
+   "../../action/stock_bywater.php?WB_code=1887",
+   "../../action/stock_bywater.php?WB_code=0012",
+   "../../action/stock_bywater.php?WB_code=0019",
+   "../../action/stock_bywater.php?WB_code=0024",
+   "../../action/stock_bywater.php?WB_code=1888",
+   "../../action/stock_bywater.php?WB_code=1940",
+   "../../action/stock_bywater.php?WB_code=1745",
+   "../../action/stock_bywater.php?WB_code=0677",
+   "../../action/stock_bywater.php?WB_code=1282",
+   "../../action/stock_bywater.php?WB_code=0072",
+   "../../action/stock_bywater.php?WB_code=2027",
+   "../../action/stock_bywater.php?WB_code=0075",
+   "../../action/stock_bywater.php?WB_code=0076",
+   "../../action/stock_bywater.php?WB_code=1283"
+  ]
+ },
+ "stock-major": {
+  "s": 200,
+  "len": 72155,
+  "text": "Parks Find a Park Reservations Park Passes Maps & Publications Park Events Park FAQs Park Rules Hunting Buy a Hunting License Hunting Regulations Public Hunting Hunter Education Seasons by County Season Dates by Animal Hunting Permits Fishing Buy a Fishing License Fishing Regulations Where to Fish Fishing Reports Fishing Programs Fishing FAQs Fishing Permits Boating Title, Registration & Tax Online Tools and Forms Office Locations Boater Education Boating Laws Boating FAQs Boating Permits Game Warden Field Notes Career Opportunities Law Enforcement Offices Operation Game Thief Activities Camping & Lodging Hiking & Nature Walks Swimming Boating & Paddling All Activities Wildlife Wildlife Fact Sheets Wildlife FAQs Endangered Species Game Management Wildlife Management Areas for Conservation Research Land & Water Lake Finder River Guide Private Lands Invasive Species Landowner Assistance Education Classroom Resources Hunter Education Boater Education Angler Education Water Education Media News TPW Magazine Video Social Media Television Show Work & Volunteer Jobs & Careers Volunteer Opportunities Internships Recruiting Events Friends Groups Calendar of Events Maps & Data Sign Up for Email Contact Us Donate Accessibility Español Stocking Public Waters Reports by Species Reports by Water Body Major Lakes & Bays Rivers, Small Lakes & Ponds Rainbow Trout Stocking Neighborhood Fishin' Fish Stocking Reports Water Body Search - Major Lakes and Bays 244 --> A - B - C - D - E - F - G - H - I - J - K - L - M - N - O - P - Q - R - S - T - U - V - W - X - Y - Z A back to top Abilene Adams Bayou Alan Henry Alvarado Park Amistad Amon G. Carter Anahuac Anzalduas Aquilla Aransas Bay Arlington Reservoir Arrowhead Athens Austin Averhoff B back to top B. A. Steinhagen Balmorhea Bardwell Barroom Bay (San Antonio Bay) Bastrop Baylor Creek Bellwood Belton (Bell County) Benbrook Reservoir Big Creek Lake Bob Sandlin Boerne City Park Bois d`Arc Lake Bonham City Bowie Brady Creek Reservoir Brandy Branch Brazos Lake Bridgeport Bringle Brownwood Bryson Buchanan Buffalo Creek Buffalo Springs C back to top Caddo Calaveras Canyon Carancahua Bay Casa Blanca Cedar Creek Reservoir Champion Creek Choke Canyon Reservoir Christmas Bay Cisco Clark Clyde Coffee Mill Coleman City (Coleman County) Coleto Creek Reservoir Colorado City Comanche Creek Reservoir Conroe Cooper Corpus Christi Bay Cow Bayou Cow Trap Lakes (Galveston Bay) Crook Cypress Springs D back to top Daniel Davy Crockett Delta Dunlap E back to top E. V. Spence Eagle Mountain Reservoir East Matagorda Bay Eastland Ellison Creek Reservoir (Lone Star Lake) Espantosa Espiritu Santo Bay F back to top Falcon Fayette County Fort Parker State Park Fort Phantom Hill G back to top Galveston Bay Gilmer Reservoir Gladewater City Goff Bayou Graham Granbury Granger Grapevine Reservoir Greenbelt Greenville Lake 4 Greenville Lake 5 H back to top H-4 Halbert Hawkins Highlands Reservoir Hog Bayou Holbrook Hords Creek Houston Houston County Hubbard Creek Reservoir I back to top Inks Iowa Park J back to top J. B. Thomas Jacksonville Jim Chapman Joe Pool Reservoir John Paul Landing Jones Lake (Galveston Bay) K back to top Kaufman City Keller Bay Kemp (Baylor County) Kickapoo Kirby Kurth L back to top Lady Bird Lake Lake Bryan Lake Corpus Christi Lake Findley Lake Fork Lake Georgetown Lake O` the Pines Lake Pat Cleburne Lake Pflugerville Lake Ralph Hall Lake Tyler Lake Wood Langford Creek Lavon Leon Lewisville Reservoir Limestone",
+  "links": [
+   "fishstock_state.phtml",
+   "fishstock_water.phtml",
+   "fishstock_smallwater.phtml",
+   "trout_stocking.phtml",
+   "/fishboat/fish/programs/neighborhood-fishin/",
+   "../../action/stock_bywater.php?WB_code=0001",
+   "../../action/stock_bywater.php?WB_code=1001",
+   "../../action/stock_bywater.php?WB_code=0006",
+   "../../action/stock_bywater.php?WB_code=0011",
+   "../../action/stock_bywater.php?WB_code=0014",
+   "../../action/stock_bywater.php?WB_code=0015",
+   "../../action/stock_bywater.php?WB_code=0016",
+   "../../action/stock_bywater.php?WB_code=0020",
+   "../../action/stock_bywater.php?WB_code=0021",
+   "../../action/stock_bywater.php?WB_code=5020",
+   "../../action/stock_bywater.php?WB_code=0023",
+   "../../action/stock_bywater.php?WB_code=0025",
+   "../../action/stock_bywater.php?WB_code=0031",
+   "../../action/stock_bywater.php?WB_code=0033",
+   "../../action/stock_bywater.php?WB_code=0035",
+   "../../action/stock_bywater.php?WB_code=0694",
+   "../../action/stock_bywater.php?WB_code=0038",
+   "../../action/stock_bywater.php?WB_code=0041",
+   "../../action/stock_bywater.php?WB_code=4052",
+   "../../action/stock_bywater.php?WB_code=0046",
+   "../../action/stock_bywater.php?WB_code=0050",
+   "../../action/stock_bywater.php?WB_code=0064",
+   "../../action/stock_bywater.php?WB_code=0061",
+   "../../action/stock_bywater.php?WB_code=0066",
+   "../../action/stock_bywater.php?WB_code=0074",
+   "../../action/stock_bywater.php?WB_code=0646",
+   "../../action/stock_bywater.php?WB_code=0091",
+   "../../action/stock_bywater.php?WB_code=2067",
+   "../../action/stock_bywater.php?WB_code=0094",
+   "../../action/stock_bywater.php?WB_code=0099",
+   "../../action/stock_bywater.php?WB_code=0105",
+   "../../action/stock_bywater.php?WB_code=0110",
+   "../../action/stock_bywater.php?WB_code=0107",
+   "../../action/stock_bywater.php?WB_code=0109",
+   "../../action/stock_bywater.php?WB_code=0111",
+   "../../action/stock_bywater.php?WB_code=0114",
+   "../../action/stock_bywater.php?WB_code=0117",
+   "../../action/stock_bywater.php?WB_code=0118",
+   "../../action/stock_bywater.php?WB_code=0121",
+   "../../action/stock_bywater.php?WB_code=0124",
+   "../../action/stock_bywater.php?WB_code=0128",
+   "../../action/stock_bywater.php?WB_code=0131",
+   "../../action/stock_bywater.php?WB_code=0143",
+   "../../action/stock_bywater.php?WB_code=3060",
+   "../../action/stock_bywater.php?WB_code=0149",
+   "../../action/stock_bywater.php?WB_code=0152",
+   "../../action/stock_bywater.php?WB_code=0156",
+   "../../action/stock_bywater.php?WB_code=0164",
+   "../../action/stock_bywater.php?WB_code=2110",
+   "../../action/stock_bywater.php?WB_code=0169",
+   "../../action/stock_bywater.php?WB_code=0250",
+   "../../action/stock_bywater.php?WB_code=0177",
+   "../../action/stock_bywater.php?WB_code=0178",
+   "../../action/stock_bywater.php?WB_code=0181",
+   "../../action/stock_bywater.php?WB_code=0186"
+  ]
+ },
+ "regs-statewide": {
+  "s": 200,
+  "len": 67509,
+  "text": "Parks Find a Park Reservations Park Passes Maps & Publications Park Events Park FAQs Park Rules Hunting Buy a Hunting License Hunting Regulations Public Hunting Hunter Education Seasons by County Season Dates by Animal Hunting Permits Fishing Buy a Fishing License Fishing Regulations Where to Fish Fishing Reports Fishing Programs Fishing FAQs Fishing Permits Boating Title, Registration & Tax Online Tools and Forms Office Locations Boater Education Boating Laws Boating FAQs Boating Permits Game Warden Field Notes Career Opportunities Law Enforcement Offices Operation Game Thief Activities Camping & Lodging Hiking & Nature Walks Swimming Boating & Paddling All Activities Wildlife Wildlife Fact Sheets Wildlife FAQs Endangered Species Game Management Wildlife Management Areas for Conservation Research Land & Water Lake Finder River Guide Private Lands Invasive Species Landowner Assistance Education Classroom Resources Hunter Education Boater Education Angler Education Water Education Media News TPW Magazine Video Social Media Television Show Work & Volunteer Jobs & Careers Volunteer Opportunities Internships Recruiting Events Friends Groups Events Calendar Maps & Data Sign Up for Email Contact Us Donate Accessibility Español Outdoor Annual 〉 Fishing 〉 Freshwater Fishing 〉 Freshwater Bag and Length Limits Freshwater Bag and Length Limits Contents Valid Sep. 1, 2026 through Aug. 31, 2027. Harvest Regulations Statewide regulations apply to all public fresh waters except locations noted in the Exceptions to Statewide Freshwater Harvest Regulations . For freshwater fishes not listed, there are no statewide daily bag or length limits. It is a violation to leave unattended for any period of time or anchor a barge, boat, or fishing platform in the Trinity River below Livingston Dam in an area 1,000 feet from the dam to a point 1,500 feet downstream from the dam for more than 10 hours in a 24-hour period without moving 100 feet or more during that time, or for five or more consecutive days, whether or not it has been moved. For saltwater finfish species caught in the brackish or fresh waters of this state, saltwater bag, possession and length limits apply. Possession Limits Possession limits are twice the statewide daily bag limits except for striped bass from Lake Texoma and alligator gar from Falcon International Reservoir. For locations that have larger daily bag limits for some species (Caddo Reservoir, Lake Livingston, the Sabine River below Toledo Bend Reservoir, Sam Rayburn Reservoir, and Toledo Bend Reservoir), possession limits remain twice the statewide daily bag limits. Definitions of daily bag and possession limit. Largemouth bass Daily Bag: 5 fish for any combination of largemouth, smallmouth, Alabama, Guadalupe, and spotted bass. Minimum Length: 14 inches Special regulations may apply to certain waterbodies. See Exceptions to Statewide Limits. See bass comparison and identification. Smallmouth bass Daily Bag: 5 fish for any combination of largemouth, smallmouth, Alabama, Guadalupe, and spotted bass. Minimum Length: 14 inches Special regulations may apply to certain waterbodies. See Exceptions to Statewide Limits. See bass comparison and identification. Spotted, Guadalupe & Alabama bass Daily Bag: 5 fish for any combination of largemouth, smallmouth, Alabama, Guadalupe, and spotted bass. Minimum Length: None Illustration: Guadalupe bass Special regulations may apply to certain waterbodies. See Exceptions to Statewide Limits. See",
+  "links": [
+   "https://tpwd.texas.gov/regulations/outdoor-annual/fishing/freshwater-fishing/freshwater-fishing-laws-and-exceptions",
+   "https://tpwd.texas.gov/regulations/outdoor-annual/fishing/freshwater-fishing/freshwater-fishing-laws-and-exceptions/",
+   "http://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0723",
+   "http://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0278"
+  ]
+ },
+ "regs-exc2": {
+  "s": 404,
+  "len": 45322,
+  "text": "Parks Find a Park Reservations Park Passes Maps & Publications Park Events Park FAQs Park Rules Hunting Buy a Hunting License Hunting Regulations Public Hunting Hunter Education Seasons by County Season Dates by Animal Hunting Permits Fishing Buy a Fishing License Fishing Regulations Where to Fish Fishing Reports Fishing Programs Fishing FAQs Fishing Permits Boating Title, Registration & Tax Online Tools and Forms Office Locations Boater Education Boating Laws Boating FAQs Boating Permits Game Warden Field Notes Career Opportunities Law Enforcement Offices Operation Game Thief Activities Camping & Lodging Hiking & Nature Walks Swimming Boating & Paddling All Activities Wildlife Wildlife Fact Sheets Wildlife FAQs Endangered Species Game Management Wildlife Management Areas for Conservation Research Land & Water Lake Finder River Guide Private Lands Invasive Species Landowner Assistance Education Classroom Resources Hunter Education Boater Education Angler Education Water Education Media News TPW Magazine Video Social Media Television Show Work & Volunteer Jobs & Careers Volunteer Opportunities Internships Recruiting Events Friends Groups Events Calendar Maps & Data Sign Up for Email Contact Us Donate Accessibility Español This page does not seem to exist… We apologize for the inconvenience, but the page you were trying to access is not at this address. You can use the links below to help you find what you are looking for. If you are certain you have the correct web address but are encountering an error, please contact the Site Administration . Thank you. Back to Top ∧ Back to Top Contact Us (512) 389-4800 or (800) 792-1112 About General Information Office Locations Compact with Texans Jobs & Careers Publications Volunteer Opportunities General Policies General FAQs Doing Business Agency Forms Permits Grants & Assistance Bids & Vendor Opportunities Surplus Property Contract Reports TPW Commission Commission Members Commission Meetings Advisory Committees Public Comment Website Policies Privacy & Security Accessibility Policy Linking Policy Copyright Policy Disclaimer All Site Policies Intranet Statewide Information Texas.gov Homeland Security TRAIL Archives Texas Transparency Texas Tourism Texas Veterans Portal Connect Social Media Questions & Comments Open Records Compliments and Complaints Report Fraud Texas Parks and Wildlife 4200 Smith School Rd. Austin, TX 78744 (512) 389-4800 (800) 792-1112 TPW Foundation Official Non-Profit Partner Report crimes against wildlife TPWD complies with Federal civil rights laws and is committed to providing its programs and services without discrimination. See the TPWD Nondiscrimination Policy . Content of this site © Copyright Texas Parks and Wildlife Department unless otherwise noted.",
+  "links": []
+ },
+ "regs-fw": {
+  "s": 200,
+  "len": 60116,
+  "text": "Parks Find a Park Reservations Park Passes Maps & Publications Park Events Park FAQs Park Rules Hunting Buy a Hunting License Hunting Regulations Public Hunting Hunter Education Seasons by County Season Dates by Animal Hunting Permits Fishing Buy a Fishing License Fishing Regulations Where to Fish Fishing Reports Fishing Programs Fishing FAQs Fishing Permits Boating Title, Registration & Tax Online Tools and Forms Office Locations Boater Education Boating Laws Boating FAQs Boating Permits Game Warden Field Notes Career Opportunities Law Enforcement Offices Operation Game Thief Activities Camping & Lodging Hiking & Nature Walks Swimming Boating & Paddling All Activities Wildlife Wildlife Fact Sheets Wildlife FAQs Endangered Species Game Management Wildlife Management Areas for Conservation Research Land & Water Lake Finder River Guide Private Lands Invasive Species Landowner Assistance Education Classroom Resources Hunter Education Boater Education Angler Education Water Education Media News TPW Magazine Video Social Media Television Show Work & Volunteer Jobs & Careers Volunteer Opportunities Internships Recruiting Events Friends Groups Calendar of Events Maps & Data Sign Up for Email Contact Us Donate Accessibility Español Outdoor Annual Fishing Regulations Print Printable Regulations Fishing Regulations General Regulations General Rules & Regulations Legal Devices, Methods & Restrictions Definitions Fishing with a Boat Bow Fishing Regulations Possession & Transport of Exotic Aquatic Species Freshwater Regulations Statewide Bag & Length Limits Exceptions to Statewide Limits Catfish Comparison and Identification Bass Comparison and Identification Alligator Gar Restrictions Saltwater Regulations General Saltwater Fishing Bag & Length Limits Red Snapper Bag & Length Limits Tagging Red Drum & Spotted Seatrout Shellfish Regulations Shark Regulations Saltwater Freeze Events Licenses & Education Fishing Licenses & Packages Optional Angler Education Fishing for Beginners Tips & Advisories Fish Consumption Bans & Advisories Measurement Tips Catch & Release Tips Depressurizing a Saltwater Fish Boundaries & Waters Reservoir Boundaries Freshwater/Saltwater Boundary Requirements for Federal, State and Border Waters Fishing in Federal Waters Get the Official App of Hunting, Fishing and Boating in Texas No internet connection required after download Location-based hunting & fishing information Look up your license purchase history Free on iOS and Android Outdoor Annual Advertisers | Ad Info Get the Official App of Hunting, Fishing and Boating in Texas No internet connection required after download Location-based hunting & fishing information Look up your license purchase history Free on iOS and Android Email Updates Sign Up for Email Updates. Your email address Subscribe account_circle Manage My Subscriptions archive E-Newsletter Archive Your contact information is used to deliver requested updates or to access your subscriber preferences. Children under 13 years of age must have a parent/guardian&apos;s consent before providing any personal information to the agency. Email subscriber privacy policy and cookie statement . Back to Top expand_less Back to Top Contact Us (512) 389-4800 or (800) 792-1112 About General Information Office Locations Compact with Texans Jobs & Careers Publications Volunteer Opportunities General Policies General FAQs Doing Business Agency Forms Permits Grants & Assistance Bids & Vendor Opportunities Surplus Property ",
+  "links": [
+   "/regulations/outdoor-annual/fishing/freshwater-fishing/freshwater-fishing-laws-and-exceptions/"
+  ]
+ },
+ "lake-fork": {
+  "s": 200,
+  "len": 60540,
+  "text": "Parks Find a Park Reservations Park Passes Maps & Publications Park Events Park FAQs Park Rules Hunting Buy a Hunting License Hunting Regulations Public Hunting Hunter Education Seasons by County Season Dates by Animal Hunting Permits Fishing Buy a Fishing License Fishing Regulations Where to Fish Fishing Reports Fishing Programs Fishing FAQs Fishing Permits Boating Title, Registration & Tax Online Tools and Forms Office Locations Boater Education Boating Laws Boating FAQs Boating Permits Game Warden Field Notes Career Opportunities Law Enforcement Offices Operation Game Thief Activities Camping & Lodging Hiking & Nature Walks Swimming Boating & Paddling All Activities Wildlife Wildlife Fact Sheets Wildlife FAQs Endangered Species Game Management Wildlife Management Areas for Conservation Research Land & Water Lake Finder River Guide Private Lands Invasive Species Landowner Assistance Education Classroom Resources Hunter Education Boater Education Angler Education Water Education Media News TPW Magazine Video Social Media Television Show Work & Volunteer Jobs & Careers Volunteer Opportunities Internships Recruiting Events Friends Groups Calendar of Events Maps & Data Sign Up for Email Contact Us Donate Accessibility Español Freshwater Links: Fishing Possession and Transport of Exotic Aquatic Species Licenses & Regulations ShareLunkers Fish Identification Fish Consumption Texas Freshwater Fisheries Center Water Resources Current Drought Conditions --> Texas Reservoir Levels USGS Reservoir Conditions --> US Army Corps of Engineers Lake Levels Boat Ramp Closures Texas Water Issues Golden Alga Largemouth Bass Virus --> Aquatic Vegetation TPWD District Fisheries Office 11942 FM 848 Tyler, TX 75707 903-566-1615 x 213 Jake Norman , Biologist About the Area Local Information Lake Fork Chamber of Commerce Nearby State Parks Cooper Lake Bob Sandlin Tyler More Texas Lakes State Map Piney Woods Region Community Fishing Lakes Lake Fork Quick Links: Fishing Regulations | Angling Opportunities | Cover & Structure | Tips & Tactics Public Access Facilities Lake Characteristics Location: On the Sabine River in Hopkins, Rains and Wood Counties, 5 miles northwest of Quitman Surface area: 27,264 acres Maximum depth: 70 feet Impounded: 1980 Water Conditions Current Lake Level Current Lake Level --> Conservation Pool Elevation: 403 ft. msl Fluctuation: Moderate, 2-4 ft. Normal Clarity: Moderately clear Reservoir Controlling Authority Sabine River Authority of Texas Box 487 Quitman, TX 75783 (903) 878-2262 Aquatic Vegetation Hydrilla, Eurasian milfoil, coontail, American lotus, water primrose, water hyacinth, alligatorweed and pennywort are all present. Predominant Fish Species Largemouth bass White & black crappie Channel catfish White bass Sunfish Lake Records Current Fishing Report Stocking History Latest Survey Report Lake Maps A small map is available free of charge from the Sabine River Authority. A number of good topographic maps are sold by local businesses. Online topographic maps are also available. Fishing Regulations This reservoir has special regulations on some fishes. See bag and size limits for this lake . Angling Opportunities Largemouth bass is the most popular sportfish in this reservoir. A combination of restrictive harvest regulations, stocking of Florida strain largemouth, and abundant habitat has contributed to Lake Fork's development as one of the country's premier trophy bass lakes. More than 65% of the Texas Top 50 largest bas",
+  "links": [
+   "../cfl.phtml?r=3",
+   "../../../action/waterecords.php?WB_code=0433",
+   "../../../action/stock_bywater.php?WB_code=0433",
+   "/fishboat/fish/action/fishregs2.php?water=0433",
+   "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/fish_attractors.phtml"
+  ]
+ },
+ "access-fork": {
+  "s": 200,
+  "len": 67948,
+  "text": "Parks Find a Park Reservations Park Passes Maps & Publications Park Events Park FAQs Park Rules Hunting Buy a Hunting License Hunting Regulations Public Hunting Hunter Education Seasons by County Season Dates by Animal Hunting Permits Fishing Buy a Fishing License Fishing Regulations Where to Fish Fishing Reports Fishing Programs Fishing FAQs Fishing Permits Boating Title, Registration & Tax Online Tools and Forms Office Locations Boater Education Boating Laws Boating FAQs Boating Permits Game Warden Field Notes Career Opportunities Law Enforcement Offices Operation Game Thief Activities Camping & Lodging Hiking & Nature Walks Swimming Boating & Paddling All Activities Wildlife Wildlife Fact Sheets Wildlife FAQs Endangered Species Game Management Wildlife Management Areas for Conservation Research Land & Water Lake Finder River Guide Private Lands Invasive Species Landowner Assistance Education Classroom Resources Hunter Education Boater Education Angler Education Water Education Media News TPW Magazine Video Social Media Television Show Work & Volunteer Jobs & Careers Volunteer Opportunities Internships Recruiting Events Friends Groups Calendar of Events Maps & Data Sign Up for Email Contact Us Donate Accessibility Español Freshwater Links: Fishing Possession and Transport of Exotic Aquatic Species Licenses & Regulations ShareLunkers Fish Identification Fish Consumption Texas Freshwater Fisheries Center Water Resources Current Drought Conditions --> Texas Reservoir Levels USGS Reservoir Conditions --> US Army Corps of Engineers Lake Levels Boat Ramp Closures Texas Water Issues Golden Alga Largemouth Bass Virus --> Aquatic Vegetation TPWD District Fisheries Office 11942 FM 848 Tyler, TX 75707 903-566-1615 x 213 Jake Norman , Biologist About the Area Local Information Lake Fork Chamber of Commerce Nearby State Parks Cooper Lake Bob Sandlin Tyler More Texas Lakes State Map Piney Woods Region Community Fishing Lakes Lake Fork Public Access Facilities Return to Lake Fork fishing page The Sabine River Authority (903) 878-2262 operates four public boat ramps and a free day use area. There are also numerous privately-owned access and accommodation facilities in the immediate vicinity of the lake. Accommodations range from motels and cabins to RV sites and tent camping. Individual facilities include services such as bait and tackle shops, convenience stores, fishing piers, gas pumps, and restaurants. For more details, choose a point on the map or a name in the chart below. A1: Rains County Ramp & Marina A2: Lake Fork Ranch A3: Rolling Fork A4: Axton's Bass City A5: Val's Landing A6: Lake View Lodge B1: FM 17 Ramp B2: Lake Fork Resort B3: Lake Fork Marina C1: Tackle Factory C2: Lake Fork Lighthouse C3: Fisherman's Cove C4: Pope's Landing C5: Mustang Resort C6: Martin's Resort D1: Chaney Point RV Park E1: Quail Hollow E2: Hide-Away Harbor E3: Hurley's New Horizon E4: SRA Day Use Area E5: Highway 515 East Ramp F1: Highway 154 Ramp F2: Minnow Bucket Marina F3: Oak Ridge Marina Email Updates Sign Up for Email Updates. Your email address Subscribe account_circle Manage My Subscriptions archive E-Newsletter Archive Your contact information is used to deliver requested updates or to access your subscriber preferences. Children under 13 years of age must have a parent/guardian&apos;s consent before providing any personal information to the agency. Email subscriber privacy policy and cookie statement . Back to Top expand_less Back to Top Contact ",
+  "links": [
+   "../cfl.phtml?r=3"
+  ]
+ },
+ "access-falcon": {
+  "s": 200,
+  "len": 55795,
+  "text": "Parks Find a Park Reservations Park Passes Maps & Publications Park Events Park FAQs Park Rules Hunting Buy a Hunting License Hunting Regulations Public Hunting Hunter Education Seasons by County Season Dates by Animal Hunting Permits Fishing Buy a Fishing License Fishing Regulations Where to Fish Fishing Reports Fishing Programs Fishing FAQs Fishing Permits Boating Title, Registration & Tax Online Tools and Forms Office Locations Boater Education Boating Laws Boating FAQs Boating Permits Game Warden Field Notes Career Opportunities Law Enforcement Offices Operation Game Thief Activities Camping & Lodging Hiking & Nature Walks Swimming Boating & Paddling All Activities Wildlife Wildlife Fact Sheets Wildlife FAQs Endangered Species Game Management Wildlife Management Areas for Conservation Research Land & Water Lake Finder River Guide Private Lands Invasive Species Landowner Assistance Education Classroom Resources Hunter Education Boater Education Angler Education Water Education Media News TPW Magazine Video Social Media Television Show Work & Volunteer Jobs & Careers Volunteer Opportunities Internships Recruiting Events Friends Groups Calendar of Events Maps & Data Sign Up for Email Contact Us Donate Accessibility Español Freshwater Links: Fishing Possession and Transport of Exotic Aquatic Species Licenses & Regulations ShareLunkers Fish Identification Fish Consumption Texas Freshwater Fisheries Center Water Resources Current Drought Conditions --> Texas Reservoir Levels USGS Reservoir Conditions --> US Army Corps of Engineers Lake Levels Boat Ramp Closures Texas Water Issues Golden Alga Largemouth Bass Virus --> Aquatic Vegetation TPWD District Fisheries Office 12861 Galm Road #7 San Antonio, Texas 78254 (210) 688-9460 or 688-9516 About the Area Local Information Zapata County Chamber of Commerce 1 (800) 292-5253 Zapata County Convention & Visitors Bureau (956) 765-6931 --> Nearby State Parks Falcon PO Box 2 Falcon Heights, Texas 78545 (956) 848-5327 More Texas Lakes State Map South Texas Region Community Fishing Lakes Falcon International Reservoir Public Access Facilities Return to Falcon fishing page A free county ramp is located at mid-lake. Falcon State Park at the downstream end provides access, boat ramp, and camping areas that range from tent spots to sites with hook-ups for electricity, water and sewage. The State Park System charges entrance and camping fees. For more details, choose a point on the map or a name in the chart below. A: Arroyo Veleno Ramp B: Falcon State Park Arroyo Veleno Ramp Located off US 83 approximately one mile south of the Arroyo Veleno bridge Ramp will accommodate all boat types No fee required Open all year Operated by Zapata County Falcon State Park Located off US 83, 30 miles south of Zapata. Take FM 2098 toward the dam and turn right on Park Road 46. Ramp will accommodate all boat types Park entrance fee required Open all year Operated by Texas Parks & Wildlife Department (956) 848-5327 Email Updates Sign Up for Email Updates. Your email address Subscribe account_circle Manage My Subscriptions archive E-Newsletter Archive Your contact information is used to deliver requested updates or to access your subscriber preferences. Children under 13 years of age must have a parent/guardian&apos;s consent before providing any personal information to the agency. Email subscriber privacy policy and cookie statement . Back to Top expand_less Back to Top Contact Us (512) 389-4800 or (800) 792-1112 Abo",
+  "links": [
+   "../cfl.phtml?r=5"
+  ]
+ },
+ "osm https://overpass-api.de/api/interpreter": {
+  "s": 0,
+  "err": "TypeError: fetch failed AggregateError",
+  "t": ""
+ },
+ "osm https://overpass.kumi.systems/api/interpreter": {
+  "s": 200,
+  "t": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Strict//EN\"\n    \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd\">\n<html xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en\" lang=\"en\">\n<head>\n  <meta http-equiv=\"content-type\" content=\"text/html; charset=utf-8\" lang=\"en\"/>\n  <title>OSM3S Response</title>\n</head>\n<body>\n\n<p>The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.</p>\n<p><strong style=\"color:#FF0000\">Error</strong>: runtime error: open64: 2 No such file or directory /opt/osm/db//osm3s_osm_base Unix_Socket::7 </p>\n\n</body>\n</html>\n"
+ }
+}
