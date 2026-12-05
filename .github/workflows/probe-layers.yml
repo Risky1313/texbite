@@ -19,5 +19,5 @@ jobs:
         run: |
           git config user.name "texbite-bot"
           git config user.email "texbite-bot@users.noreply.github.com"
-          git add tests/fixtures/probe13
+          git add tests/fixtures/probe14
           git diff --cached --quiet || (git commit -m "Map layer probe results" && git pull --rebase && git push)
