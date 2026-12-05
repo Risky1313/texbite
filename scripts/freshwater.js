@@ -212,14 +212,14 @@ async function flowNormals(){const iv=await getJSON("https://waterservices.usgs.
   const per={};let okCalls=0,calls=0,firstErr=null;
   const read=t=>{const lines=t.split("\n").filter(l=>l&&l[0]!=="#");const h=(lines[0]||"").split("\t");const ix=n=>h.indexOf(n);
     for(const l of lines.slice(2)){const c=l.split("\t");const site=c[ix("site_no")],m=+c[ix("month_nu")];if(!site||!m)continue;
-      if(+c[ix("count_nu")]<5)continue;const v=["p10_va","p25_va","p50_va","p75_va","p90_va"].map(k=>parseFloat(c[ix(k)]));if(v.some(x=>!isFinite(x)))continue;
+      if(+c[ix("count_nu")]<5)continue;const v=["p10_va","p25_va","p50_va","p75_va","p90_va"].map(k=>ix(k)<0?NaN:parseFloat(c[ix(k)]));if(v.slice(0,4).some(x=>!isFinite(x)))continue;
       const s=per[site]||(per[site]={});(s[m]||(s[m]=[])).push(v);}};
   const stat=async b=>{calls++;const u=`https://waterservices.usgs.gov/nwis/stat/?format=rdb&sites=${b.join(",")}&statReportType=daily&statTypeCd=p10,p25,p50,p75,p90&parameterCd=00060`;
-    const t=await txt1(u,{"User-Agent":OSM["User-Agent"]});await sleep(200);if(t&&/agency_cd/.test(t)){okCalls++;read(t);return true;}if(!firstErr)firstErr=u;return false;};
+    const t=await txt1(u,{"User-Agent":OSM["User-Agent"]});await sleep(200);if(t&&/agency_cd/.test(t)){okCalls++;if(okCalls===1)console.log("first USGS statistics rows:",JSON.stringify(t.split("\n").filter(l=>l&&l[0]!=="#").slice(0,4)));read(t);return true;}if(!firstErr)firstErr=u;return false;};
   for(let i=0;i<sites.length;i+=10){const b=sites.slice(i,i+10);if(!await stat(b))for(const one of b)await stat([one]);}
   console.log("USGS statistics calls ok:",okCalls,"of",calls,firstErr?"first failure: "+firstErr:"");
   const med=a=>{a=a.slice().sort((x,y)=>x-y);return a[Math.floor(a.length/2)];};
-  const groups={};for(const [site,ms] of Object.entries(per)){const rows=[];for(let m=1;m<=12;m++){const d=ms[m];rows.push(d?[0,1,2,3,4].map(k=>{const x=med(d.map(r=>r[k]));return x>=100?Math.round(x):+x.toFixed(1);}):null);}
+  const groups={};for(const [site,ms] of Object.entries(per)){const rows=[];for(let m=1;m<=12;m++){const d=ms[m];rows.push(d?[0,1,2,3,4].map(k=>{const xs=d.map(r=>r[k]).filter(isFinite);if(!xs.length)return null;const x=med(xs);return x>=100?Math.round(x):+x.toFixed(1);}):null);}
     if(rows.filter(Boolean).length>=10)(groups[site.slice(0,4)]||(groups[site.slice(0,4)]={}))[site]=rows;}
   fs.rmSync(OUT+"/flow",{recursive:true,force:true});fs.mkdirSync(OUT+"/flow",{recursive:true});
   for(const [k,v] of Object.entries(groups))fs.writeFileSync(`${OUT}/flow/${k}.json`,JSON.stringify(v)+"\n");
