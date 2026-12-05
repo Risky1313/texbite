@@ -1,0 +1,311 @@
+{
+ "streams": {
+  "layers": [
+   "0 Streams"
+  ],
+  "layer0": {
+   "name": "Streams",
+   "geom": "esriGeometryPolyline",
+   "fields": [
+    "FID:esriFieldTypeOID",
+    "OBJECTID:esriFieldTypeInteger",
+    "Name:esriFieldTypeString",
+    "Type:esriFieldTypeString",
+    "Code:esriFieldTypeSmallInteger",
+    "Shape_Leng:esriFieldTypeDouble",
+    "GlobalID:esriFieldTypeGlobalID"
+   ],
+   "maxRec": 2000,
+   "count": "{\"count\":3323,\"extent\":{\"xmin\":-11870449.248955132,\"ymin\":2979033.4018196235,\"xmax\":-10409346.420555",
+   "sample": "{\"objectIdFieldName\":\"FID\",\"uniqueIdField\":{\"name\":\"FID\",\"isSystemMaintained\":true},\"globalIdFieldName\":\"GlobalID\",\"geometryType\":\"esriGeometryPolyline\",\"spatialReference\":{\"wkid\":4326,\"latestWkid\":4326},\"fields\":[{\"name\":\"FID\",\"type\":\"esriFieldTypeOID\",\"alias\":\"FID\",\"sqlType\":\"sqlTypeInteger\",\"domain\":null,\"defaultValue\":null},{\"name\":\"OBJECTID\",\"type\":\"esriFieldTypeInteger\",\"alias\":\"OBJECTID\",\"sqlType\":\"sqlTypeInteger\",\"domain\":null,\"defaultValue\":null},{\"name\":\"Name\",\"type\":\"esriFieldTypeString\",\"alias\":\"Name\",\"sqlType\":\"sqlTypeNVarchar\",\"length\":80,\"domain\":null,\"defaultValue\":null},{\"name\":\"Type\",\"type\":\"esriFieldTypeString\",\"alias\":\"Type\",\"sqlType\":\"sqlTypeNVarchar\",\"length\":30,\"domain\":null,\"defaultValue\":null},{\"name\":\"Code\",\"type\":\"esriFieldTypeSmallInteger\",\"alias\":\"Code\",\"sqlType\":\"sqlTypeSmallInt\",\"domain\":null,\"defaultValue\":null},{\"name\":\"Shape_Leng\",\"type\":\"esriFieldTypeDouble\",\"alias\":\"Shape_Leng\",\"sqlType\":\"sqlTypeFloat\",\"domain\":null,\"defaultValue\":null},{\"name\":\"GlobalID\",\"type\":\"esriFieldTypeGlobalID\",\"alias\":\"GlobalID\",\"sqlType\":\"sqlTypeOther\",\"length\":38,\"domain\":null,\"defaultValue\":\"NEWID() WITH VALUES\"}],\"exceededTransferLimit\":true,\"features\":[{\"attributes\"",
+   "laredo": [
+    {
+     "FID": 3249,
+     "OBJECTID": 3083,
+     "Name": "N/A",
+     "Type": "Shoreline",
+     "Code": 2,
+     "Shape_Leng": 5511.56472482,
+     "GlobalID": "a9af83c5-02a7-4f27-a224-67e3df398731"
+    },
+    {
+     "FID": 3132,
+     "OBJECTID": 3151,
+     "Name": "Rio Grande",
+     "Type": "Stream",
+     "Code": 4,
+     "Shape_Leng": 42901.3965384,
+     "GlobalID": "b12f264e-8e50-4ce1-8090-1ff03ec4b4cc"
+    },
+    {
+     "FID": 3103,
+     "OBJECTID": 3142,
+     "Name": "Dolores Creek",
+     "Type": "Stream Intermittent",
+     "Code": 14,
+     "Shape_Leng": 25719.915808,
+     "GlobalID": "1d20dbf7-7d8c-4c44-86b0-e3ef36d60886"
+    },
+    {
+     "FID": 3270,
+     "OBJECTID": 3090,
+     "Name": "Rio Grande",
+     "Type": "Stream",
+     "Code": 4,
+     "Shape_Leng": 32197.4168848,
+     "GlobalID": "44fe493b-0ec7-411e-8635-450c810010a8"
+    },
+    {
+     "FID": 3247,
+     "OBJECTID": 3082,
+     "Name": "N/A",
+     "Type": "Shoreline",
+     "Code": 2,
+     "Shape_Leng": 5406.38566448,
+     "GlobalID": "c701f285-ffbc-4244-a2b5-c03c001fcfa2"
+    },
+    {
+     "FID": 3268,
+     "OBJECTID": 3089,
+     "Name": "Chacon Creek",
+     "Type": "Stream Intermittent",
+     "Code": 14,
+     "Shape_Leng": 7991.71914989,
+     "GlobalID": "ede667f5-71b0-4175-97f9-30d087bbba79"
+    },
+    {
+     "FID": 3231,
+     "OBJECTID": 3077,
+     "Name": "Chacon Creek",
+     "Type": "Stream Intermittent",
+     "Code": 14,
+     "Shape_Leng": 17796.5544498,
+     "GlobalID": "64686c26-56f6-468a-87dd-fd837d44aec3"
+    }
+   ]
+  }
+ },
+ "parks1": {
+  "fields": [
+   "OBJECTID",
+   "ParkName",
+   "Category",
+   "Descriptor",
+   "Creator",
+   "CreatedDate",
+   "LastEditor",
+   "LastEditDate",
+   "GlobalID"
+  ],
+  "descriptors": [
+   "Restroom",
+   "Comfort Station",
+   "Visitor Center",
+   "Gymnasium",
+   "Meeting Hall",
+   "Viewing Blind",
+   "Education Center",
+   "Playground",
+   "Observation Tower",
+   "Toilet - Composting",
+   "Fee Booth",
+   "Toilet - Vault",
+   "Pavilion",
+   "Bathhouse",
+   "Fish Cleaning Shelter",
+   "Swimming Pool",
+   "Bunkhouse",
+   "Observation Deck",
+   "Park Store",
+   "Barracks",
+   "Dining Hall",
+   "Lodge",
+   "Interpretive Center",
+   "Fish Cleaning Table Uncovered",
+   "Recreation Hall",
+   "Amphitheater",
+   "Learning Center",
+   "Nature Center",
+   "Toilet",
+   "Pier",
+   "Observatory",
+   "Toilet - Chemical",
+   "Overlook"
+  ],
+  "fish": 105,
+  "fishSample": [
+   [
+    {
+     "OBJECTID": 151,
+     "ParkName": "Choke Canyon - Calliham Unit",
+     "Category": 2,
+     "Descriptor": "Fish Cleaning Shelter",
+     "Creator": "TPWD_StateParks",
+     "CreatedDate": 1709335537979,
+     "LastEditor": "TPWD_StateParks",
+     "LastEditDate": 1709335537979,
+     "GlobalID": "ca958f8c-fdff-495f-adff-058c19fb4a7d"
+    },
+    {
+     "x": -98.352269508479,
+     "y": 28.48261382083096
+    }
+   ],
+   [
+    {
+     "OBJECTID": 194,
+     "ParkName": "Eisenhower",
+     "Category": 2,
+     "Descriptor": "Fish Cleaning Shelter",
+     "Creator": "TPWD_StateParks",
+     "CreatedDate": 1709335537979,
+     "LastEditor": "TPWD_StateParks",
+     "LastEditDate": 1709335537979,
+     "GlobalID": "2634d000-1723-43bc-aaac-ac05fdc6b9bc"
+    },
+    {
+     "x": -96.61117545077619,
+     "y": 33.82136366766338
+    }
+   ],
+   [
+    {
+     "OBJECTID": 323,
+     "ParkName": "Possum Kingdom",
+     "Category": 2,
+     "Descriptor": "Fish Cleaning Shelter",
+     "Creator": "TPWD_StateParks",
+     "CreatedDate": 1709335537979,
+     "LastEditor": "TPWD_StateParks",
+     "LastEditDate": 1709335537979,
+     "GlobalID": "024cc562-7d4a-4465-a170-0989edbd1d08"
+    },
+    {
+     "x": -98.56023431445333,
+     "y": 32.88225503340422
+    }
+   ],
+   [
+    {
+     "OBJECTID": 486,
+     "ParkName": "Galveston Island",
+     "Category": 2,
+     "Descriptor": "Fish Cleaning Shelter",
+     "Creator": "TPWD_StateParks",
+     "CreatedDate": 1709335537979,
+     "LastEditor": "TPWD_StateParks",
+     "LastEditDate": 1709335537979,
+     "GlobalID": "652dc9d5-bb92-418c-9c9d-9a0a6fcb025d"
+    },
+    {
+     "x": -94.95387325186394,
+     "y": 29.212872533851264
+    }
+   ]
+  ]
+ },
+ "parks4": {
+  "fields": [
+   "OBJECTID",
+   "ParkName",
+   "Name",
+   "Creator",
+   "CreatedDate",
+   "LastEditor",
+   "LastEditDate",
+   "GlobalID"
+  ]
+ },
+ "wheretofish": {
+  "s": 200,
+  "len": 58684,
+  "links": [
+   "/fishboat/fish/recreational/wheretofish/",
+   "/fishboat/fish/recreational/fishreport.phtml",
+   "/fishboat/fish/recreational/lakes/",
+   "/landwater/water/habitats/rivers/",
+   "/fishboat/fish/recreational/lakes/cfl.phtml",
+   "/fishboat/fish/recreational/rivers/lease_access/",
+   "/fishboat/fish/recreational/rivers/",
+   "/fishboat/fish/recreational/federal.phtml",
+   "/fishboat/fish/recreational/lakes/fish_attractors.phtml"
+  ]
+ },
+ "rivers": {
+  "s": 200,
+  "len": 52539,
+  "links": [
+   "/fishboat/fish/recreational/wheretofish/",
+   "/fishboat/fish/recreational/fishreport.phtml",
+   "/fishboat/fish/recreational/lakes/",
+   "/landwater/water/habitats/rivers/",
+   "/state-parks/parks-map?q=river",
+   "/fishboat/fish/recreational/rivers/dfw_trinity.phtml",
+   "/fishboat/fish/recreational/rivers/media/brazos_river_access.pdf",
+   "/fishboat/fish/recreational/rivers/images/colorado_river_access.png",
+   "/fishboat/fish/recreational/rivers/images/llano_river_junction.png",
+   "/fishboat/fish/recreational/rivers/images/south_llano_river_access.png",
+   "/fishboat/fish/recreational/rivers/images/llano_river_mason.png",
+   "/fishboat/fish/recreational/rivers/images/llano_river_kingsland.png",
+   "/fishboat/fish/recreational/rivers/images/neches_river_access.png",
+   "/fishboat/fish/recreational/rivers/images/sabine_river_access.png",
+   "/fishboat/fish/recreational/rivers/images/San-Marcos-River-Scull.png",
+   "/publications/nonpwdpubs/water_issues/rivers/navigation/kennedy/kennedy_faq.phtml",
+   "/publications/nonpwdpubs/water_issues/rivers/navigation/riddell/",
+   "/publications/nonpwdpubs/water_issues/rivers/navigation/riddell/trespass.phtml",
+   "/publications/nonpwdpubs/water_issues/rivers/navigation/riddell/publicaccess.phtml",
+   "/landwater/water/habitats/rivers/authorities.phtml",
+   "/landwater/water/habitats/rivers/safety.phtml",
+   "/landwater/water/habitats/rivers/river_flow/"
+  ]
+ },
+ "riverguide": {
+  "s": 404,
+  "len": 16,
+  "links": []
+ },
+ "usgsStat": {
+  "s": 400,
+  "bytes": 1138,
+  "lines": 1,
+  "head": [
+   "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Strict//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd\"><html xmlns=\"http://www.w3.org/1999/xhtml\"><head><title>Error report</title><style type=\"text/css\"><!--H1 {font-family:Tahoma,Arial,sans-serif;color:white;background-color:#525D76;font-size:22px;} H2 {font-family:Tahoma,Arial,sans-serif;color:white;background-color:#525D76;font-size:16px;} H3 {font-family:Tahoma,Arial,sans-serif;color:white;background-color:#525D76;font-size:14px;} BODY {font-family:Tahoma,Arial,sans-serif;color:black;background-color:white;} B {font-family:Tahoma,Arial,sans-serif;color:white;background-color:#525D76;} P {font-family:Tahoma,Arial,sans-serif;background:white;color:black;font-size:12px;}A {color : black;}HR {color : #525D76;}--></style> </head><body><h1>HTTP Status 400 - lexical error: unrecognized keyword: stateCd [position=0], caas01</h1><hr/><p><b>type</b> Status report</p><p><b>message</b>lexical error: unrecognized keyword: stateCd [position=0], caas01</p><p><b>description</b>The request sent by the client was syntactically incorrect.</p><hr/><h3>Error Report</h3></body></html>"
+  ],
+  "sites": 0,
+  "laredo": [],
+  "err2": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Strict//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd\"><html xmlns=\"http://www.w3.org/1999/xhtml\"><head><title>Error report</title><style type=\"text/css\"><!--H1 {font-family:Tahoma,Arial,sans-serif;color:white;background-color:#525D76;font-size:22px;} H2 {font-family:Tahoma,Arial,sans-serif;color:white;background-color:#525D76;font-size:16px;} H3 {font-family:Tahoma,Arial,sans-serif;color:white;background-color:#525D76;font-size:14px;} BODY {font-family:Tahoma,Arial,sans-serif;color:black;background-color:white;} B {font-family:Tahoma,Arial"
+ },
+ "usgsStat2": {
+  "s": 200,
+  "bytes": 72587,
+  "head": [
+   "agency_cd\tsite_no\tparameter_cd\tts_id\tloc_web_ds\tmonth_nu\tday_nu\tbegin_yr\tend_yr\tcount_nu\tp10_va\tp25_va\tp50_va\tp75_va\tp90_va",
+   "5s\t15s\t5s\t10n\t15s\t3n\t3n\t6n\t6n\t8n\t12s\t12s\t12s\t12s\t12s",
+   "USGS\t08158000\t00060\t136117\t\t1\t1\t1899\t2026\t128\t106\t191\t357\t1160\t",
+   "USGS\t08158000\t00060\t136117\t\t1\t2\t1899\t2026\t128\t119\t210\t421\t1220\t"
+  ]
+ },
+ "usgsIv": {
+  "n": 612,
+  "near": [
+   {
+    "id": "08194200",
+    "n": "San Casimiro Ck nr Freer, TX",
+    "g": {
+     "srs": "EPSG:4326",
+     "latitude": 27.96501329,
+     "longitude": -98.9669678
+    }
+   },
+   {
+    "id": "08458995",
+    "n": "Zacate Ck at Laredo, TX",
+    "g": {
+     "srs": "EPSG:4326",
+     "latitude": 27.5360972,
+     "longitude": -99.5001833
+    }
+   }
+  ]
+ }
+}
