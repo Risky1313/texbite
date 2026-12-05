@@ -3,7 +3,7 @@
 const fs=require("fs");
 const read=f=>fs.readFileSync(f,"utf8");
 const css=read("src/styles.css"), body=read("src/body.html");
-const js=["src/regions.js","src/vendor-suncalc.js","src/solunar.js","src/data.js","src/app.js","src/spots.js","src/catches.js","src/guide.js","src/map.js","src/depthlines.js","src/fishing.js","src/go.js","src/water.js","src/boat.js","src/boot.js"].map(read).join("\n");
+const js=["src/regions.js","src/vendor-suncalc.js","src/solunar.js","src/data.js","src/app.js","src/spots.js","src/catches.js","src/guide.js","src/map.js","src/depthlines.js","src/fishing.js","src/go.js","src/water.js","src/boat.js","src/cams.js","src/boot.js"].map(read).join("\n");
 const V=(js.match(/const APP_V="([^"]+)"/)||[])[1]||"0";
 
 // Firebase sign-in loads a helper frame from the project's auth domain.
@@ -20,8 +20,9 @@ const TILES=["https://server.arcgisonline.com","https://tile.openstreetmap.org",
 const csp=["default-src 'self'",
   "script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com https://www.google.com",
   "connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://www.gstatic.com wss://*.firebaseio.com "+DATA.concat(TILES).join(" "),
-  "frame-src "+(authDomain?"https://"+authDomain+" ":"")+"https://accounts.google.com https://apis.google.com https://www.google.com",
-  "img-src 'self' data: blob: https://*.googleusercontent.com https://www.gstatic.com "+TILES.join(" "),
+  // live cams play in frames from YouTube (privacy-enhanced) and Ozolio; their pictures come from those and the Park Service
+  "frame-src "+(authDomain?"https://"+authDomain+" ":"")+"https://accounts.google.com https://apis.google.com https://www.google.com https://www.youtube-nocookie.com https://relay.ozolio.com",
+  "img-src 'self' data: blob: https://*.googleusercontent.com https://www.gstatic.com https://i.ytimg.com https://relay.ozolio.com https://www.nps.gov "+TILES.join(" "),
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com","font-src https://fonts.gstatic.com",
   "worker-src 'self' blob:","object-src 'none'","base-uri 'self'","form-action 'self'"].join("; ");
 const json=s=>JSON.stringify(s).replace(/</g,"\\u003c");

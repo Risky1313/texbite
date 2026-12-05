@@ -1,7 +1,9 @@
-{"updated":"2026-12-02T00:00:00Z","source":"test sample","counts":{"pier":2,"jetty":1,"ramp":1,"park":1,"fishing":1},"places":[
+{"updated":"2026-12-02T00:00:00Z","source":"test sample","counts":{"pier":4,"jetty":1,"ramp":1,"park":1,"fishing":1},"places":[
 {"id":"w1001","k":"pier","n":"Bob Hall Pier","lat":27.5806,"lng":-97.2172},
 {"id":"w1002","k":"pier","n":"Horace Caldwell Pier","lat":27.8268,"lng":-97.0507},
 {"id":"w1003","k":"jetty","n":"South Jetty","lat":27.8355,"lng":-97.0430},
 {"id":"n1004","k":"ramp","n":"Fulton Harbor Ramp","lat":28.0569,"lng":-97.0359},
 {"id":"r1005","k":"park","n":"Goose Island State Park","lat":28.1360,"lng":-96.9870},
-{"id":"n1006","k":"fishing","n":"Packery Channel","lat":27.6175,"lng":-97.2041}]}
+{"id":"n1006","k":"fishing","n":"Packery Channel","lat":27.6175,"lng":-97.2041},
+{"id":"w1007","k":"pier","n":"Galvestons 61st Street Fishing Pier","lat":29.26477,"lng":-94.82505},
+{"id":"w1008","k":"pier","n":"Galveston Island Historic Pleasure Pier","lat":29.28663,"lng":-94.7898}]}

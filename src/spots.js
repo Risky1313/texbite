@@ -138,11 +138,13 @@ function renderSpot(){
       ${sp.notes?`<p class="small" style="margin:6px 0 0">${esc(sp.notes)}</p>`:""}
       <div class="row" style="margin-top:10px;flex-wrap:wrap">${saved?"":`<button class="btn" id="spSave">Save to my spots</button>`}
         <button class="btn ghost" id="spCatch">Log a catch here</button><a class="btn ghost" href="${mapsLink(sp.lat,sp.lng)}" target="_blank" rel="noopener">Directions</a><button class="btn ghost" id="spMap">On map</button></div></div>
+    <div id="spCam"></div>
     ${spotCatches(sp)}
     <div id="spBody">${c?spotBody(sp,c):`<div class="card"><p class="muted" style="margin:0">Getting live conditions…</p></div>`}</div>
     <div class="card" id="spFish" hidden></div>`;
   let fishDone=false;const fish=n=>{if(fishDone||!n)return;fishDone=true;whatsCaught(sp.lat,sp.lng,!!n.coastal).then(h=>{const f=$("#spFish");if(f&&(currentTarget()||{}).id===sp.id){f.innerHTML=h.replace('style="margin-top:12px"','style="margin:0"');f.hidden=false;}});};
   fish(c);
+  loadCams().then(()=>{const el=$("#spCam");if(el&&(currentTarget()||{}).id===sp.id)el.innerHTML=camRow(sp.lat,sp.lng);});
   $("#spMap").onclick=()=>showOnMap(sp.lat,sp.lng);
   $("#spCatch").onclick=()=>catchSheet(null,{lat:sp.lat,lng:sp.lng,place:sp.name==="Dropped pin"?"":sp.name,spot:sp.share==="point"?"":sp.id.startsWith("place-")?sp.id:"spot-"+sp.id});
   if(saved)$("#spEdit").onclick=()=>spotSheet(sp);
