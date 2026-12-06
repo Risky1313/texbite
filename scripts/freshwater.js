@@ -40,6 +40,10 @@ function ratings(h){const out=[];
   if(!out.length){const d=section(h,"howgood").match(/<dl>([\s\S]*?)<\/dl>/i);
     if(d)for(const m of d[1].matchAll(/<dt>([\s\S]*?)<\/dt>\s*<dd>([\s\S]*?)<\/dd>/gi)){const r=RATE.find(x=>new RegExp("^"+x,"i").test(clean(m[2])));if(r)out.push({f:clean(m[1]),r});}}
   return out;}
+// lake notes: one of each kind (TPWD repeats the fish-eating advisory in several places)
+const EAT_NOTE="Fish-eating advisory: Texas health officials say to limit or skip eating some fish from this lake.";
+const noteKey=n=>/consum|fish-eating/i.test(n)?"eat":/golden alga/i.test(n)?"alga":/drought/i.test(n)?"drought":/zebra/i.test(n)?"zebra":n.toLowerCase();
+function addNote(L,n){n=String(n||"").trim();if(!n)return;if(/^fish consumption advisory in effect\.?$/i.test(n))n=EAT_NOTE;L.notes=L.notes||[];if(!L.notes.some(x=>noteKey(x)===noteKey(n)))L.notes.push(n);}
 function parseLake(h,slug,listName){
   const L={id:slug,n:(clean((h.match(/<title>Fishing\s+([^<]+)<\/title>/i)||[])[1])||listName||slug).replace(/\s+/g," ")};
   const wb=(h.match(/fishregs2\.php\?water=(\w+)/i)||h.match(/WB_code=(\w+)/i)||[])[1];if(wb)L.wb=wb;
@@ -61,7 +65,7 @@ function parseLake(h,slug,listName){
   if(sp)L.species=[...sp[1].matchAll(/<li>([\s\S]*?)<\/li>/gi)].map(m=>clean(m[1])).filter(Boolean);
   const rules=clean(section(h,"rules")).replace(/\s*See (bag and size limits|limits) for this (lake|reservoir)\.?/i,"").replace(/^This (reservoir|lake) has special regulations on some fish(es)?\.?\s*/i,"").trim();if(rules)L.rules=rules.slice(0,900);
   L.notes=[...h.slice(Math.max(0,h.search(/<h1/i))).matchAll(/<div class="callout[^"]*">([\s\S]*?)<\/div>/gi)].map(m=>clean(m[1])).filter(x=>x&&x.length>20&&!/JavaScript|Screwworm/i.test(x)).map(x=>x.slice(0,500)).slice(0,3);
-  for(const n of cx){const key=(n.match(/advisory|golden alga|drought/i)||[n])[0];if(!L.notes.some(x=>new RegExp(key,"i").test(x)))L.notes.push(n);}
+  for(const n of cx)addNote(L,n);
   if(!L.notes.length)delete L.notes;
   L.ratings=ratings(h);
   const opp=section(h,"howgood").replace(/<table[\s\S]*?<\/table>/gi,"").replace(/<dl>[\s\S]*?<\/dl>/gi,"");
@@ -266,7 +270,7 @@ async function main(){
   const queue=Object.entries(slugs);await Promise.all([0,1,2].map(async()=>{while(queue.length)await readLake(queue.shift());}));
   lakes.sort((a,b)=>a.id.localeCompare(b.id));
   // statewide = what most lakes say for a fish group (lakes with only statewide limits have no limits page)
-  for(const L of lakes){const nt=(L.regs||[]).filter(r=>/^note/i.test(r.g));if(nt.length){L.notes=(L.notes||[]).concat(nt.map(r=>r.t));L.regs=L.regs.filter(r=>!/^note/i.test(r.g));}}
+  for(const L of lakes){const nt=(L.regs||[]).filter(r=>/^note/i.test(r.g));if(nt.length){for(const r of nt)addNote(L,r.t);L.regs=L.regs.filter(r=>!/^note/i.test(r.g));}}
   const withRegs=lakes.filter(L=>(L.regs||[]).length);
   const groups={};for(const L of withRegs)for(const r of L.regs){const g=groups[r.g]||(groups[r.g]={n:0,t:{}});g.n++;g.t[r.t]=(g.t[r.t]||0)+1;}
   const statewide={},order=[];for(const [g,c] of Object.entries(groups)){if(c.n<withRegs.length*0.5)continue;const top=Object.entries(c.t).sort((a,b)=>b[1]-a[1])[0];if(top&&top[1]>=Math.max(8,c.n*0.3)){statewide[g]=top[0];order.push(g);}}
