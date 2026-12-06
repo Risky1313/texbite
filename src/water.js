@@ -65,25 +65,47 @@ const Clarity={p:null,
     const r0=Math.round((g.lat0-lat)/g.step),c0=Math.round((lng-g.lon0)/g.step),kx=Math.cos(lat*Math.PI/180);let best=null;
     for(let dr=-3;dr<=3;dr++)for(let dc=-4;dc<=4;dc++){const r=r0+dr,c=c0+dc;if(r<0||c<0||r>=g.rows||c>=g.cols)continue;const ch=g.kd[r][c];if(ch===" ")continue;
       const age=+g.age[r][c],d=Math.hypot(dr,dc*kx)*g.step*69;if(age>5)continue;const score=d+age*0.6;if(!best||score<best.score)best={score,d,age,kd:0.02*Math.pow(1.12,g.b64.indexOf(ch)-1)};}
-    if(!best||best.d>3.2)return null;const day=Date.parse(g.newest)-best.age*864e5;return Object.assign(clarityWords(best.kd),{kd:best.kd,miles:best.d,at:day,src:g.src});}};
+    if(!best||best.d>3.2)return null;const day=Date.parse(g.newest)-best.age*864e5;const cw=clarityWords(best.kd);return Object.assign(cw,{n:kdScore(best.kd,cw.k),kd:best.kd,miles:best.d,at:day,src:g.src});}};
 function clarityWords(kd){
   if(kd<0.2)return {k:"clear",label:"Clear, blue-green",sub:"Clean water. Fish see well, so go lighter on line and use natural baits."};
   if(kd<0.45)return {k:"green",label:"Green",sub:"Good, fishy-looking water."};
   if(kd<0.9)return {k:"sandy",label:"Sandy green",sub:"A little stained. Fine for fishing; bright or noisy lures help."};
   if(kd<1.8)return {k:"murky",label:"Murky",sub:"Stained water. Use scented baits, rattles and darker colors."};
   return {k:"muddy",label:"Muddy",sub:"Fish hunt by smell. Cut bait and fresh shrimp work best."};}
+// ---- clarity on a 1-10 scale: 10 is the clearest water, 1 the muddiest ----
+// Each clarity word owns two numbers: clear 9-10, green 7-8, sandy green 5-6, murky 3-4, muddy 1-2.
+const CL_RANGE={clear:[9,10],green:[7,8],sandy:[5,6],murky:[3,4],muddy:[1,2]};
+const clKind=n=>n>=9?"clear":n>=7?"green":n>=5?"sandy":n>=3?"murky":"muddy";
+function clFit(x,k){const r=CL_RANGE[k]||[1,10];return Math.max(r[0],Math.min(r[1],Math.round(x)));}
+// straight line between known points (x on a log scale when asked)
+function clLerp(P,x,log){const f=log?Math.log:v=>v;if(x<=P[0][0])return P[0][1];for(let i=1;i<P.length;i++)if(x<=P[i][0]){const [a,s]=P[i-1],[b,t]=P[i];return s+(t-s)*(f(x)-f(a))/(f(b)-f(a));}return P[P.length-1][1];}
+// satellite: how fast light fades in the water (Kd 490, per meter). Same breaks as the words above.
+const kdScore=(kd,k)=>clFit(clLerp([[0.1,10.5],[0.2,8.5],[0.45,6.5],[0.9,4.5],[1.8,2.5],[3.6,0.5]],kd,true),k||clarityWords(kd).k);
+// TPWD's words for a lake's usual water ("Clear to slightly stained", "Turbid, 1-2 ft visibility")
+const CL_TERMS=[[/very muddy/,1],[/(very|highly) turbid|high turbidity/,2],[/red[- ]colou?red|red water/,2],[/slightly muddy/,4],[/muddy/,2],[/murky/,3],
+  [/(somewhat|slightly|moderately) turbid/,4],[/turbid/,3],[/very clear/,9],[/(fairly|relatively|moderately|generally) clear/,7],[/partly clear/,6],
+  [/slight(ly)? to moderate(ly)? (algal )?stain(ed|ing)/,5],[/(slightly|lightly|partly) stained|slight(ly)? off-color|slight staining/,6],[/stain(ed|ing)/,5],[/cloudy|milky|off-color/,4],[/greenish/,6],[/\bmoderate\b/,6],[/clear/,8]];
+function clarityTextScore(txt){let s=String(txt||"").toLowerCase();const w=[],v=[];
+  // visibility in feet or inches: under a foot is muddy, 4-6 ft is clean lake water
+  s=s.replace(/(up to |less than )?(\d+(?:\.\d+)?)(?:\s*(?:-|to)\s*(\d+(?:\.\d+)?))?\s*(inch(?:es)?|in\b|foot|feet|ft)\.?( or less)?/g,(m,up,a,b,u,less)=>{
+    let ft=(b?(+a + +b)/2:+a)/(/^in/.test(u)?12:1);if(up||less)ft*=0.8;v.push(clLerp([[0.25,1],[0.5,1.5],[1,2.5],[2,4],[3,5],[4,6],[6,7],[8,8],[12,9],[20,10]],ft));return " ";});
+  for(const [re,n] of CL_TERMS)s=s.replace(new RegExp(re.source,"g"),()=>{w.push(n);return " ";});
+  const mid=a=>a.length?(Math.min(...a)+Math.max(...a))/2:null,a=mid(w),b=mid(v);
+  if(a==null&&b==null)return null;const x=a!=null&&b!=null?(a+b)/2:a!=null?a:b;return Math.max(1,Math.min(10,Math.round(x)));}
+// the little "7/10" badge shown beside a clarity word
+const clarityBadge=n=>n?`<span class="clr c${n}" title="Water clarity ${n} out of 10 (10 is the clearest)">${n}/10</span>`:"";
 // no satellite reading: judge from the last day and a half of waves (surf) or wind (bays). Says it's an estimate.
 function clarityGuess(c,wavy){const now=Date.now(),since=now-36*3600e3;
   if(wavy&&c.marine&&c.marine.hourly){const w=c.marine.hourly.filter(x=>x.t>=since&&x.t<=now&&x.wave!=null).map(x=>x.wave);if(w.length>6){const mx=Math.max(...w);
-    return Object.assign(mx<=2?{k:"green",label:"Likely green"}:mx<=3.5?{k:"sandy",label:"Likely sandy green"}:{k:"murky",label:"Likely sandy and murky"},
+    return Object.assign(mx<=2?{k:"green",label:"Likely green",n:mx<=1?8:7}:mx<=3.5?{k:"sandy",label:"Likely sandy green",n:mx<=2.75?6:5}:{k:"murky",label:"Likely sandy and murky",n:mx<=5?4:3},
       {sub:mx<=2?"Small surf for the last day and a half, so the water has had time to clear.":mx<=3.5?"Moderate surf lately keeps some sand stirred up.":"Big surf lately churns up sand and mud near the beach.",guess:`Estimate: waves up to ${fmt.n(mx,1)} ft in the last 36 hours`});}}
   if(c.forecast&&c.forecast.hourly){const w=c.forecast.hourly.filter(x=>x.t>=since&&x.t<=now&&x.wind!=null).map(x=>x.wind);if(w.length>6){const mx=Math.max(...w);
-    return Object.assign(mx<=10?{k:"green",label:"Likely clear to slightly stained"}:mx<=18?{k:"sandy",label:"Likely stained"}:{k:"murky",label:"Likely muddy"},
+    return Object.assign(mx<=10?{k:"green",label:"Likely clear to slightly stained",n:mx<=6?8:7}:mx<=18?{k:"sandy",label:"Likely stained",n:mx<=14?6:5}:mx<=25?{k:"murky",label:"Likely murky",n:3}:{k:"muddy",label:"Likely muddy",n:2},
       {sub:mx<=10?"Light winds lately, so shallow water has settled.":mx<=18?"Breezy lately; shallow, open water stirs up.":"Strong wind lately muddies shallow bays and lake arms.",guess:`Estimate: wind up to ${fmt.n(mx)} mph in the last 36 hours`});}}
   return null;}
 // TPWD's usual clarity for the lake this spot is on (or its shore)
-async function lakeClarity(lat,lng){const w=await lakeAt(lat,lng);const f=w&&w.L&&w.L.facts;if(!f||!f.clarity)return null;const lc=f.clarity.toLowerCase();
-  return {k:/turbid|muddy/.test(lc)?"muddy":/^stained|moderately stained/.test(lc)?"murky":/clear/.test(lc)&&!/stain/.test(lc)?"clear":"sandy",label:"Usually "+lc,sub:`${w.L.n}, from the TPWD lake guide (typical water, not a reading for today). Heavy rain muddies it for a few days.`,guess:"TPWD lake guide"};}
+async function lakeClarity(lat,lng){const w=await lakeAt(lat,lng);const f=w&&w.L&&w.L.facts;if(!f||!f.clarity)return null;const lc=f.clarity.toLowerCase(),n=clarityTextScore(lc);
+  return {k:n?clKind(n):"sandy",n,label:"Usually "+lc,sub:`${w.L.n}, from the TPWD lake guide (typical water, not a reading for today). Heavy rain muddies it for a few days.`,guess:"TPWD lake guide"};}
 
 // Everything about the water for a spot and day: {waves, clarity, rip, src}
 const WaterNow={
@@ -111,7 +133,7 @@ const WaterNow={
     return out;}};
 // The "Water" box used on the spot page and the map card
 function waterHtml(w,compact){if(!w||(!w.waves&&!w.clarity))return "";
-  const row=(icon,head,x,extra)=>`<div class="wrow w-${x.k}"><span class="wic" aria-hidden="true">${icon}</span><div class="grow"><div class="whead"><b>${esc(x.label)}</b>${extra?` <span class="muted small">${esc(extra)}</span>`:""}</div>
+  const row=(icon,head,x,extra)=>`<div class="wrow w-${x.k}"><span class="wic" aria-hidden="true">${icon}</span><div class="grow"><div class="whead"><b>${esc(x.label)}</b>${extra?` <span class="muted small">${esc(extra)}</span>`:""}${head==="Clarity"?" "+clarityBadge(x.n):""}</div>
     ${compact?"":`<div class="small">${esc(x.sub)}${x.feel?` <span class="muted">(${esc(x.feel)})</span>`:""}</div>`}<div class="src">${head}${x.src||x.srcTxt?" · "+(x.src||esc(x.srcTxt)):""}</div></div></div>`;
   return `${w.waves?row("〰",w.wavy?"Surf":"Water",w.waves,w.waves.ft):""}${w.clarity?row("◐","Clarity",w.clarity,""):""}
     ${w.rip&&!/^low/i.test(w.rip)?`<div class="banner bad small" style="margin-top:8px"><b>${esc(w.rip)} rip current risk.</b> Stay out of the water near jetties and piers.</div>`:""}`;}

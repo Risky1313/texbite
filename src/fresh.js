@@ -69,6 +69,8 @@ const acresTxt=a=>a?num(a)+" acres":"";
 // "Channel catfish" -> "channel catfish" mid-sentence; "Lone Star bass" stays
 const spLow=n=>/^(Lone Star|Florida|ShareLunker|Guadalupe|Alabama|Rio Grande|Texas)\b/.test(n)?n:n.charAt(0).toLowerCase()+n.slice(1);
 function lakeFacts(L){const f=L.facts||{};return [acresTxt(f.acres),f.depth&&"up to "+f.depth.replace(/\s*feet/i," ft")+" deep",f.clarity&&"water "+f.clarity.toLowerCase()].filter(Boolean).join(" · ");}
+// the same facts as HTML, with the clarity rating badge
+function lakeFactsHtml(L){const f=L.facts||{},n=f.clarity&&clarityTextScore(f.clarity);return esc(lakeFacts(L))+(n?" "+clarityBadge(n):"");}
 function lakeCardHtml(w){const L=w.lk.L,row=w.lk.row;
   const top=(L.ratings||[]).slice().sort((a,b)=>RATE_LV[b.r]-RATE_LV[a.r]).slice(0,4);
   const sp=(L.regs||[]).filter(r=>r.x);
@@ -76,7 +78,7 @@ function lakeCardHtml(w){const L=w.lk.L,row=w.lk.row;
   const yr=(L.stock||[]).length?L.stock[0].y:null,st=yr?L.stock.filter(s=>s.y===yr).slice(0,3):[];
   return `<div class="lakebox">
     <div class="kicker">${w.lk.shore?"Shore of the lake":"On the lake"}</div>
-    ${lakeFacts(L)?`<div class="small muted">${esc(lakeFacts(L))}</div>`:""}
+    ${lakeFacts(L)?`<div class="small muted">${lakeFactsHtml(L)}</div>`:""}
     ${top.length?`<ul class="list rates">${top.map(x=>{const s=rateSp(x.f);return `<li>${s?`<button type="button" class="placerow" data-sp="${esc(s)}">`:`<div class="placerow">`}<span class="grow"><b>${esc(x.f)}</b></span><span class="rate r${RATE_LV[x.r]}"><i></i><i></i><i></i><i></i></span><span class="small rtxt">${esc(x.r)}</span>${s?"</button>":"</div>"}</li>`;}).join("")}</ul>`:""}
     ${sp.length?`<div class="special"><b>Special limits here</b>${sp.slice(0,3).map(r=>`<div class="small"><b>${esc(r.g)}:</b> ${esc(tidyLimit(specialPart(r).join(" ")))}</div>`).join("")}</div>`:row.np?"":`<div class="small" style="margin-top:6px"><span class="limitok">Statewide limits apply</span> on this lake.</div>`}
     ${acc.length?`<div class="small" style="margin-top:6px"><b>Get on the water:</b> ${acc.map(a=>esc(a.n)).join(" · ")}${(L.access||[]).length>3?` and ${L.access.length-3} more`:""}</div>`:""}
@@ -114,7 +116,7 @@ async function lakeSheet(id){const L=await fwLake(id);if(!L)return toast("Couldn
     ${sec("Where to get on the water",(L.access||[]).length?`<ul class="list accs">${L.access.map(a=>`<li><div class="grow"><b>${esc(a.n)}</b>${(a.d||[]).map(x=>`<div class="small">${esc(x)}</div>`).join("")}${(a.has||[]).length?`<div class="gochips" style="margin-top:4px">${a.has.map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div>`:""}</div>${dirs(a)}</li>`).join("")}</ul>`:"")}
     ${sec("Stocked by TPWD",years.length?years.map(y=>`<div class="small"><b>${y}:</b> ${L.stock.filter(s=>s.y===y).map(s=>`${num(s.n)} ${esc(spLow(s.sp))}${s.size?" ("+esc(s.size.toLowerCase())+")":""}`).join(", ")}</div>`).join(""):"")}
     ${sec("Lake records",(L.records||[]).length?`<ul class="list">${L.records.map(r=>`<li><div class="grow"><b>${esc(r.sp)}</b> ${r.lb?fmt.n(r.lb,2)+" lb":""}${r.len?" · "+fmt.n(r.len,1)+" in":""}<br><span class="muted small">${esc(r.d||"")}${r.bait?" · on "+esc(r.bait):""}</span></div></li>`).join("")}${(L.cr||[]).map(r=>`<li><div class="grow"><b>${esc(r.sp)}</b> ${fmt.n(r.len,1)} in, released<br><span class="muted small">${esc(r.d||"")}${r.bait?" · on "+esc(r.bait):""}</span></div></li>`).join("")}</ul>`:"")}
-    ${sec("About the lake",`<div class="small">${[acresTxt(f.acres),f.depth&&"Deepest: "+f.depth,f.built&&"Built "+f.built,f.clarity&&"Water usually "+f.clarity.toLowerCase(),f.fluct&&"Level: "+f.fluct,L.veg&&"Plants: "+L.veg,L.auth&&"Run by "+L.auth].filter(Boolean).map(esc).join("<br>")}</div>`)}
+    ${sec("About the lake",`<div class="small">${[acresTxt(f.acres),f.depth&&"Deepest: "+f.depth,f.built&&"Built "+f.built,f.clarity&&"Water usually "+f.clarity.toLowerCase(),f.fluct&&"Level: "+f.fluct,L.veg&&"Plants: "+L.veg,L.auth&&"Run by "+L.auth].filter(Boolean).map(x=>esc(x)+(f.clarity&&x==="Water usually "+f.clarity.toLowerCase()?" "+clarityBadge(clarityTextScore(f.clarity)):"")).join("<br>")}</div>`)}
     <div class="src">Texas Parks and Wildlife Department lake guide${L.src==="osm"?"; outline © OpenStreetMap contributors":""} · checked ${Data.age(Date.parse(L.updated))}</div>
     <div class="row" style="margin-top:12px"><button class="btn ghost grow" data-close>Close</button></div></div>`;
   document.body.appendChild(sh);

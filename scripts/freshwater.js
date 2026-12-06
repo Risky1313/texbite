@@ -49,12 +49,19 @@ function parseLake(h,slug,listName){
   for(const line of wc.split(/<br\s*\/?>/i)){const m=clean(line).match(/^(Conservation Pool Elevation|Fluctuation|Normal Clarity):\s*(.+)$/i);if(m)f[m[1]]=m[2].trim();}
   L.facts={loc:f.Location,acres:f["Surface area"]?+(f["Surface area"].replace(/,/g,"").match(/[\d.]+/)||[])[0]||null:null,depth:f["Maximum depth"],built:f.Impounded,pool:f["Conservation Pool Elevation"],fluct:f.Fluctuation,clarity:f["Normal Clarity"]};
   for(const k in L.facts)if(L.facts[k]==null||L.facts[k]==="")delete L.facts[k];
+  // TPWD tacks warnings onto the clarity line; keep clarity to the water itself and move the warnings to notes
+  const cx=[];if(L.facts.clarity){let t=L.facts.clarity;
+    t=t.replace(/\s*Consumption Advisory in effect\.?/i,()=>{cx.push("Fish-eating advisory: Texas health officials say to limit or skip eating some fish from this lake.");return "";});
+    t=t.replace(/\s*Golden alga blooms[\s\S]*$/i,()=>{cx.push("Golden alga blooms can happen in this lake. They're toxic to fish and can hurt the fishing.");return "";});
+    t=t.replace(/\s*(This area is prone to drought[\s\S]*)$/i,(m,x)=>{cx.push(x.replace(/\s*It's a good idea to call[\s\S]*$/i,"").trim());return "";});
+    t=t.trim().replace(/[\s.,;]+$/,"");if(t)L.facts.clarity=t;else delete L.facts.clarity;}
   const auth=clean(under(h,"Reservoir Controlling Authority"));if(auth)L.auth=auth;
   const veg=clean(under(h,"Aquatic Vegetation"));if(veg&&!/^none$/i.test(veg))L.veg=veg.slice(0,600);
   const sp=under(h,"Predominant Fish Species").match(/<ul>([\s\S]*?)<\/ul>/i);
   if(sp)L.species=[...sp[1].matchAll(/<li>([\s\S]*?)<\/li>/gi)].map(m=>clean(m[1])).filter(Boolean);
   const rules=clean(section(h,"rules")).replace(/\s*See (bag and size limits|limits) for this (lake|reservoir)\.?/i,"").replace(/^This (reservoir|lake) has special regulations on some fish(es)?\.?\s*/i,"").trim();if(rules)L.rules=rules.slice(0,900);
   L.notes=[...h.slice(Math.max(0,h.search(/<h1/i))).matchAll(/<div class="callout[^"]*">([\s\S]*?)<\/div>/gi)].map(m=>clean(m[1])).filter(x=>x&&x.length>20&&!/JavaScript|Screwworm/i.test(x)).map(x=>x.slice(0,500)).slice(0,3);
+  for(const n of cx){const key=(n.match(/advisory|golden alga|drought/i)||[n])[0];if(!L.notes.some(x=>new RegExp(key,"i").test(x)))L.notes.push(n);}
   if(!L.notes.length)delete L.notes;
   L.ratings=ratings(h);
   const opp=section(h,"howgood").replace(/<table[\s\S]*?<\/table>/gi,"").replace(/<dl>[\s\S]*?<\/dl>/gi,"");

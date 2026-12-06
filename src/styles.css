@@ -603,3 +603,8 @@ html.camwide .campage .camframe{margin:0;border-radius:0;width:100%;height:100%;
 .accs li{align-items:flex-start;gap:10px;padding:8px 0}
 .btn.sm{min-height:36px;padding:0 12px;font-size:.85rem;flex:none}
 .placerow i.lk{border-radius:4px}
+/* water clarity 1-10 badge: brown (muddy) to blue (clearest) */
+.clr{display:inline-block;font-size:.78rem;font-weight:700;line-height:1;padding:3px 7px;border-radius:999px;color:#fff;vertical-align:1px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.clr.c1{background:#6B3E16}.clr.c2{background:#7A4A1C}.clr.c3{background:#845A1F}.clr.c4{background:#7D6420}.clr.c5{background:#6E6A1F}
+.clr.c6{background:#4E6E2A}.clr.c7{background:#2E6E45}.clr.c8{background:#1D6B5E}.clr.c9{background:#17647A}.clr.c10{background:#145A96}
+.chip.water b{font-weight:700}
