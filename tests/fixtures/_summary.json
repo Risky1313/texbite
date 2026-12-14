@@ -3,28 +3,28 @@
   "status": 200,
   "cors": "*",
   "type": "application/json;charset=UTF-8",
-  "bytes": 326,
+  "bytes": 325,
   "error": null
  },
  "noaa-predictions-30": {
   "status": 200,
   "cors": "*",
   "type": "application/json;charset=UTF-8",
-  "bytes": 1847,
+  "bytes": 1851,
   "error": null
  },
  "noaa-water-level": {
   "status": 200,
   "cors": "*",
   "type": "application/json;charset=UTF-8",
-  "bytes": 4509,
+  "bytes": 4500,
   "error": null
  },
  "noaa-wind": {
   "status": 200,
   "cors": "*",
   "type": "application/json;charset=UTF-8",
-  "bytes": 180,
+  "bytes": 181,
   "error": null
  },
  "noaa-water-temp": {
@@ -45,56 +45,56 @@
   "status": 200,
   "cors": "*",
   "type": "application/json; charset=utf-8",
-  "bytes": 11392,
+  "bytes": 11472,
   "error": null
  },
  "openmeteo-marine": {
   "status": 200,
   "cors": "*",
   "type": "application/json; charset=utf-8",
-  "bytes": 3396,
+  "bytes": 3379,
   "error": null
  },
  "nws-alerts": {
   "status": 200,
   "cors": "*",
   "type": "application/geo+json",
-  "bytes": 229,
+  "bytes": 4535,
   "error": null
  },
  "usgs-iv-bbox": {
-  "status": 0,
-  "cors": null,
-  "type": null,
-  "bytes": 0,
-  "error": "TypeError: fetch failed"
+  "status": 200,
+  "cors": "*",
+  "type": "application/json",
+  "bytes": 106190,
+  "error": null
  },
  "usgs-ogc-latest": {
   "status": 200,
   "cors": "*",
   "type": "application/json; charset=utf-8",
-  "bytes": 26273,
+  "bytes": 26285,
   "error": null
  },
  "twdb-travis-csv": {
   "status": 200,
   "cors": null,
   "type": "text/plain",
-  "bytes": 1904838,
+  "bytes": 1904913,
   "error": null
  },
  "twdb-travis-30day": {
   "status": 200,
   "cors": null,
   "type": "text/plain",
-  "bytes": 4460,
+  "bytes": 4459,
   "error": null
  },
  "twdb-statewide-recent": {
   "status": 200,
   "cors": null,
   "type": "application/json",
-  "bytes": 74458,
+  "bytes": 74457,
   "error": null
  }
 }
