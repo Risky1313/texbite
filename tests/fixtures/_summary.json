@@ -3,28 +3,28 @@
   "status": 200,
   "cors": "*",
   "type": "application/json;charset=UTF-8",
-  "bytes": 422,
+  "bytes": 424,
   "error": null
  },
  "noaa-predictions-30": {
   "status": 200,
   "cors": "*",
   "type": "application/json;charset=UTF-8",
-  "bytes": 1845,
+  "bytes": 1842,
   "error": null
  },
  "noaa-water-level": {
   "status": 200,
   "cors": "*",
   "type": "application/json;charset=UTF-8",
-  "bytes": 4511,
+  "bytes": 4585,
   "error": null
  },
  "noaa-wind": {
   "status": 200,
   "cors": "*",
   "type": "application/json;charset=UTF-8",
-  "bytes": 181,
+  "bytes": 182,
   "error": null
  },
  "noaa-water-temp": {
@@ -38,21 +38,21 @@
   "status": 200,
   "cors": "*",
   "type": "application/json;charset=UTF-8",
-  "bytes": 3164,
+  "bytes": 3216,
   "error": null
  },
  "openmeteo-forecast": {
   "status": 200,
   "cors": "*",
   "type": "application/json; charset=utf-8",
-  "bytes": 11281,
+  "bytes": 11314,
   "error": null
  },
  "openmeteo-marine": {
   "status": 200,
   "cors": "*",
   "type": "application/json; charset=utf-8",
-  "bytes": 3384,
+  "bytes": 3360,
   "error": null
  },
  "nws-alerts": {
@@ -63,38 +63,38 @@
   "error": null
  },
  "usgs-iv-bbox": {
-  "status": 0,
-  "cors": null,
-  "type": null,
-  "bytes": 0,
-  "error": "TypeError: fetch failed"
+  "status": 200,
+  "cors": "*",
+  "type": "application/json",
+  "bytes": 106190,
+  "error": null
  },
  "usgs-ogc-latest": {
   "status": 200,
   "cors": "*",
   "type": "application/json; charset=utf-8",
-  "bytes": 26265,
+  "bytes": 26280,
   "error": null
  },
  "twdb-travis-csv": {
   "status": 200,
   "cors": null,
   "type": "text/plain",
-  "bytes": 1905102,
+  "bytes": 1905165,
   "error": null
  },
  "twdb-travis-30day": {
   "status": 200,
   "cors": null,
   "type": "text/plain",
-  "bytes": 4444,
+  "bytes": 4455,
   "error": null
  },
  "twdb-statewide-recent": {
   "status": 200,
   "cors": null,
   "type": "application/json",
-  "bytes": 74447,
+  "bytes": 74457,
   "error": null
  }
 }
