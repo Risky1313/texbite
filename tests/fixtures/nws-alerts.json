@@ -1,8 +1,8 @@
 {
- "fetched": "2026-12-28T21:28:32.074Z",
+ "fetched": "2026-12-29T18:47:45.679Z",
  "url": "https://api.weather.gov/alerts/active?point=27.84,-97.07",
  "status": 200,
  "cors": "*",
  "type": "application/geo+json",
- "body": "{\n    \"@context\": {\n        \"@version\": \"1.1\"\n    },\n    \"type\": \"FeatureCollection\",\n    \"features\": [],\n    \"title\": \"Current watches, warnings, and advisories for 27.84 N, 97.07 W\",\n    \"updated\": \"2026-12-28T21:27:40+00:00\"\n}"
+ "body": "{\n    \"@context\": {\n        \"@version\": \"1.1\"\n    },\n    \"type\": \"FeatureCollection\",\n    \"features\": [],\n    \"title\": \"Current watches, warnings, and advisories for 27.84 N, 97.07 W\",\n    \"updated\": \"2026-12-29T18:47:19+00:00\"\n}"
 }
