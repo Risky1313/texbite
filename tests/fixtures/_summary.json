@@ -1,58 +1,58 @@
 {
  "noaa-predictions-hilo": {
-  "status": 200,
-  "cors": "*",
-  "type": "application/json;charset=UTF-8",
-  "bytes": 625,
+  "status": 504,
+  "cors": null,
+  "type": "text/html",
+  "bytes": 132,
   "error": null
  },
  "noaa-predictions-30": {
-  "status": 200,
-  "cors": "*",
-  "type": "application/json;charset=UTF-8",
-  "bytes": 1840,
+  "status": 504,
+  "cors": null,
+  "type": "text/html",
+  "bytes": 132,
   "error": null
  },
  "noaa-water-level": {
-  "status": 200,
-  "cors": "*",
-  "type": "application/json;charset=UTF-8",
-  "bytes": 4571,
+  "status": 504,
+  "cors": null,
+  "type": "text/html",
+  "bytes": 132,
   "error": null
  },
  "noaa-wind": {
-  "status": 200,
-  "cors": "*",
-  "type": "application/json;charset=UTF-8",
-  "bytes": 180,
+  "status": 504,
+  "cors": null,
+  "type": "text/html",
+  "bytes": 132,
   "error": null
  },
  "noaa-water-temp": {
-  "status": 200,
-  "cors": "*",
-  "type": "application/json;charset=UTF-8",
-  "bytes": 145,
+  "status": 504,
+  "cors": null,
+  "type": "text/html",
+  "bytes": 132,
   "error": null
  },
  "noaa-pressure": {
-  "status": 200,
-  "cors": "*",
-  "type": "application/json;charset=UTF-8",
-  "bytes": 3216,
+  "status": 504,
+  "cors": null,
+  "type": "text/html",
+  "bytes": 132,
   "error": null
  },
  "openmeteo-forecast": {
   "status": 200,
   "cors": "*",
   "type": "application/json; charset=utf-8",
-  "bytes": 11204,
+  "bytes": 11145,
   "error": null
  },
  "openmeteo-marine": {
   "status": 200,
   "cors": "*",
   "type": "application/json; charset=utf-8",
-  "bytes": 3375,
+  "bytes": 3392,
   "error": null
  },
  "nws-alerts": {
@@ -73,28 +73,28 @@
   "status": 200,
   "cors": "*",
   "type": "application/json; charset=utf-8",
-  "bytes": 26255,
+  "bytes": 26225,
   "error": null
  },
  "twdb-travis-csv": {
   "status": 200,
   "cors": null,
   "type": "text/plain",
-  "bytes": 1905921,
+  "bytes": 1905984,
   "error": null
  },
  "twdb-travis-30day": {
   "status": 200,
   "cors": null,
   "type": "text/plain",
-  "bytes": 4445,
+  "bytes": 4432,
   "error": null
  },
  "twdb-statewide-recent": {
   "status": 200,
   "cors": null,
   "type": "application/json",
-  "bytes": 74452,
+  "bytes": 74456,
   "error": null
  }
 }
