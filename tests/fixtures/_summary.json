@@ -1,58 +1,58 @@
 {
  "noaa-predictions-hilo": {
-  "status": 504,
-  "cors": null,
-  "type": "text/html",
-  "bytes": 132,
+  "status": 200,
+  "cors": "*",
+  "type": "application/json;charset=UTF-8",
+  "bytes": 426,
   "error": null
  },
  "noaa-predictions-30": {
-  "status": 504,
-  "cors": null,
-  "type": "text/html",
-  "bytes": 132,
+  "status": 200,
+  "cors": "*",
+  "type": "application/json;charset=UTF-8",
+  "bytes": 1850,
   "error": null
  },
  "noaa-water-level": {
-  "status": 504,
-  "cors": null,
-  "type": "text/html",
-  "bytes": 132,
+  "status": 200,
+  "cors": "*",
+  "type": "application/json;charset=UTF-8",
+  "bytes": 4499,
   "error": null
  },
  "noaa-wind": {
-  "status": 504,
-  "cors": null,
-  "type": "text/html",
-  "bytes": 132,
+  "status": 200,
+  "cors": "*",
+  "type": "application/json;charset=UTF-8",
+  "bytes": 180,
   "error": null
  },
  "noaa-water-temp": {
-  "status": 504,
-  "cors": null,
-  "type": "text/html",
-  "bytes": 132,
+  "status": 200,
+  "cors": "*",
+  "type": "application/json;charset=UTF-8",
+  "bytes": 145,
   "error": null
  },
  "noaa-pressure": {
-  "status": 504,
-  "cors": null,
-  "type": "text/html",
-  "bytes": 132,
+  "status": 200,
+  "cors": "*",
+  "type": "application/json;charset=UTF-8",
+  "bytes": 3164,
   "error": null
  },
  "openmeteo-forecast": {
   "status": 200,
   "cors": "*",
   "type": "application/json; charset=utf-8",
-  "bytes": 11145,
+  "bytes": 11273,
   "error": null
  },
  "openmeteo-marine": {
   "status": 200,
   "cors": "*",
   "type": "application/json; charset=utf-8",
-  "bytes": 3392,
+  "bytes": 3416,
   "error": null
  },
  "nws-alerts": {
@@ -73,14 +73,14 @@
   "status": 200,
   "cors": "*",
   "type": "application/json; charset=utf-8",
-  "bytes": 26225,
+  "bytes": 26259,
   "error": null
  },
  "twdb-travis-csv": {
   "status": 200,
   "cors": null,
   "type": "text/plain",
-  "bytes": 1905984,
+  "bytes": 1906047,
   "error": null
  },
  "twdb-travis-30day": {
@@ -94,7 +94,7 @@
   "status": 200,
   "cors": null,
   "type": "application/json",
-  "bytes": 74456,
+  "bytes": 74452,
   "error": null
  }
 }

@@ -1,8 +1,8 @@
 {
- "fetched": "2026-12-29T18:47:43.957Z",
- "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=TexBite&units=english&time_zone=lst_ldt&format=json&product=predictions&station=8775237&begin_date=20261229&range=72&datum=MLLW&interval=hilo",
+ "fetched": "2026-12-31T18:40:06.072Z",
+ "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?application=TexBite&units=english&time_zone=lst_ldt&format=json&product=predictions&station=8775237&begin_date=20261231&range=72&datum=MLLW&interval=hilo",
  "status": 200,
  "cors": "*",
  "type": "application/json;charset=UTF-8",
- "body": "{ \"predictions\" : [\n{\"t\":\"2026-12-29 02:10\", \"v\":\"0.349\", \"type\":\"L\"},{\"t\":\"2026-12-29 05:40\", \"v\":\"0.428\", \"type\":\"H\"},{\"t\":\"2026-12-29 13:15\", \"v\":\"-0.018\", \"type\":\"L\"},{\"t\":\"2026-12-29 19:59\", \"v\":\"0.402\", \"type\":\"H\"},{\"t\":\"2026-12-30 03:08\", \"v\":\"0.113\", \"type\":\"L\"},{\"t\":\"2026-12-30 08:55\", \"v\":\"0.341\", \"type\":\"H\"},{\"t\":\"2026-12-30 14:01\", \"v\":\"0.222\", \"type\":\"L\"},{\"t\":\"2026-12-30 19:59\", \"v\":\"0.415\", \"type\":\"H\"},{\"t\":\"2026-12-31 04:05\", \"v\":\"-0.116\", \"type\":\"L\"},{\"t\":\"2026-12-31 14:43\", \"v\":\"0.432\", \"type\":\"H\"},{\"t\":\"2026-12-31 16:58\", \"v\":\"0.426\", \"type\":\"L\"},{\"t\":\"2026-12-31 19:55\", \"v\":\"0.481\", \"type\":\"H\"}\n]}\n"
+ "body": "{ \"predictions\" : [\n{\"t\":\"2026-12-31 04:05\", \"v\":\"-0.116\", \"type\":\"L\"},{\"t\":\"2026-12-31 14:43\", \"v\":\"0.432\", \"type\":\"H\"},{\"t\":\"2026-12-31 16:58\", \"v\":\"0.426\", \"type\":\"L\"},{\"t\":\"2026-12-31 19:55\", \"v\":\"0.481\", \"type\":\"H\"},{\"t\":\"2027-01-01 04:51\", \"v\":\"-0.338\", \"type\":\"L\"},{\"t\":\"2027-01-01 15:36\", \"v\":\"0.596\", \"type\":\"H\"},{\"t\":\"2027-01-02 05:34\", \"v\":\"-0.481\", \"type\":\"L\"},{\"t\":\"2027-01-02 16:13\", \"v\":\"0.684\", \"type\":\"H\"}\n]}\n"
 }
